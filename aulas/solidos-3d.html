@@ -1,0 +1,74 @@
+<header>
+  <div class="au-trilha">Matemática · Geometria espacial</div>
+  <h1>Sólidos em 3D e na sua mesa</h1>
+  <p class="au-abre">Gire cada sólido com o dedo, mude as medidas e veja o volume mudar na hora. No cone e na pirâmide, despeje água e descubra de onde vem o "÷ 3". No fim, coloque o sólido em cima da sua mesa com a câmera do celular.</p>
+</header>
+
+<section class="au-cena" aria-label="Sólido geométrico em 3D, que dá para girar">
+  <div class="au-3d-palco" id="au-palco"><span class="au-3d-dica" id="au-dica">Carregando o 3D…</span></div>
+  <div class="au-painel">
+    <div class="au-his-partes au-3d-solidos" id="au-solidos" role="group" aria-label="Sólido"></div>
+    <div id="au-medidas"></div>
+    <div class="au-atalhos" role="group" aria-label="Ações">
+      <button type="button" id="au-b-dentro" aria-pressed="false">Ver por dentro</button>
+      <button type="button" id="au-b-comparar" aria-pressed="false">Comparar e encher</button>
+      <button type="button" id="au-b-despejar" disabled>Despejar 💧</button>
+    </div>
+    <div class="au-controle" id="au-c-abrir"><label for="au-abrir">Planificar</label><input id="au-abrir" type="range" min="0" max="100" value="0"><output id="au-o-abrir">0%</output></div>
+    <div class="au-leituras">
+      <div class="au-leitura"><small>Volume</small><strong id="au-vol">—</strong></div>
+      <div class="au-leitura"><small>Área total</small><strong id="au-area">—</strong></div>
+    </div>
+    <div class="au-legenda" id="au-formula"></div>
+    <div class="au-recado" id="au-recado" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="au-bloco">
+  <h2>📱 Na sua mesa</h2>
+  <p>Escolha o sólido lá em cima e toque no botão. No celular, a câmera abre e o sólido aparece em cima da mesa, em tamanho de maquete: ande em volta, chegue perto e gire com o dedo. Se o seu aparelho não tiver realidade aumentada, o modelo continua aqui na tela para você girar.</p>
+  <p class="au-fim"><button type="button" class="au-seguir" id="au-b-ar">📱 Ver na minha mesa</button></p>
+  <div id="au-ar"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>O que você acabou de ver</h2>
+  <p>Todo <b>prisma</b> e todo <b>cilindro</b> têm o mesmo jeito de calcular o volume: <b>área da base × altura</b>. No cubo, a base é a × a e a altura também é a, por isso V = a³. No cilindro, a base é um círculo de área π · r².</p>
+  <p>Já a <b>pirâmide</b> e o <b>cone</b> afinam até a ponta. Com a mesma base e a mesma altura, eles têm exatamente <b>um terço</b> do volume do prisma ou do cilindro. Foi o que a água mostrou: três cones cheios enchem um cilindro.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Onde o ENEM pega</h2>
+  <ul class="au-pegadinhas">
+    <li>Esquecer o <b>÷ 3</b> do cone e da pirâmide é o erro mais comum.</li>
+    <li>Dobrar o raio do cilindro deixa o volume <b>4 vezes</b> maior (o raio está ao quadrado); na esfera, <b>8 vezes</b> (ao cubo).</li>
+    <li>Atenção às unidades: <b>1 litro = 1 000 cm³ = 1 dm³</b>, e 1 m³ = 1 000 litros. Muitas questões de caixa-d'água e embalagem cobram essa troca.</li>
+    <li>Planificação: o ENEM mostra o molde aberto e pergunta qual sólido ele forma (ou o contrário).</li>
+  </ul>
+</section>
+
+<section class="au-bloco">
+  <h2>Teste rápido</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="Cone com a mesma base e altura do cilindro tem um terço do volume: 900 ÷ 3 = 300 cm³.">
+    <p>Um cilindro tem 900 cm³. Um cone com a mesma base e a mesma altura tem:</p>
+    <button type="button" class="au-alt">900 cm³</button>
+    <button type="button" class="au-alt">300 cm³</button>
+    <button type="button" class="au-alt">450 cm³</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="V = π · r² · h. Dobrando r, o r² fica 4 vezes maior, e o volume também.">
+    <p>Se o raio de uma lata cilíndrica dobra e a altura continua igual, o volume fica:</p>
+    <button type="button" class="au-alt">2 vezes maior</button>
+    <button type="button" class="au-alt">3 vezes maior</button>
+    <button type="button" class="au-alt">4 vezes maior</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="au-bloco">
+  <p class="au-fim">
+    <button type="button" class="au-seguir" data-concluir="solidos-3d">✓ Terminei a aula</button>
+    <button type="button" class="au-seguir au-seguir-leve" data-treinar="matematica">Treinar questões de Matemática →</button>
+  </p>
+  <p class="au-nota">Medidas em centímetros, com π ≈ 3,14. A realidade aumentada usa o recurso do próprio celular (Android ou iPhone recentes).</p>
+</section>

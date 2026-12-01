@@ -25,6 +25,20 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
+## 01/12/2026 — publicado (sim do Miguel)
+- **Celular:** Reels viraram aba própria na barra de baixo (no lugar da Arena); a Arena ficou num atalho fixo no Treinar
+  e continua no menu do computador.
+- **Trilha de História:** 7 módulos planejados (`trilhas/indice.js`, `historia`); **Módulo 1 – Brasil Colônia pronto**
+  (aulas `brasil-indigena`, `engenho-acucar`, `escravidao-resistencia`, `ouro-minas` + `trilhas/teste-his1.js`). Os
+  módulos 2–7 aparecem como "aulas em produção" (sem `teste: true` até ficarem prontos). Próximo: His 2 (Império).
+  Faltam também Geografia, Filosofia, Sociologia e as de Linguagens. Conteúdo merece revisão de professor.
+- **Aula 3D com realidade aumentada:** `aulas/solidos-3d.*` (Matemática, geometria espacial): sólidos em three.js para
+  girar, volume ao vivo, cone/pirâmide que enchem 1/3 do cilindro/prisma, cubo que planifica; botão "Ver na minha mesa"
+  com `<model-viewer>` (WebXR / Scene Viewer / Quick Look). Bibliotecas em `aulas/vendor/` (CSP só aceita o próprio
+  domínio; CSP ganhou 'wasm-unsafe-eval' para o model-viewer). Modelos `.glb` em `aulas/3d/`. Ideia futura do Miguel:
+  controle por gestos das mãos (estilo Jarvis) como modo extra.
+- **Funil de chegada no painel** e quem chega por link vai direto ao treino (sem login).
+
 ## RUMO AO CURSO (28/11/2026) — feito no ramo, falta o "sim" para publicar
 - Pedido do Miguel: sistema de progresso sem XP, com recompensas e competição. A pessoa escolhe curso (lista de 33 com
   nota de corte APROXIMADA das federais no SISU, ampla concorrência; dá para ajustar) e faculdade opcional. Progresso =

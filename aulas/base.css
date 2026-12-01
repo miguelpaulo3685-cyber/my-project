@@ -759,3 +759,12 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .au-his-frase.au-errada { border-color: var(--errado); }
 .au-his-frase .au-his-explica { font-size: 14px; color: var(--texto-fraco); margin: 0; }
 @media (pointer: coarse) { .au-his-partes button { min-height: 44px; } }
+
+/* ---------- Sólidos em 3D (three.js) e realidade aumentada (model-viewer) ---------- */
+.au-3d-palco { position: relative; height: min(56vh, 460px); min-height: 300px; touch-action: none; cursor: grab; background: radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--marca) 14%, transparent), transparent); }
+.au-3d-palco:active { cursor: grabbing; }
+.au-3d-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.au-3d-dica { position: absolute; left: 12px; bottom: 10px; font-size: 13px; color: var(--texto-fraco); background: color-mix(in srgb, var(--superficie) 80%, transparent); padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.au-3d-solidos button { flex: 1 1 30%; justify-content: center; }
+.au-3d-ar { display: block; width: 100%; height: min(60vh, 420px); border-radius: var(--raio); background: radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--marca) 12%, transparent), var(--superficie-2)); --poster-color: transparent; }
+.au-3d-botao-ar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; }

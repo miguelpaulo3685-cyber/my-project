@@ -22,7 +22,7 @@ window.TRILHAS_MM = {
     'calor-temperatura', 'calorimetria', 'termodinamica',
     'ondas-som', 'luz-espelhos', 'lentes-visao',
     'circuitos', 'consumo-energia', 'magnetismo',
-    'projecoes', 'solidos', 'capacidade',
+    'projecoes', 'solidos', 'solidos-3d', 'capacidade',
     'pa-pg', 'trigonometria', 'ciclo-trigonometrico',
     'teorias-evolutivas', 'neodarwinismo', 'especiacao', 'filogenia',
     'digestorio', 'respiratorio-circulatorio', 'excretor-endocrino', 'nervoso',
@@ -54,7 +54,7 @@ window.TRILHAS_MM = {
         ['angulos-tales', 'Ângulos, paralelas e Tales', '📐'], ['triangulos', 'Semelhança e Pitágoras', '🔺'],
         ['poligonos', 'Polígonos e circunferência', '⭕'], ['areas', 'Áreas de figuras planas', '🟩']] },
       { id: 'mat6', nome: 'Geometria espacial e projeções', sobre: 'Embalagens, reservatórios e visão espacial.', teste: true, aulas: [
-        ['projecoes', 'Posição e projeções (sombras)', '🔦'], ['solidos', 'Áreas e volumes dos sólidos', '📦'], ['capacidade', 'Troncos, inscrição e capacidade', '🥤']] },
+        ['projecoes', 'Posição e projeções (sombras)', '🔦'], ['solidos', 'Áreas e volumes dos sólidos', '📦'], ['solidos-3d', 'Sólidos em 3D e na sua mesa', '🧊'], ['capacidade', 'Troncos, inscrição e capacidade', '🥤']] },
       { id: 'mat7', nome: 'Sequências e trigonometria', sobre: 'Tópicos de nível médio a difícil.', teste: true, aulas: [
         ['pa-pg', 'Sequências, PA e PG', '🔢'], ['trigonometria', 'Seno, cosseno e tangente', '📐'], ['ciclo-trigonometrico', 'Leis dos senos e cossenos e ondas', '〰️']] }
     ] },
