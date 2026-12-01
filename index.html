@@ -4495,7 +4495,8 @@ document.querySelector('.abas-aparencia').addEventListener('keydown', e => {
   document.getElementById('aba-ap-' + ABAS_APARENCIA[i]).focus();
 });
 addEventListener('resize', () => {
-  if (!document.getElementById('painel-aparencia').classList.contains('escondido')) posicionarRisco(true);
+  const painel = document.getElementById('painel-aparencia'); // só existe depois de abrir a Aparência
+  if (painel && !painel.classList.contains('escondido')) posicionarRisco(true);
 });
 
 function fecharAparencia() {
