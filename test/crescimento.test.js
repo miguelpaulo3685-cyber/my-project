@@ -151,3 +151,12 @@ test('pessoas por dia: 14 dias, com e sem conta, contando cada aparelho uma vez'
   assert.match(c.SQL_PESSOAS, /- 13/);
   assert.match(c.SQL_PESSOAS, /LEFT JOIN uso_partes/);
 });
+
+test('funil: a chegada conta como parte e a consulta separa por origem', () => {
+  const c = require('../crescimento');
+  assert.strictEqual(c.lerParte('chegada'), 'chegada');
+  assert.ok(c.PARTES.includes('chegada'));
+  assert.match(c.SQL_FUNIL, /parte = 'chegada'/);
+  assert.match(c.SQL_FUNIL, /parte = 'treinar'/);
+  assert.match(c.SQL_CONTAS_7, /INTERVAL '7 days'/);
+});

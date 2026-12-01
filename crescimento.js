@@ -21,9 +21,9 @@ const EMBLEMAS_CONVITE = [
 ];
 
 // Uso de cada parte do site (painel "Quem usa cada parte"). Lista fechada, como as origens.
-const PARTES = ['treinar', 'aulas', 'comunidade', 'simulado', 'arena', 'redacao', 'reels', 'mensagens', 'desafio', 'rumo'];
+const PARTES = ['chegada', 'treinar', 'aulas', 'comunidade', 'simulado', 'arena', 'redacao', 'reels', 'mensagens', 'desafio', 'rumo'];
 const NOMES_PARTE = {
-  treinar: 'Treinar (fez questões)', aulas: 'O que cai no ENEM (aulas)', comunidade: 'Comunidade', simulado: 'Simulado',
+  chegada: 'Abriu o site', treinar: 'Treinar (fez questões)', aulas: 'O que cai no ENEM (aulas)', comunidade: 'Comunidade', simulado: 'Simulado',
   arena: 'Arena', redacao: 'Redação', reels: 'Reels', mensagens: 'Mensagens', desafio: 'Desafio da semana', rumo: 'Rumo ao curso'
 };
 const lerParte = valor => (PARTES.includes(valor) ? valor : null);
@@ -74,6 +74,17 @@ const SQL_PESSOAS = `
   FROM generate_series(${HOJE} - 13, ${HOJE}, INTERVAL '1 day') d
   LEFT JOIN uso_partes p ON p.dia = d::date
   GROUP BY d ORDER BY d`;
+
+// Funil dos últimos 7 dias: aparelhos que abriram o site, por origem da visita, e quantos deles
+// fizeram questões (Treinar) nos mesmos 7 dias. Contas novas por origem vêm de usuarios.origem.
+const SQL_FUNIL = `
+  WITH c AS (SELECT quem, COALESCE(origem, 'direto') AS origem FROM uso_partes WHERE parte = 'chegada' AND dia > ${HOJE} - 7),
+       t AS (SELECT DISTINCT quem FROM uso_partes WHERE parte = 'treinar' AND dia > ${HOJE} - 7)
+  SELECT c.origem, COUNT(DISTINCT c.quem)::int AS chegaram,
+         COUNT(DISTINCT c.quem) FILTER (WHERE c.quem IN (SELECT quem FROM t))::int AS comecaram
+    FROM c GROUP BY 1 ORDER BY 2 DESC`;
+const SQL_CONTAS_7 = `SELECT COALESCE(origem, 'sem_registro') AS origem, COUNT(*)::int AS n FROM usuarios
+  WHERE created_at > NOW() - INTERVAL '7 days' GROUP BY 1`;
 
 const lerOrigem = valor => (ORIGENS.includes(valor) ? valor : null);
 const lerConvite = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
@@ -188,8 +199,10 @@ function registrarCrescimento(app, { pool, exigirModerador }) {
   app.post('/api/uso', async (req, res) => {
     const parte = lerParte(req.body?.parte), q = quemUsou(req.usuario, req.body?.visitante);
     if (!parte || !q) return res.status(400).json({ error: 'Pedido inválido.' });
+    // A origem (de onde a visita veio) só é guardada na chegada.
+    const origem = parte === 'chegada' ? (lerOrigem(req.body?.origem) || 'direto') : null;
     try {
-      await pool.query(`INSERT INTO uso_partes (dia, parte, quem, conta) VALUES (${HOJE}, $1, $2, $3) ON CONFLICT DO NOTHING`, [parte, q.quem, q.conta]);
+      await pool.query(`INSERT INTO uso_partes (dia, parte, quem, conta, origem) VALUES (${HOJE}, $1, $2, $3, $4) ON CONFLICT DO NOTHING`, [parte, q.quem, q.conta, origem]);
     } catch (erro) { console.error('Erro ao registrar uso:', erro.message); }
     res.json({ ok: true });
   });
@@ -238,9 +251,15 @@ function registrarCrescimento(app, { pool, exigirModerador }) {
           return { hoje, contas, previstas_hoje: contasPrevistas(hoje), meta_final: 5000, semanas, pro: condicoesPro(semanas, contas) };
         }).catch(erro => { console.error('Erro nas metas:', erro.message); return null; });
       const pessoas = await pool.query(SQL_PESSOAS).then(r => r.rows).catch(erro => { console.error('Erro nas pessoas por dia:', erro.message); return null; });
+      const funil = await Promise.all([pool.query(SQL_FUNIL), pool.query(SQL_CONTAS_7)]).then(([f, c]) => {
+        const contas = new Map(c.rows.map(x => [x.origem, x.n]));
+        return { contas: c.rows.reduce((s, x) => s + x.n, 0),
+          origens: f.rows.map(o => ({ ...o, nome: NOMES_ORIGEM[o.origem] || o.origem, contas: contas.get(o.origem) || 0 })) };
+      }).catch(erro => { console.error('Erro no funil:', erro.message); return null; });
       const comunidade = await pool.query(SQL_COMUNIDADE).then(r => r.rows[0]).catch(erro => { console.error('Erro nos números da comunidade:', erro.message); return null; });
       res.json({
         metas,
+        funil,
         uso,
         pessoas,
         comunidade,
@@ -257,4 +276,4 @@ function registrarCrescimento(app, { pool, exigirModerador }) {
 }
 
 module.exports = registrarCrescimento;
-Object.assign(module.exports, { SQL_PESSOAS, SQL_METAS_SEMANAS, metaDaSemana, contasPrevistas, condicoesPro, SQL_USO, PARTES, lerParte, quemUsou, marcaDoVisitante, juntarRespostasDoVisitante, SQL_COMUNIDADE, ORIGENS, NOMES_ORIGEM, EMBLEMAS_CONVITE, lerOrigem, lerConvite, registrarOrigem });
+Object.assign(module.exports, { SQL_FUNIL, SQL_CONTAS_7, SQL_PESSOAS, SQL_METAS_SEMANAS, metaDaSemana, contasPrevistas, condicoesPro, SQL_USO, PARTES, lerParte, quemUsou, marcaDoVisitante, juntarRespostasDoVisitante, SQL_COMUNIDADE, ORIGENS, NOMES_ORIGEM, EMBLEMAS_CONVITE, lerOrigem, lerConvite, registrarOrigem });

@@ -857,6 +857,8 @@ async function runMigrations() {
         PRIMARY KEY (dia, parte, quem)
       );
       DELETE FROM uso_partes WHERE dia < CURRENT_DATE - 90;
+      -- De onde veio a visita (só na parte 'chegada'), para o funil do painel.
+      ALTER TABLE uso_partes ADD COLUMN IF NOT EXISTS origem VARCHAR(12);
     `);
     console.log('✅ Tabela uso_partes criada');
 

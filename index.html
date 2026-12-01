@@ -2826,7 +2826,16 @@
     // seria tarde: quem já tem conta veria a tela piscar ao abrir o site.
     try {
       const p = new URLSearchParams(location.search);
-      const semConta = sessionStorage.getItem('mm_sem_conta');
+      let semConta = sessionStorage.getItem('mm_sem_conta');
+      // Quem chega por um link de post, bio ou story (TikTok, Instagram...) veio pela promessa "5 questões
+      // grátis, sem cadastro": vai direto para o treino, sem a história e sem a tela de login.
+      let ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      const veioDeLink = p.has('origem') || p.has('utm_source') || p.has('convite')
+        || /(^|\.)(instagram|tiktok|facebook|whatsapp|youtube|t)\.(com|co|me)$|^l\.instagram\.com$|^lm\.facebook\.com$|^youtu\.be$/.test(ref);
+      if (veioDeLink && !localStorage.getItem('mm_token') && !p.has('redefinir') && !p.has('confirmar') && !p.has('arena')) {
+        sessionStorage.setItem('mm_sem_conta', '1'); semConta = '1';
+      }
       if (p.has('redefinir') || (!localStorage.getItem('mm_token') && !semConta && !p.has('confirmar'))) {
         document.documentElement.classList.add('com-entrada');
       }
@@ -2836,7 +2845,7 @@
     // convite, o número de quem convidou. Nada do endereço completo.
     try {
       const p = new URLSearchParams(location.search);
-      if (!localStorage.getItem('mm_origem')) {
+      {
         const marca = (p.get('origem') || p.get('utm_source') || '').toLowerCase();
         let ref = '';
         try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
@@ -2849,7 +2858,8 @@
           : pela('tiktok') ? 'tiktok' : pela('insta') ? 'instagram' : (pela('whatsapp') || marca === 'wa') ? 'whatsapp'
           : (pela('youtube') || ref === 'youtu.be') ? 'youtube' : /(^|\.)(google|bing|duckduckgo|yahoo)\./.test(ref) ? 'busca'
           : (marca || ref) ? 'outro' : 'direto';
-        localStorage.setItem('mm_origem', JSON.stringify({ origem, convite }));
+        sessionStorage.setItem('mm_origem_visita', origem);
+        if (!localStorage.getItem('mm_origem')) localStorage.setItem('mm_origem', JSON.stringify({ origem, convite }));
       }
       // Link de sala da Arena: quem ainda não tem conta cai direto na sala depois de entrar.
       const sala = (p.get('arena') || '').replace(/\D/g, '');
@@ -3104,7 +3114,7 @@
       </div>
 
       <div class="entrada-pe">
-        <button class="sem-conta" onclick="continuarSemConta()">Continuar sem conta →</button>
+        <button class="sem-conta" onclick="continuarSemConta()">Começar 5 questões sem cadastro →</button>
         <small><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a></small>
       </div>
       <div class="pc-rodape"><span>M&amp;M Estudos · © 2026</span><a href="privacidade.html">Este site respeita sua privacidade. Quer saber mais?</a></div>
@@ -4780,7 +4790,7 @@ function codigoVisitante() {
   return visitante;
 }
 
-function registrarUso(parte) {
+function registrarUso(parte, origem) {
   if (!parte) return;
   const dia = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
   const marca = (usuarioLogado ? 'u' + usuarioLogado.id : 'v') + ':' + parte;
@@ -4791,7 +4801,7 @@ function registrarUso(parte) {
   const visitante = codigoVisitante();
   const desfazer = () => { const f = anotacao(); f.partes = f.partes.filter(m => m !== marca); guardar('mm-uso', JSON.stringify(f)); };
   fetch(`${API_URL}/api/uso`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', ...cabecalhoAuth() },
-    body: JSON.stringify({ parte, visitante }) })
+    body: JSON.stringify({ parte, visitante, ...(origem ? { origem } : {}) }) })
     .then(r => { if (!r.ok) desfazer(); }).catch(desfazer);
 }
 
@@ -5020,7 +5030,7 @@ function talvezMostrarVisita() {
   fundo.innerHTML = `<div class="modal visita" role="dialog" aria-modal="true" aria-label="Boas-vindas">
     <div class="modal-topo"><h2>Bem-vindo${usuarioLogado ? `, ${escapar(usuarioLogado.username.split(' ')[0])}` : ''}! 👋</h2>
       <button class="btn-sair" onclick="pularVisita(this)" aria-label="Fechar">✕</button></div>
-    <p>Em uns 10 minutos você descobre a sua nota no ENEM de hoje:</p>
+    <p>Em uns 10 minutos você descobre a sua nota no ENEM de hoje. <b>Grátis e sem cadastro.</b></p>
     <ol class="ajuda-lista">
       <li><b>5 questões reais</b> do ENEM, de uma área só.</li>
       <li>Depois de cada uma, você vê <b>a resposta certa</b> na hora.</li>
@@ -12369,6 +12379,21 @@ function blocoPessoas(dias, dataCurta) {
       ${total ? '' : 'Nenhuma visita registrada nesses 14 dias.'}</p>`;
 }
 
+// Funil dos últimos 7 dias: quem abriu o site (por origem) → quem fez questões → contas criadas.
+function blocoFunil(f, pct) {
+  if (!f) return '';
+  const tot = f.origens.reduce((a, o) => ({ c: a.c + o.chegaram, t: a.t + o.comecaram }), { c: 0, t: 0 });
+  return `<div class="rotulo-modal">Funil: abriram o site → fizeram questões → criaram conta (7 dias)</div>
+    ${tot.c ? `<div class="barra-admin"><span><b>Total</b></span><div class="trilho"><i style="width:${pct(tot.t, tot.c)}%"></i></div>
+      <b>${tot.c}</b><small>${tot.t} fizeram questões (${pct(tot.t, tot.c)}%) · ${f.contas} contas novas</small></div>` : ''}
+    ${f.origens.map(o => `<div class="barra-admin"><span>${escapar(o.nome)}</span>
+      <div class="trilho"><i style="width:${pct(o.comecaram, o.chegaram)}%"></i></div>
+      <b>${o.chegaram}</b><small>${o.comecaram} fizeram questões${o.contas ? ` · ${o.contas} contas` : ''}</small></div>`).join('')
+      || '<p class="pista">Ainda sem dados: a contagem de chegadas começou em 01/12.</p>'}
+    <p class="pista">"Abriram" conta cada aparelho uma vez por dia, mesmo quem fecha na primeira tela. Se muita gente abre
+      e pouca faz questões, o problema está na primeira tela; se pouca gente abre, está no caminho do vídeo até o site.</p>`;
+}
+
 function blocoUso(uso, pct) {
   if (!uso) return '';
   const maior = Math.max(1, ...uso.map(u => u.pessoas_7));
@@ -12409,6 +12434,8 @@ async function desenharCrescimento() {
       : '<p class="pista">Ainda não há contas com mais de 7 dias.</p>'}
     <p class="pista">Conta quem criou a conta naquela semana e respondeu ao menos uma questão (treino, simulado ou Arena)
       em algum dos 7 dias seguintes. Acima de 30% é bom sinal.</p>
+
+    ${blocoFunil(d.funil, pct)}
 
     ${blocoPessoas(d.pessoas, dataCurta)}
 
@@ -13443,6 +13470,8 @@ sessao.then(() => abrirNaPaginaCerta(linkEspecial)).catch(() => {});
 tratarLinkDoEmail(sessao);
 tratarLinkDeAviso(sessao);
 sessao.then(() => setTimeout(async () => { if (!await talvezPerguntarTurma()) talvezMostrarVisita(); }, 800)).catch(() => {});
+// Chegada: quem abriu o site hoje e de onde veio (painel "Funil"). Conta também quem fecha na primeira tela.
+try { registrarUso('chegada', sessionStorage.getItem('mm_origem_visita') || 'direto'); } catch (e) {}
 window.addEventListener('load', () => {
   verificarAPI(); carregarGoogle(); registrarServiceWorker(); desenharConviteApp();
 });
