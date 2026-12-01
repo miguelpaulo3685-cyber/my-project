@@ -10393,6 +10393,8 @@ function desenharSubabas() {
   atalhos.innerHTML = ATALHOS_COMUNIDADE.map(([id, icone, nome, sobre]) =>
     `<button class="atalho-inicio" onclick="trocarAbaComunidade('${id}')"><span class="icone">${icone}</span>
       <span><b>${id === 'salas' && salaAtual ? 'Sua sala' : nome}</b><small>${sobre}</small></span></button>`).join('');
+  // No celular os Reels têm aba própria na barra de baixo: o destaque some da Comunidade (pedido do Miguel, 01/12).
+  if (matchMedia('(max-width: 700px)').matches) { faixa.innerHTML = ''; return; }
   desenharFaixaReels();
 }
 
@@ -10406,6 +10408,7 @@ const capaDeitada = id => `https://i.ytimg.com/vi/${id}/hq720.jpg`;
 
 async function desenharFaixaReels() {
   const faixa = document.getElementById('faixa-reels');
+  if (matchMedia('(max-width: 700px)').matches) { faixa.innerHTML = ''; return; }
   if (!faixa.innerHTML) faixa.innerHTML = '<section class="painel faixa-reels"><div class="titulo-bloco"><b>🎬 Reels</b></div><p class="pista">Carregando…</p></section>';
   let lista = [];
   try {
