@@ -128,6 +128,7 @@
 
     .abas { display: flex; gap: 4px; margin-right: auto; }
     .abas .aba-extra { display: none; }
+    .abas .aba-celular { display: none; } /* Reels como aba só no celular (no resto, ficam na Comunidade) */
     /* Celular e tablet: botões pequenos ganham uma área de toque invisível maior. */
     @media (pointer: coarse) {
       .bolinhas-slide button, .botao-ajuda { position: relative; }
@@ -2754,7 +2755,11 @@
       .abas .nome-aba { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       .abas .aba.ativa { background: none; color: var(--marca-texto); }
       .abas .aba.ativa::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-top: 1px; }
-      #aba-treinar { order: 1; } #aba-simulado { order: 2; } #aba-feed { order: 3; } #aba-arena { order: 4; } #aba-redacao { order: 5; }
+      /* Celular (pedido do Miguel em 01/12): Reels viram aba própria no lugar da Arena; a Arena fica
+         num atalho fixo na tela Treinar e continua no menu do computador. */
+      .abas .aba-celular { display: flex; }
+      #aba-arena { display: none !important; }
+      #aba-treinar { order: 1; } #aba-simulado { order: 2; } #aba-feed { order: 3; } #aba-reels { order: 4; } #aba-redacao { order: 5; }
       #aba-feed svg { width: 46px; height: 46px; padding: 11px; border-radius: 50%; background: var(--marca); color: var(--sobre-marca); box-shadow: 0 6px 16px var(--marca-sombra); }
       #aba-feed.ativa::after { display: none; }
       body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); --altura-nav: 60px; }
@@ -3465,6 +3470,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.9-3.2 3-5 5.5-5s4.6 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.2 14.6c2.6-.4 4.6 1.3 5.3 4.4"/>
           </svg><span class="nome-aba">Comunidade</span>
+        </button>
+        <button class="aba aba-celular" id="aba-reels" onclick="irPara('reels')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M3.5 8.5h17M8.5 3.5l2.5 5M14 3.5l2.5 5"/><path d="M10.2 12v5l4.3-2.5z" fill="currentColor"/>
+          </svg><span class="nome-aba">Reels</span>
         </button>
         <button class="aba" id="aba-arena" onclick="abrirArena()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -4510,7 +4520,9 @@ function irPara(tela) {
   registrarUso(PARTE_DA_TELA[tela]);
   if (tela !== 'aula') fecharAula();
   document.getElementById('aba-treinar').classList.toggle('ativa', treinando);
-  document.getElementById('aba-feed').classList.toggle('ativa', ['feed', 'comunidade', 'reels'].includes(tela));
+  const reelsNaBarra = matchMedia('(max-width: 700px)').matches; // no celular os Reels têm aba própria
+  document.getElementById('aba-feed').classList.toggle('ativa', ['feed', 'comunidade'].includes(tela) || (tela === 'reels' && !reelsNaBarra));
+  document.getElementById('aba-reels').classList.toggle('ativa', tela === 'reels');
   document.getElementById('btn-perfil').classList.toggle('ativo', ['perfil', 'config'].includes(tela));
   document.getElementById('aba-arena').classList.toggle('ativa', tela === 'arena');
   document.getElementById('aba-config').classList.toggle('ativa', tela === 'config');
@@ -9832,6 +9844,8 @@ async function desenharAtalhoArena() {
       else if (eu.revanche) { titulo = 'Arena · revanche'; detalhe = `${plural(eu.revanche, 'questão que você errou voltou', 'questões que você errou voltaram')}. Agora você sabe?`; }
     } catch (e) { /* sem novidade, o atalho não aparece */ }
   }
+  // No celular a Arena saiu da barra de baixo: o atalho fica sempre à vista no Treinar.
+  if (!titulo && matchMedia('(max-width: 700px)').matches) { titulo = 'Arena'; detalhe = 'Partidas rápidas de questões contra amigos e a comunidade.'; }
   if (!titulo) { alvo.innerHTML = ''; return; }
   alvo.innerHTML = `<button class="atalho-inicio" onclick="abrirArena()"><span class="icone">⚡</span>
     <span><b>${escapar(titulo)}</b><small>${escapar(detalhe)}</small></span></button>`;
