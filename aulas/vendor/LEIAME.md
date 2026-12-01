@@ -8,3 +8,6 @@ São baixadas só quando o aluno abre a aula de sólidos em 3D.
   Abre o modelo na realidade aumentada do celular ("Ver na minha mesa": WebXR, Scene Viewer no Android, Quick Look no iPhone).
 
 Os modelos `.glb` de `aulas/3d/` foram gerados com o GLTFExporter do three.js (medidas em metros, tamanho de maquete).
+- `mediapipe/`: Google MediaPipe Tasks Vision 0.10.14 (licença Apache-2.0, https://github.com/google-ai-edge/mediapipe) e o
+  modelo `hand_landmarker.task` (float16, v1). Reconhece a mão pela câmera no próprio aparelho (nada é enviado).
+  Usado pelo Modo Jarvis (`jarvis.html` / `jarvis.js`, página de teste fora do menu do site).

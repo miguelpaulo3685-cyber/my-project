@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob: mediastream:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex">
+  <title>Modo Jarvis · M&amp;M Estudos</title>
+  <link rel="icon" href="img/favicon-32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Modo Jarvis (teste, 01/12/2026): o sólido flutua na frente da câmera, com as medidas desenhadas,
+       e muda com gestos da mão no ar. Página separada do site até o Miguel aprovar. */
+    :root { --holo: #4fd1ff; --holo-forte: #9fe8ff; --ouro: #ffd166; --fundo: #05090d; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--fundo); color: #eaf8ff; font: 16px/1.45 Inter, system-ui, sans-serif; overflow: hidden; }
+    #video, #tela3d, #maos { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #video { object-fit: cover; filter: saturate(.75) brightness(.8); }
+    #video.espelho, #maos.espelho { transform: scaleX(-1); }
+    #tela3d, #maos { pointer-events: none; }
+    .rotulo { position: fixed; transform: translate(-50%, -50%); font: 700 15px Inter, sans-serif; color: var(--holo-forte); text-shadow: 0 0 8px rgba(79,209,255,.9), 0 1px 2px #000; white-space: nowrap; pointer-events: none; }
+    .rotulo.ouro { color: var(--ouro); text-shadow: 0 0 8px rgba(255,209,102,.8), 0 1px 2px #000; }
+    .hud { position: fixed; left: 0; right: 0; top: 0; padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-left)) 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; }
+    .vol { background: rgba(5,20,30,.55); border: 1px solid rgba(79,209,255,.5); border-radius: 14px; padding: 8px 12px; box-shadow: 0 0 18px rgba(79,209,255,.25); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .vol small { display: block; font-size: 12px; color: #9cc8d8; }
+    .vol b { font: 800 clamp(24px, 7vw, 34px)/1.1 Inter, sans-serif; font-variant-numeric: tabular-nums; color: var(--holo-forte); }
+    .vol span { display: block; font-size: 13px; color: #cfeefa; }
+    .gesto { max-width: 52%; text-align: right; font-size: 14px; background: rgba(5,20,30,.55); border: 1px solid rgba(79,209,255,.35); border-radius: 14px; padding: 8px 12px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .gesto b { color: var(--holo-forte); }
+    .base { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(16px, env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)); display: grid; gap: 8px; background: linear-gradient(transparent, rgba(5,9,13,.85) 35%); }
+    .linha { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .linha::-webkit-scrollbar { display: none; }
+    button { font: 600 14px Inter, sans-serif; color: #eaf8ff; background: rgba(10,30,42,.7); border: 1px solid rgba(79,209,255,.45); border-radius: 999px; padding: 10px 14px; min-height: 44px; white-space: nowrap; cursor: pointer; }
+    button[aria-pressed="true"] { background: var(--holo); color: #03202c; border-color: var(--holo); }
+    .ajuda { font-size: 13px; color: #b7dbe8; margin: 0; }
+    .ajuda b { color: #eaf8ff; }
+    #capa { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(90% 70% at 50% 40%, #0c2532, var(--fundo)); text-align: center; z-index: 5; }
+    #capa[hidden] { display: none; }
+    #capa h1 { font: 800 clamp(30px, 8vw, 44px)/1.05 Inter, sans-serif; letter-spacing: -.02em; margin: 0 0 10px; color: var(--holo-forte); text-shadow: 0 0 22px rgba(79,209,255,.5); }
+    #capa p { margin: 0 auto 10px; max-width: 34ch; color: #cfeefa; }
+    #capa ul { text-align: left; margin: 10px auto 18px; padding: 0 0 0 20px; max-width: 34ch; color: #cfeefa; font-size: 15px; }
+    #capa .grande { font-size: 17px; padding: 14px 22px; background: var(--holo); color: #03202c; border: 0; box-shadow: 0 0 24px rgba(79,209,255,.5); }
+    #capa small { display: block; margin-top: 14px; color: #8fb3c1; font-size: 13px; }
+    #status { color: var(--ouro); min-height: 1.4em; font-size: 14px; }
+    .controles-tela { display: none; gap: 6px; }
+    .controles-tela.aberto { display: grid; }
+    .controles-tela label { display: grid; grid-template-columns: 5em 1fr 4em; align-items: center; gap: 8px; font-size: 14px; }
+    .controles-tela input { width: 100%; accent-color: var(--holo); }
+  </style>
+</head>
+<body>
+  <video id="video" playsinline muted></video>
+  <canvas id="maos"></canvas>
+  <div id="rotulos"></div>
+
+  <div class="hud">
+    <div class="vol"><small id="nome-solido">Cone</small><b id="volume">—</b><span id="formula"></span></div>
+    <div class="gesto" id="gesto">Mostre a mão para a câmera ✋</div>
+  </div>
+
+  <div class="base">
+    <div class="linha" id="solidos" role="group" aria-label="Sólido"></div>
+    <p class="ajuda" id="ajuda"></p>
+    <div class="linha">
+      <button type="button" id="b-camera">🔄 Trocar câmera</button>
+      <button type="button" id="b-tela" aria-pressed="false">🎚️ Controles na tela</button>
+      <button type="button" id="b-zerar">↺ Esvaziar</button>
+    </div>
+    <div class="controles-tela" id="controles-tela"></div>
+  </div>
+
+  <div id="capa">
+    <div>
+      <h1>Modo Jarvis</h1>
+      <p>O sólido aparece flutuando na frente da câmera, com as medidas. Você muda tudo com a mão no ar:</p>
+      <ul>
+        <li>🤏 <b>Pinça</b> (polegar e indicador): abre e fecha para mudar o <b>raio</b>.</li>
+        <li>✋ <b>Mão aberta</b>: suba e desça para mudar a <b>altura</b>; vá para os lados para <b>girar</b>.</li>
+        <li>✊ <b>Mão fechada</b>: despeja água no cilindro (no cone e na pirâmide).</li>
+      </ul>
+      <button type="button" class="grande" id="b-ligar">Ligar a câmera</button>
+      <p id="status"></p>
+      <small>Versão de teste. A imagem da câmera fica só no seu aparelho: nada é gravado nem enviado.</small>
+    </div>
+  </div>
+
+  <script src="aulas/vendor/three-r128.min.js"></script>
+  <script type="module" src="jarvis.js"></script>
+</body>
+</html>
