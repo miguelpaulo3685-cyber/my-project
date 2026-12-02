@@ -83,7 +83,8 @@ function montar() {
 // Afasta a câmera conforme o tamanho do sólido, para ele caber entre o placar de cima e os botões de baixo.
 function enquadrar(R, h) {
   const tam = Math.max(2 * R + 0.6, h), alvoY = h / 2 + 0.2;
-  const dist = Math.max(6.5, tam * 3.1 / Math.min(1, camera.aspect * 1.6));
+  const piso = camera.aspect > 1.2 ? 4.6 : 6.5; // telas largas (notebook, celular deitado): chega mais perto
+  const dist = Math.max(piso, tam * 3.1 / Math.min(1, camera.aspect * 1.6));
   camera.position.set(0, alvoY + dist * 0.18, dist); camera.lookAt(0, alvoY - tam * 0.12, 0);
 }
 
@@ -180,12 +181,16 @@ function desenharMao(L) {
 }
 
 // ---------- câmera e laço principal ----------
-let detector = null, fluxo = null, frente = false, ultimoTempo = -1;
+let detector = null, fluxo = null, frente = false, ultimoTempo = -1, espelhoManual = null;
+// Espelha quando a câmera é a da frente (celular) ou uma webcam de notebook/computador, que não informa o lado:
+// assim a mão na tela se move para o mesmo lado da mão de verdade. Só a câmera de trás (celular) fica sem espelho.
+function espelharAgora(lado) { espelho = espelhoManual !== null ? espelhoManual : lado !== 'environment'; $('video').classList.toggle('espelho', espelho); maos.classList.toggle('espelho', espelho); $('b-espelho').setAttribute('aria-pressed', String(espelho)); }
 async function abrirCamera() {
   if (fluxo) fluxo.getTracks().forEach(t => t.stop());
   fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: frente ? 'user' : 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
   const v = $('video'); v.srcObject = fluxo; await v.play();
-  espelho = frente; v.classList.toggle('espelho', frente); maos.classList.toggle('espelho', frente);
+  const lado = (fluxo.getVideoTracks()[0].getSettings() || {}).facingMode; // 'user', 'environment' ou nada (webcam de computador)
+  espelharAgora(lado); window.__ladoCamera = lado || 'nenhum';
 }
 async function criarDetector() {
   const arquivos = await FilesetResolver.forVisionTasks('aulas/vendor/mediapipe/wasm');
@@ -218,6 +223,8 @@ $('b-ligar').addEventListener('click', async () => {
     st.textContent = e && e.name === 'NotAllowedError' ? 'Sem permissão para a câmera. Libere a câmera para o site e tente de novo.' : 'Não consegui ligar a câmera ou o reconhecimento da mão neste aparelho. Tente no Chrome (Android) ou Safari (iPhone).';
   }
 });
+$('b-espelho').addEventListener('click', () => { espelhoManual = !espelho; espelharAgora(); });
 $('b-camera').addEventListener('click', async () => { frente = !frente; try { await abrirCamera(); } catch (e) { frente = !frente; } });
 
+if (location.search.includes('teste')) window.__jarvis = { lerGesto, get m() { return m; }, get cheio() { return cheio; }, get yaw() { return yaw; }, set espelho(v) { espelho = v; }, trocar: t => document.querySelector(`[data-t="${t}"]`).click(), zerar: () => { suave.larg = suave.alt = null; modoAnterior = ''; } };
 redimensionar(); quadro();
