@@ -88,11 +88,24 @@
       .sort((a, b) => b.oferta.cortes[modalidade] - a.oferta.cortes[modalidade]);
   }
 
+  // Simulados feitos sem conta (guardados no navegador, o mais novo primeiro): a nota de cada área no mais recente que a tem.
+  const AREA_DO_SIMULADO = { linguagens: 'lin', humanas: 'hum', natureza: 'nat', matematica: 'mat' };
+  function notasDosSimuladosLocais(lista) {
+    const notas = { red: null, lin: null, hum: null, nat: null, mat: null };
+    for (const sim of Array.isArray(lista) ? lista : []) {
+      for (const a of sim?.areas || []) {
+        const id = AREA_DO_SIMULADO[a?.area];
+        if (id && notas[id] === null && Number.isFinite(a.nota) && a.nota > 0) notas[id] = Math.round(a.nota);
+      }
+    }
+    return notas;
+  }
+
   function formatar(n) {
     return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 2 });
   }
 
-  const calculo = { AREAS, lerNota, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
+  const calculo = { AREAS, lerNota, notasDosSimuladosLocais, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
   if (typeof module !== 'undefined' && module.exports) { module.exports = calculo; return; }
 
   // ---------------- Tela ----------------
@@ -100,6 +113,45 @@
   const escapar = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let dados = null;
   const CHAVE_NOTAS = 'mm_sisu_notas';
+  const API_URL = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3000' : 'https://enem-api-cbo6.onrender.com';
+  const NOME_DA_FONTE = { simulado: 'do seu último simulado', treino: 'das suas melhores notas no treino' };
+
+  function lerLocal(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
+
+  async function notasDaConta() {
+    const token = lerLocal('mm_token');
+    if (!token) return null;
+    try {
+      const r = await fetch(`${API_URL}/api/sisu/minhas-notas`, { headers: { Authorization: 'Bearer ' + token } });
+      return r.ok ? await r.json() : null;
+    } catch (e) { return null; }
+  }
+
+  // Preenche os campos com as notas do site. O que faltar fica vazio, com o caminho para conseguir.
+  async function usarNotasDoSite(fonte) {
+    const aviso = $('aviso-fonte');
+    document.querySelectorAll('.fonte button').forEach(b => b.classList.toggle('ativa', b.dataset.fonte === fonte));
+    if (fonte === 'digitar') { aviso.textContent = ''; return; }
+    aviso.textContent = 'Buscando suas notas…';
+    const daConta = await notasDaConta();
+    let notas = daConta ? daConta[fonte] : null;
+    if (!notas && fonte === 'simulado') {
+      try { notas = notasDosSimuladosLocais(JSON.parse(lerLocal('mm_simulados_feitos') || '[]')); } catch (e) { notas = notasDosSimuladosLocais([]); }
+    }
+    if (!notas) {
+      aviso.innerHTML = `Para usar as notas do treino, <a href="/?origem=sisu">entre na sua conta</a> e faça um bloco de cada área.`;
+      return;
+    }
+    AREAS.forEach(a => { if (notas[a.id] != null) $(`nota-${a.id}`).value = String(notas[a.id]); });
+    const faltam = AREAS.filter(a => notas[a.id] == null);
+    const caminho = fonte === 'simulado'
+      ? { lin: 'Dia 1', hum: 'Dia 1', red: 'redação do Dia 1, corrigida', nat: 'Dia 2', mat: 'Dia 2' }
+      : { lin: 'um bloco', hum: 'um bloco', nat: 'um bloco', mat: 'um bloco', red: 'uma redação corrigida' };
+    aviso.innerHTML = faltam.length
+      ? `Usei as notas ${NOME_DA_FONTE[fonte]}. Ainda falta: ${faltam.map(a => `<b>${escapar(a.nome)}</b> (${escapar(caminho[a.id])})`).join(', ')}. <a href="/?origem=sisu">Fazer agora</a> ou digite a nota.`
+      : `Usei as notas ${NOME_DA_FONTE[fonte]}.`;
+    desenhar();
+  }
 
   function notasDigitadas() {
     const notas = AREAS.map(a => lerNota($(`nota-${a.id}`).value));
@@ -142,7 +194,7 @@
       html += `<section class="cartao destaque ${r.corte == null ? '' : r.passaria ? 'bom' : 'ruim'}">
         <h2>${escapar(oferta.nome_curso)} – ${escapar(oferta.ies)} (${escapar(oferta.campus)})</h2>
         <p class="pequeno">${escapar(nomeMod)}${oferta.bonus ? ` · esta faculdade tem bônus de até ${formatar(oferta.bonus)}% para alguns candidatos` : ''} · pesos ${AREAS.map((a, i) => `${a.nome.split(' ').pop()} ${oferta.pesos[i]}`).join(', ')}</p>
-        <div class="numeros"><div><span>Sua média neste curso</span><b>${formatar(r.media)}</b></div>
+        <div class="numeros"><div><span>Sua média neste curso</span><b>${formatar(r.media)}</b><small>sem pesos seria ${formatar(Math.round(notas.reduce((x, y) => x + y, 0) / 5 * 100) / 100)}</small></div>
         <div><span>Nota de corte</span><b>${r.corte == null ? 'em breve' : formatar(r.corte)}</b></div></div>
         ${r.corte == null ? '<p>As notas de corte entram aqui quando o SISU 2027 abrir (janeiro). Durante as inscrições, compare sua média com a nota de corte parcial que o site do SISU mostra.</p>'
           : r.passaria ? `<p class="veredito">Com essas notas você entraria, com ${formatar(r.diferenca)} pontos de folga.</p>`
@@ -182,6 +234,8 @@
       const salvas = JSON.parse(localStorage.getItem(CHAVE_NOTAS) || 'null');
       if (Array.isArray(salvas) && salvas.length === 5) AREAS.forEach((a, i) => { $(`nota-${a.id}`).value = String(salvas[i]).replace('.', ','); });
     } catch (e) {}
+    document.querySelectorAll('.fonte button').forEach(b => b.addEventListener('click', () => usarNotasDoSite(b.dataset.fonte)));
+    document.querySelectorAll('.notas input').forEach(el => el.addEventListener('input', () => document.querySelectorAll('.fonte button').forEach(b => b.classList.toggle('ativa', b.dataset.fonte === 'digitar'))));
     document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', desenhar));
     desenhar();
   }

@@ -57,3 +57,13 @@ test('dados do SISU no formato certo', () => {
     }
   }
 });
+
+test('notas dos simulados sem conta: a mais recente de cada área', () => {
+  const lista = [
+    { areas: [{ area: 'linguagens', nota: 650 }, { area: 'humanas', nota: null }] },
+    { areas: [{ area: 'natureza', nota: 580.6 }, { area: 'matematica', nota: 700 }] },
+    { areas: [{ area: 'linguagens', nota: 600 }, { area: 'humanas', nota: 610 }] }
+  ];
+  assert.deepStrictEqual(s.notasDosSimuladosLocais(lista), { red: null, lin: 650, hum: 610, nat: 581, mat: 700 });
+  assert.deepStrictEqual(s.notasDosSimuladosLocais(null), { red: null, lin: null, hum: null, nat: null, mat: null });
+});

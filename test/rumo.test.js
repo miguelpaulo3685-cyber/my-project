@@ -40,3 +40,15 @@ test('rumo: cursos com corte plausível e emblemas que nunca saem do baú', () =
   for (const id of ids) assert.strictEqual(ITEM_POR_ID.get(id)?.raridade, 'rumo', id);
   for (let i = 0; i < 200; i++) assert.notStrictEqual(sortearItem(new Set(), Math.random).raridade, 'rumo');
 });
+
+test('notas para o simulador do SISU: simulado mais recente, treino e redação', async () => {
+  const { notasParaSisu } = require('../rumo');
+  const pool = { query: async (sql) => {
+    if (sql.includes('jsonb_array_elements')) return { rows: [{ area: 'linguagens', nota: 650 }, { area: 'matematica', nota: 700 }] };
+    if (sql.includes('FROM tri_recordes WHERE usuario_id')) return { rows: [{ area: 'ciencias-humanas', nota: 620 }] };
+    return { rows: [{ nota: 880 }] };
+  } };
+  const r = await notasParaSisu(pool, 1);
+  assert.deepStrictEqual(r.simulado, { red: 880, lin: 650, hum: null, nat: null, mat: 700 });
+  assert.deepStrictEqual(r.treino, { red: 880, lin: null, hum: 620, nat: null, mat: null });
+});

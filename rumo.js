@@ -133,6 +133,25 @@ async function partesDe(pool, usuarioId) {
   return [...AREAS.map(a => ({ parte: a, nota: porArea.has(a) ? porArea.get(a) : null })), { parte: 'redacao', nota: red ? red.nota : null }];
 }
 
+// Notas no formato do simulador do SISU (red, lin, hum, nat, mat; null = ainda não tem).
+// Simulado: a nota TRI de cada área no simulado MAIS RECENTE que a tem (é a prova "de verdade").
+// Treino: a melhor nota TRI de cada área nos blocos. Redação: a melhor corrigida, nas duas.
+const DO_SIMULADO = { linguagens: 'lin', humanas: 'hum', natureza: 'nat', matematica: 'mat' };
+const DO_TREINO = { linguagens: 'lin', 'ciencias-humanas': 'hum', 'ciencias-natureza': 'nat', matematica: 'mat', redacao: 'red' };
+const SQL_SIMULADO_SISU = `
+  SELECT DISTINCT ON (a->>'area') a->>'area' AS area, (a->>'nota')::int AS nota, s.created_at
+    FROM simulados s, jsonb_array_elements(s.areas) a
+   WHERE s.usuario_id = $1 AND (a->>'nota') IS NOT NULL
+   ORDER BY a->>'area', s.created_at DESC`;
+async function notasParaSisu(pool, usuarioId) {
+  const vazio = () => ({ red: null, lin: null, hum: null, nat: null, mat: null });
+  const treino = vazio(), simulado = vazio();
+  for (const p of await partesDe(pool, usuarioId)) if (DO_TREINO[p.parte]) treino[DO_TREINO[p.parte]] = p.nota;
+  for (const r of (await pool.query(SQL_SIMULADO_SISU, [usuarioId])).rows) if (DO_SIMULADO[r.area]) simulado[DO_SIMULADO[r.area]] = r.nota;
+  simulado.red = treino.red;
+  return { simulado, treino };
+}
+
 // Guarda a nota de hoje de quem tem meta (base da subida da semana) e entrega os emblemas
 // dos marcos. Chamado depois de cada nota TRI nova e quando a pessoa abre o Rumo.
 async function anotar(pool, usuarioId) {
@@ -186,6 +205,16 @@ function registrarRumo(app, { pool, auth, limitar, exigirLogin }) {
 
   const marcoParaJson = m => ({ ...m, falta: Number.isFinite(m.falta) ? m.falta : null });
   app.get('/api/rumo/cursos', (req, res) => res.json({ cursos: CURSOS, minimo_de_notas: MINIMO_DE_NOTAS, marcos: MARCOS.map(marcoParaJson) }));
+
+  // Simulador do SISU (sisu.html): as 5 notas da pessoa, do último simulado e do treino.
+  app.get('/api/sisu/minhas-notas', exigirLogin, async (req, res) => {
+    try {
+      res.json(await notasParaSisu(pool, req.usuario.id));
+    } catch (erro) {
+      console.error('Erro nas notas do simulador do SISU:', erro.message);
+      res.status(500).json({ error: 'Não consegui buscar suas notas agora.' });
+    }
+  });
 
   // Minha meta, minha nota e os marcos.
   app.get('/api/rumo', exigirLogin, async (req, res) => {
@@ -290,5 +319,5 @@ function registrarRumo(app, { pool, auth, limitar, exigirLogin }) {
 
 module.exports = registrarRumo;
 Object.assign(module.exports, {
-  CURSOS, MARCOS, MINIMO_DE_NOTAS, EMBLEMAS_DA_SEMANA, NOTAS_SQL, situacao, marcosAlcancados, validarMeta, comPosicoes, anotar
+  CURSOS, MARCOS, MINIMO_DE_NOTAS, EMBLEMAS_DA_SEMANA, NOTAS_SQL, situacao, marcosAlcancados, validarMeta, comPosicoes, anotar, notasParaSisu, SQL_SIMULADO_SISU
 });
