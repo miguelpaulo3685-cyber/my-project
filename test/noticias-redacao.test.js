@@ -30,3 +30,15 @@ test('notícias: o resumo só aparece com notícias suficientes e soma perto de 
   assert.equal(r.eixos.find(e => e.eixo === 'saude').parte, 75);
   assert.equal(r.eixos.find(e => e.eixo === 'educacao').exemplo, null);
 });
+
+test('notícias: a busca tenta de novo uma vez e só falha se a segunda também falhar', async () => {
+  const { baixarFeed } = require('../noticias-redacao');
+  let chamadas = 0;
+  const lenta = { get: async () => { chamadas++; if (chamadas === 1) throw new Error('timeout of 20000ms exceeded'); return { data: '<rss></rss>' }; } };
+  assert.strictEqual((await baixarFeed(lenta, 1)).data, '<rss></rss>', 'a segunda tentativa resolve');
+  assert.strictEqual(chamadas, 2);
+  chamadas = 0;
+  const morta = { get: async () => { chamadas++; throw new Error('timeout of 20000ms exceeded'); } };
+  await assert.rejects(() => baixarFeed(morta, 1), /timeout/);
+  assert.strictEqual(chamadas, 2, 'só duas tentativas');
+});

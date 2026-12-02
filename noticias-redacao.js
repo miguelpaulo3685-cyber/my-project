@@ -60,8 +60,16 @@ function lerFeed(xml) {
   }).filter(n => n.titulo && /^https:\/\/agenciabrasil\.ebc\.com\.br\//.test(n.link));
 }
 
-async function atualizarNoticias(pool, http = axios) {
-  const { data } = await http.get(FEED, { timeout: 20000, responseType: 'text', headers: { 'User-Agent': 'mmestudos.com.br (leitor do feed de noticias)' } });
+// A Agência Brasil às vezes demora: tenta de novo uma vez antes de desistir, para uma lentidão
+// pontual do site deles não virar alerta de erro (e e-mail) para os administradores.
+async function baixarFeed(http, espera = 30000) {
+  const pedir = () => http.get(FEED, { timeout: 20000, responseType: 'text', headers: { 'User-Agent': 'mmestudos.com.br (leitor do feed de noticias)' } });
+  try { return await pedir(); }
+  catch (erro) { await new Promise(r => setTimeout(r, espera)); return pedir(); }
+}
+
+async function atualizarNoticias(pool, http = axios, espera = 30000) {
+  const { data } = await baixarFeed(http, espera);
   let novas = 0;
   for (const n of lerFeed(data)) {
     const r = await pool.query(
@@ -95,4 +103,4 @@ async function resumoDasNoticias(pool, eixos) {
   return resumir(rows, eixos);
 }
 
-module.exports = { classificar, lerFeed, resumir, atualizarNoticias, resumoDasNoticias, normalizar };
+module.exports = { classificar, lerFeed, resumir, atualizarNoticias, baixarFeed, resumoDasNoticias, normalizar };
