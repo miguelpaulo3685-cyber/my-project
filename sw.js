@@ -29,11 +29,16 @@ self.addEventListener('fetch', evento => {
     evento.respondWith(
       fetch(pedido)
         .then(resposta => {
-          const copia = resposta.clone();
-          caches.open(CACHE).then(c => c.put('./index.html', copia));
+          // Só a página principal vira a cópia offline; questoes/*.html, jarvis.html etc. não podem tomar o lugar dela.
+          const raiz = new URL('./', self.location).pathname;
+          const principal = url.pathname === raiz || url.pathname === raiz + 'index.html';
+          if (principal && resposta.ok) {
+            const copia = resposta.clone();
+            caches.open(CACHE).then(c => c.put('./index.html', copia));
+          }
           return resposta;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(async () => (await caches.match(pedido)) || caches.match('./index.html'))
     );
     return;
   }

@@ -25,6 +25,17 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
+## 02/12/2026 — FOCO: trazer gente (Miguel/Matheus). Ordem: 1) páginas de questões no Google, 2) simulador do SISU
+## (antes de janeiro), 3) professores divulgando (dezembro, links `?origem=prof-nome`). Ideias novas só depois.
+- **Feito no ramo, falta o "sim":** 51 páginas estáticas `questoes/<ano>-<numero>.html` (enunciado, alternativas,
+  gabarito e resolução escondidos em "Ver gabarito", botão "Treine mais como essa" → `/?origem=questao&treinar=<área>`),
+  índice `questoes/`, sitemap com todas, link "Questões comentadas" no rodapé do site. Gerador:
+  `node ferramentas-seo/gerar-questoes.js` (usa resolucoes.json + questoes-inep/ + ferramentas-seo/questoes-antigas.json;
+  deixa de fora questão cuja figura não temos e a que tem resolução e gabarito diferentes). Nova origem `questao` no
+  painel. Corrigido o service worker (qualquer página aberta virava a cópia offline da principal).
+- Depois de publicar: no Search Console, reenviar o sitemap e pedir indexação de `/questoes/`. Para crescer: mais
+  resoluções em resolucoes.json e rodar o gerador (meta: centenas de páginas antes de fevereiro).
+
 ## 01/12/2026 — publicado (sim do Miguel)
 - **Celular:** Reels viraram aba própria na barra de baixo (no lugar da Arena); a Arena ficou num atalho fixo no Treinar
   e continua no menu do computador.

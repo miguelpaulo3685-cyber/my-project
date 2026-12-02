@@ -1,0 +1,92 @@
+{
+ "2017-160": {
+  "ano": 2017,
+  "numero": 160,
+  "lingua": null,
+  "area_api": "matematica",
+  "contexto": "O comitê organizador da Copa do Mundo 2014 criou a logomarca da Copa, composta de uma figura plana e o slogan “Juntos num só ritmo”, com mãos que se unem formando a taça Fifa. Considere que o comitê organizador resolvesse utilizar todas as cores da bandeira nacional (verde, amarelo, azul e branco) para colorir a logomarca, de forma que regiões vizinhas tenham cores diferentes.\n\n![](https://enem.dev/2017/questions/160/f334ade2-9e0c-4a56-b232-855e5320a966.png)\n\nDe quantas maneiras diferentes o comitê organizador da Copa poderia pintar a logomarca com as cores citadas?",
+  "alternativas": [
+   "15",
+   "30",
+   "108",
+   "360",
+   "972"
+  ],
+  "correta": 4
+ },
+ "2009-154": {
+  "ano": 2009,
+  "numero": 154,
+  "lingua": null,
+  "area_api": "matematica",
+  "contexto": "A rampa de um hospital tem na sua parte mais elevada uma altura de 2,2 metros. Um paciente ao caminhar sobre a rampa percebe que se deslocou 3,2 metros e alcançou uma altura de 0,8 metro.\n\nA distância em metros que o paciente ainda deve caminhar para atingir o ponto mais alto da rampa é",
+  "alternativas": [
+   "1,16 metros.",
+   "3,0 metros.",
+   "5,4 metros.",
+   "5,6 metros.",
+   "7,04 metros."
+  ],
+  "correta": 3
+ },
+ "2017-131": {
+  "ano": 2017,
+  "numero": 131,
+  "lingua": null,
+  "area_api": "ciencias-natureza",
+  "contexto": "Um motorista que atende a uma chamada de celular é levado à desatenção, aumentando a possibilidade de acidentes ocorrerem em razão do aumento de seu tempo de reação. Considere dois motoristas, o primeiro atento e o segundo utilizando o celular enquanto dirige. Eles aceleram seus carros inicialmente a 1,00 m/s². Em resposta a uma emergência, freiam com uma desaceleração igual a 5,00 m/s². O motorista atento aciona o freio à velocidade de 14,0 m/s, enquanto o desatento, em situação análoga, leva 1,00 segundo a mais para iniciar a frenagem.\n\nQue distância o motorista desatento percorre a mais do que o motorista atento, até a parada total dos carros?",
+  "alternativas": [
+   "2,90 m.",
+   "14,0 m.",
+   "14,5 m.",
+   "15,0 m.",
+   "17,4 m."
+  ],
+  "correta": 4
+ },
+ "2013-92-espanhol": {
+  "ano": 2013,
+  "numero": 92,
+  "lingua": "espanhol",
+  "area_api": "linguagens",
+  "contexto": "**Duerme negrito**\n\nDuerme, duerme, negrito,  \nque tu mamá está en el campo,  \nnegrito…\n\nTe va a traer  \ncodornices para ti.\n\nTe va a traer  \ncarne de cerdo para ti.  \nTe va a traer  \nmuchas cosas para ti \\[…\\]\n\nDuerme, duerme, negrito,  \nque tu mamá está en el campo,  \nnegrito…  \nTrabajando, trabajando duramente, trabajando sí.  \nTrabajando y no le pagan,  \ntrabajando sí.\n\nDisponível em: http://letras.mus.br. Acesso em: 26 jun. 2012 (fragmento).\n\nDuerme negrito é uma cantiga de ninar da cultura popula hispânica, cuja letra problematiza uma questão social, ao",
+  "alternativas": [
+   "Destacar o orgulho da mulher como provedora do lar.",
+   "Evidenciar a ausência afetiva da mãe na criação do filho.",
+   "Retratar a precariedade das relações do trabalho no campo.",
+   "Ressaltar a inserção da mulher no mercado de trabalho rural.",
+   "Exaltar liricamente a voz materna na formação cidadã do filho."
+  ],
+  "correta": 2
+ },
+ "2010-163": {
+  "ano": 2010,
+  "numero": 163,
+  "lingua": null,
+  "area_api": "matematica",
+  "contexto": "A ideia de usar rolos circulares para deslocar objetos pesados provavelmente surgiu com os antigos egípcios ao construírem as pirâmides.\n\n![](https://enem.dev/2010/questions/163/ad5073a3-52ed-4a3a-b2f4-5c88f216e795.jpg)\n\nRepresentando por R o raio da base dos rolos cilíndricos, em metros, a expressão do deslocamento horizontal y do bloco de pedra em função de R, após o rolo ter dado uma volta completa sem deslizar, é",
+  "alternativas": [
+   "Y = R.",
+   "Y = 2R.",
+   "Y = πR.",
+   "Y = 2πR.",
+   "Y = 4πR."
+  ],
+  "correta": 4
+ },
+ "2017-156": {
+  "ano": 2017,
+  "numero": 156,
+  "lingua": null,
+  "area_api": "matematica",
+  "contexto": "Uma desenhista projetista deverá desenhar uma tampa de panela em forma circular. Para realizar esse desenho, ela dispõe, no momento, de apenas um compasso, cujo comprimento das hastes é de 10 cm, um transferidor e uma folha de papel com um plano cartesiano. Para esboçar o desenho dessa tampa, ela afastou as hastes do compasso de forma que o ângulo formado por elas fosse de 120o. A ponta seca está representada pelo ponto C, a ponta do grafite está representada pelo ponto B e a cabeça do compasso está representada pelo ponto A conforme a figura.\n\n![](https://enem.dev/2017/questions/156/85a380fd-271f-48cc-99fd-ebb68a0032bc.png)\n\nApós concluir o desenho, ela o encaminha para o setor de produção. Ao receber o desenho com a indicação do raio da tampa, verificará em qual intervalo este se encontra e decidirá o tipo de material a ser utilizado na sua fabricação, de acordo com os dados.\n\n![](https://enem.dev/2017/questions/156/9fbeb0c5-eaec-4613-89d7-585bc786b147.png)\n\nO tipo de material a ser utilizado pelo setor de produção será",
+  "alternativas": [
+   "I",
+   "II",
+   "III",
+   "IV",
+   "V"
+  ],
+  "correta": 3
+ }
+}

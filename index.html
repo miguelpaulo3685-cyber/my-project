@@ -2859,7 +2859,7 @@
         const convite = /^\d{1,9}$/.test(p.get('convite') || '') ? p.get('convite') : null;
         const origem = convite ? 'indicacao'
           : /tiktok[-_]?pago/.test(marca) ? 'tiktok_pago' : marca === 'tiktok2' ? 'tiktok2'
-          : marca === 'story' ? 'story' : (marca === 'escola' || marca === 'colegio') ? 'escola'
+          : marca === 'questao' ? 'questao' : marca === 'story' ? 'story' : (marca === 'escola' || marca === 'colegio') ? 'escola'
           : pela('tiktok') ? 'tiktok' : pela('insta') ? 'instagram' : (pela('whatsapp') || marca === 'wa') ? 'whatsapp'
           : (pela('youtube') || ref === 'youtu.be') ? 'youtube' : /(^|\.)(google|bing|duckduckgo|yahoo)\./.test(ref) ? 'busca'
           : (marca || ref) ? 'outro' : 'direto';
@@ -3776,7 +3776,8 @@
 
   <footer class="rodape">
     <a href="privacidade.html">Privacidade</a> ·
-    <a href="termos.html">Termos de Uso</a>
+    <a href="termos.html">Termos de Uso</a> ·
+    <a href="questoes/">Questões comentadas</a>
     <p>Questões das provas do ENEM, elaboradas pelo INEP, obtidas via api.enem.dev.
     Site independente, sem vínculo com o INEP ou o MEC.</p>
   </footer>
@@ -13492,6 +13493,11 @@ sessao.then(() => setTimeout(async () => { if (!await talvezPerguntarTurma()) ta
 {
   const aulaDoLink = new URLSearchParams(location.search).get('aula');
   if (aulaDoLink && /^[a-z0-9-]{2,40}$/.test(aulaDoLink)) setTimeout(() => abrirAula(aulaDoLink), 300);
+}
+// Link das páginas de questões (questoes/*.html): "?treinar=<área>" abre um bloco daquela área, com ou sem conta.
+{
+  const areaDoLink = new URLSearchParams(location.search).get('treinar');
+  if (AREAS.some(a => a.id === areaDoLink)) setTimeout(() => abrirMateria(areaDoLink), 300);
 }
 // Chegada: quem abriu o site hoje e de onde veio (painel "Funil"). Conta também quem fecha na primeira tela.
 try { registrarUso('chegada', sessionStorage.getItem('mm_origem_visita') || 'direto'); } catch (e) {}
