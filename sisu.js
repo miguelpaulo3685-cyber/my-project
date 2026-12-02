@@ -206,6 +206,9 @@
     if (!$('f-mod').value && mods.length) $('f-mod').value = mods.includes('ampla') ? 'ampla' : mods[0];
   }
 
+  // Siglas das faculdades que já têm nota de corte.
+  const comCorte = () => [...new Set(dados.ofertas.filter(o => o.cortes && Object.keys(o.cortes).length).map(o => o.ies))];
+
   function desenhar() {
     preencherFiltros();
     const notas = notasDigitadas();
@@ -224,11 +227,11 @@
         <div class="numeros">
           <div><span>Nota bruta (média simples)</span><b>${formatar(r.bruta)}</b><small>as 5 notas somadas ÷ 5</small></div>
           <div class="principal"><span>Com os pesos deste curso</span><b>${formatar(r.media)}</b><small>é esta que o SISU usa</small></div>
-          <div><span>Nota de corte</span><b>${r.corte == null ? 'em breve' : formatar(r.corte)}</b></div>
+          <div><span>Nota de corte</span><b>${r.corte == null ? '—' : formatar(r.corte)}</b>${r.corte == null ? '' : `<small>${escapar(oferta.corte_ref || dados.referencia)}</small>`}</div>
         </div>
         <p class="pequeno">${r.media === r.bruta ? 'Neste curso todas as notas pesam igual: as duas médias são iguais.'
           : `Os pesos deste curso ${r.media > r.bruta ? 'sobem' : 'descem'} a sua nota em <b>${formatar(Math.abs(Math.round((r.media - r.bruta) * 100) / 100))} pontos</b>.`}</p>
-        ${r.corte == null ? '<p>As notas de corte entram aqui quando o SISU 2027 abrir (janeiro). Durante as inscrições, compare sua média com a nota de corte parcial que o site do SISU mostra.</p>'
+        ${r.corte == null ? `<p>Ainda não temos a nota de corte ${Object.keys(oferta.cortes || {}).length ? 'desta modalidade' : 'desta faculdade'}. ${comCorte().length ? `Por enquanto ela está disponível para: ${comCorte().map(escapar).join(', ')}.` : ''} As outras entram em janeiro, com o SISU 2027.</p>`
           : r.passaria ? `<p class="veredito">Com essas notas você entraria, com ${formatar(r.diferenca)} pontos de folga.</p>`
           : `<p class="veredito">Faltariam ${formatar(Math.max(0, -r.diferenca))} pontos na média.</p>`}
         ${r.faltas.length ? `<p class="aviso">Atenção: a faculdade exige ${r.faltas.map(escapar).join('; ')}.</p>` : ''}
@@ -243,11 +246,14 @@
       </section>`;
     }
     const uf = $('f-uf').value;
-    if (!dados.ofertas.some(o => o.cortes && Object.keys(o.cortes).length)) { saida.innerHTML = html || '<p class="dica">Escolha um curso para ver sua média com os pesos dele.</p>'; return; }
-    const lista = ondePassaria(notas, dados.ofertas, mod, uf);
-    html += `<section class="cartao"><h2>Onde você entraria ${uf ? `em ${escapar(uf)}` : 'no Brasil'}</h2>
-      <p class="pequeno">${escapar(dados.modalidades[mod] || mod)}, pelas notas de corte de referência.</p>
-      ${lista.length ? `<ul class="lista">${lista.slice(0, 30).map(x => `<li><b>${escapar(x.oferta.nome_curso)}</b> – ${escapar(x.oferta.ies)}, ${escapar(x.oferta.campus)}<span>média ${formatar(x.media)} · corte ${formatar(x.corte)}</span></li>`).join('')}</ul>`
+    // Só faculdades que já têm nota de corte. Se a modalidade escolhida não existir nelas, usa a ampla.
+    const doLugar = dados.ofertas.filter(o => (!uf || o.uf === uf) && o.cortes && Object.keys(o.cortes).length);
+    if (!doLugar.length) { saida.innerHTML = html; return; }
+    const modLista = doLugar.some(o => o.cortes[mod] != null) ? mod : 'ampla';
+    const lista = ondePassaria(notas, dados.ofertas, modLista, uf);
+    html += `<section class="cartao"><h2>Onde você entraria ${uf ? `em ${escapar(uf)}` : ''}</h2>
+      <p class="pequeno">${escapar(dados.modalidades[modLista] || modLista)}. Só faculdades com nota de corte: ${[...new Set(doLugar.map(o => o.ies))].map(escapar).join(', ')}.</p>
+      ${lista.length ? `<ul class="lista">${lista.slice(0, 15).map(x => `<li><b>${escapar(x.oferta.nome_curso)}</b> – ${escapar(x.oferta.ies)}, ${escapar(x.oferta.campus)} (${escapar(x.oferta.turno)})<span>média ${formatar(x.media)} · corte ${formatar(x.corte)}</span></li>`).join('')}</ul>${lista.length > 15 ? `<p class="pequeno">E mais ${lista.length - 15} cursos.</p>` : ''}`
         : '<p>Nenhum curso da lista com essas notas. Veja acima onde vale mais a pena estudar.</p>'}
     </section>`;
     saida.innerHTML = html;

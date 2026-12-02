@@ -82,3 +82,12 @@ test('nota bruta (média simples) e com pesos lado a lado', () => {
   assert.strictEqual(r.bruta, 726);
   assert.strictEqual(r.media, 738.75);
 });
+
+test('notas de corte da UFMG (SISU 2026, chamada regular) conferidas com o PDF', () => {
+  const ufmg = dados.ofertas.filter(o => o.ies === 'UFMG');
+  const med = ufmg.find(o => o.nome_curso === 'Medicina');
+  assert.strictEqual(med.cortes.ampla, 818.5);
+  const dir = ufmg.find(o => o.nome_curso === 'Direito' && o.turno === 'Matutino');
+  assert.deepStrictEqual([dir.cortes.ampla, dir.cortes.LB_PPI, dir.cortes.LI_EP], [783.14, 682.64, 766.38]);
+  assert.ok(ufmg.every(o => o.corte_ref && o.cortes.ampla > 0));
+});
