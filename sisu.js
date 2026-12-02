@@ -66,12 +66,17 @@
     }).filter(x => x.possivel).sort((x, y) => x.precisa - y.precisa);
   }
 
+  // Nota bruta: a média simples das 5 notas, sem peso nenhum.
+  const mediaSimples = notas => Math.round((notas.reduce((x, y) => x + y, 0) / 5) * 100) / 100;
+
   function avaliar(notas, oferta, modalidade) {
     const media = mediaPonderada(notas, oferta.pesos);
+    const bruta = mediaSimples(notas);
     const corte = (oferta.cortes || {})[modalidade];
     const faltas = faltasNosMinimos(notas, oferta.minimos);
     return {
       media,
+      bruta,
       corte: corte ?? null,
       diferenca: corte == null ? null : Math.round((media - corte) * 100) / 100,
       passaria: corte != null && media >= corte && faltas.length === 0,
@@ -106,7 +111,7 @@
     return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 2 });
   }
 
-  const calculo = { AREAS, lerNota, notasDosSimuladosLocais, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
+  const calculo = { AREAS, lerNota, mediaSimples, notasDosSimuladosLocais, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
   if (typeof module !== 'undefined' && module.exports) { module.exports = calculo; return; }
 
   // ---------------- Tela ----------------
@@ -216,8 +221,13 @@
       html += `<section class="cartao destaque ${r.corte == null ? '' : r.passaria ? 'bom' : 'ruim'}">
         <h2>${escapar(oferta.nome_curso)} – ${escapar(oferta.ies)} (${escapar(oferta.campus)})</h2>
         <p class="pequeno">${escapar(nomeMod)}${oferta.bonus ? ` · esta faculdade tem bônus de até ${formatar(oferta.bonus)}% para alguns candidatos` : ''} · pesos ${AREAS.map((a, i) => `${a.nome.split(' ').pop()} ${oferta.pesos[i]}`).join(', ')}</p>
-        <div class="numeros"><div><span>Sua média neste curso</span><b>${formatar(r.media)}</b><small>sem pesos seria ${formatar(Math.round(notas.reduce((x, y) => x + y, 0) / 5 * 100) / 100)}</small></div>
-        <div><span>Nota de corte</span><b>${r.corte == null ? 'em breve' : formatar(r.corte)}</b></div></div>
+        <div class="numeros">
+          <div><span>Nota bruta (média simples)</span><b>${formatar(r.bruta)}</b><small>as 5 notas somadas ÷ 5</small></div>
+          <div class="principal"><span>Com os pesos deste curso</span><b>${formatar(r.media)}</b><small>é esta que o SISU usa</small></div>
+          <div><span>Nota de corte</span><b>${r.corte == null ? 'em breve' : formatar(r.corte)}</b></div>
+        </div>
+        <p class="pequeno">${r.media === r.bruta ? 'Neste curso todas as notas pesam igual: as duas médias são iguais.'
+          : `Os pesos deste curso ${r.media > r.bruta ? 'sobem' : 'descem'} a sua nota em <b>${formatar(Math.abs(Math.round((r.media - r.bruta) * 100) / 100))} pontos</b>.`}</p>
         ${r.corte == null ? '<p>As notas de corte entram aqui quando o SISU 2027 abrir (janeiro). Durante as inscrições, compare sua média com a nota de corte parcial que o site do SISU mostra.</p>'
           : r.passaria ? `<p class="veredito">Com essas notas você entraria, com ${formatar(r.diferenca)} pontos de folga.</p>`
           : `<p class="veredito">Faltariam ${formatar(Math.max(0, -r.diferenca))} pontos na média.</p>`}

@@ -76,3 +76,9 @@ test('dados do SISU: nenhum curso aparece duas vezes com o mesmo nome na lista',
     vistos.add(rotulo);
   }
 });
+
+test('nota bruta (média simples) e com pesos lado a lado', () => {
+  const r = s.avaliar([800, 700, 650, 720, 760], { pesos: [2, 1, 1, 2, 2], minimos: null, cortes: {} }, 'ampla');
+  assert.strictEqual(r.bruta, 726);
+  assert.strictEqual(r.media, 738.75);
+});

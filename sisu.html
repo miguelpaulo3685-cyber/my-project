@@ -34,7 +34,8 @@ input.invalida{border-color:var(--ruim)}
 .filtros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.filtros{grid-template-columns:1fr}}
 .pequeno,.dica{color:var(--fraco);font-size:.85rem;margin:4px 0}
-.numeros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.numeros .principal{outline:2px solid var(--destaque)}
 .numeros div{background:var(--fundo);border-radius:10px;padding:10px}
 .numeros span{display:block;font-size:.78rem;color:var(--fraco)}.numeros b{font-size:1.5rem;display:block}.numeros small{color:var(--fraco);font-size:.75rem}
 .fonte{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.fonte button{flex:1;min-width:110px;padding:9px 10px;border-radius:999px;border:1px solid var(--borda);background:var(--fundo);color:var(--texto);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
