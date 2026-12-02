@@ -202,9 +202,14 @@
     return notas.every(n => n !== null) ? notas : null;
   }
 
-  function opcoes(sel, lista, vazio) {
+  // Remontar um <select> com milhares de opções trava o celular: só remonta quando a lista mudou.
+  function opcoes(sel, lista, vazio, desativado = false) {
+    const chave = vazio + '\u0001' + lista.map(([v]) => v).join('\u0001');
+    sel.disabled = desativado;
+    if (sel.dataset.chave === chave) return;
     const atual = sel.value;
     sel.innerHTML = `<option value="">${vazio}</option>` + lista.map(([v, t]) => `<option value="${escapar(v)}">${escapar(t)}</option>`).join('');
+    sel.dataset.chave = chave;
     if (lista.some(([v]) => v === atual)) sel.value = atual;
   }
 
@@ -214,8 +219,9 @@
     opcoes($('f-uf'), unicos(dados.ofertas, o => o.uf, o => o.uf), 'Estado');
     const doEstado = dados.ofertas.filter(o => !uf || o.uf === uf);
     opcoes($('f-ies'), unicos(doEstado, o => o.ies, o => `${o.ies} – ${o.nome_ies}`), 'Faculdade');
-    const daIes = doEstado.filter(o => !ies || o.ies === ies);
-    opcoes($('f-curso'), unicos(daIes, o => o.id, o => `${o.nome_curso} (${o.campus}, ${o.turno})`), 'Curso');
+    // Lista de cursos só depois de escolher a faculdade (o Brasil todo são quase 5 mil cursos).
+    const daIes = ies ? doEstado.filter(o => o.ies === ies) : [];
+    opcoes($('f-curso'), unicos(daIes, o => o.id, o => `${o.nome_curso} (${o.campus}, ${o.turno})`), ies ? 'Curso' : 'Escolha a faculdade primeiro', !ies);
     const oferta = dados.ofertas.find(o => o.id === $('f-curso').value);
     const mods = oferta ? (oferta.modalidades || Object.keys(oferta.cortes)) : ['ampla'];
     opcoes($('f-mod'), mods.map(m => [m, dados.modalidades[m] || m]), 'Modalidade');
@@ -231,8 +237,12 @@
   // Siglas das faculdades que já têm nota de corte.
   const comCorte = () => [...new Set(dados.ofertas.filter(o => o.cortes && Object.keys(o.cortes).length).map(o => o.ies))];
 
-  function desenhar() {
-    preencherFiltros();
+  // Digitar nota não mexe nos filtros: só recalcula o resultado (e espera a pessoa parar de digitar).
+  let espera = null;
+  const agendarDesenho = () => { clearTimeout(espera); espera = setTimeout(() => desenhar(false), 150); };
+
+  function desenhar(filtros = true) {
+    if (filtros) preencherFiltros();
     const notas = notasDigitadas();
     const saida = $('resultado');
     if (!notas) { saida.innerHTML = '<p class="dica">Preencha as 5 notas (de 0 a 1000) para ver o resultado.</p>'; return; }
@@ -327,7 +337,8 @@
     });
     $('resultado').addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('ver-todos')) listaAberta = e.target.open; }, true);
     document.querySelectorAll('.notas input').forEach(el => el.addEventListener('input', () => { pedidoAtual++; marcarFonte('digitar'); }));
-    document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', desenhar));
+    document.querySelectorAll('.notas input').forEach(el => el.addEventListener('input', agendarDesenho));
+    document.querySelectorAll('.filtros select').forEach(el => el.addEventListener('change', () => desenhar(true)));
     desenhar();
   }
   document.addEventListener('DOMContentLoaded', iniciar);
