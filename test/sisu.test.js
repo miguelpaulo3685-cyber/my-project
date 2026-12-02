@@ -36,7 +36,7 @@ test('pontos que faltam numa área só para chegar ao corte', () => {
 });
 
 test('passa só com média acima do corte e sem faltar mínimo', () => {
-  const med = dados.ofertas[0];
+  const med = { pesos: [2, 1, 1, 2, 2], minimos: [600, 0, 0, 0, 0, 0], cortes: { ampla: 790.4 } };
   assert.strictEqual(s.avaliar([800, 800, 800, 800, 800], med, 'ampla').passaria, true);
   assert.strictEqual(s.avaliar([590, 900, 900, 900, 900], med, 'ampla').passaria, false);
   assert.strictEqual(s.avaliar([800, 800, 800, 800, 800], med, 'L9').corte, null);
@@ -50,7 +50,8 @@ test('dados do SISU no formato certo', () => {
     assert.strictEqual(o.pesos.length, 5, o.id);
     assert.ok(o.pesos.every(p => p >= 0) && o.pesos.some(p => p > 0), o.id);
     assert.ok(!o.minimos || o.minimos.length === 6, o.id);
-    for (const [m, c] of Object.entries(o.cortes)) {
+    for (const m of o.modalidades || []) assert.ok(dados.modalidades[m], `${o.id}: modalidade ${m} sem nome`);
+    for (const [m, c] of Object.entries(o.cortes || {})) {
       assert.ok(dados.modalidades[m], `${o.id}: modalidade ${m} sem nome`);
       assert.ok(c > 0 && c <= 1000, `${o.id}: corte ${c}`);
     }

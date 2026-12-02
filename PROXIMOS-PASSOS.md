@@ -34,9 +34,12 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   deixa de fora questão cuja figura não temos e a que tem resolução e gabarito diferentes). Nova origem `questao` no
   painel. Corrigido o service worker (qualquer página aberta virava a cópia offline da principal).
 - **Simulador do SISU (no ramo, NÃO publicar ainda):** `sisu.html` + `sisu.js` (cálculo testado em `test/sisu.test.js`)
-  + `sisu/dados.json` (hoje com 5 ofertas FICTÍCIAS, `"exemplo": true`, página com noindex). Falta: dados oficiais
-  (dadosabertos.mec.gov.br tem checagem anti-robô; o Miguel baixa no navegador e manda pelo Drive). Ao trocar os dados:
-  tirar `exemplo`, tirar o noindex, pôr no sitemap, link no site. Origem `sisu` no painel.
+  + `sisu/dados.json`: pesos e notas mínimas REAIS de 20 federais × 33 cursos (1101 ofertas), do arquivo de dados
+  abertos `base_tratada_LE_2023_1.csv` (o mais novo que existe; o Miguel mandou). Gerador: `python3 -I
+  ferramentas-seo/gerar-sisu.py <csv>` (só guarda números, nunca nomes; o CSV não vai para o repo). Os arquivos do MEC
+  NÃO têm a nota dos candidatos, então não há nota de corte: o simulador mostra "em breve" e a média ponderada + onde
+  vale estudar. Plano: cortes do SISU 2027 em janeiro. Página ainda com noindex; ao publicar, tirar o noindex, pôr no
+  sitemap e link no site. Origem `sisu` no painel.
 - Depois de publicar: no Search Console, reenviar o sitemap e pedir indexação de `/questoes/`. Para crescer: mais
   resoluções em resolucoes.json e rodar o gerador (meta: centenas de páginas antes de fevereiro).
 

@@ -68,7 +68,7 @@
 
   function avaliar(notas, oferta, modalidade) {
     const media = mediaPonderada(notas, oferta.pesos);
-    const corte = oferta.cortes[modalidade];
+    const corte = (oferta.cortes || {})[modalidade];
     const faltas = faltasNosMinimos(notas, oferta.minimos);
     return {
       media,
@@ -82,7 +82,7 @@
   // Todos os cursos de um estado (ou do Brasil) em que a pessoa entraria, do mais folgado ao mais apertado.
   function ondePassaria(notas, ofertas, modalidade, uf) {
     return ofertas
-      .filter(o => (!uf || o.uf === uf) && o.cortes[modalidade] != null)
+      .filter(o => (!uf || o.uf === uf) && (o.cortes || {})[modalidade] != null)
       .map(o => ({ oferta: o, ...avaliar(notas, o, modalidade) }))
       .filter(r => r.passaria)
       .sort((a, b) => b.oferta.cortes[modalidade] - a.oferta.cortes[modalidade]);
@@ -122,7 +122,7 @@
     const daIes = doEstado.filter(o => !ies || o.ies === ies);
     opcoes($('f-curso'), unicos(daIes, o => o.id, o => `${o.nome_curso} (${o.campus}, ${o.turno})`), 'Curso');
     const oferta = dados.ofertas.find(o => o.id === $('f-curso').value);
-    const mods = oferta ? Object.keys(oferta.cortes) : Object.keys(dados.modalidades);
+    const mods = oferta ? (oferta.modalidades || Object.keys(oferta.cortes)) : ['ampla'];
     opcoes($('f-mod'), mods.map(m => [m, dados.modalidades[m] || m]), 'Modalidade');
     if (!$('f-mod').value && mods.includes('ampla')) $('f-mod').value = 'ampla';
   }
@@ -139,12 +139,12 @@
     if (oferta) {
       const r = avaliar(notas, oferta, mod);
       const nomeMod = dados.modalidades[mod] || mod;
-      html += `<section class="cartao destaque ${r.passaria ? 'bom' : 'ruim'}">
+      html += `<section class="cartao destaque ${r.corte == null ? '' : r.passaria ? 'bom' : 'ruim'}">
         <h2>${escapar(oferta.nome_curso)} – ${escapar(oferta.ies)} (${escapar(oferta.campus)})</h2>
-        <p class="pequeno">${escapar(nomeMod)} · pesos ${AREAS.map((a, i) => `${a.nome.split(' ').pop()} ${oferta.pesos[i]}`).join(', ')}</p>
+        <p class="pequeno">${escapar(nomeMod)}${oferta.bonus ? ` · esta faculdade tem bônus de até ${formatar(oferta.bonus)}% para alguns candidatos` : ''} · pesos ${AREAS.map((a, i) => `${a.nome.split(' ').pop()} ${oferta.pesos[i]}`).join(', ')}</p>
         <div class="numeros"><div><span>Sua média neste curso</span><b>${formatar(r.media)}</b></div>
-        <div><span>Nota de corte (${escapar(dados.referencia)})</span><b>${r.corte == null ? '—' : formatar(r.corte)}</b></div></div>
-        ${r.corte == null ? '<p>Não há nota de corte desta modalidade na referência.</p>'
+        <div><span>Nota de corte</span><b>${r.corte == null ? 'em breve' : formatar(r.corte)}</b></div></div>
+        ${r.corte == null ? '<p>As notas de corte entram aqui quando o SISU 2027 abrir (janeiro). Durante as inscrições, compare sua média com a nota de corte parcial que o site do SISU mostra.</p>'
           : r.passaria ? `<p class="veredito">Com essas notas você entraria, com ${formatar(r.diferenca)} pontos de folga.</p>`
           : `<p class="veredito">Faltariam ${formatar(Math.max(0, -r.diferenca))} pontos na média.</p>`}
         ${r.faltas.length ? `<p class="aviso">Atenção: a faculdade exige ${r.faltas.map(escapar).join('; ')}.</p>` : ''}
@@ -159,6 +159,7 @@
       </section>`;
     }
     const uf = $('f-uf').value;
+    if (!dados.ofertas.some(o => o.cortes && Object.keys(o.cortes).length)) { saida.innerHTML = html || '<p class="dica">Escolha um curso para ver sua média com os pesos dele.</p>'; return; }
     const lista = ondePassaria(notas, dados.ofertas, mod, uf);
     html += `<section class="cartao"><h2>Onde você entraria ${uf ? `em ${escapar(uf)}` : 'no Brasil'}</h2>
       <p class="pequeno">${escapar(dados.modalidades[mod] || mod)}, pelas notas de corte de referência.</p>
