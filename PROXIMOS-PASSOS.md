@@ -25,6 +25,16 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
+## 02/12/2026 — TRILHA DE HISTÓRIA COMPLETA (no ramo, falta o "pode publicar")
+- Módulos 2 a 7 prontos: 22 aulas novas + 6 testes de 10 questões (his2 Império, his3 República, his4 Ditadura e
+  redemocratização, his5 Antiguidade e Idade Média, his6 Idade Moderna e revoluções, his7 Século XX). Cada aula tem parte
+  interativa (linha do tempo, "toque em cada parte" ou "mito ou verdade"), filminho de causa e consequência, texto,
+  "Onde o ENEM pega", teste rápido e botão de treinar.
+- Geradas por `python3 -I ferramentas-aulas/gerar-aulas.py historia` a partir de `ferramentas-aulas/conteudo_historia_*.py`
+  (para corrigir uma aula, edite o conteúdo lá e rode de novo). Peças reaproveitáveis novas em `aulas/base.js`:
+  linhaDoTempo, partes, mitoVerdade, filmeCadeia. Próximas matérias (Geografia, Filosofia, Sociologia, Linguagens)
+  podem usar o mesmo gerador. Conteúdo escrito pelo Claude: vale revisão de professor.
+
 ## 02/12/2026 — FOCO: trazer gente (Miguel/Matheus). Ordem: 1) páginas de questões no Google, 2) simulador do SISU
 ## (antes de janeiro), 3) professores divulgando (dezembro, links `?origem=prof-nome`). Ideias novas só depois.
 - **PUBLICADO 02/12 (sim do Miguel):** 51 páginas estáticas `questoes/<ano>-<numero>.html` (enunciado, alternativas,

@@ -65,6 +65,72 @@ window.aulasMM = {
     if (olho) olho.observe(el); else { visivel = true; tocar(); }
     return () => { clearTimeout(relogio); if (olho) olho.disconnect(); };
   },
+  // ---------- peças prontas das aulas de Humanas (usadas pelas aulas geradas em ferramentas-aulas/) ----------
+  // Linha do tempo: paradas = [[ano, título, ícone, texto], ...]. Usa #au-tempo, #au-ano, #au-titulo, #au-o-tempo, #au-faixa e #au-recado.
+  linhaDoTempo(raiz, paradas) {
+    const $ = id => raiz.querySelector('#au-' + id);
+    function mostrar() {
+      const k = Number($('tempo').value), [ano, titulo, , texto] = paradas[k];
+      $('ano').textContent = ano; $('titulo').textContent = titulo; $('o-tempo').textContent = ano;
+      $('recado').innerHTML = texto;
+      $('faixa').innerHTML = paradas.map(([a, t, ic], i) => `<span class="${i <= k ? 'au-aceso' : ''}${i === k ? ' au-agora' : ''}" title="${a}: ${t}"><b>${ic}</b><small>${a}</small></span>`).join('');
+      $('faixa').setAttribute('aria-label', `Linha do tempo até ${ano}: ${titulo}`);
+    }
+    $('tempo').addEventListener('input', mostrar);
+    mostrar();
+  },
+  // Toque em cada parte: partes = [[id, ícone, nome, texto], ...]. Usa #au-partes e #au-recado.
+  partes(raiz, partes) {
+    const $ = id => raiz.querySelector('#au-' + id);
+    let atual = partes[0][0];
+    function mostrar() {
+      $('partes').innerHTML = partes.map(([id, ic, nome]) => `<button type="button" data-parte="${id}" aria-pressed="${id === atual}"><b>${ic}</b>${nome}</button>`).join('');
+      const [, ic, nome, texto] = partes.find(p => p[0] === atual);
+      $('recado').innerHTML = `<b>${ic} ${nome}.</b> ${texto}`;
+      $('partes').querySelectorAll('[data-parte]').forEach(b => b.addEventListener('click', () => { atual = b.dataset.parte; mostrar(); }));
+    }
+    mostrar();
+  },
+  // Mito ou verdade: frases = [[frase, é verdade?, explicação], ...]. Usa #au-frases e #au-recado.
+  mitoVerdade(raiz, frases) {
+    const $ = id => raiz.querySelector('#au-' + id);
+    const respostas = frases.map(() => null);
+    function mostrar() {
+      $('frases').innerHTML = frases.map(([frase, verdade, explica], i) => {
+        const r = respostas[i], estado = r === null ? '' : (r === verdade ? ' au-certa' : ' au-errada');
+        return `<div class="au-his-frase${estado}"><p>${frase}</p>
+          <div class="au-his-botoes au-atalhos"><button type="button" data-i="${i}" data-v="0" aria-pressed="${r === false}">Mito</button><button type="button" data-i="${i}" data-v="1" aria-pressed="${r === true}">Verdade</button></div>
+          ${r === null ? '' : `<p class="au-his-explica">${r === verdade ? '✓ ' : '✗ '}${explica}</p>`}</div>`;
+      }).join('');
+      $('frases').querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { respostas[b.dataset.i] = b.dataset.v === '1'; mostrar(); }));
+      const feitas = respostas.filter(r => r !== null).length, certas = respostas.filter((r, i) => r === frases[i][1]).length;
+      $('recado').innerHTML = feitas < frases.length ? `Respondidas: <b>${feitas} de ${frases.length}</b>.`
+        : `Você acertou <b>${certas} de ${frases.length}</b>. ${certas === frases.length ? 'Mandou bem!' : 'Leia as explicações: elas são exatamente o que o ENEM cobra.'}`;
+    }
+    mostrar();
+  },
+  // Filminho em cadeia (causa → consequência): passos = [[ms, legenda, ícone, rótulo], ...], até 4.
+  // Cada passo acende um cartão, da esquerda para a direita. Devolve a função que para o filme.
+  filmeCadeia(el, passos, fecho) {
+    const { ator, por } = aulasMM, n = passos.length;
+    const x = k => n === 1 ? 50 : 12 + k * (76 / (n - 1));
+    return aulasMM.filme(el, {
+      montar(p) {
+        return {
+          cartoes: passos.map(([, , ic, rotulo], k) => por(ator(p, `<span style="font-size:40px">${ic}</span>`, x(k), 40), { o: 0 })),
+          rotulos: passos.map(([, , , rotulo], k) => por(ator(p, `<span class="au-numero au-pequeno">${rotulo}</span>`, x(k), 64), { o: 0 })),
+          setas: passos.slice(1).map((_, k) => por(ator(p, '<span class="au-numero">→</span>', (x(k) + x(k + 1)) / 2, 40), { o: 0 })),
+          fecho: por(ator(p, `<span class="au-numero au-pequeno au-certo-txt">${fecho || ''}</span>`, 50, 88), { o: 0 })
+        };
+      },
+      passos: passos.map(([ms, legenda], k) => [ms, legenda, a => {
+        por(a.cartoes[k], { o: 1 }); por(a.rotulos[k], { o: 1 });
+        if (k > 0) por(a.setas[k - 1], { o: 1 });
+        if (k === n - 1 && fecho) por(a.fecho, { o: 1 });
+      }])
+    });
+  },
+
   // Um "ator" do filminho: um elemento posto no palco em x/y (% do palco), pelo centro.
   ator(palco, html, x, y, classe = '') {
     const el = document.createElement('div');

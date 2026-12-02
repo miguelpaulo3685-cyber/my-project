@@ -33,7 +33,11 @@ window.TRILHAS_MM = {
     'oxirreducao', 'pilhas', 'eletrolise', 'corrosao',
     'carbono', 'funcoes-organicas', 'propriedades-organicas',
     'isomeria-plana', 'isomeria-espacial', 'reacoes-organicas', 'polimeros',
-    'brasil-indigena', 'engenho-acucar', 'escravidao-resistencia', 'ouro-minas'],
+    'brasil-indigena', 'engenho-acucar', 'escravidao-resistencia', 'ouro-minas',
+    'independencia', 'primeiro-reinado-regencias', 'segundo-reinado', 'abolicao',
+    'republica-velha', 'era-vargas', 'republica-1945-1964', 'golpe-64', 'ditadura-repressao', 'redemocratizacao',
+    'grecia', 'roma', 'feudalismo', 'igreja-medieval', 'renascimento-reforma', 'absolutismo-iluminismo',
+    'revolucao-francesa', 'revolucao-industrial', 'primeira-guerra', 'totalitarismos', 'segunda-guerra', 'guerra-fria'],
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -127,22 +131,22 @@ window.TRILHAS_MM = {
       { id: 'his1', nome: 'Brasil Colônia', sobre: 'Indígenas, açúcar, escravidão e ouro: a base de muitas questões de Humanas.', teste: true, aulas: [
         ['brasil-indigena', 'Indígenas e a chegada dos portugueses', '⛵'], ['engenho-acucar', 'O engenho de açúcar e o pacto colonial', '🌾'],
         ['escravidao-resistencia', 'Escravidão africana e resistência', '✊🏿'], ['ouro-minas', 'O ouro de Minas e a Inconfidência', '🪙']] },
-      { id: 'his2', nome: 'Brasil Império', sobre: 'Da Independência à Abolição.', aulas: [
+      { id: 'his2', nome: 'Brasil Império', sobre: 'Da Independência à Abolição.', teste: true, aulas: [
         ['independencia', 'A vinda da Corte e a Independência', '👑'], ['primeiro-reinado-regencias', 'Primeiro Reinado e Regências', '⚔️'],
         ['segundo-reinado', 'Segundo Reinado: café e Guerra do Paraguai', '☕'], ['abolicao', 'Abolição e o pós-abolição', '⛓️‍💥']] },
-      { id: 'his3', nome: 'República', sobre: 'Da Primeira República à crise de 1964.', aulas: [
+      { id: 'his3', nome: 'República', sobre: 'Da Primeira República à crise de 1964.', teste: true, aulas: [
         ['republica-velha', 'Primeira República: coronelismo e revoltas', '🎩'], ['era-vargas', 'Era Vargas', '🏭'],
         ['republica-1945-1964', 'Democracia de 1945 a 1964', '🗳️']] },
-      { id: 'his4', nome: 'Ditadura e redemocratização', sobre: 'Um dos temas favoritos do ENEM.', aulas: [
+      { id: 'his4', nome: 'Ditadura e redemocratização', sobre: 'Um dos temas favoritos do ENEM.', teste: true, aulas: [
         ['golpe-64', 'O golpe de 1964', '🪖'], ['ditadura-repressao', 'Repressão, censura e resistência', '🎤'],
         ['redemocratizacao', 'Diretas Já e a Constituição de 1988', '📜']] },
-      { id: 'his5', nome: 'Antiguidade e Idade Média', sobre: 'Democracia grega, Roma, feudalismo e a Igreja.', aulas: [
+      { id: 'his5', nome: 'Antiguidade e Idade Média', sobre: 'Democracia grega, Roma, feudalismo e a Igreja.', teste: true, aulas: [
         ['grecia', 'Grécia: a democracia ateniense', '🏺'], ['roma', 'Roma: república, império e cidadania', '🏟️'],
         ['feudalismo', 'Feudalismo', '🏰'], ['igreja-medieval', 'Igreja, cruzadas e cidades medievais', '⛪']] },
-      { id: 'his6', nome: 'Idade Moderna e revoluções', sobre: 'Do Renascimento à Revolução Industrial.', aulas: [
+      { id: 'his6', nome: 'Idade Moderna e revoluções', sobre: 'Do Renascimento à Revolução Industrial.', teste: true, aulas: [
         ['renascimento-reforma', 'Renascimento e Reformas religiosas', '🎨'], ['absolutismo-iluminismo', 'Absolutismo e Iluminismo', '💡'],
         ['revolucao-francesa', 'Revolução Francesa', '🇫🇷'], ['revolucao-industrial', 'Revolução Industrial', '🏭']] },
-      { id: 'his7', nome: 'Século XX', sobre: 'Guerras mundiais, totalitarismos e Guerra Fria.', aulas: [
+      { id: 'his7', nome: 'Século XX', sobre: 'Guerras mundiais, totalitarismos e Guerra Fria.', teste: true, aulas: [
         ['primeira-guerra', 'Primeira Guerra e Revolução Russa', '🪖'], ['totalitarismos', 'Nazismo e fascismo', '🚫'],
         ['segunda-guerra', 'Segunda Guerra Mundial', '✈️'], ['guerra-fria', 'Guerra Fria e descolonização', '🧱']] }
     ] }
