@@ -40,10 +40,13 @@ def curso_do_site(nome):
 
 def numero(t):
     try:
-        n = round(float(t), 2) if t not in ('', None) else 0
-        return n if n >= 1 else 0  # 0,01 = só "não zerar", não é nota mínima de verdade
+        return round(float(t), 2) if t not in ('', None) else 0
     except ValueError:
         return 0
+
+def minima(t):
+    n = numero(t)
+    return n if n >= 1 else 0  # 0,01 = só "não zerar", não é nota mínima de verdade
 
 def titulo(t):
     pequenas = {'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o'}
@@ -63,13 +66,14 @@ def main(arquivo):
                 continue
             chave = f"{sigla}-{r['CODIGO_CAMPUS']}-{r['CODIGO_CURSO']}-{r['TURNO']}"
             if chave not in ofertas:
-                minimos = [numero(r[c]) for c in ['NOTA_MINIMA_R', 'NOTA_MINIMA_L', 'NOTA_MINIMA_CH', 'NOTA_MINIMA_CN', 'NOTA_MINIMA_M', 'MEDIA_MINIMA']]
+                minimos = [minima(r[c]) for c in ['NOTA_MINIMA_R', 'NOTA_MINIMA_L', 'NOTA_MINIMA_CH', 'NOTA_MINIMA_CN', 'NOTA_MINIMA_M', 'MEDIA_MINIMA']]
                 ofertas[chave] = {
                     'id': re.sub(r'[^a-z0-9-]', '', chave.lower().replace(' ', '-')),
                     'uf': r['UF_CAMPUS'].strip() or r['UF_IES'].strip(),
                     'ies': sigla,
                     'nome_ies': titulo(r['NOME_IES']),
                     'campus': titulo(r['MUNICIPIO_CAMPUS'] or r['NOME_CAMPUS']),
+                    '_campus_completo': titulo(r['NOME_CAMPUS']),
                     'curso': cid,
                     'nome_curso': titulo(r['NOME_CURSO']) + (f" ({r['GRAU']})" if r['GRAU'] and r['GRAU'] != 'Bacharelado' else ''),
                     'turno': r['TURNO'].strip(),
@@ -93,12 +97,27 @@ def main(arquivo):
             if bonus:
                 o['bonus'] = max(o.get('bonus', 0), bonus)
     lista = sorted(ofertas.values(), key=lambda o: (o['uf'], o['ies'], o['nome_curso'], o['campus'], o['turno']))
+    # Dois cursos com o mesmo rótulo (mesma cidade e turno): se pesos e mínimas forem iguais, é o mesmo curso
+    # com dois códigos no MEC e vira uma opção só; se não, o rótulo ganha o nome do campus ou o código.
+    rotulo = lambda o: (o['ies'], o['nome_curso'], o['campus'], o['turno'])
+    unicas, por_rotulo = [], {}
+    for o in lista:
+        completo = o.pop('_campus_completo')
+        igual = por_rotulo.get(rotulo(o))
+        if igual and igual['pesos'] == o['pesos'] and igual['minimos'] == o['minimos']:
+            igual['modalidades'] += [m for m in o['modalidades'] if m not in igual['modalidades']]
+            continue
+        if igual:
+            o['campus'] = completo if completo and completo != igual['campus'] else f"{o['campus']}, código {o['id'].split('-')[2]}"
+        por_rotulo.setdefault(rotulo(o), o)
+        unicas.append(o)
+    lista = unicas
     for o in lista:
         o['modalidades'].sort(key=lambda c: (c != 'ampla', int(c[1:]) if c != 'ampla' else 0))
     usadas = {c for o in lista for c in o['modalidades']}
     dados = {
         'referencia': f'SISU {ano} ({edicao}ª edição)',
-        'fonte': 'Dados abertos do SISU (MEC): pesos, notas mínimas e modalidades.',
+        'fonte': 'Dados abertos do SISU (MEC): pesos, notas mínimas e modalidades. As modalidades vêm da lista de espera e podem estar incompletas.',
         'exemplo': False,
         'modalidades': {c: d for c, d in modalidades.items() if c in usadas},
         'ofertas': lista,

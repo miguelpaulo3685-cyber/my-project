@@ -79,7 +79,8 @@
     };
   }
 
-  // Todos os cursos de um estado (ou do Brasil) em que a pessoa entraria, do mais folgado ao mais apertado.
+  // Todos os cursos de um estado (ou do Brasil) em que a pessoa entraria, do corte mais alto (o mais disputado
+  // que ela alcança, com menos folga) para o mais baixo.
   function ondePassaria(notas, ofertas, modalidade, uf) {
     return ofertas
       .filter(o => (!uf || o.uf === uf) && (o.cortes || {})[modalidade] != null)
@@ -118,31 +119,47 @@
 
   function lerLocal(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
 
+  // null = sem conta neste aparelho; { erro: true } = tem conta, mas o servidor não respondeu.
   async function notasDaConta() {
     const token = lerLocal('mm_token');
     if (!token) return null;
     try {
       const r = await fetch(`${API_URL}/api/sisu/minhas-notas`, { headers: { Authorization: 'Bearer ' + token } });
-      return r.ok ? await r.json() : null;
-    } catch (e) { return null; }
+      return r.ok ? await r.json() : { erro: true };
+    } catch (e) { return { erro: true }; }
   }
+
+  const vazia = notas => !notas || AREAS.every(a => notas[a.id] == null);
+  let pedidoAtual = 0; // cada clique ou digitação invalida a resposta que ainda estiver a caminho
 
   // Preenche os campos com as notas do site. O que faltar fica vazio, com o caminho para conseguir.
   async function usarNotasDoSite(fonte) {
     const aviso = $('aviso-fonte');
-    document.querySelectorAll('.fonte button').forEach(b => b.classList.toggle('ativa', b.dataset.fonte === fonte));
+    const pedido = ++pedidoAtual;
+    marcarFonte(fonte);
     if (fonte === 'digitar') { aviso.textContent = ''; return; }
     aviso.textContent = 'Buscando suas notas…';
     const daConta = await notasDaConta();
-    let notas = daConta ? daConta[fonte] : null;
-    if (!notas && fonte === 'simulado') {
-      try { notas = notasDosSimuladosLocais(JSON.parse(lerLocal('mm_simulados_feitos') || '[]')); } catch (e) { notas = notasDosSimuladosLocais([]); }
+    if (pedido !== pedidoAtual) return; // a pessoa já digitou ou escolheu outra coisa
+    let notas = daConta && !daConta.erro ? daConta[fonte] : null;
+    if (fonte === 'simulado') {
+      // Simulado salvo só no aparelho (feito sem conta ou sem rede) completa o que a conta não tem.
+      let locais;
+      try { locais = notasDosSimuladosLocais(JSON.parse(lerLocal('mm_simulados_feitos') || '[]')); } catch (e) { locais = notasDosSimuladosLocais([]); }
+      const daNuvem = notas || {};
+      notas = Object.fromEntries(AREAS.map(a => [a.id, daNuvem[a.id] ?? locais[a.id]]));
     }
-    if (!notas) {
-      aviso.innerHTML = `Para usar as notas do treino, <a href="/?origem=sisu">entre na sua conta</a> e faça um bloco de cada área.`;
+    if (vazia(notas)) {
+      aviso.innerHTML = daConta && daConta.erro
+        ? 'Não consegui buscar suas notas agora (o servidor pode estar acordando). Tente de novo em 1 minuto.'
+        : fonte === 'simulado'
+          ? 'Você ainda não tem nota de simulado. <a href="/?origem=sisu">Faça o simulado</a> (Dia 1 e Dia 2) ou digite as notas.'
+          : daConta ? 'Você ainda não tem nota no treino. <a href="/?origem=sisu">Faça um bloco de cada área</a> ou digite as notas.'
+            : 'Para usar as notas do treino, <a href="/?origem=sisu">entre na sua conta</a> e faça um bloco de cada área.';
       return;
     }
-    AREAS.forEach(a => { if (notas[a.id] != null) $(`nota-${a.id}`).value = String(notas[a.id]); });
+    // Os campos passam a mostrar só esta fonte: o que ela não tem fica vazio, para não misturar notas.
+    AREAS.forEach(a => { $(`nota-${a.id}`).value = notas[a.id] != null ? String(notas[a.id]) : ''; });
     const faltam = AREAS.filter(a => notas[a.id] == null);
     const caminho = fonte === 'simulado'
       ? { lin: 'Dia 1', hum: 'Dia 1', red: 'redação do Dia 1, corrigida', nat: 'Dia 2', mat: 'Dia 2' }
@@ -151,6 +168,10 @@
       ? `Usei as notas ${NOME_DA_FONTE[fonte]}. Ainda falta: ${faltam.map(a => `<b>${escapar(a.nome)}</b> (${escapar(caminho[a.id])})`).join(', ')}. <a href="/?origem=sisu">Fazer agora</a> ou digite a nota.`
       : `Usei as notas ${NOME_DA_FONTE[fonte]}.`;
     desenhar();
+  }
+
+  function marcarFonte(fonte) {
+    document.querySelectorAll('.fonte button').forEach(b => b.classList.toggle('ativa', b.dataset.fonte === fonte));
   }
 
   function notasDigitadas() {
@@ -176,7 +197,8 @@
     const oferta = dados.ofertas.find(o => o.id === $('f-curso').value);
     const mods = oferta ? (oferta.modalidades || Object.keys(oferta.cortes)) : ['ampla'];
     opcoes($('f-mod'), mods.map(m => [m, dados.modalidades[m] || m]), 'Modalidade');
-    if (!$('f-mod').value && mods.includes('ampla')) $('f-mod').value = 'ampla';
+    // Sem modalidade escolhida: ampla, ou a primeira que o curso tiver (alguns não têm ampla na lista).
+    if (!$('f-mod').value && mods.length) $('f-mod').value = mods.includes('ampla') ? 'ampla' : mods[0];
   }
 
   function desenhar() {
@@ -235,7 +257,7 @@
       if (Array.isArray(salvas) && salvas.length === 5) AREAS.forEach((a, i) => { $(`nota-${a.id}`).value = String(salvas[i]).replace('.', ','); });
     } catch (e) {}
     document.querySelectorAll('.fonte button').forEach(b => b.addEventListener('click', () => usarNotasDoSite(b.dataset.fonte)));
-    document.querySelectorAll('.notas input').forEach(el => el.addEventListener('input', () => document.querySelectorAll('.fonte button').forEach(b => b.classList.toggle('ativa', b.dataset.fonte === 'digitar'))));
+    document.querySelectorAll('.notas input').forEach(el => el.addEventListener('input', () => { pedidoAtual++; marcarFonte('digitar'); }));
     document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', desenhar));
     desenhar();
   }

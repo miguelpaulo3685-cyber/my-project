@@ -67,3 +67,12 @@ test('notas dos simulados sem conta: a mais recente de cada área', () => {
   assert.deepStrictEqual(s.notasDosSimuladosLocais(lista), { red: null, lin: 650, hum: 610, nat: 581, mat: 700 });
   assert.deepStrictEqual(s.notasDosSimuladosLocais(null), { red: null, lin: null, hum: null, nat: null, mat: null });
 });
+
+test('dados do SISU: nenhum curso aparece duas vezes com o mesmo nome na lista', () => {
+  const vistos = new Set();
+  for (const o of dados.ofertas) {
+    const rotulo = [o.ies, o.nome_curso, o.campus, o.turno].join('|');
+    assert.ok(!vistos.has(rotulo), `rótulo repetido: ${rotulo}`);
+    vistos.add(rotulo);
+  }
+});
