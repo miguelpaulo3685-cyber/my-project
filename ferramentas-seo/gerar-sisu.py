@@ -7,7 +7,7 @@
 import csv, json, re, sys, unicodedata, os
 
 FEDERAIS = ['UFMG', 'UFRJ', 'UFF', 'UFPE', 'UFRGS', 'UFBA', 'UFC', 'UFPR', 'UFSC', 'UFPB',
-            'UFRN', 'UFG', 'UFSCAR', 'UNIFESP', 'UFJF', 'UFU', 'UFV', 'UFES', 'UFAM', 'UFMS']
+            'UFRN', 'UFG', 'UFSCAR', 'UNIFESP', 'UFJF', 'UFU', 'UFV', 'UFES', 'UFAM', 'UFMS', 'UTFPR']
 
 def sem_acento(t):
     return ''.join(c for c in unicodedata.normalize('NFD', t.upper()) if unicodedata.category(c) != 'Mn').strip()

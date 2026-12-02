@@ -37,9 +37,11 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   + `sisu/dados.json`: pesos e notas mínimas REAIS de 20 federais × 33 cursos (1101 ofertas), do arquivo de dados
   abertos `base_tratada_LE_2023_1.csv` (o mais novo que existe; o Miguel mandou). Gerador: `python3 -I
   ferramentas-seo/gerar-sisu.py <csv>` (só guarda números, nunca nomes; o CSV não vai para o repo). Os arquivos do MEC
-  NÃO têm a nota dos candidatos. **Notas de corte:** só UFMG por enquanto (94 cursos, SISU 2026 chamada regular, PDF
-  "Pontuações mínimas e máximas" da UFMG; rodar `ferramentas-seo/cortes-ufmg.py` DEPOIS do gerar-sisu.py). Outras
-  federais: cada uma publica o seu (UFPE, UFRJ e UFRGS deram erro de certificado/conexão aqui). Também mostra nota bruta
+  NÃO têm a nota dos candidatos. **Notas de corte oficiais** (PDFs das próprias federais): UFMG (94 cursos, SISU 2026),
+  UTFPR (SISU 2026-1, entrou nas federais) e UFC (SISU 2025; o de 2026 ainda não saiu). Ordem para regerar:
+  gerar-sisu.py <csv> → cortes-ufmg.py <txt> → cortes-sisu.py ufc <txt> → cortes-sisu.py utfpr <txt> (txt = pdftotext
+  -layout; links no topo de cada script). Curso que casa com dois do PDF fica sem corte (não chuta). UFPE, UFRJ, UFRGS e
+  UFSC deram erro de certificado/conexão aqui: se o Miguel baixar o PDF no navegador e mandar, dá para incluir. Também mostra nota bruta
   (média simples) ao lado da nota com pesos, e botões "Do meu simulado" / "Do meu treino" (GET /api/sisu/minhas-notas).
   ATENÇÃO: pesos de 2023 podem ter mudado (a UFPE parece ter mudado Computação em 2026). Página ainda com noindex; ao publicar, tirar o noindex, pôr no
   sitemap e link no site. Origem `sisu` no painel.

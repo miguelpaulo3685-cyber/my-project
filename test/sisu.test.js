@@ -91,3 +91,14 @@ test('notas de corte da UFMG (SISU 2026, chamada regular) conferidas com o PDF',
   assert.deepStrictEqual([dir.cortes.ampla, dir.cortes.LB_PPI, dir.cortes.LI_EP], [783.14, 682.64, 766.38]);
   assert.ok(ufmg.every(o => o.corte_ref && o.cortes.ampla > 0));
 });
+
+test('notas de corte da UFC (SISU 2025) e da UTFPR (SISU 2026) conferidas com os PDFs', () => {
+  const achar = (ies, nome, campus, turno) => dados.ofertas.find(o => o.ies === ies && o.nome_curso === nome && o.campus === campus && (!turno || o.turno === turno));
+  assert.strictEqual(achar('UFC', 'Medicina', 'Fortaleza').cortes.ampla, 804.14);
+  assert.strictEqual(achar('UFC', 'Administração', 'Fortaleza', 'Integral').cortes.ampla, 689.64);
+  assert.strictEqual(achar('UTFPR', 'Engenharia Civil', 'Apucarana').cortes.ampla, 670.03);
+  for (const o of dados.ofertas.filter(o => o.corte_ref)) {
+    assert.ok(o.modalidades.every(m => dados.modalidades[m]), o.id);
+    assert.ok(Object.keys(o.cortes).every(m => o.modalidades.includes(m)), o.id);
+  }
+});
