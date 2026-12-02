@@ -138,7 +138,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 `;
 }
 const RODAPE = `<footer><p>Questões do ENEM elaboradas pelo INEP. Resoluções comentadas pela equipe do M&amp;M Estudos. Site independente, sem vínculo com o INEP ou o MEC.
-<a href="/questoes/">Todas as questões comentadas</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a></p></footer>
+<a href="/questoes/">Todas as questões comentadas</a> · <a href="/sisu.html">Simulador do SISU</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a></p></footer>
 </body>
 </html>
 `;
@@ -208,7 +208,7 @@ ${Object.keys(porAno).sort((a, b) => b - a).map(ano => `<section class="cartao">
 
 function sitemap(todas) {
   const fixas = [
-    ['/', 'weekly', '1.0'], ['/questoes/', 'weekly', '0.8'],
+    ['/', 'weekly', '1.0'], ['/questoes/', 'weekly', '0.8'], ['/sisu.html', 'weekly', '0.8'],
     ['/privacidade.html', 'yearly', '0.3'], ['/termos.html', 'yearly', '0.3']
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>

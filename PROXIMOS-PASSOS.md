@@ -33,7 +33,7 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   `node ferramentas-seo/gerar-questoes.js` (usa resolucoes.json + questoes-inep/ + ferramentas-seo/questoes-antigas.json;
   deixa de fora questão cuja figura não temos e a que tem resolução e gabarito diferentes). Nova origem `questao` no
   painel. Corrigido o service worker (qualquer página aberta virava a cópia offline da principal).
-- **Simulador do SISU (no ramo, NÃO publicar ainda):** `sisu.html` + `sisu.js` (cálculo testado em `test/sisu.test.js`)
+- **Simulador do SISU — PUBLICADO 02/12 (sim do Miguel), em mmestudos.com.br/sisu.html, no sitemap e no rodapé:** `sisu.html` + `sisu.js` (cálculo testado em `test/sisu.test.js`)
   + `sisu/dados.json`: pesos e notas mínimas REAIS de TODAS as federais do SISU 2023 (63 universidades + 32 institutos/CEFETs/Pedro II, ~4.960 cursos, todos os cursos), do arquivo de dados
   abertos `base_tratada_LE_2023_1.csv` (o mais novo que existe; o Miguel mandou). Gerador: `python3 -I
   ferramentas-seo/gerar-sisu.py <csv>` (só guarda números, nunca nomes; o CSV não vai para o repo). Os arquivos do MEC
@@ -43,8 +43,7 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   -layout; links no topo de cada script). Curso que casa com dois do PDF fica sem corte (não chuta). UFPE, UFRJ, UFRGS e
   UFSC deram erro de certificado/conexão aqui: se o Miguel baixar o PDF no navegador e mandar, dá para incluir. Também mostra nota bruta
   (média simples) ao lado da nota com pesos, e botões "Do meu simulado" / "Do meu treino" (GET /api/sisu/minhas-notas).
-  ATENÇÃO: pesos de 2023 podem ter mudado (a UFPE parece ter mudado Computação em 2026). Página ainda com noindex; ao publicar, tirar o noindex, pôr no
-  sitemap e link no site. Origem `sisu` no painel.
+  ATENÇÃO: pesos de 2023 podem ter mudado (a UFPE parece ter mudado Computação em 2026). Origem `sisu` no painel.
 - Depois de publicar: no Search Console, reenviar o sitemap e pedir indexação de `/questoes/`. Para crescer: mais
   resoluções em resolucoes.json e rodar o gerador (meta: centenas de páginas antes de fevereiro).
 
