@@ -206,6 +206,11 @@
     if (!$('f-mod').value && mods.length) $('f-mod').value = mods.includes('ampla') ? 'ampla' : mods[0];
   }
 
+  // Um curso da lista "Onde você entraria": nome, faculdade e a folga sobre o corte.
+  const itemDaLista = x => `<li><b>${escapar(x.oferta.nome_curso)}</b> – ${escapar(x.oferta.ies)}, ${escapar(x.oferta.campus)} (${escapar(x.oferta.turno)})<span>média ${formatar(x.media)} · corte ${formatar(x.corte)} · folga de ${formatar(x.diferenca)}</span></li>`;
+  let listaAberta = false; // "Ver todos" continua aberto quando a pessoa muda uma nota
+  const semAcento = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
   // Siglas das faculdades que já têm nota de corte.
   const comCorte = () => [...new Set(dados.ofertas.filter(o => o.cortes && Object.keys(o.cortes).length).map(o => o.ies))];
 
@@ -252,8 +257,14 @@
     const modLista = doLugar.some(o => o.cortes[mod] != null) ? mod : 'ampla';
     const lista = ondePassaria(notas, dados.ofertas, modLista, uf);
     html += `<section class="cartao"><h2>Onde você entraria ${uf ? `em ${escapar(uf)}` : ''}</h2>
-      <p class="pequeno">${escapar(dados.modalidades[modLista] || modLista)}. Só faculdades com nota de corte: ${[...new Set(doLugar.map(o => o.ies))].map(escapar).join(', ')}.</p>
-      ${lista.length ? `<ul class="lista">${lista.slice(0, 15).map(x => `<li><b>${escapar(x.oferta.nome_curso)}</b> – ${escapar(x.oferta.ies)}, ${escapar(x.oferta.campus)} (${escapar(x.oferta.turno)})<span>média ${formatar(x.media)} · corte ${formatar(x.corte)}</span></li>`).join('')}</ul>${lista.length > 15 ? `<p class="pequeno">E mais ${lista.length - 15} cursos.</p>` : ''}`
+      <p class="pequeno">${escapar(dados.modalidades[modLista] || modLista)}. Só faculdades com nota de corte: ${[...new Set(doLugar.map(o => o.ies))].map(escapar).join(', ')}. Do mais disputado (folga pequena: arriscado, o corte muda todo ano) ao mais tranquilo.</p>
+      ${lista.length ? `<ul class="lista">${lista.slice(0, 5).map(itemDaLista).join('')}</ul>${lista.length > 5 ? `
+      <details class="ver-todos"${listaAberta ? ' open' : ''}>
+        <summary>Ver todos os ${lista.length} cursos</summary>
+        <input class="filtro-lista" type="search" placeholder="Procurar curso ou faculdade" aria-label="Procurar na lista" autocomplete="off">
+        <ul class="lista">${lista.slice(5).map(itemDaLista).join('')}</ul>
+        <p class="pequeno sem-resultado" hidden>Nenhum curso com esse nome na lista.</p>
+      </details>` : ''}`
         : '<p>Nenhum curso da lista com essas notas. Veja acima onde vale mais a pena estudar.</p>'}
     </section>`;
     saida.innerHTML = html;
@@ -273,6 +284,20 @@
       if (Array.isArray(salvas) && salvas.length === 5) AREAS.forEach((a, i) => { $(`nota-${a.id}`).value = String(salvas[i]).replace('.', ','); });
     } catch (e) {}
     document.querySelectorAll('.fonte button').forEach(b => b.addEventListener('click', () => usarNotasDoSite(b.dataset.fonte)));
+    // Lista completa: procurar dentro dela e lembrar se está aberta.
+    $('resultado').addEventListener('input', e => {
+      if (!e.target.classList.contains('filtro-lista')) return;
+      const termo = semAcento(e.target.value.trim());
+      const caixa = e.target.closest('.ver-todos');
+      let visiveis = 0;
+      caixa.closest('section').querySelectorAll('ul.lista li').forEach(li => {
+        const ok = !termo || semAcento(li.textContent).includes(termo);
+        li.hidden = !ok;
+        if (ok) visiveis++;
+      });
+      caixa.querySelector('.sem-resultado').hidden = visiveis > 0;
+    });
+    $('resultado').addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('ver-todos')) listaAberta = e.target.open; }, true);
     document.querySelectorAll('.notas input').forEach(el => el.addEventListener('input', () => { pedidoAtual++; marcarFonte('digitar'); }));
     document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', desenhar));
     desenhar();
