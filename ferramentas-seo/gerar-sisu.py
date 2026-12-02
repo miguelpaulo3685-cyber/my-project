@@ -6,8 +6,15 @@
 # Uso: python3 -I ferramentas-seo/gerar-sisu.py caminho/base_tratada_LE_2023_1.csv
 import csv, json, re, sys, unicodedata, os
 
-FEDERAIS = ['UFMG', 'UFRJ', 'UFF', 'UFPE', 'UFRGS', 'UFBA', 'UFC', 'UFPR', 'UFSC', 'UFPB',
-            'UFRN', 'UFG', 'UFSCAR', 'UNIFESP', 'UFJF', 'UFU', 'UFV', 'UFES', 'UFAM', 'UFMS', 'UTFPR']
+# Entram todas as instituições federais do arquivo: universidades federais, institutos federais,
+# CEFETs e o Colégio Pedro II. Estaduais e municipais ficam de fora.
+def tipo_da_ies(nome):
+    n = sem_acento(nome)
+    if re.search(r'INSTITUTO FEDERAL|CENTRO FEDERAL|COLEGIO PEDRO II', n):
+        return 'instituto'
+    if 'FEDERAL' in n or 'INTEGRACAO INTERNACIONAL DA LUSOFONIA' in n or 'INTEGRACAO LATINO' in n:
+        return 'universidade'
+    return None
 
 def sem_acento(t):
     return ''.join(c for c in unicodedata.normalize('NFD', t.upper()) if unicodedata.category(c) != 'Mn').strip()
@@ -59,11 +66,10 @@ def main(arquivo):
     with open(arquivo, encoding='utf-8') as fh:
         for r in csv.DictReader(fh):
             sigla = r['SIGLA_IES'].strip()
-            if sigla not in FEDERAIS:
+            tipo = tipo_da_ies(r['NOME_IES'])
+            if not tipo:
                 continue
-            cid = curso_do_site(r['NOME_CURSO'])
-            if not cid:
-                continue
+            cid = curso_do_site(r['NOME_CURSO'])  # None = curso fora dos 33 do Rumo ao curso (entra igual)
             chave = f"{sigla}-{r['CODIGO_CAMPUS']}-{r['CODIGO_CURSO']}-{r['TURNO']}"
             if chave not in ofertas:
                 minimos = [minima(r[c]) for c in ['NOTA_MINIMA_R', 'NOTA_MINIMA_L', 'NOTA_MINIMA_CH', 'NOTA_MINIMA_CN', 'NOTA_MINIMA_M', 'MEDIA_MINIMA']]
@@ -75,7 +81,9 @@ def main(arquivo):
                     'campus': titulo(r['MUNICIPIO_CAMPUS'] or r['NOME_CAMPUS']),
                     '_campus_completo': titulo(r['NOME_CAMPUS']),
                     'curso': cid,
-                    'nome_curso': titulo(r['NOME_CURSO']) + (f" ({r['GRAU']})" if r['GRAU'] and r['GRAU'] != 'Bacharelado' else ''),
+                    'tipo': tipo,
+                    'nome_curso': re.sub(r'^Abi\b', 'ABI', titulo(r['NOME_CURSO']))
+                                  + (f" ({r['GRAU']})" if r['GRAU'] in ('Licenciatura', 'Tecnológico') else ''),
                     'turno': r['TURNO'].strip(),
                     'pesos': [numero(r[c]) for c in ['PESO_R', 'PESO_L', 'PESO_CH', 'PESO_CN', 'PESO_M']],
                     'minimos': minimos if any(minimos) else None,
@@ -125,8 +133,9 @@ def main(arquivo):
     destino = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sisu', 'dados.json')
     with open(destino, 'w', encoding='utf-8') as fh:
         json.dump(dados, fh, ensure_ascii=False, separators=(',', ':'))
-    faltam = sorted(set(FEDERAIS) - {o['ies'] for o in lista})
-    print(f"{len(lista)} ofertas, {len(dados['modalidades'])} modalidades, {os.path.getsize(destino) // 1024} KB. Federais sem dados: {faltam or 'nenhuma'}")
+    por_tipo = {t: len({o['ies'] for o in lista if o['tipo'] == t}) for t in ('universidade', 'instituto')}
+    print(f"{len(lista)} ofertas, {len(dados['modalidades'])} modalidades, {os.path.getsize(destino) // 1024} KB. "
+          f"{por_tipo['universidade']} universidades federais e {por_tipo['instituto']} institutos federais/CEFETs/Pedro II.")
 
 if __name__ == '__main__':
     main(sys.argv[1])

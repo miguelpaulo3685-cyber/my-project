@@ -34,7 +34,7 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   deixa de fora questão cuja figura não temos e a que tem resolução e gabarito diferentes). Nova origem `questao` no
   painel. Corrigido o service worker (qualquer página aberta virava a cópia offline da principal).
 - **Simulador do SISU (no ramo, NÃO publicar ainda):** `sisu.html` + `sisu.js` (cálculo testado em `test/sisu.test.js`)
-  + `sisu/dados.json`: pesos e notas mínimas REAIS de 20 federais × 33 cursos (1101 ofertas), do arquivo de dados
+  + `sisu/dados.json`: pesos e notas mínimas REAIS de TODAS as federais do SISU 2023 (63 universidades + 32 institutos/CEFETs/Pedro II, ~4.960 cursos, todos os cursos), do arquivo de dados
   abertos `base_tratada_LE_2023_1.csv` (o mais novo que existe; o Miguel mandou). Gerador: `python3 -I
   ferramentas-seo/gerar-sisu.py <csv>` (só guarda números, nunca nomes; o CSV não vai para o repo). Os arquivos do MEC
   NÃO têm a nota dos candidatos. **Notas de corte oficiais** (PDFs das próprias federais): UFMG (94 cursos, SISU 2026),
