@@ -27,12 +27,16 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 
 ## 02/12/2026 — FOCO: trazer gente (Miguel/Matheus). Ordem: 1) páginas de questões no Google, 2) simulador do SISU
 ## (antes de janeiro), 3) professores divulgando (dezembro, links `?origem=prof-nome`). Ideias novas só depois.
-- **Feito no ramo, falta o "sim":** 51 páginas estáticas `questoes/<ano>-<numero>.html` (enunciado, alternativas,
+- **PUBLICADO 02/12 (sim do Miguel):** 51 páginas estáticas `questoes/<ano>-<numero>.html` (enunciado, alternativas,
   gabarito e resolução escondidos em "Ver gabarito", botão "Treine mais como essa" → `/?origem=questao&treinar=<área>`),
   índice `questoes/`, sitemap com todas, link "Questões comentadas" no rodapé do site. Gerador:
   `node ferramentas-seo/gerar-questoes.js` (usa resolucoes.json + questoes-inep/ + ferramentas-seo/questoes-antigas.json;
   deixa de fora questão cuja figura não temos e a que tem resolução e gabarito diferentes). Nova origem `questao` no
   painel. Corrigido o service worker (qualquer página aberta virava a cópia offline da principal).
+- **Simulador do SISU (no ramo, NÃO publicar ainda):** `sisu.html` + `sisu.js` (cálculo testado em `test/sisu.test.js`)
+  + `sisu/dados.json` (hoje com 5 ofertas FICTÍCIAS, `"exemplo": true`, página com noindex). Falta: dados oficiais
+  (dadosabertos.mec.gov.br tem checagem anti-robô; o Miguel baixa no navegador e manda pelo Drive). Ao trocar os dados:
+  tirar `exemplo`, tirar o noindex, pôr no sitemap, link no site. Origem `sisu` no painel.
 - Depois de publicar: no Search Console, reenviar o sitemap e pedir indexação de `/questoes/`. Para crescer: mais
   resoluções em resolucoes.json e rodar o gerador (meta: centenas de páginas antes de fevereiro).
 

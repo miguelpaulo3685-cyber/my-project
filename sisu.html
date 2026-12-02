@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark light">
+<!-- Enquanto os dados forem de exemplo, o Google não indexa. Tirar junto com "exemplo": true do dados.json. -->
+<meta name="robots" content="noindex">
+<title>Simulador do SISU: veja se sua nota do ENEM passa | M&amp;M Estudos</title>
+<meta name="description" content="Coloque suas 5 notas do ENEM e veja sua média com os pesos de cada curso, a nota de corte de referência em ampla concorrência e cotas, e onde vale mais a pena estudar.">
+<link rel="canonical" href="https://mmestudos.com.br/sisu.html">
+<meta property="og:title" content="Simulador do SISU | M&amp;M Estudos">
+<meta property="og:description" content="Sua média com os pesos de cada curso e a nota de corte de referência.">
+<meta property="og:image" content="https://mmestudos.com.br/img/icone-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<style>
+:root{--fundo:#0e0d0b;--cartao:#1a1815;--borda:#2e2a24;--texto:#f3eee6;--fraco:#b3aa9c;--destaque:#f2c14e;--bom:#3cc48a;--ruim:#e0605a}
+@media (prefers-color-scheme: light){:root{--fundo:#f7f3ec;--cartao:#fff;--borda:#e4dccd;--texto:#1d1a16;--fraco:#5f574b;--destaque:#a8740a;--bom:#13804f;--ruim:#b8322c}}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:18px}
+header a{color:var(--texto);text-decoration:none;font-weight:800}
+.topo-cta{background:var(--destaque);color:#1d1a16!important;padding:7px 14px;border-radius:999px;font-size:.9rem}
+h1{font-size:1.6rem;line-height:1.25;margin:22px 0 4px}
+.sub{color:var(--fraco);margin:0 0 14px}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:16px;margin:16px 0}
+.cartao h2{font-size:1.1rem;margin:0 0 6px}
+.notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:block;font-size:.82rem;color:var(--fraco);font-weight:600}
+input,select{width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--borda);background:var(--fundo);color:var(--texto);font:inherit}
+input.invalida{border-color:var(--ruim)}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.filtros{grid-template-columns:1fr}}
+.pequeno,.dica{color:var(--fraco);font-size:.85rem;margin:4px 0}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.numeros div{background:var(--fundo);border-radius:10px;padding:10px}
+.numeros span{display:block;font-size:.78rem;color:var(--fraco)}.numeros b{font-size:1.5rem}
+.destaque.bom{border-color:var(--bom)}.destaque.ruim{border-color:var(--ruim)}
+.veredito{font-weight:700}.bom .veredito{color:var(--bom)}.ruim .veredito{color:var(--ruim)}
+.aviso{color:var(--destaque);font-weight:600}
+ol.rende{padding:0;list-style:none;margin:8px 0}ol.rende li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--borda)}
+ol.rende li:first-child b{color:var(--bom)}
+ul.lista{padding:0;list-style:none;margin:8px 0}ul.lista li{padding:8px 0;border-bottom:1px solid var(--borda)}
+ul.lista span{display:block;color:var(--fraco);font-size:.82rem}
+.botao{display:block;text-align:center;background:var(--bom);color:#fff;font-weight:800;text-decoration:none;padding:12px;border-radius:12px;margin-top:12px}
+#aviso-exemplo{background:var(--ruim);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var(--fraco)}
+</style>
+<script src="sisu.js" defer></script>
+</head>
+<body>
+<header><a href="/?origem=sisu">M&amp;M Estudos</a><a class="topo-cta" href="/?origem=sisu">Treinar grátis</a></header>
+<main>
+<h1>Simulador do SISU</h1>
+<p class="sub">Coloque suas 5 notas do ENEM e veja sua média com os pesos de cada curso. Notas de corte de referência: <b id="referencia">…</b>.</p>
+<p id="aviso-exemplo" hidden>DADOS DE EXEMPLO (fictícios), só para testar o simulador.</p>
+
+<section class="cartao">
+<h2>Suas notas</h2>
+<div class="notas">
+<label>Redação<input id="nota-red" inputmode="decimal" placeholder="0 a 1000" autocomplete="off"></label>
+<label>Linguagens<input id="nota-lin" inputmode="decimal" placeholder="0 a 1000" autocomplete="off"></label>
+<label>Ciências Humanas<input id="nota-hum" inputmode="decimal" placeholder="0 a 1000" autocomplete="off"></label>
+<label>Ciências da Natureza<input id="nota-nat" inputmode="decimal" placeholder="0 a 1000" autocomplete="off"></label>
+<label>Matemática<input id="nota-mat" inputmode="decimal" placeholder="0 a 1000" autocomplete="off"></label>
+</div>
+<p class="dica">As notas ficam só neste aparelho.</p>
+</section>
+
+<section class="cartao">
+<h2>Curso</h2>
+<div class="filtros">
+<label>Estado<select id="f-uf"></select></label>
+<label>Faculdade<select id="f-ies"></select></label>
+<label>Curso<select id="f-curso"></select></label>
+<label>Modalidade<select id="f-mod"></select></label>
+</div>
+</section>
+
+<div id="resultado" aria-live="polite"></div>
+
+<section class="cartao">
+<h2>Como a conta é feita</h2>
+<p class="pequeno">Cada curso dá um peso para cada nota. A média do SISU é a soma de cada nota multiplicada pelo peso dela, dividida pela soma dos pesos. As notas de corte mudam todo ano: as daqui são de uma edição passada e servem só de referência, não de garantia.</p>
+</section>
+</main>
+<footer><p>Site independente, sem vínculo com o INEP ou o MEC. Dados de referência dos arquivos públicos do SISU (MEC).
+<a href="/questoes/">Questões comentadas</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></p></footer>
+</body>
+</html>

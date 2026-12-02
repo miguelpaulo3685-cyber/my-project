@@ -2859,7 +2859,7 @@
         const convite = /^\d{1,9}$/.test(p.get('convite') || '') ? p.get('convite') : null;
         const origem = convite ? 'indicacao'
           : /tiktok[-_]?pago/.test(marca) ? 'tiktok_pago' : marca === 'tiktok2' ? 'tiktok2'
-          : marca === 'questao' ? 'questao' : marca === 'story' ? 'story' : (marca === 'escola' || marca === 'colegio') ? 'escola'
+          : marca === 'questao' ? 'questao' : marca === 'sisu' ? 'sisu' : marca === 'story' ? 'story' : (marca === 'escola' || marca === 'colegio') ? 'escola'
           : pela('tiktok') ? 'tiktok' : pela('insta') ? 'instagram' : (pela('whatsapp') || marca === 'wa') ? 'whatsapp'
           : (pela('youtube') || ref === 'youtu.be') ? 'youtube' : /(^|\.)(google|bing|duckduckgo|yahoo)\./.test(ref) ? 'busca'
           : (marca || ref) ? 'outro' : 'direto';

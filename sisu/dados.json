@@ -1,0 +1,23 @@
+{
+  "referencia": "EXEMPLO (dados fictícios)",
+  "exemplo": true,
+  "modalidades": {
+    "ampla": "Ampla concorrência",
+    "L1": "Escola pública, renda até 1 salário mínimo por pessoa",
+    "L2": "Escola pública, renda até 1 salário mínimo, pretos, pardos ou indígenas",
+    "L5": "Escola pública, qualquer renda",
+    "L6": "Escola pública, qualquer renda, pretos, pardos ou indígenas"
+  },
+  "ofertas": [
+    {"id": "ex-a-medicina", "uf": "MG", "ies": "UEXA", "nome_ies": "Universidade Exemplo A", "campus": "Capital", "curso": "medicina", "nome_curso": "Medicina", "turno": "Integral",
+     "pesos": [2, 1, 1, 2, 2], "minimos": [600, 0, 0, 0, 0, 0], "cortes": {"ampla": 790.4, "L1": 752.1, "L2": 745.8, "L5": 768.3, "L6": 760.0}},
+    {"id": "ex-a-direito", "uf": "MG", "ies": "UEXA", "nome_ies": "Universidade Exemplo A", "campus": "Capital", "curso": "direito", "nome_curso": "Direito", "turno": "Noturno",
+     "pesos": [3, 2, 3, 1, 1], "minimos": null, "cortes": {"ampla": 735.2, "L1": 690.5, "L5": 710.9}},
+    {"id": "ex-a-computacao", "uf": "MG", "ies": "UEXA", "nome_ies": "Universidade Exemplo A", "campus": "Interior", "curso": "computacao", "nome_curso": "Ciência da Computação", "turno": "Integral",
+     "pesos": [1, 1, 1, 2, 4], "minimos": [0, 0, 0, 0, 500, 0], "cortes": {"ampla": 712.6, "L1": 660.2, "L5": 685.0}},
+    {"id": "ex-b-enfermagem", "uf": "SP", "ies": "UEXB", "nome_ies": "Universidade Exemplo B", "campus": "Centro", "curso": "enfermagem", "nome_curso": "Enfermagem", "turno": "Integral",
+     "pesos": [2, 1, 1, 3, 1], "minimos": null, "cortes": {"ampla": 688.0, "L1": 640.3, "L2": 631.7}},
+    {"id": "ex-b-pedagogia", "uf": "SP", "ies": "UEXB", "nome_ies": "Universidade Exemplo B", "campus": "Centro", "curso": "pedagogia", "nome_curso": "Pedagogia", "turno": "Noturno",
+     "pesos": [2, 2, 2, 1, 1], "minimos": null, "cortes": {"ampla": 640.5, "L1": 601.0}}
+  ]
+}

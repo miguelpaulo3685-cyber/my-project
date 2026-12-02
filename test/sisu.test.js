@@ -1,0 +1,58 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const s = require('../sisu');
+const dados = require('../sisu/dados.json');
+
+test('lê notas com vírgula e recusa o que não é nota do ENEM', () => {
+  assert.strictEqual(s.lerNota('712,4'), 712.4);
+  assert.strictEqual(s.lerNota(' 980 '), 980);
+  assert.strictEqual(s.lerNota('1001'), null);
+  assert.strictEqual(s.lerNota('abc'), null);
+  assert.strictEqual(s.lerNota(''), null);
+});
+
+test('média ponderada do SISU', () => {
+  // (800*2 + 700*1 + 650*1 + 720*2 + 760*2) / 8 = 738.75
+  assert.strictEqual(s.mediaPonderada([800, 700, 650, 720, 760], [2, 1, 1, 2, 2]), 738.75);
+  assert.strictEqual(s.mediaPonderada([600, 600, 600, 600, 600], [1, 1, 1, 1, 1]), 600);
+});
+
+test('notas mínimas por área e média simples', () => {
+  assert.deepStrictEqual(s.faltasNosMinimos([580, 700, 700, 700, 700], [600, 0, 0, 0, 0, 0]), ['Redação: mínimo 600']);
+  assert.deepStrictEqual(s.faltasNosMinimos([500, 500, 500, 500, 500], [0, 0, 0, 0, 0, 550]), ['média simples mínima 550']);
+  assert.deepStrictEqual(s.faltasNosMinimos([500, 500, 500, 500, 500], null), []);
+});
+
+test('onde rende mais: área de maior peso primeiro', () => {
+  const r = s.ondeRendeMais([700, 700, 700, 700, 700], [1, 1, 1, 2, 4]);
+  assert.strictEqual(r[0].area, 'Matemática');
+  assert.strictEqual(r[0].por10, 4.44);
+});
+
+test('pontos que faltam numa área só para chegar ao corte', () => {
+  const r = s.pontosQueFaltam([700, 700, 700, 700, 700], [1, 1, 1, 1, 1], 710);
+  assert.strictEqual(r[0].precisa, 50);
+  assert.deepStrictEqual(s.pontosQueFaltam([800, 800, 800, 800, 800], [1, 1, 1, 1, 1], 710), []);
+});
+
+test('passa só com média acima do corte e sem faltar mínimo', () => {
+  const med = dados.ofertas[0];
+  assert.strictEqual(s.avaliar([800, 800, 800, 800, 800], med, 'ampla').passaria, true);
+  assert.strictEqual(s.avaliar([590, 900, 900, 900, 900], med, 'ampla').passaria, false);
+  assert.strictEqual(s.avaliar([800, 800, 800, 800, 800], med, 'L9').corte, null);
+});
+
+test('dados do SISU no formato certo', () => {
+  assert.ok(dados.referencia);
+  const ids = new Set();
+  for (const o of dados.ofertas) {
+    assert.ok(!ids.has(o.id), `id repetido ${o.id}`); ids.add(o.id);
+    assert.strictEqual(o.pesos.length, 5, o.id);
+    assert.ok(o.pesos.every(p => p >= 0) && o.pesos.some(p => p > 0), o.id);
+    assert.ok(!o.minimos || o.minimos.length === 6, o.id);
+    for (const [m, c] of Object.entries(o.cortes)) {
+      assert.ok(dados.modalidades[m], `${o.id}: modalidade ${m} sem nome`);
+      assert.ok(c > 0 && c <= 1000, `${o.id}: corte ${c}`);
+    }
+  }
+});

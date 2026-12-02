@@ -1,0 +1,188 @@
+// Simulador do SISU (sisu.html). Cálculo puro em cima, tela embaixo.
+// Os dados ficam em sisu/dados.json: pesos, notas mínimas e notas de corte de
+// cada curso e modalidade, sempre de uma edição passada ("referência").
+(function (raiz) {
+  'use strict';
+
+  const AREAS = [
+    { id: 'red', nome: 'Redação', treino: null },
+    { id: 'lin', nome: 'Linguagens', treino: 'linguagens' },
+    { id: 'hum', nome: 'Ciências Humanas', treino: 'humanas' },
+    { id: 'nat', nome: 'Ciências da Natureza', treino: 'natureza' },
+    { id: 'mat', nome: 'Matemática', treino: 'matematica' }
+  ];
+
+  // Nota válida do ENEM: número de 0 a 1000. Aceita vírgula ("712,4").
+  function lerNota(texto) {
+    if (texto === null || texto === undefined) return null;
+    const t = String(texto).trim().replace(',', '.');
+    if (!/^\d{1,4}(\.\d{1,2})?$/.test(t)) return null;
+    const n = Number(t);
+    return n >= 0 && n <= 1000 ? n : null;
+  }
+
+  // Média ponderada do SISU: soma(nota × peso) / soma(pesos), com 2 casas.
+  function mediaPonderada(notas, pesos) {
+    let soma = 0, somaPesos = 0;
+    for (let i = 0; i < 5; i++) { soma += notas[i] * pesos[i]; somaPesos += pesos[i]; }
+    return somaPesos ? Math.round((soma / somaPesos) * 100) / 100 : 0;
+  }
+
+  // Notas mínimas exigidas pela faculdade (por área e/ou média simples). Devolve a lista do que faltou.
+  function faltasNosMinimos(notas, minimos) {
+    if (!minimos) return [];
+    const faltas = [];
+    AREAS.forEach((a, i) => {
+      const m = minimos[i];
+      if (m && notas[i] < m) faltas.push(`${a.nome}: mínimo ${formatar(m)}`);
+    });
+    if (minimos[5]) {
+      const simples = notas.reduce((s, n) => s + n, 0) / 5;
+      if (simples < minimos[5]) faltas.push(`média simples mínima ${formatar(minimos[5])}`);
+    }
+    return faltas;
+  }
+
+  // Quanto a média deste curso sobe a cada +10 pontos em cada área: é aí que vale mais estudar.
+  function ondeRendeMais(notas, pesos) {
+    const somaPesos = pesos.reduce((s, p) => s + p, 0);
+    return AREAS.map((a, i) => ({
+      area: a.nome,
+      treino: a.treino,
+      peso: pesos[i],
+      por10: Math.round((10 * pesos[i] / somaPesos) * 100) / 100,
+      jaNoTeto: notas[i] >= 990
+    })).sort((x, y) => y.por10 - x.por10);
+  }
+
+  // Quantos pontos a mais, só numa área, para chegar ao corte (null se nem com 1000 dá).
+  function pontosQueFaltam(notas, pesos, corte) {
+    const somaPesos = pesos.reduce((s, p) => s + p, 0);
+    const media = mediaPonderada(notas, pesos);
+    if (media >= corte) return [];
+    return AREAS.map((a, i) => {
+      const precisa = Math.ceil(((corte - media) * somaPesos) / pesos[i] * 10) / 10;
+      return { area: a.nome, precisa, possivel: pesos[i] > 0 && notas[i] + precisa <= 1000 };
+    }).filter(x => x.possivel).sort((x, y) => x.precisa - y.precisa);
+  }
+
+  function avaliar(notas, oferta, modalidade) {
+    const media = mediaPonderada(notas, oferta.pesos);
+    const corte = oferta.cortes[modalidade];
+    const faltas = faltasNosMinimos(notas, oferta.minimos);
+    return {
+      media,
+      corte: corte ?? null,
+      diferenca: corte == null ? null : Math.round((media - corte) * 100) / 100,
+      passaria: corte != null && media >= corte && faltas.length === 0,
+      faltas
+    };
+  }
+
+  // Todos os cursos de um estado (ou do Brasil) em que a pessoa entraria, do mais folgado ao mais apertado.
+  function ondePassaria(notas, ofertas, modalidade, uf) {
+    return ofertas
+      .filter(o => (!uf || o.uf === uf) && o.cortes[modalidade] != null)
+      .map(o => ({ oferta: o, ...avaliar(notas, o, modalidade) }))
+      .filter(r => r.passaria)
+      .sort((a, b) => b.oferta.cortes[modalidade] - a.oferta.cortes[modalidade]);
+  }
+
+  function formatar(n) {
+    return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 2 });
+  }
+
+  const calculo = { AREAS, lerNota, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = calculo; return; }
+
+  // ---------------- Tela ----------------
+  const $ = id => document.getElementById(id);
+  const escapar = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let dados = null;
+  const CHAVE_NOTAS = 'mm_sisu_notas';
+
+  function notasDigitadas() {
+    const notas = AREAS.map(a => lerNota($(`nota-${a.id}`).value));
+    AREAS.forEach((a, i) => $(`nota-${a.id}`).classList.toggle('invalida', $(`nota-${a.id}`).value !== '' && notas[i] === null));
+    return notas.every(n => n !== null) ? notas : null;
+  }
+
+  function opcoes(sel, lista, vazio) {
+    const atual = sel.value;
+    sel.innerHTML = `<option value="">${vazio}</option>` + lista.map(([v, t]) => `<option value="${escapar(v)}">${escapar(t)}</option>`).join('');
+    if (lista.some(([v]) => v === atual)) sel.value = atual;
+  }
+
+  function preencherFiltros() {
+    const uf = $('f-uf').value, ies = $('f-ies').value;
+    const unicos = (lista, chave, nome) => [...new Map(lista.map(o => [chave(o), nome(o)])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+    opcoes($('f-uf'), unicos(dados.ofertas, o => o.uf, o => o.uf), 'Estado');
+    const doEstado = dados.ofertas.filter(o => !uf || o.uf === uf);
+    opcoes($('f-ies'), unicos(doEstado, o => o.ies, o => `${o.ies} – ${o.nome_ies}`), 'Faculdade');
+    const daIes = doEstado.filter(o => !ies || o.ies === ies);
+    opcoes($('f-curso'), unicos(daIes, o => o.id, o => `${o.nome_curso} (${o.campus}, ${o.turno})`), 'Curso');
+    const oferta = dados.ofertas.find(o => o.id === $('f-curso').value);
+    const mods = oferta ? Object.keys(oferta.cortes) : Object.keys(dados.modalidades);
+    opcoes($('f-mod'), mods.map(m => [m, dados.modalidades[m] || m]), 'Modalidade');
+    if (!$('f-mod').value && mods.includes('ampla')) $('f-mod').value = 'ampla';
+  }
+
+  function desenhar() {
+    preencherFiltros();
+    const notas = notasDigitadas();
+    const saida = $('resultado');
+    if (!notas) { saida.innerHTML = '<p class="dica">Preencha as 5 notas (de 0 a 1000) para ver o resultado.</p>'; return; }
+    try { localStorage.setItem(CHAVE_NOTAS, JSON.stringify(notas)); } catch (e) {}
+    const oferta = dados.ofertas.find(o => o.id === $('f-curso').value);
+    const mod = $('f-mod').value || 'ampla';
+    let html = '';
+    if (oferta) {
+      const r = avaliar(notas, oferta, mod);
+      const nomeMod = dados.modalidades[mod] || mod;
+      html += `<section class="cartao destaque ${r.passaria ? 'bom' : 'ruim'}">
+        <h2>${escapar(oferta.nome_curso)} – ${escapar(oferta.ies)} (${escapar(oferta.campus)})</h2>
+        <p class="pequeno">${escapar(nomeMod)} · pesos ${AREAS.map((a, i) => `${a.nome.split(' ').pop()} ${oferta.pesos[i]}`).join(', ')}</p>
+        <div class="numeros"><div><span>Sua média neste curso</span><b>${formatar(r.media)}</b></div>
+        <div><span>Nota de corte (${escapar(dados.referencia)})</span><b>${r.corte == null ? '—' : formatar(r.corte)}</b></div></div>
+        ${r.corte == null ? '<p>Não há nota de corte desta modalidade na referência.</p>'
+          : r.passaria ? `<p class="veredito">Com essas notas você entraria, com ${formatar(r.diferenca)} pontos de folga.</p>`
+          : `<p class="veredito">Faltariam ${formatar(Math.max(0, -r.diferenca))} pontos na média.</p>`}
+        ${r.faltas.length ? `<p class="aviso">Atenção: a faculdade exige ${r.faltas.map(escapar).join('; ')}.</p>` : ''}
+      </section>`;
+      const rende = ondeRendeMais(notas, oferta.pesos);
+      const falta = r.corte != null && !r.passaria ? pontosQueFaltam(notas, oferta.pesos, r.corte) : [];
+      html += `<section class="cartao"><h2>Onde vale mais a pena estudar</h2>
+        <p class="pequeno">Neste curso, cada 10 pontos a mais em uma área sobem a sua média em:</p>
+        <ol class="rende">${rende.map(x => `<li><span>${escapar(x.area)}</span><b>+${formatar(x.por10)}</b></li>`).join('')}</ol>
+        ${falta.length ? `<p>Para chegar ao corte mexendo em uma área só: ${falta.slice(0, 3).map(x => `<b>+${formatar(x.precisa)}</b> em ${escapar(x.area)}`).join(', ')}.</p>` : ''}
+        ${(() => { const alvo = rende.find(x => x.treino) ; return `<a class="botao" href="/?origem=sisu&treinar=${alvo.treino}">Treinar ${escapar(alvo.area)} com nota TRI</a>`; })()}
+      </section>`;
+    }
+    const uf = $('f-uf').value;
+    const lista = ondePassaria(notas, dados.ofertas, mod, uf);
+    html += `<section class="cartao"><h2>Onde você entraria ${uf ? `em ${escapar(uf)}` : 'no Brasil'}</h2>
+      <p class="pequeno">${escapar(dados.modalidades[mod] || mod)}, pelas notas de corte de referência.</p>
+      ${lista.length ? `<ul class="lista">${lista.slice(0, 30).map(x => `<li><b>${escapar(x.oferta.nome_curso)}</b> – ${escapar(x.oferta.ies)}, ${escapar(x.oferta.campus)}<span>média ${formatar(x.media)} · corte ${formatar(x.corte)}</span></li>`).join('')}</ul>`
+        : '<p>Nenhum curso da lista com essas notas. Veja acima onde vale mais a pena estudar.</p>'}
+    </section>`;
+    saida.innerHTML = html;
+  }
+
+  async function iniciar() {
+    try {
+      dados = await (await fetch('sisu/dados.json', { cache: 'no-cache' })).json();
+    } catch (e) {
+      $('resultado').innerHTML = '<p class="aviso">Não consegui carregar os dados agora. Recarregue a página.</p>';
+      return;
+    }
+    $('referencia').textContent = dados.referencia;
+    if (dados.exemplo) $('aviso-exemplo').hidden = false;
+    try {
+      const salvas = JSON.parse(localStorage.getItem(CHAVE_NOTAS) || 'null');
+      if (Array.isArray(salvas) && salvas.length === 5) AREAS.forEach((a, i) => { $(`nota-${a.id}`).value = String(salvas[i]).replace('.', ','); });
+    } catch (e) {}
+    document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', desenhar));
+    desenhar();
+  }
+  document.addEventListener('DOMContentLoaded', iniciar);
+})(typeof window !== 'undefined' ? window : globalThis);
