@@ -13494,10 +13494,12 @@ sessao.then(() => setTimeout(async () => { if (!await talvezPerguntarTurma()) ta
   const aulaDoLink = new URLSearchParams(location.search).get('aula');
   if (aulaDoLink && /^[a-z0-9-]{2,40}$/.test(aulaDoLink)) setTimeout(() => abrirAula(aulaDoLink), 300);
 }
-// Link das páginas de questões (questoes/*.html): "?treinar=<área>" abre um bloco daquela área, com ou sem conta.
+// Link das páginas de questões e do simulador do SISU: "?treinar=<área>" abre um bloco daquela área
+// (ou a redação, com "?treinar=redacao"), com ou sem conta.
 {
   const areaDoLink = new URLSearchParams(location.search).get('treinar');
-  if (AREAS.some(a => a.id === areaDoLink)) setTimeout(() => abrirMateria(areaDoLink), 300);
+  if (areaDoLink === 'redacao') setTimeout(() => abrirRedacoes(), 300);
+  else if (AREAS.some(a => a.id === areaDoLink)) setTimeout(() => abrirMateria(areaDoLink), 300);
 }
 // Chegada: quem abriu o site hoje e de onde veio (painel "Funil"). Conta também quem fecha na primeira tela.
 try { registrarUso('chegada', sessionStorage.getItem('mm_origem_visita') || 'direto'); } catch (e) {}

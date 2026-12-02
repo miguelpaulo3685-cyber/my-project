@@ -102,3 +102,18 @@ test('notas de corte da UFC (SISU 2025) e da UTFPR (SISU 2026) conferidas com os
     assert.ok(Object.keys(o.cortes).every(m => o.modalidades.includes(m)), o.id);
   }
 });
+
+test('onde vale estudar: maior peso, mas pula área perto do máximo; peso igual vai para a nota mais baixa', () => {
+  // UFPE Computação (2023): Matemática pesa 4
+  assert.strictEqual(s.recomendacao([820, 690, 700, 710, 760], [2, 2, 1, 1, 4]).alvo.area, 'Matemática');
+  // Matemática já 930: vai para a próxima de maior peso, e no empate (Redação x Linguagens) a de nota mais baixa
+  const r = s.recomendacao([820, 690, 700, 710, 930], [2, 2, 1, 1, 4]);
+  assert.strictEqual(r.alvo.area, 'Linguagens');
+  assert.ok(r.areas.find(x => x.area === 'Matemática').alta);
+  // Peso igual (UFMG): nota mais baixa
+  const u = s.recomendacao([820, 690.5, 700, 710, 760], [1, 1, 1, 1, 1]);
+  assert.strictEqual(u.pesoIgual, true);
+  assert.strictEqual(u.alvo.area, 'Linguagens');
+  // Redação pesa mais e tem espaço: a recomendação é redação (sem treino de questões)
+  assert.strictEqual(s.recomendacao([700, 700, 700, 700, 700], [3, 1, 1, 1, 1]).alvo.treino, null);
+});

@@ -55,6 +55,23 @@
     })).sort((x, y) => y.por10 - x.por10);
   }
 
+  // Nota "alta": perto do máximo, subir mais é difícil (redação vai até 1000; nas provas objetivas a TRI raramente passa de 900).
+  const perto = (id, nota) => nota >= (id === 'red' ? 960 : 900);
+
+  // Por onde começar: a área que mais sobe a média neste curso, sem contar as que já estão perto do máximo.
+  // Empate (ou todas com o mesmo peso): a de nota mais baixa, que tem mais espaço para subir.
+  function recomendacao(notas, pesos) {
+    const areas = ondeRendeMais(notas, pesos).map(x => {
+      const i = AREAS.findIndex(a => a.nome === x.area);
+      return { ...x, id: AREAS[i].id, nota: notas[i], alta: perto(AREAS[i].id, notas[i]) };
+    });
+    const pesoIgual = new Set(pesos).size === 1;
+    const candidatas = areas.filter(x => !x.alta);
+    const lista = candidatas.length ? candidatas : areas;
+    const melhor = [...lista].sort((a, b) => b.por10 - a.por10 || a.nota - b.nota)[0];
+    return { areas, alvo: melhor, pesoIgual, empate: !pesoIgual && lista.filter(x => x.por10 === melhor.por10).length > 1 };
+  }
+
   // Quantos pontos a mais, só numa área, para chegar ao corte (null se nem com 1000 dá).
   function pontosQueFaltam(notas, pesos, corte) {
     const somaPesos = pesos.reduce((s, p) => s + p, 0);
@@ -111,7 +128,7 @@
     return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 2 });
   }
 
-  const calculo = { AREAS, lerNota, mediaSimples, notasDosSimuladosLocais, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
+  const calculo = { AREAS, lerNota, mediaSimples, recomendacao, notasDosSimuladosLocais, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
   if (typeof module !== 'undefined' && module.exports) { module.exports = calculo; return; }
 
   // ---------------- Tela ----------------
@@ -241,13 +258,24 @@
           : `<p class="veredito">Faltariam ${formatar(Math.max(0, -r.diferenca))} pontos na média.</p>`}
         ${r.faltas.length ? `<p class="aviso">Atenção: a faculdade exige ${r.faltas.map(escapar).join('; ')}.</p>` : ''}
       </section>`;
-      const rende = ondeRendeMais(notas, oferta.pesos);
       const falta = r.corte != null && !r.passaria ? pontosQueFaltam(notas, oferta.pesos, r.corte) : [];
+      const rec = recomendacao(notas, oferta.pesos);
+      const alvo = rec.alvo;
+      const topo = rec.areas[0];
+      const pulou = topo.id !== alvo.id && topo.alta
+        ? `${escapar(topo.area)} é a que mais pesa, mas a sua nota (${formatar(topo.nota)}) já está perto do máximo. ` : '';
+      const parceira = rec.empate ? rec.areas.find(x => x.id !== alvo.id && !x.alta && x.por10 === alvo.por10) : null;
+      const porque = rec.pesoIgual
+        ? `Neste curso todas as notas pesam igual. Então vale mais começar por onde a sua nota está mais baixa: <b>${escapar(alvo.area)}</b> (${formatar(alvo.nota)}).`
+        : pulou + (parceira
+          ? `Comece por <b>${escapar(alvo.area)}</b>: pesa o mesmo que ${escapar(parceira.area)}, mas a sua nota é mais baixa (${formatar(alvo.nota)} contra ${formatar(parceira.nota)}), então tem mais espaço para subir.`
+          : `Comece por <b>${escapar(alvo.area)}</b>: é a que mais pesa${pulou ? ' entre as outras' : ''} (cada 10 pontos sobem +${formatar(alvo.por10)} na média).`);
       html += `<section class="cartao"><h2>Onde vale mais a pena estudar</h2>
         <p class="pequeno">Neste curso, cada 10 pontos a mais em uma área sobem a sua média em:</p>
-        <ol class="rende">${rende.map(x => `<li><span>${escapar(x.area)}</span><b>+${formatar(x.por10)}</b></li>`).join('')}</ol>
-        ${falta.length ? `<p>Para chegar ao corte mexendo em uma área só: ${falta.slice(0, 3).map(x => `<b>+${formatar(x.precisa)}</b> em ${escapar(x.area)}`).join(', ')}.</p>` : ''}
-        ${(() => { const alvo = rende.find(x => x.treino) ; return `<a class="botao" href="/?origem=sisu&treinar=${alvo.treino}">Treinar ${escapar(alvo.area)} com nota TRI</a>`; })()}
+        <ol class="rende">${rec.areas.map(x => `<li class="${x.id === alvo.id ? 'alvo' : ''}"><span>${escapar(x.area)}<small>sua nota ${formatar(x.nota)}${x.alta ? ' · já perto do máximo' : ''}</small></span><b>+${formatar(x.por10)}</b></li>`).join('')}</ol>
+        <p>${porque}</p>
+        ${falta.length ? `<p class="pequeno">Para chegar ao corte mexendo em uma área só: ${falta.slice(0, 3).map(x => `<b>+${formatar(x.precisa)}</b> em ${escapar(x.area)}`).join(', ')}.</p>` : ''}
+        <a class="botao" href="/?origem=sisu&treinar=${alvo.treino || 'redacao'}">${alvo.treino ? `Treinar ${escapar(alvo.area)} com nota TRI` : 'Escrever uma redação e receber correção'}</a>
       </section>`;
     }
     const uf = $('f-uf').value;
