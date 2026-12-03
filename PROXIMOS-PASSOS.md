@@ -26,8 +26,10 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
 ## 03/12/2026 — CONTA TURBO (jogo de contas), no ramo, falta o "pode publicar"
-- `jogo.html` + `jogo.js`: quantas contas a pessoa acerta em 60 s. A cada 5 certas sobe o nível (10 níveis: soma,
-  subtração, soma maior, tabuada, divisão, dois dígitos, multiplicação, porcentagem, frações e potências, Mestre).
+- `jogo.html` + `jogo.js`: quantas contas a pessoa acerta em 60 s. A cada 5 certas sobe o nível (11 níveis: soma,
+  subtração, soma maior, tabuada, divisão, misturadas, dois dígitos, multiplicação, porcentagem, frações e potências, Mestre).
+  Pedido do Miguel: nível 6 "Misturadas" (duas operações básicas juntas, × e ÷ antes de + e −) e o Mestre só com
+  + − × ÷ e parênteses (11 níveis). O tempo é um relógio só de 60 s, não reinicia a cada acerto.
   A resposta certa passa sozinha; pular custa 2 s. Teclado numérico grande no celular, teclado normal no computador.
 - **Desafio:** as contas saem de uma semente; o link `jogo.html?d=<semente>&r=<acertos>` (botão "Desafiar no WhatsApp")
   dá exatamente as mesmas contas a quem recebe, e no fim mostra se passou.

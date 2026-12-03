@@ -61,7 +61,7 @@ body.jogando header,body.jogando .so-fora{display:none}
 @keyframes certo{0%{box-shadow:0 0 0 0 var(--bom)}40%{box-shadow:0 0 0 6px var(--bom)}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes erro{0%{box-shadow:0 0 0 0 var(--ruim)}40%{box-shadow:0 0 0 6px var(--ruim)}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-#aviso-nivel{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--destaque);color:#1d1a16;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none;white-space:nowrap}
+#aviso-nivel{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--destaque);color:#1d1a16;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none;max-width:calc(100% - 20px);text-align:center}
 #aviso-nivel.aparece{animation:nivel 1.6s}
 @keyframes nivel{0%{opacity:0;transform:translate(-50%,6px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 #teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
@@ -93,9 +93,10 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <div class="cartao">
 <h2>Os níveis</h2>
 <ol class="niveis">
-<li><b>1</b> Soma</li><li><b>2</b> Subtração</li><li><b>3</b> Soma maior</li><li><b>4</b> Tabuada</li><li><b>5</b> Divisão</li>
-<li><b>6</b> Dois dígitos</li><li><b>7</b> Multiplicação</li><li><b>8</b> Porcentagem</li><li><b>9</b> Frações e potências</li><li><b>10</b> Mestre</li>
+<li><b>1</b> Soma</li><li><b>2</b> Subtração</li><li><b>3</b> Soma maior</li><li><b>4</b> Tabuada</li><li><b>5</b> Divisão</li><li><b>6</b> Misturadas</li>
+<li><b>7</b> Dois dígitos</li><li><b>8</b> Multiplicação</li><li><b>9</b> Porcentagem</li><li><b>10</b> Frações e potências</li><li><b>11</b> Mestre</li>
 </ol>
+<p class="pequeno">Nas contas misturadas (+, −, × e ÷ juntos), faça primeiro o que está entre parênteses, depois × e ÷, e por último + e −. Ex.: 2 + 3 × 4 = 14.</p>
 </div>
 <div class="cartao">
 <h2>Seus emblemas</h2>

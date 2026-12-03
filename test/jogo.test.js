@@ -40,6 +40,21 @@ test('jogo: mesma semente, mesmas contas em cada nível (desafio justo)', () => 
   assert.notDeepStrictEqual(Array.from({ length: 10 }, () => s1(4)), Array.from({ length: 10 }, () => s2(4)));
 });
 
+test('jogo: contas misturadas e Mestre usam só + − × ÷ (e parênteses)', () => {
+  const proxima = j.criarSequencia(2024);
+  for (const nome of ['Misturadas', 'Mestre']) {
+    const nivel = j.NIVEIS.findIndex(n => n.nome === nome) + 1;
+    const vistos = new Set();
+    for (let i = 0; i < 300; i++) {
+      const [t] = proxima(nivel);
+      assert.match(t, /^[\d +−×÷()]+$/, t);
+      assert.ok((t.match(/[+−×÷]/g) || []).length >= 2, t); // pelo menos duas operações
+      for (const op of t.match(/[+−×÷]/g)) vistos.add(op);
+    }
+    assert.deepStrictEqual([...vistos].sort(), ['+', '×', '÷', '−'].sort(), nome);
+  }
+});
+
 test('jogo: não repete a mesma conta duas vezes seguidas', () => {
   const proxima = j.criarSequencia(99);
   let antes = null;
@@ -50,9 +65,10 @@ test('jogo: o nível sobe a cada 5 acertos e para no Mestre', () => {
   assert.strictEqual(j.nivelDe(0), 1);
   assert.strictEqual(j.nivelDe(4), 1);
   assert.strictEqual(j.nivelDe(5), 2);
-  assert.strictEqual(j.nivelDe(44), 9);
-  assert.strictEqual(j.nivelDe(45), 10);
-  assert.strictEqual(j.nivelDe(90), 10);
+  assert.strictEqual(j.nivelDe(49), 10);
+  assert.strictEqual(j.nivelDe(50), 11);
+  assert.strictEqual(j.nivelDe(90), 11);
+  assert.strictEqual(j.NIVEIS[j.nivelDe(90) - 1].nome, 'Mestre');
 });
 
 test('jogo: emblemas da partida', () => {

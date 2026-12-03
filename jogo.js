@@ -35,6 +35,16 @@
     { nome: 'Soma maior', gerar: r => { const a = inteiro(r, 12, 59), b = inteiro(r, 3, 9); return r() < 0.5 ? [`${a} + ${b}`, a + b] : [`${b} + ${a}`, a + b]; } },
     { nome: 'Tabuada', gerar: r => { const a = inteiro(r, 3, 9), b = inteiro(r, 3, 9); return [`${a} × ${b}`, a * b]; } },
     { nome: 'Divisão', gerar: r => { const b = inteiro(r, 2, 9), q = inteiro(r, 2, 9); return [`${b * q} ÷ ${b}`, q]; } },
+    // Contas misturadas: só as 4 operações básicas, com a ordem certa (× e ÷ antes de + e −).
+    { nome: 'Misturadas', dica: '× e ÷ antes de + e −', gerar: r => {
+      const t = inteiro(r, 0, 5);
+      if (t === 0) { const a = inteiro(r, 1, 20), b = inteiro(r, 2, 9), c = inteiro(r, 2, 9); return r() < 0.5 ? [`${a} + ${b} × ${c}`, a + b * c] : [`${b} × ${c} + ${a}`, a + b * c]; }
+      if (t === 1) { const a = inteiro(r, 2, 9), b = inteiro(r, 2, 9), c = inteiro(r, 1, Math.min(20, a * b)); return [`${a} × ${b} − ${c}`, a * b - c]; }
+      if (t === 2) { const b = inteiro(r, 2, 9), q = inteiro(r, 2, 9), c = inteiro(r, 1, 20); return r() < 0.5 ? [`${b * q} ÷ ${b} + ${c}`, q + c] : [`${c} + ${b * q} ÷ ${b}`, q + c]; }
+      if (t === 3) { const b = inteiro(r, 2, 5), c = inteiro(r, 2, 5), a = b * c + inteiro(r, 0, 30); return [`${a} − ${b} × ${c}`, a - b * c]; }
+      if (t === 4) { const a = inteiro(r, 10, 50), b = inteiro(r, 2, 20), c = inteiro(r, 1, a + b); return [`${a} + ${b} − ${c}`, a + b - c]; }
+      const c = inteiro(r, 2, 9), k = inteiro(r, 2, 6), b = inteiro(r, 2, 9); return [`${c * k} × ${b} ÷ ${c}`, k * b];
+    } },
     { nome: 'Dois dígitos', gerar: r => {
       if (r() < 0.5) { const a = inteiro(r, 15, 69), b = inteiro(r, 12, 29); return [`${a} + ${b}`, a + b]; }
       const a = inteiro(r, 40, 99), b = inteiro(r, 12, a - 10); return [`${a} − ${b}`, a - b];
@@ -52,11 +62,19 @@
       if (t === 1) { const x = inteiro(r, 11, 15); return [`${x}²`, x * x]; }
       const x = inteiro(r, 4, 15); return [`√${x * x}`, x];
     } },
-    { nome: 'Mestre', gerar: r => {
-      const t = inteiro(r, 0, 2);
-      if (t === 0) { const a = inteiro(r, 3, 9), b = inteiro(r, 3, 9), c = inteiro(r, 5, 30); return [`${a} × ${b} + ${c}`, a * b + c]; }
-      if (t === 1) { const a = inteiro(r, 2, 9), b = inteiro(r, 2, 9), c = inteiro(r, 2, 6); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
-      return NIVEIS[inteiro(r, 6, 8)].gerar(r);
+    // Mestre: contas misturadas maiores, ainda só com + − × ÷ (e parênteses).
+    { nome: 'Mestre', dica: 'parênteses primeiro', gerar: r => {
+      const t = inteiro(r, 0, 5);
+      if (t === 0) { const a = inteiro(r, 2, 12), b = inteiro(r, 2, 9), c = inteiro(r, 2, 6); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
+      if (t === 1) { const b = inteiro(r, 2, 9), a = b + inteiro(r, 1, 9), c = inteiro(r, 2, 8); return [`(${a} − ${b}) × ${c}`, (a - b) * c]; }
+      if (t === 2) { const a = inteiro(r, 2, 9), b = inteiro(r, 2, 9), c = inteiro(r, 2, 9), d = inteiro(r, 2, 9); return [`${a} × ${b} + ${c} × ${d}`, a * b + c * d]; }
+      if (t === 3) {
+        let a = inteiro(r, 3, 9), b = inteiro(r, 3, 9), c = inteiro(r, 2, 6), d = inteiro(r, 2, 6);
+        if (a * b < c * d) [a, b, c, d] = [c, d, a, b];
+        return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d];
+      }
+      if (t === 4) { const c = inteiro(r, 2, 9), k = inteiro(r, 2, 9), a = inteiro(r, 1, c * k - 1); return [`(${a} + ${c * k - a}) ÷ ${c}`, k]; }
+      const b = inteiro(r, 2, 9), q = inteiro(r, 2, 9), c = inteiro(r, 2, 9), d = inteiro(r, 2, 9); return [`${b * q} ÷ ${b} + ${c} × ${d}`, q + c * d];
     } }
   ];
 
@@ -251,7 +269,7 @@
   function subiuDeNivel(n) {
     $('nivel').textContent = `Nível ${n} · ${NIVEIS[n - 1].nome}`;
     const aviso = $('aviso-nivel');
-    aviso.textContent = `Nível ${n}: ${NIVEIS[n - 1].nome}`;
+    aviso.textContent = `Nível ${n}: ${NIVEIS[n - 1].nome}${NIVEIS[n - 1].dica ? ` · ${NIVEIS[n - 1].dica}` : ''}`;
     aviso.classList.remove('aparece'); void aviso.offsetWidth; aviso.classList.add('aparece');
   }
 
