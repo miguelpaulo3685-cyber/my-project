@@ -41,7 +41,8 @@ window.TRILHAS_MM = {
     'escala-mapas', 'coordenadas-fusos', 'projecoes-cartograficas', 'sensoriamento', 'estrutura-terra', 'relevo-brasileiro', 'solos-erosao', 'recursos-minerais',
     'clima-fatores', 'climas-brasil', 'fenomenos-climaticos', 'hidrografia', 'biomas-brasil', 'desmatamento', 'aquecimento-global', 'sustentabilidade', 'populacao-brasil', 'migracoes', 'urbanizacao', 'problemas-urbanos', 'espaco-agrario', 'industria-brasil', 'energia', 'transportes', 'globalizacao', 'blocos-economicos', 'geopolitica', 'desigualdade-mundial',
     'mito-filosofia', 'pre-socraticos', 'socrates-sofistas', 'platao', 'aristoteles', 'helenismo', 'agostinho', 'tomas-aquino', 'racionalismo', 'empirismo', 'kant', 'maquiavel', 'contratualistas', 'marx', 'etica-kant-utilitarismo', 'nietzsche', 'existencialismo', 'frankfurt', 'foucault', 'arendt', 'filosofia-ciencia',
-    'durkheim', 'weber', 'marx-sociologia', 'cultura-etnocentrismo', 'identidade-diversidade', 'socializacao-instituicoes', 'trabalho-sociedade', 'precarizacao', 'trabalho-brasil', 'estratificacao', 'racismo-estrutural', 'genero', 'estado-poder', 'cidadania-direitos', 'movimentos-sociais', 'formacao-brasil', 'democracia-racial', 'violencia-urbana', 'globalizacao-cultura', 'meios-comunicacao', 'consumo'],
+    'durkheim', 'weber', 'marx-sociologia', 'cultura-etnocentrismo', 'identidade-diversidade', 'socializacao-instituicoes', 'trabalho-sociedade', 'precarizacao', 'trabalho-brasil', 'estratificacao', 'racismo-estrutural', 'genero', 'estado-poder', 'cidadania-direitos', 'movimentos-sociais', 'formacao-brasil', 'democracia-racial', 'violencia-urbana', 'globalizacao-cultura', 'meios-comunicacao', 'consumo',
+    'funcoes-linguagem', 'variacao-linguistica', 'generos-textuais', 'interpretacao-texto', 'coesao-coerencia', 'figuras-de-linguagem', 'pronomes-referencia', 'conectivos', 'pontuacao', 'quinhentismo-barroco', 'arcadismo', 'romantismo', 'realismo-naturalismo', 'parnasianismo-simbolismo', 'pre-modernismo', 'semana-22', 'modernismo-30', 'poesia-contemporanea', 'vanguardas', 'arte-brasileira', 'corpo-movimento', 'ingles-espanhol'],
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -186,6 +187,17 @@ window.TRILHAS_MM = {
       { id: 'soc6', nome: 'Pensando o Brasil', sobre: 'Os intérpretes do Brasil, o mito da democracia racial e a violência urbana.', teste: true, aulas: [['formacao-brasil', 'Os intérpretes do Brasil', '🇧🇷'], ['democracia-racial', 'O mito da democracia racial', '⚖️'], ['violencia-urbana', 'Violência urbana e segurança', '🚨']] },
       { id: 'soc7', nome: 'Mundo contemporâneo', sobre: 'Modernidade líquida, mídia e redes, consumo e meio ambiente.', teste: true, aulas: [['globalizacao-cultura', 'Modernidade líquida e globalização', '💧'], ['meios-comunicacao', 'Mídia, redes sociais e desinformação', '📱'], ['consumo', 'Sociedade de consumo', '🛒']] }
     ] },
-    // </gerado:sociologia>
+    // </gerado:sociologia>,
+    // <gerado:linguagens> (ferramentas-aulas/gerar-aulas.py: não edite à mão)
+    linguagens: { nome: 'Linguagens', icone: '📖', modulos: [
+      { id: 'lin1', nome: 'Língua e comunicação', sobre: 'Funções da linguagem, variação linguística e gêneros textuais.', teste: true, aulas: [['funcoes-linguagem', 'Funções da linguagem', '📡'], ['variacao-linguistica', 'Variação linguística', '🗣️'], ['generos-textuais', 'Gêneros e tipos textuais', '📝']] },
+      { id: 'lin2', nome: 'Leitura e sentido', sobre: 'Interpretação de texto, coesão e coerência e figuras de linguagem.', teste: true, aulas: [['interpretacao-texto', 'Interpretação de texto', '🔍'], ['coesao-coerencia', 'Coesão e coerência', '🧩'], ['figuras-de-linguagem', 'Figuras de linguagem', '💬']] },
+      { id: 'lin3', nome: 'Gramática no texto', sobre: 'Pronomes e referência, conectivos e pontuação: a gramática que o ENEM cobra.', teste: true, aulas: [['pronomes-referencia', 'Pronomes e referência', '👆'], ['conectivos', 'Conectivos e relações de sentido', '🔀'], ['pontuacao', 'Pontuação e sentido', '❗']] },
+      { id: 'lin4', nome: 'Literatura: das origens ao Romantismo', sobre: 'Quinhentismo, Barroco, Arcadismo e Romantismo.', teste: true, aulas: [['quinhentismo-barroco', 'Quinhentismo e Barroco', '⛪'], ['arcadismo', 'Arcadismo', '🐑'], ['romantismo', 'Romantismo', '🌹']] },
+      { id: 'lin5', nome: 'Do Realismo ao Pré-Modernismo', sobre: 'Realismo e Naturalismo, Parnasianismo e Simbolismo e o Pré-Modernismo.', teste: true, aulas: [['realismo-naturalismo', 'Realismo e Naturalismo', '🔎'], ['parnasianismo-simbolismo', 'Parnasianismo e Simbolismo', '🏺'], ['pre-modernismo', 'Pré-Modernismo', '🌵']] },
+      { id: 'lin6', nome: 'Modernismo e literatura contemporânea', sobre: 'A Semana de 22, o romance de 30 e a poesia e a prosa depois de 1945.', teste: true, aulas: [['semana-22', 'Semana de 22 e 1ª fase modernista', '🎨'], ['modernismo-30', 'Romance de 30 e 2ª fase modernista', '🌾'], ['poesia-contemporanea', 'Depois de 45: Clarice, Rosa e a literatura contemporânea', '✒️']] },
+      { id: 'lin7', nome: 'Artes, corpo e línguas estrangeiras', sobre: 'Vanguardas europeias, arte brasileira, cultura corporal e inglês/espanhol no ENEM.', teste: true, aulas: [['vanguardas', 'Vanguardas europeias', '🖌️'], ['arte-brasileira', 'Arte e cultura brasileira', '🎶'], ['corpo-movimento', 'Cultura corporal: esporte, dança e saúde', '🤸'], ['ingles-espanhol', 'Inglês e espanhol no ENEM', '🌐']] }
+    ] },
+    // </gerado:linguagens>
   }
 };

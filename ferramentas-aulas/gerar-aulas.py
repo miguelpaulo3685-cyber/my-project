@@ -122,6 +122,9 @@ def conferir(modulo):
     for enun, alts, certa, porque in modulo['teste']:
         assert enun and len(alts) >= 3 and 0 <= certa < len(alts) and porque, enun
     for a in modulo['aulas']:
+        if a.get('existente'):  # aula feita à mão que já está em aulas/: só entra no índice
+            assert os.path.exists(os.path.join(RAIZ, 'aulas', f"{a['id']}.js")), a['id']
+            continue
         for enun, alts, certa, porque in a['perguntas']:
             assert 0 <= certa < len(alts), a['id']
         assert 0 <= a['filme']['no_bloco'] < len(a['blocos']), a['id']
@@ -151,10 +154,14 @@ def main(qual):
     for modulo in m.MODULOS:
         conferir(modulo)
         for a in modulo['aulas']:
+            if a.get('existente'):
+                continue
             js = os.path.join(RAIZ, 'aulas', f"{a['id']}.js")
             if os.path.exists(js) and 'Gerado por ferramentas-aulas' not in open(js, encoding='utf-8').read():
                 raise SystemExit(f"{a['id']}: já existe uma aula feita à mão com esse nome. Escolha outro id.")
         for a in modulo['aulas']:
+            if a.get('existente'):
+                continue
             with open(os.path.join(RAIZ, 'aulas', f"{a['id']}.html"), 'w', encoding='utf-8') as f:
                 f.write(aula_html(a, m.MATERIA, modulo))
             with open(os.path.join(RAIZ, 'aulas', f"{a['id']}.js"), 'w', encoding='utf-8') as f:
