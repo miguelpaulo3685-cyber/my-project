@@ -39,7 +39,8 @@ window.TRILHAS_MM = {
     'grecia', 'roma', 'feudalismo', 'igreja-medieval', 'renascimento-reforma', 'absolutismo-iluminismo',
     'revolucao-francesa', 'revolucao-industrial', 'primeira-guerra', 'totalitarismos', 'segunda-guerra', 'guerra-fria',
     'escala-mapas', 'coordenadas-fusos', 'projecoes-cartograficas', 'sensoriamento', 'estrutura-terra', 'relevo-brasileiro', 'solos-erosao', 'recursos-minerais',
-    'clima-fatores', 'climas-brasil', 'fenomenos-climaticos', 'hidrografia', 'biomas-brasil', 'desmatamento', 'aquecimento-global', 'sustentabilidade', 'populacao-brasil', 'migracoes', 'urbanizacao', 'problemas-urbanos', 'espaco-agrario', 'industria-brasil', 'energia', 'transportes', 'globalizacao', 'blocos-economicos', 'geopolitica', 'desigualdade-mundial'],
+    'clima-fatores', 'climas-brasil', 'fenomenos-climaticos', 'hidrografia', 'biomas-brasil', 'desmatamento', 'aquecimento-global', 'sustentabilidade', 'populacao-brasil', 'migracoes', 'urbanizacao', 'problemas-urbanos', 'espaco-agrario', 'industria-brasil', 'energia', 'transportes', 'globalizacao', 'blocos-economicos', 'geopolitica', 'desigualdade-mundial',
+    'mito-filosofia', 'pre-socraticos', 'socrates-sofistas', 'platao', 'aristoteles', 'helenismo', 'agostinho', 'tomas-aquino', 'racionalismo', 'empirismo', 'kant', 'maquiavel', 'contratualistas', 'marx', 'etica-kant-utilitarismo', 'nietzsche', 'existencialismo', 'frankfurt', 'foucault', 'arendt', 'filosofia-ciencia'],
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -162,6 +163,17 @@ window.TRILHAS_MM = {
       { id: 'geo6', nome: 'Campo, indústria e energia', sobre: 'Agronegócio e reforma agrária, industrialização, matriz energética e transportes.', teste: true, aulas: [['espaco-agrario', 'Espaço agrário: agronegócio e conflitos', '🚜'], ['industria-brasil', 'Industrialização brasileira', '🏭'], ['energia', 'Matriz energética', '⚡'], ['transportes', 'Transportes e logística', '🚛']] },
       { id: 'geo7', nome: 'Mundo globalizado', sobre: 'Globalização, blocos econômicos, geopolítica e desigualdades entre países.', teste: true, aulas: [['globalizacao', 'Globalização e redes', '🌐'], ['blocos-economicos', 'Blocos econômicos', '🤝'], ['geopolitica', 'Geopolítica e conflitos atuais', '🗺️'], ['desigualdade-mundial', 'Desigualdades entre países', '📊']] }
     ] },
-    // </gerado:geografia>
+    // </gerado:geografia>,
+    // <gerado:filosofia> (ferramentas-aulas/gerar-aulas.py: não edite à mão)
+    filosofia: { nome: 'Filosofia', icone: '🦉', modulos: [
+      { id: 'fil1', nome: 'As origens da filosofia', sobre: 'Do mito ao logos, os pré-socráticos, Sócrates e os sofistas.', teste: true, aulas: [['mito-filosofia', 'Do mito à filosofia', '⚡'], ['pre-socraticos', 'Os pré-socráticos', '💧'], ['socrates-sofistas', 'Sócrates e os sofistas', '🗣️']] },
+      { id: 'fil2', nome: 'Platão e Aristóteles', sobre: 'O mundo das ideias, o meio-termo e as escolas helenísticas.', teste: true, aulas: [['platao', 'Platão: o mundo das ideias', '🕳️'], ['aristoteles', 'Aristóteles: o meio-termo e a pólis', '⚖️'], ['helenismo', 'Escolas helenísticas: como ser feliz', '🧘']] },
+      { id: 'fil3', nome: 'Filosofia medieval', sobre: 'Fé e razão em Santo Agostinho e São Tomás de Aquino.', teste: true, aulas: [['agostinho', 'Santo Agostinho: fé e razão', '✝️'], ['tomas-aquino', 'São Tomás de Aquino e a escolástica', '📚']] },
+      { id: 'fil4', nome: 'O conhecimento na modernidade', sobre: 'Racionalismo, empirismo e a síntese de Kant: de onde vem o que sabemos?', teste: true, aulas: [['racionalismo', 'Descartes e o racionalismo', '🧠'], ['empirismo', 'O empirismo: Locke e Hume', '👁️'], ['kant', 'Kant: a síntese', '🔭']] },
+      { id: 'fil5', nome: 'Filosofia política', sobre: 'Maquiavel, os contratualistas e Marx: poder, Estado e sociedade.', teste: true, aulas: [['maquiavel', 'Maquiavel: o poder como ele é', '🦊'], ['contratualistas', 'Os contratualistas: Hobbes, Locke e Rousseau', '📜'], ['marx', 'Marx: trabalho, alienação e ideologia', '⚒️']] },
+      { id: 'fil6', nome: 'Ética', sobre: 'Kant e o utilitarismo, Nietzsche e o existencialismo: como devemos agir?', teste: true, aulas: [['etica-kant-utilitarismo', 'Dever ou consequências? Kant e o utilitarismo', '⚖️'], ['nietzsche', 'Nietzsche: a crítica dos valores', '⚡'], ['existencialismo', 'Existencialismo: Sartre e Beauvoir', '🚪']] },
+      { id: 'fil7', nome: 'Filosofia contemporânea', sobre: 'Indústria cultural, poder e vigilância, banalidade do mal e filosofia da ciência.', teste: true, aulas: [['frankfurt', 'Escola de Frankfurt e a indústria cultural', '📺'], ['foucault', 'Foucault: poder e vigilância', '👁️'], ['arendt', 'Hannah Arendt: a banalidade do mal', '🕯️'], ['filosofia-ciencia', 'Filosofia da ciência: Popper e Kuhn', '🔬']] }
+    ] },
+    // </gerado:filosofia>
   }
 };
