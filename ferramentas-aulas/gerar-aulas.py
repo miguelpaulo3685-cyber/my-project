@@ -139,11 +139,21 @@ def main(qual):
         parte = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(parte)
         materia = parte.MATERIA
+        chave, icone = getattr(parte, 'CHAVE', None), getattr(parte, 'ICONE', None)
+        treinar = getattr(parte, 'TREINAR', None)  # (área do treino, nome) para a matéria toda
+        for mod in parte.MODULOS:
+            for aula in mod['aulas']:
+                if treinar:
+                    aula.setdefault('treinar', treinar[0]); aula.setdefault('treinar_nome', treinar[1])
         modulos += parte.MODULOS
     m = type('Conteudo', (), {'MATERIA': materia, 'MODULOS': sorted(modulos, key=lambda x: x['numero'])})
     feitas = []
     for modulo in m.MODULOS:
         conferir(modulo)
+        for a in modulo['aulas']:
+            js = os.path.join(RAIZ, 'aulas', f"{a['id']}.js")
+            if os.path.exists(js) and 'Gerado por ferramentas-aulas' not in open(js, encoding='utf-8').read():
+                raise SystemExit(f"{a['id']}: já existe uma aula feita à mão com esse nome. Escolha outro id.")
         for a in modulo['aulas']:
             with open(os.path.join(RAIZ, 'aulas', f"{a['id']}.html"), 'w', encoding='utf-8') as f:
                 f.write(aula_html(a, m.MATERIA, modulo))
@@ -153,6 +163,46 @@ def main(qual):
         with open(os.path.join(RAIZ, 'trilhas', f"teste-{modulo['id']}.js"), 'w', encoding='utf-8') as f:
             f.write(teste_js(modulo, m.MATERIA))
     print(f'{len(feitas)} aulas e {len(m.MODULOS)} testes gerados: {", ".join(feitas)}')
+    if chave:
+        atualizar_indice(chave, materia, icone, m.MODULOS)
+
+
+def js_texto(t):
+    return "'" + t.replace('\\', '\\\\').replace("'", "\\'") + "'"
+
+
+# Escreve a matéria no trilhas/indice.js (entre marcadores) e põe as aulas na lista de prontas.
+def atualizar_indice(chave, nome, icone, modulos):
+    caminho = os.path.join(RAIZ, 'trilhas', 'indice.js')
+    s = open(caminho, encoding='utf-8').read()
+    linhas = [f"    // <gerado:{chave}> (ferramentas-aulas/gerar-aulas.py: não edite à mão)",
+              f"    {chave}: {{ nome: {js_texto(nome)}, icone: {js_texto(icone)}, modulos: ["]
+    for i, mod in enumerate(modulos):
+        aulas = ', '.join(f"[{js_texto(a['id'])}, {js_texto(a['titulo'])}, {js_texto(a['icone'])}]" for a in mod['aulas'])
+        fim = ',' if i < len(modulos) - 1 else ''
+        linhas.append(f"      {{ id: {js_texto(mod['id'])}, nome: {js_texto(mod['nome'])}, sobre: {js_texto(mod['sobre'])}, teste: true, aulas: [{aulas}] }}{fim}")
+    linhas += ["    ] },", f"    // </gerado:{chave}>"]
+    bloco = '\n'.join(linhas)
+    ini, fim = f'    // <gerado:{chave}>', f'    // </gerado:{chave}>'
+    if ini in s:
+        a, b = s.index(ini), s.index(fim) + len(fim)
+        s = s[:a] + bloco + s[b:]
+    else:
+        # antes do fechamento de "materias"
+        pos = s.rindex('  }\n};')
+        anterior = s[:pos].rstrip()
+        if not anterior.endswith(','):
+            anterior += ','
+        s = anterior + '\n' + bloco + '\n' + s[pos:]
+    ini_p = s.index('prontas: [') + len('prontas: [')
+    fim_p = s.index(']', ini_p)
+    prontas = s[ini_p:fim_p]
+    novos = [a['id'] for mod in modulos for a in mod['aulas'] if f"'{a['id']}'" not in prontas]
+    if novos:
+        prontas = prontas.rstrip() + ',\n    ' + ', '.join(f"'{x}'" for x in novos)
+        s = s[:ini_p] + prontas + s[fim_p:]
+    open(caminho, 'w', encoding='utf-8').write(s)
+    print(f'índice das trilhas atualizado: {nome} ({len(modulos)} módulos)')
 
 
 if __name__ == '__main__':

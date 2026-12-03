@@ -37,7 +37,9 @@ window.TRILHAS_MM = {
     'independencia', 'primeiro-reinado-regencias', 'segundo-reinado', 'abolicao',
     'republica-velha', 'era-vargas', 'republica-1945-1964', 'golpe-64', 'ditadura-repressao', 'redemocratizacao',
     'grecia', 'roma', 'feudalismo', 'igreja-medieval', 'renascimento-reforma', 'absolutismo-iluminismo',
-    'revolucao-francesa', 'revolucao-industrial', 'primeira-guerra', 'totalitarismos', 'segunda-guerra', 'guerra-fria'],
+    'revolucao-francesa', 'revolucao-industrial', 'primeira-guerra', 'totalitarismos', 'segunda-guerra', 'guerra-fria',
+    'escala-mapas', 'coordenadas-fusos', 'projecoes-cartograficas', 'sensoriamento', 'estrutura-terra', 'relevo-brasileiro', 'solos-erosao', 'recursos-minerais',
+    'clima-fatores', 'climas-brasil', 'fenomenos-climaticos', 'hidrografia', 'biomas-brasil', 'desmatamento', 'aquecimento-global', 'sustentabilidade', 'populacao-brasil', 'migracoes', 'urbanizacao', 'problemas-urbanos', 'espaco-agrario', 'industria-brasil', 'energia', 'transportes', 'globalizacao', 'blocos-economicos', 'geopolitica', 'desigualdade-mundial'],
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -149,6 +151,17 @@ window.TRILHAS_MM = {
       { id: 'his7', nome: 'Século XX', sobre: 'Guerras mundiais, totalitarismos e Guerra Fria.', teste: true, aulas: [
         ['primeira-guerra', 'Primeira Guerra e Revolução Russa', '🪖'], ['totalitarismos', 'Nazismo e fascismo', '🚫'],
         ['segunda-guerra', 'Segunda Guerra Mundial', '✈️'], ['guerra-fria', 'Guerra Fria e descolonização', '🧱']] }
-    ] }
+    ] },
+    // <gerado:geografia> (ferramentas-aulas/gerar-aulas.py: não edite à mão)
+    geografia: { nome: 'Geografia', icone: '🌎', modulos: [
+      { id: 'geo1', nome: 'Cartografia', sobre: 'Escala, coordenadas, fusos e projeções: a base para ler qualquer mapa da prova.', teste: true, aulas: [['escala-mapas', 'Escala e leitura de mapas', '📏'], ['coordenadas-fusos', 'Coordenadas e fusos horários', '🕐'], ['projecoes-cartograficas', 'Projeções cartográficas', '🗺️'], ['sensoriamento', 'Sensoriamento remoto e GPS', '🛰️']] },
+      { id: 'geo2', nome: 'Relevo, solos e recursos', sobre: 'Placas tectônicas, formas do relevo, erosão e minérios: o "chão" da Geografia.', teste: true, aulas: [['estrutura-terra', 'Estrutura da Terra e placas tectônicas', '🌋'], ['relevo-brasileiro', 'Relevo e agentes do relevo', '⛰️'], ['solos-erosao', 'Solos e erosão', '🟫'], ['recursos-minerais', 'Recursos minerais e mineração', '⛏️']] },
+      { id: 'geo3', nome: 'Clima e água', sobre: 'Tempo, clima, fenômenos como El Niño e ilha de calor, e as bacias hidrográficas.', teste: true, aulas: [['clima-fatores', 'Fatores e elementos do clima', '🌡️'], ['climas-brasil', 'Climas do Brasil', '☀️'], ['fenomenos-climaticos', 'El Niño, ilha de calor e outros fenômenos', '🌀'], ['hidrografia', 'Bacias hidrográficas e água', '💧']] },
+      { id: 'geo4', nome: 'Biomas e meio ambiente', sobre: 'Biomas brasileiros, desmatamento, mudanças climáticas e sustentabilidade.', teste: true, aulas: [['biomas-brasil', 'Biomas brasileiros', '🌳'], ['desmatamento', 'Desmatamento e queimadas', '🔥'], ['aquecimento-global', 'Mudanças climáticas e acordos', '🌡️'], ['sustentabilidade', 'Desenvolvimento sustentável e conservação', '♻️']] },
+      { id: 'geo5', nome: 'População e cidades', sobre: 'Transição demográfica, migrações, urbanização e os problemas das grandes cidades.', teste: true, aulas: [['populacao-brasil', 'Dinâmica da população brasileira', '👨‍👩‍👧'], ['migracoes', 'Migrações', '🧳'], ['urbanizacao', 'Urbanização brasileira', '🏙️'], ['problemas-urbanos', 'Problemas urbanos e direito à cidade', '🚦']] },
+      { id: 'geo6', nome: 'Campo, indústria e energia', sobre: 'Agronegócio e reforma agrária, industrialização, matriz energética e transportes.', teste: true, aulas: [['espaco-agrario', 'Espaço agrário: agronegócio e conflitos', '🚜'], ['industria-brasil', 'Industrialização brasileira', '🏭'], ['energia', 'Matriz energética', '⚡'], ['transportes', 'Transportes e logística', '🚛']] },
+      { id: 'geo7', nome: 'Mundo globalizado', sobre: 'Globalização, blocos econômicos, geopolítica e desigualdades entre países.', teste: true, aulas: [['globalizacao', 'Globalização e redes', '🌐'], ['blocos-economicos', 'Blocos econômicos', '🤝'], ['geopolitica', 'Geopolítica e conflitos atuais', '🗺️'], ['desigualdade-mundial', 'Desigualdades entre países', '📊']] }
+    ] },
+    // </gerado:geografia>
   }
 };
