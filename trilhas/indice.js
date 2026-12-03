@@ -40,7 +40,8 @@ window.TRILHAS_MM = {
     'revolucao-francesa', 'revolucao-industrial', 'primeira-guerra', 'totalitarismos', 'segunda-guerra', 'guerra-fria',
     'escala-mapas', 'coordenadas-fusos', 'projecoes-cartograficas', 'sensoriamento', 'estrutura-terra', 'relevo-brasileiro', 'solos-erosao', 'recursos-minerais',
     'clima-fatores', 'climas-brasil', 'fenomenos-climaticos', 'hidrografia', 'biomas-brasil', 'desmatamento', 'aquecimento-global', 'sustentabilidade', 'populacao-brasil', 'migracoes', 'urbanizacao', 'problemas-urbanos', 'espaco-agrario', 'industria-brasil', 'energia', 'transportes', 'globalizacao', 'blocos-economicos', 'geopolitica', 'desigualdade-mundial',
-    'mito-filosofia', 'pre-socraticos', 'socrates-sofistas', 'platao', 'aristoteles', 'helenismo', 'agostinho', 'tomas-aquino', 'racionalismo', 'empirismo', 'kant', 'maquiavel', 'contratualistas', 'marx', 'etica-kant-utilitarismo', 'nietzsche', 'existencialismo', 'frankfurt', 'foucault', 'arendt', 'filosofia-ciencia'],
+    'mito-filosofia', 'pre-socraticos', 'socrates-sofistas', 'platao', 'aristoteles', 'helenismo', 'agostinho', 'tomas-aquino', 'racionalismo', 'empirismo', 'kant', 'maquiavel', 'contratualistas', 'marx', 'etica-kant-utilitarismo', 'nietzsche', 'existencialismo', 'frankfurt', 'foucault', 'arendt', 'filosofia-ciencia',
+    'durkheim', 'weber', 'marx-sociologia', 'cultura-etnocentrismo', 'identidade-diversidade', 'socializacao-instituicoes', 'trabalho-sociedade', 'precarizacao', 'trabalho-brasil', 'estratificacao', 'racismo-estrutural', 'genero', 'estado-poder', 'cidadania-direitos', 'movimentos-sociais', 'formacao-brasil', 'democracia-racial', 'violencia-urbana', 'globalizacao-cultura', 'meios-comunicacao', 'consumo'],
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -174,6 +175,17 @@ window.TRILHAS_MM = {
       { id: 'fil6', nome: 'Ética', sobre: 'Kant e o utilitarismo, Nietzsche e o existencialismo: como devemos agir?', teste: true, aulas: [['etica-kant-utilitarismo', 'Dever ou consequências? Kant e o utilitarismo', '⚖️'], ['nietzsche', 'Nietzsche: a crítica dos valores', '⚡'], ['existencialismo', 'Existencialismo: Sartre e Beauvoir', '🚪']] },
       { id: 'fil7', nome: 'Filosofia contemporânea', sobre: 'Indústria cultural, poder e vigilância, banalidade do mal e filosofia da ciência.', teste: true, aulas: [['frankfurt', 'Escola de Frankfurt e a indústria cultural', '📺'], ['foucault', 'Foucault: poder e vigilância', '👁️'], ['arendt', 'Hannah Arendt: a banalidade do mal', '🕯️'], ['filosofia-ciencia', 'Filosofia da ciência: Popper e Kuhn', '🔬']] }
     ] },
-    // </gerado:filosofia>
+    // </gerado:filosofia>,
+    // <gerado:sociologia> (ferramentas-aulas/gerar-aulas.py: não edite à mão)
+    sociologia: { nome: 'Sociologia', icone: '👥', modulos: [
+      { id: 'soc1', nome: 'Os clássicos da Sociologia', sobre: 'Durkheim, Weber e Marx: três jeitos de entender a sociedade.', teste: true, aulas: [['durkheim', 'Durkheim: o fato social', '🏛️'], ['weber', 'Weber: ação social e dominação', '🧭'], ['marx-sociologia', 'Marx e as classes sociais', '⚒️']] },
+      { id: 'soc2', nome: 'Cultura e identidade', sobre: 'Cultura, etnocentrismo, identidade, diversidade e as instituições que nos formam.', teste: true, aulas: [['cultura-etnocentrismo', 'Cultura, etnocentrismo e relativismo', '🎭'], ['identidade-diversidade', 'Identidade e diversidade', '🌈'], ['socializacao-instituicoes', 'Socialização e instituições', '🏫']] },
+      { id: 'soc3', nome: 'Trabalho e sociedade', sobre: 'Do fordismo à uberização: como o trabalho mudou e o que isso causa.', teste: true, aulas: [['trabalho-sociedade', 'Taylorismo, fordismo e toyotismo', '🏭'], ['precarizacao', 'Uberização e precarização do trabalho', '🛵'], ['trabalho-brasil', 'Trabalho no Brasil: escravo, infantil e desigual', '⛓️']] },
+      { id: 'soc4', nome: 'Desigualdades', sobre: 'Estratificação, racismo estrutural e desigualdade de gênero.', teste: true, aulas: [['estratificacao', 'Estratificação e mobilidade social', '🪜'], ['racismo-estrutural', 'Racismo estrutural', '✊🏿'], ['genero', 'Gênero e desigualdade', '♀️']] },
+      { id: 'soc5', nome: 'Política e cidadania', sobre: 'Estado e poder, cidadania e direitos, democracia e movimentos sociais.', teste: true, aulas: [['estado-poder', 'Estado, poder e democracia', '🏛️'], ['cidadania-direitos', 'Cidadania e direitos', '🪪'], ['movimentos-sociais', 'Movimentos sociais', '📣']] },
+      { id: 'soc6', nome: 'Pensando o Brasil', sobre: 'Os intérpretes do Brasil, o mito da democracia racial e a violência urbana.', teste: true, aulas: [['formacao-brasil', 'Os intérpretes do Brasil', '🇧🇷'], ['democracia-racial', 'O mito da democracia racial', '⚖️'], ['violencia-urbana', 'Violência urbana e segurança', '🚨']] },
+      { id: 'soc7', nome: 'Mundo contemporâneo', sobre: 'Modernidade líquida, mídia e redes, consumo e meio ambiente.', teste: true, aulas: [['globalizacao-cultura', 'Modernidade líquida e globalização', '💧'], ['meios-comunicacao', 'Mídia, redes sociais e desinformação', '📱'], ['consumo', 'Sociedade de consumo', '🛒']] }
+    ] },
+    // </gerado:sociologia>
   }
 };
