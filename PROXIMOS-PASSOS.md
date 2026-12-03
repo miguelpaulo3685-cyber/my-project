@@ -25,15 +25,21 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
-## 02/12/2026 — TRILHA DE HISTÓRIA COMPLETA (no ramo, falta o "pode publicar")
-- Módulos 2 a 7 prontos: 22 aulas novas + 6 testes de 10 questões (his2 Império, his3 República, his4 Ditadura e
-  redemocratização, his5 Antiguidade e Idade Média, his6 Idade Moderna e revoluções, his7 Século XX). Cada aula tem parte
-  interativa (linha do tempo, "toque em cada parte" ou "mito ou verdade"), filminho de causa e consequência, texto,
-  "Onde o ENEM pega", teste rápido e botão de treinar.
-- Geradas por `python3 -I ferramentas-aulas/gerar-aulas.py historia` a partir de `ferramentas-aulas/conteudo_historia_*.py`
-  (para corrigir uma aula, edite o conteúdo lá e rode de novo). Peças reaproveitáveis novas em `aulas/base.js`:
-  linhaDoTempo, partes, mitoVerdade, filmeCadeia. Próximas matérias (Geografia, Filosofia, Sociologia, Linguagens)
-  podem usar o mesmo gerador. Conteúdo escrito pelo Claude: vale revisão de professor.
+## 03/12/2026 — TODAS AS TRILHAS COMPLETAS (publicado com o "pode publicar depois de fazer todos os módulos" do Miguel)
+- 9 matérias com 7 módulos cada: Matemática, Biologia, Química, Física, **História, Geografia, Filosofia, Sociologia e
+  Linguagens** (as cinco últimas são novas). Saiu o chip "Outras matérias em breve" do cartão da trilha.
+- Novas: História his2–his7 (22 aulas), Geografia geo1–geo7 (28), Filosofia fil1–fil7 (21), Sociologia soc1–soc7 (21),
+  Linguagens lin1–lin7 (21 novas + a aula feita à mão `figuras-de-linguagem`, reaproveitada no módulo lin2). Cada
+  módulo tem `trilhas/teste-<id>.js` com 10 questões. Linguagens treina a área `linguagens`; as outras, `humanas`.
+- Cada aula: parte interativa (linha do tempo, "toque em cada parte" ou "mito ou verdade"), filminho de causa e
+  consequência, texto, "Onde o ENEM pega", teste rápido de 2 questões e botão de treinar.
+- Geradas por `python3 -I ferramentas-aulas/gerar-aulas.py <materia>` a partir de `ferramentas-aulas/conteudo_<materia>_*.py`
+  (para corrigir uma aula, edite o conteúdo lá e rode de novo). Uma aula feita à mão entra num módulo com
+  `{'id': ..., 'titulo': ..., 'icone': ..., 'existente': True}`. Peças em `aulas/base.js`: linhaDoTempo, partes,
+  mitoVerdade, filmeCadeia.
+- Testadas no navegador (iPhone emulado): todas as aulas abrem, a parte interativa, o filminho e o teste rápido
+  funcionam, e os testes de módulo abrem, sem erros de JavaScript. **Conteúdo escrito pelo Claude: vale revisão de
+  professor** (bom pedido para os professores parceiros do item 3 do plano).
 
 ## 02/12/2026 — FOCO: trazer gente (Miguel/Matheus). Ordem: 1) páginas de questões no Google, 2) simulador do SISU
 ## (antes de janeiro), 3) professores divulgando (dezembro, links `?origem=prof-nome`). Ideias novas só depois.
@@ -63,7 +69,7 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Trilha de História:** 7 módulos planejados (`trilhas/indice.js`, `historia`); **Módulo 1 – Brasil Colônia pronto**
   (aulas `brasil-indigena`, `engenho-acucar`, `escravidao-resistencia`, `ouro-minas` + `trilhas/teste-his1.js`). Os
   módulos 2–7 aparecem como "aulas em produção" (sem `teste: true` até ficarem prontos). Próximo: His 2 (Império).
-  Faltam também Geografia, Filosofia, Sociologia e as de Linguagens. Conteúdo merece revisão de professor.
+  (Depois completada: ver 03/12/2026.)
 - **Aula 3D com realidade aumentada:** `aulas/solidos-3d.*` (Matemática, geometria espacial): sólidos em three.js para
   girar, volume ao vivo, cone/pirâmide que enchem 1/3 do cilindro/prisma, cubo que planifica; botão "Ver na minha mesa"
   com `<model-viewer>` (WebXR / Scene Viewer / Quick Look). Bibliotecas em `aulas/vendor/` (CSP só aceita o próprio

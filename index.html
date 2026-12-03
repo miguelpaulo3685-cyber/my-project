@@ -4663,8 +4663,7 @@ function desenharCartaoTrilha() {
   const proxima = m.aulas.find(([id]) => aulaPronta(id) && !t.aulas[id]);
   alvo.innerHTML = `<div class="tc-topo"><span class="tc-selo">O que cai no ENEM</span>
       <b>Sua trilha de estudo</b><small>Do básico ao nível ENEM, um módulo por vez. Com figura que você mexe e exemplo do dia a dia.</small></div>
-    <div class="tc-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, tr]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${tr.icone} ${tr.nome}</button>`).join('')}
-      <span>📚 Outras matérias <i>em breve</i></span></div>
+    <div class="tc-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, tr]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${tr.icone} ${tr.nome}</button>`).join('')}</div>
     <button class="tc-atual" onclick="irPara('trilha')">
       <span class="tc-num">${k + 1}</span>
       <span class="tc-info"><small>Módulo ${k + 1} de ${TRILHAS[trilhaMateria].modulos.length}</small><b>${escapar(m.nome)}</b>
