@@ -6,10 +6,10 @@
 
 const { notificar } = require('./social');
 
-const ORIGENS = ['tiktok', 'tiktok2', 'tiktok_pago', 'instagram', 'whatsapp', 'youtube', 'busca', 'questao', 'sisu', 'story', 'escola', 'indicacao', 'outro', 'direto'];
+const ORIGENS = ['tiktok', 'tiktok2', 'tiktok_pago', 'instagram', 'whatsapp', 'youtube', 'busca', 'questao', 'sisu', 'jogo', 'story', 'escola', 'indicacao', 'outro', 'direto'];
 const NOMES_ORIGEM = {
   tiktok: 'TikTok', tiktok2: 'TikTok (2ª conta)', tiktok_pago: 'TikTok (anúncio)', instagram: 'Instagram', whatsapp: 'WhatsApp',
-  youtube: 'YouTube', busca: 'Google e buscas', questao: 'Páginas de questões (Google)', sisu: 'Simulador do SISU', story: 'Cartão da nota (stories)', escola: 'Escola parceira',
+  youtube: 'YouTube', busca: 'Google e buscas', questao: 'Páginas de questões (Google)', sisu: 'Simulador do SISU', jogo: 'Conta Turbo (jogo)', story: 'Cartão da nota (stories)', escola: 'Escola parceira',
   indicacao: 'Convite de amigo', outro: 'Outro site', direto: 'Direto (digitou ou salvou)', sem_registro: 'Antes do registro de origem'
 };
 

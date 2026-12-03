@@ -25,6 +25,19 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
+## 03/12/2026 — CONTA TURBO (jogo de contas), no ramo, falta o "pode publicar"
+- `jogo.html` + `jogo.js`: quantas contas a pessoa acerta em 60 s. A cada 5 certas sobe o nível (10 níveis: soma,
+  subtração, soma maior, tabuada, divisão, dois dígitos, multiplicação, porcentagem, frações e potências, Mestre).
+  A resposta certa passa sozinha; pular custa 2 s. Teclado numérico grande no celular, teclado normal no computador.
+- **Desafio:** as contas saem de uma semente; o link `jogo.html?d=<semente>&r=<acertos>` (botão "Desafiar no WhatsApp")
+  dá exatamente as mesmas contas a quem recebe, e no fim mostra se passou.
+- **Recorde e emblemas** (só visuais): 🛴 10, 🚲 20, 🏍️ 30, 🏎️ 40, ✈️ 50 acertos, 💯 15+ sem erro. Sem conta ficam no
+  aparelho; com conta, `jogo-contas.js` (`GET /api/jogo-contas`, `POST /api/jogo-contas/partida`, tabela `jogo_contas`)
+  guarda o recorde e põe os emblemas no baú (`arena_itens`, raridade `jogo`, seção própria na tela de emblemas).
+  O jogo roda no aparelho, então não há ranking público (dá para trapacear); o servidor só recusa mais de 90 acertos.
+- Atalho "Conta Turbo" no Treinar, link no rodapé, sitemap, origem `jogo` no painel de crescimento. Testes em `test/jogo.test.js`.
+- Ideias para depois: "conta escondida na questão" (v2), ranking entre amigos/turma, modo diário com as mesmas contas para todos.
+
 ## 03/12/2026 — TODAS AS TRILHAS COMPLETAS (publicado com o "pode publicar depois de fazer todos os módulos" do Miguel)
 - 9 matérias com 7 módulos cada: Matemática, Biologia, Química, Física, **História, Geografia, Filosofia, Sociologia e
   Linguagens** (as cinco últimas são novas). Saiu o chip "Outras matérias em breve" do cartão da trilha.

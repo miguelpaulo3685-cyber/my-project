@@ -1275,6 +1275,7 @@ require('./crescimento')(app, { pool, exigirModerador });
 require('./resolucoes')(app, { pool, exigirModerador });
 require('./trilha')(app, { pool, auth, limitar, exigirLogin });
 require('./rumo')(app, { pool, auth, limitar, exigirLogin });
+require('./jogo-contas')(app, { pool, auth, limitar, exigirLogin });
 require('./explicacao-ia')(app, { pool, auth, exigirModerador });
 require('./erros').registrarRotasDeErros(app, { pool, vigia: vigiaDeErros, limitar, auth, exigirModerador });
 require('./feedback').registrarRotasDeFeedback(app, { pool, limitar, auth, exigirModerador });

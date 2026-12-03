@@ -73,8 +73,10 @@ const ITENS = [
   // Só pelo Rumo ao curso (rumo.js): marcos do caminho e pódio da semana.
   ['rumo_inicio', '👣', 'Primeiro passo', 'rumo'], ['rumo_200', '🗺️', 'Na estrada', 'rumo'],
   ['rumo_100', '🧭', 'Na rota', 'rumo'], ['rumo_50', '🔥', 'Reta final', 'rumo'], ['rumo_20', '🏁', 'Quase lá', 'rumo'],
-  ['rumo_passou', '🎓', 'Hoje eu passaria', 'rumo'], ['rumo_podio', '🏅', 'Pódio da semana', 'rumo'], ['rumo_campeao', '🏆', 'Campeão da semana', 'rumo']
-].map(([id, emoji, nome, raridade]) => ({ id, emoji, nome, raridade }));
+  ['rumo_passou', '🎓', 'Hoje eu passaria', 'rumo'], ['rumo_podio', '🏅', 'Pódio da semana', 'rumo'], ['rumo_campeao', '🏆', 'Campeão da semana', 'rumo'],
+  // Só pelo Conta Turbo (jogo.html, regras em jogo.js).
+  ...require('./jogo').EMBLEMAS.map(e => [e.id, e.emoji, e.nome, 'jogo', e.regra])
+].map(([id, emoji, nome, raridade, regra]) => (regra ? { id, emoji, nome, raridade, regra } : { id, emoji, nome, raridade }));
 const ITEM_POR_ID = new Map(ITENS.map(i => [i.id, i]));
 const PESO_RARIDADE = { comum: 70, raro: 25, epico: 5 };
 

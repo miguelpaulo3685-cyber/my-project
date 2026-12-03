@@ -1883,10 +1883,10 @@
     .guia > b { display: block; font-family: var(--fonte-titulo); font-size: 1.3rem; margin-bottom: 4px; }
     .guia > p { color: var(--texto-fraco); font-size: .9rem; margin: 0 0 16px; }
     .atalhos-treino button.acao:first-child { padding: 15px 28px; font-size: 1.02rem; }
-    .atalhos-inicio { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+    .atalhos-inicio { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    a.atalho-inicio { color: inherit; text-decoration: none; }
     .atalhos-inicio:empty { display: none; }
     .atalhos-inicio > div:empty { display: none; }
-    .atalhos-inicio:has(> div:empty) { grid-template-columns: 1fr; }
     .atalho-inicio {
       display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; padding: 16px; cursor: pointer;
       background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); color: var(--texto); font: inherit;
@@ -2859,7 +2859,7 @@
         const convite = /^\d{1,9}$/.test(p.get('convite') || '') ? p.get('convite') : null;
         const origem = convite ? 'indicacao'
           : /tiktok[-_]?pago/.test(marca) ? 'tiktok_pago' : marca === 'tiktok2' ? 'tiktok2'
-          : marca === 'questao' ? 'questao' : marca === 'sisu' ? 'sisu' : marca === 'story' ? 'story' : (marca === 'escola' || marca === 'colegio') ? 'escola'
+          : marca === 'questao' ? 'questao' : marca === 'sisu' ? 'sisu' : marca === 'jogo' ? 'jogo' : marca === 'story' ? 'story' : (marca === 'escola' || marca === 'colegio') ? 'escola'
           : pela('tiktok') ? 'tiktok' : pela('insta') ? 'instagram' : (pela('whatsapp') || marca === 'wa') ? 'whatsapp'
           : (pela('youtube') || ref === 'youtu.be') ? 'youtube' : /(^|\.)(google|bing|duckduckgo|yahoo)\./.test(ref) ? 'busca'
           : (marca || ref) ? 'outro' : 'direto';
@@ -3562,7 +3562,8 @@
     </section>
 
     <div id="junto-treinar"></div>
-    <div class="atalhos-inicio"><div id="atalho-arena"></div><div id="cartao-desafio"></div></div>
+    <div class="atalhos-inicio"><div id="atalho-arena"></div><div id="cartao-desafio"></div>
+      <div><a class="atalho-inicio" href="jogo.html"><span class="icone">⏱️</span><span><b>Conta Turbo</b><small>Quantas contas você acerta em 60 segundos? Jogo de cálculo mental.</small></span></a></div></div>
     <div id="convite-app"></div>
 
     <div class="faixa-status escondido" id="faixa-status">
@@ -3779,6 +3780,7 @@
     <a href="termos.html">Termos de Uso</a> ·
     <a href="questoes/">Questões comentadas</a> ·
     <a href="sisu.html">Simulador do SISU</a>
+    <a href="jogo.html">Conta Turbo (jogo)</a>
     <p>Questões das provas do ENEM, elaboradas pelo INEP, obtidas via api.enem.dev.
     Site independente, sem vínculo com o INEP ou o MEC.</p>
   </footer>
@@ -12918,7 +12920,7 @@ function desenharMinhaArena() {
   <section class="painel">
     <b>Seus emblemas</b>
     <p class="pista" style="margin:4px 0 0">Cada partida com amigos abre um baú. ${usando ? `Usando: ${usando.emoji} ${escapar(usando.nome)}.` : 'Toque num emblema para usar ao lado do seu nome.'}</p>
-    <div class="colecao">${e.colecao.filter(i => i.raridade !== 'convite' && i.raridade !== 'rumo').map(botaoEmblema).join('')}</div>
+    <div class="colecao">${e.colecao.filter(i => !['convite', 'rumo', 'jogo'].includes(i.raridade)).map(botaoEmblema).join('')}</div>
     <b style="display:block;margin-top:16px">Emblemas de convite</b>
     <p class="pista" style="margin:4px 0 0">Crie uma sala e chame amigos pelo WhatsApp. ${e.convidados
       ? `${plural(e.convidados, 'amigo já entrou', 'amigos já entraram')} pelo seu convite.` : 'Ninguém entrou pelo seu convite ainda.'}
@@ -12927,12 +12929,15 @@ function desenharMinhaArena() {
     <b style="display:block;margin-top:16px">Emblemas do Rumo ao curso</b>
     <p class="pista" style="margin:4px 0 0">Chegue perto da nota de corte do seu curso ou fique no pódio da semana. <button class="autor-link" onclick="abrirRumo()">Abrir o Rumo</button></p>
     <div class="colecao">${e.colecao.filter(i => i.raridade === 'rumo').map(botaoEmblema).join('')}</div>
+    <b style="display:block;margin-top:16px">Emblemas do Conta Turbo</b>
+    <p class="pista" style="margin:4px 0 0">Acerte o máximo de contas em 60 segundos. <a class="autor-link" href="jogo.html">Jogar</a></p>
+    <div class="colecao">${e.colecao.filter(i => i.raridade === 'jogo').map(botaoEmblema).join('')}</div>
   </section>`;
 }
 
-const NOME_RARIDADE = { comum: 'comum', raro: 'raro', epico: 'épico', convite: 'por convite', rumo: 'Rumo ao curso' };
+const NOME_RARIDADE = { comum: 'comum', raro: 'raro', epico: 'épico', convite: 'por convite', rumo: 'Rumo ao curso', jogo: 'Conta Turbo' };
 function botaoEmblema(i) {
-  const falta = i.raridade === 'convite' ? (i.id === 'turma' ? 'Chame 5 amigos para ganhar' : 'Chame 1 amigo para ganhar') : 'Ainda não ganhou';
+  const falta = i.raridade === 'convite' ? (i.id === 'turma' ? 'Chame 5 amigos para ganhar' : 'Chame 1 amigo para ganhar') : (i.regra || 'Ainda não ganhou');
   return `<button class="${i.raridade}${i.id === arena.eu.emblema ? ' usando' : ''}" ${i.tem ? '' : 'disabled'}
     title="${escapar(i.tem ? `${i.nome} (${NOME_RARIDADE[i.raridade] || i.raridade})` : falta)}"
     onclick="usarEmblema('${i.id}')">${i.tem ? i.emoji : '?'}</button>`;

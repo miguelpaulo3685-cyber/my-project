@@ -895,6 +895,17 @@ async function runMigrations() {
       );
     `);
 
+    // Conta Turbo (jogo-contas.js): recorde de contas certas em 60 s. Os emblemas ficam em arena_itens.
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS jogo_contas (
+        usuario_id INT PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
+        recorde SMALLINT NOT NULL DEFAULT 0,
+        partidas INT NOT NULL DEFAULT 0,
+        recorde_em TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT NOW()
+      );
+    `);
+
     console.log('✅ Todas as tabelas criadas com sucesso!');
 
     // Verificar dados

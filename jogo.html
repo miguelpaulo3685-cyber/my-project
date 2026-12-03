@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://enem-api-cbo6.onrender.com http://localhost:3000; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark light">
+<title>Conta Turbo: jogo de cálculo mental para o ENEM | M&amp;M Estudos</title>
+<meta name="description" content="Quantas contas você acerta em 60 segundos? Jogo grátis de cálculo mental: soma, tabuada, divisão, porcentagem e frações. A cada 5 certas o nível sobe. Desafie os amigos no WhatsApp.">
+<link rel="canonical" href="https://mmestudos.com.br/jogo.html">
+<meta property="og:title" content="Conta Turbo: quantas contas você acerta em 60 segundos?">
+<meta property="og:description" content="Jogo grátis de cálculo mental. Desafie os amigos com as mesmas contas.">
+<meta property="og:image" content="https://mmestudos.com.br/img/icone-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<style>
+:root{--fundo:#0e0d0b;--cartao:#1a1815;--borda:#2e2a24;--texto:#f3eee6;--fraco:#b3aa9c;--destaque:#f2c14e;--bom:#3cc48a;--ruim:#e0605a;--tecla:#24211d}
+@media (prefers-color-scheme: light){:root{--fundo:#f7f3ec;--cartao:#fff;--borda:#e4dccd;--texto:#1d1a16;--fraco:#5f574b;--destaque:#a8740a;--bom:#13804f;--ruim:#b8322c;--tecla:#efe8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:560px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:18px}
+header a{color:var(--texto);text-decoration:none;font-weight:800}
+.topo-cta{background:var(--destaque);color:#1d1a16!important;padding:7px 14px;border-radius:999px;font-size:.9rem}
+h1{font-size:1.7rem;line-height:1.2;margin:22px 0 4px}
+.sub{color:var(--fraco);margin:0 0 14px}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:16px;margin:16px 0}
+.cartao h2{font-size:1.1rem;margin:0 0 6px}
+.pequeno{color:var(--fraco);font-size:.9rem;margin:6px 0}
+.botao{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;text-decoration:none;margin-top:10px}
+.botao.principal{background:var(--bom);color:#fff}
+.botao.zap{background:#25d366;color:#0b2e17}
+.botao.leve{background:transparent;color:var(--texto);border:1px solid var(--borda);font-size:1rem;padding:12px}
+.recorde{font-weight:800;font-size:1.05rem;margin:4px 0 0}
+#aviso-desafio,#fim-desafio{background:var(--destaque);color:#1d1a16;border-radius:12px;padding:10px 14px;font-weight:700;margin:12px 0}
+.niveis{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.niveis li{background:var(--fundo);border:1px solid var(--borda);border-radius:999px;padding:3px 10px;font-size:.8rem;color:var(--fraco)}
+.niveis li b{color:var(--texto)}
+.emblemas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.emblema{background:var(--fundo);border:1px solid var(--borda);border-radius:12px;padding:8px 6px;text-align:center;opacity:.55}
+.emblema.tem{opacity:1}.emblema.novo{border-color:var(--destaque);box-shadow:0 0 0 2px var(--destaque)}
+.emblema b{display:block;font-size:1.6rem;line-height:1.3}.emblema small{display:block;font-size:.7rem;color:var(--fraco);line-height:1.25}
+/* Jogo: tudo cabe na tela do celular, sem rolar */
+body.jogando header,body.jogando .so-fora{display:none}
+#tela-jogo{display:flex;flex-direction:column;min-height:calc(100svh - 24px);padding-top:12px}
+#tela-jogo[hidden]{display:none}
+.topo-jogo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+#sair{background:none;border:0;color:var(--fraco);font:inherit;font-size:.9rem;cursor:pointer;padding:6px 0}
+#placar{font-size:1.4rem;color:var(--bom)}
+#tempo{height:10px;background:var(--borda);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+#barra{height:100%;background:var(--bom);transform-origin:left;transform:scaleX(1)}
+#tempo.acabando #barra{background:var(--ruim)}
+.linha-tempo{display:flex;justify-content:space-between;color:var(--fraco);font-size:.85rem}
+#quadro-conta{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:170px;background:var(--cartao);border:1px solid var(--borda);border-radius:18px;margin:12px 0;padding:12px}
+#conta{font-size:clamp(2.2rem,11vw,3.4rem);font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-align:center;line-height:1.15}
+#conta.contagem{color:var(--destaque);font-size:4rem}
+#resposta{min-height:3rem;font-size:2.4rem;font-weight:800;color:var(--destaque);font-variant-numeric:tabular-nums;border-bottom:3px solid var(--borda);min-width:4ch;text-align:center;margin-top:6px}
+#resposta.errado{color:var(--ruim);animation:tremer .3s}
+#quadro-conta.certo{animation:certo .35s}
+#quadro-conta.erro{animation:erro .35s}
+@keyframes certo{0%{box-shadow:0 0 0 0 var(--bom)}40%{box-shadow:0 0 0 6px var(--bom)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes erro{0%{box-shadow:0 0 0 0 var(--ruim)}40%{box-shadow:0 0 0 6px var(--ruim)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#aviso-nivel{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--destaque);color:#1d1a16;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none;white-space:nowrap}
+#aviso-nivel.aparece{animation:nivel 1.6s}
+@keyframes nivel{0%{opacity:0;transform:translate(-50%,6px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+#teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#teclado button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--tecla);color:var(--texto);border:1px solid var(--borda);border-radius:14px;font:inherit;font-size:1.6rem;font-weight:700;height:clamp(52px,8.5svh,68px);cursor:pointer}
+#teclado button:active{transform:scale(.96);background:var(--borda)}
+#teclado .pequena{font-size:.95rem;color:var(--fraco)}
+@media (prefers-reduced-motion: reduce){#quadro-conta.certo,#quadro-conta.erro,#resposta.errado,#aviso-nivel.aparece{animation:none}#aviso-nivel.aparece{opacity:1}}
+.numero-grande{font-size:4rem;font-weight:800;line-height:1;color:var(--bom);margin:6px 0 0}
+#fim-recorde.novo{color:var(--destaque)}
+#fim-conta a{color:var(--destaque)}
+#fim-novos{font-weight:700;color:var(--destaque)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var(--fraco)}
+</style>
+<script src="jogo.js" defer></script>
+</head>
+<body>
+<header><a href="/?origem=jogo">M&amp;M Estudos</a><a class="topo-cta" href="/?origem=jogo">Treinar grátis</a></header>
+<main>
+<section id="tela-inicio">
+<h1>⏱️ Conta Turbo</h1>
+<p class="sub">Quantas contas você acerta em 60 segundos? A cada 5 certas, o nível sobe.</p>
+<p id="aviso-desafio" hidden></p>
+<div class="cartao">
+<p class="recorde" id="recorde-inicio">…</p>
+<button type="button" class="botao principal" id="comecar">Começar</button>
+<p class="pequeno">Digite a resposta: quando ela estiver certa, a próxima conta aparece sozinha. Pular custa 2 segundos. No computador, use o teclado.</p>
+</div>
+<div class="cartao">
+<h2>Os níveis</h2>
+<ol class="niveis">
+<li><b>1</b> Soma</li><li><b>2</b> Subtração</li><li><b>3</b> Soma maior</li><li><b>4</b> Tabuada</li><li><b>5</b> Divisão</li>
+<li><b>6</b> Dois dígitos</li><li><b>7</b> Multiplicação</li><li><b>8</b> Porcentagem</li><li><b>9</b> Frações e potências</li><li><b>10</b> Mestre</li>
+</ol>
+</div>
+<div class="cartao">
+<h2>Seus emblemas</h2>
+<div class="emblemas" id="emblemas-inicio"></div>
+</div>
+</section>
+
+<section id="tela-jogo" hidden aria-label="Partida">
+<div class="topo-jogo"><button type="button" id="sair">← Sair</button><span id="nivel">Nível 1 · Soma</span><span>✅ <span id="placar">0</span></span></div>
+<div id="tempo"><div id="barra"></div></div>
+<div class="linha-tempo"><span>Tempo</span><span><span id="segundos">60</span> s</span></div>
+<div id="quadro-conta">
+<div id="aviso-nivel" aria-live="polite"></div>
+<div id="conta" aria-live="polite"></div>
+<div id="resposta" aria-label="Sua resposta"></div>
+</div>
+<div id="teclado">
+<button type="button" data-tecla="1">1</button><button type="button" data-tecla="2">2</button><button type="button" data-tecla="3">3</button>
+<button type="button" data-tecla="4">4</button><button type="button" data-tecla="5">5</button><button type="button" data-tecla="6">6</button>
+<button type="button" data-tecla="7">7</button><button type="button" data-tecla="8">8</button><button type="button" data-tecla="9">9</button>
+<button type="button" data-tecla="apagar" class="pequena" aria-label="Apagar">⌫</button><button type="button" data-tecla="0">0</button><button type="button" data-tecla="pular" class="pequena">Pular −2s</button>
+</div>
+</section>
+
+<section id="tela-fim" hidden>
+<h1>Fim de jogo!</h1>
+<div class="cartao">
+<p class="pequeno" style="margin:0">Contas certas em 60 segundos</p>
+<p class="numero-grande" id="fim-acertos">0</p>
+<p class="pequeno" id="fim-detalhe"></p>
+<p class="recorde" id="fim-recorde"></p>
+<p id="fim-desafio" hidden></p>
+<p class="pequeno" id="fim-conta" aria-live="polite"></p>
+<button type="button" class="botao principal" id="de-novo">Jogar de novo</button>
+<a class="botao zap" id="compartilhar" href="#" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
+<div class="duas"><button type="button" class="botao leve" id="copiar">Copiar link</button><a class="botao leve" href="/?treinar=matematica&amp;origem=jogo">Questões de Matemática</a></div>
+</div>
+<div class="cartao">
+<h2>Seus emblemas</h2>
+<p id="fim-novos"></p>
+<div class="emblemas" id="emblemas-fim"></div>
+</div>
+</section>
+
+<section class="cartao so-fora">
+<h2>Por que treinar conta de cabeça para o ENEM?</h2>
+<p class="pequeno">A prova de Matemática tem 45 questões, e você tem cerca de 3 minutos para cada uma. Quem faz porcentagem, fração e tabuada de cabeça, sem travar, sobra tempo para pensar no problema. No ENEM não pode usar calculadora: cada conta é feita no papel ou de cabeça.</p>
+<p class="pequeno">Jogue uma partida por dia e veja seu recorde subir. Depois, treine com questões reais do ENEM no site.</p>
+</section>
+</main>
+<footer class="so-fora"><p>Site independente, sem vínculo com o INEP ou o MEC.
+<a href="/questoes/">Questões comentadas</a> · <a href="sisu.html">Simulador do SISU</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></p></footer>
+</body>
+</html>
