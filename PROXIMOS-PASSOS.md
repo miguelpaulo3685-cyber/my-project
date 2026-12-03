@@ -26,17 +26,18 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
 ## 03/12/2026 — CONTA TURBO (jogo de contas), no ramo, falta o "pode publicar"
-- `jogo.html` + `jogo.js`: quantas contas a pessoa acerta em 60 s. A cada 5 certas sobe o nível (11 níveis: soma,
+- `jogo.html` + `jogo.js`: quantas contas a pessoa acerta antes de o tempo acabar. A cada 5 certas sobe o nível (11 níveis: soma,
   subtração, soma maior, tabuada, divisão, misturadas, dois dígitos, multiplicação, porcentagem, frações e potências, Mestre).
   Pedido do Miguel: nível 6 "Misturadas" (duas operações básicas juntas, × e ÷ antes de + e −) e o Mestre só com
-  + − × ÷ e parênteses (11 níveis). O tempo é um relógio só de 60 s, não reinicia a cada acerto.
-  A resposta certa passa sozinha; pular custa 2 s. Teclado numérico grande no celular, teclado normal no computador.
+  + − × ÷ e parênteses (11 níveis). Depois, também pedido dele: **tempo por conta**, que volta cheio a cada acerto (6 s nas fáceis
+  até 15 s no Mestre, `TEMPO_POR_NIVEL`), e **3 vidas**: tempo esgotado ou pulo custa uma. No Mestre o tempo cai 0,2 s
+  por acerto (mínimo 7 s), para a partida sempre acabar. A resposta certa passa sozinha. Teclado numérico grande no celular, teclado normal no computador.
 - **Desafio:** as contas saem de uma semente; o link `jogo.html?d=<semente>&r=<acertos>` (botão "Desafiar no WhatsApp")
   dá exatamente as mesmas contas a quem recebe, e no fim mostra se passou.
 - **Recorde e emblemas** (só visuais): 🛴 10, 🚲 20, 🏍️ 30, 🏎️ 40, ✈️ 50 acertos, 💯 15+ sem erro. Sem conta ficam no
   aparelho; com conta, `jogo-contas.js` (`GET /api/jogo-contas`, `POST /api/jogo-contas/partida`, tabela `jogo_contas`)
   guarda o recorde e põe os emblemas no baú (`arena_itens`, raridade `jogo`, seção própria na tela de emblemas).
-  O jogo roda no aparelho, então não há ranking público (dá para trapacear); o servidor só recusa mais de 90 acertos.
+  O jogo roda no aparelho, então não há ranking público (dá para trapacear); o servidor só recusa mais de 500 acertos.
 - Atalho "Conta Turbo" no Treinar, link no rodapé, sitemap, origem `jogo` no painel de crescimento. Testes em `test/jogo.test.js`.
 - Ideias para depois: "conta escondida na questão" (v2), ranking entre amigos/turma, modo diário com as mesmas contas para todos.
 

@@ -7,9 +7,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark light">
 <title>Conta Turbo: jogo de cálculo mental para o ENEM | M&amp;M Estudos</title>
-<meta name="description" content="Quantas contas você acerta em 60 segundos? Jogo grátis de cálculo mental: soma, tabuada, divisão, porcentagem e frações. A cada 5 certas o nível sobe. Desafie os amigos no WhatsApp.">
+<meta name="description" content="Quantas contas você acerta antes de o tempo acabar? Jogo grátis de cálculo mental: soma, tabuada, divisão, contas misturadas, porcentagem e frações. A cada 5 certas o nível sobe. Desafie os amigos no WhatsApp.">
 <link rel="canonical" href="https://mmestudos.com.br/jogo.html">
-<meta property="og:title" content="Conta Turbo: quantas contas você acerta em 60 segundos?">
+<meta property="og:title" content="Conta Turbo: até onde você chega nas contas?">
 <meta property="og:description" content="Jogo grátis de cálculo mental. Desafie os amigos com as mesmas contas.">
 <meta property="og:image" content="https://mmestudos.com.br/img/icone-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -50,18 +50,19 @@ body.jogando header,body.jogando .so-fora{display:none}
 #tempo{height:10px;background:var(--borda);border-radius:999px;overflow:hidden;margin:10px 0 4px}
 #barra{height:100%;background:var(--bom);transform-origin:left;transform:scaleX(1)}
 #tempo.acabando #barra{background:var(--ruim)}
-.linha-tempo{display:flex;justify-content:space-between;color:var(--fraco);font-size:.85rem}
+.linha-tempo{display:flex;justify-content:space-between;align-items:center;color:var(--fraco);font-size:.85rem}
+#vidas{font-size:1.1rem;letter-spacing:2px}
 #quadro-conta{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:170px;background:var(--cartao);border:1px solid var(--borda);border-radius:18px;margin:12px 0;padding:12px}
 #conta{font-size:clamp(2.2rem,11vw,3.4rem);font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-align:center;line-height:1.15}
 #conta.contagem{color:var(--destaque);font-size:4rem}
-#resposta{min-height:3rem;font-size:2.4rem;font-weight:800;color:var(--destaque);font-variant-numeric:tabular-nums;border-bottom:3px solid var(--borda);min-width:4ch;text-align:center;margin-top:6px}
+#resposta{min-height:3rem;font-size:clamp(1.6rem,8vw,2.4rem);font-weight:800;color:var(--destaque);font-variant-numeric:tabular-nums;border-bottom:3px solid var(--borda);min-width:4ch;text-align:center;margin-top:6px}
 #resposta.errado{color:var(--ruim);animation:tremer .3s}
 #quadro-conta.certo{animation:certo .35s}
 #quadro-conta.erro{animation:erro .35s}
 @keyframes certo{0%{box-shadow:0 0 0 0 var(--bom)}40%{box-shadow:0 0 0 6px var(--bom)}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes erro{0%{box-shadow:0 0 0 0 var(--ruim)}40%{box-shadow:0 0 0 6px var(--ruim)}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes tremer{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-#aviso-nivel{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--destaque);color:#1d1a16;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none;max-width:calc(100% - 20px);text-align:center}
+#aviso-nivel{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--destaque);color:#1d1a16;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:14px;opacity:0;pointer-events:none;max-width:calc(100% - 20px);text-align:center;white-space:pre-line;line-height:1.35}
 #aviso-nivel.aparece{animation:nivel 1.6s}
 @keyframes nivel{0%{opacity:0;transform:translate(-50%,6px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 #teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
@@ -83,12 +84,12 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <main>
 <section id="tela-inicio">
 <h1>⏱️ Conta Turbo</h1>
-<p class="sub">Quantas contas você acerta em 60 segundos? A cada 5 certas, o nível sobe.</p>
+<p class="sub">Quantas contas você acerta antes de o tempo acabar? A cada 5 certas, o nível sobe.</p>
 <p id="aviso-desafio" hidden></p>
 <div class="cartao">
 <p class="recorde" id="recorde-inicio">…</p>
 <button type="button" class="botao principal" id="comecar">Começar</button>
-<p class="pequeno">Digite a resposta: quando ela estiver certa, a próxima conta aparece sozinha. Pular custa 2 segundos. No computador, use o teclado.</p>
+<p class="pequeno">Cada conta tem o seu tempo, e ele volta cheio a cada acerto. Digite a resposta: quando ela estiver certa, a próxima aparece sozinha. Deixou o tempo acabar ou pulou, perde uma das 3 vidas ❤️❤️❤️. No computador, use o teclado.</p>
 </div>
 <div class="cartao">
 <h2>Os níveis</h2>
@@ -107,7 +108,7 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <section id="tela-jogo" hidden aria-label="Partida">
 <div class="topo-jogo"><button type="button" id="sair">← Sair</button><span id="nivel">Nível 1 · Soma</span><span>✅ <span id="placar">0</span></span></div>
 <div id="tempo"><div id="barra"></div></div>
-<div class="linha-tempo"><span>Tempo</span><span><span id="segundos">60</span> s</span></div>
+<div class="linha-tempo"><span id="vidas" aria-label="3 de 3 vidas">❤️❤️❤️</span><span><span id="segundos">6</span> s</span></div>
 <div id="quadro-conta">
 <div id="aviso-nivel" aria-live="polite"></div>
 <div id="conta" aria-live="polite"></div>
@@ -117,14 +118,14 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <button type="button" data-tecla="1">1</button><button type="button" data-tecla="2">2</button><button type="button" data-tecla="3">3</button>
 <button type="button" data-tecla="4">4</button><button type="button" data-tecla="5">5</button><button type="button" data-tecla="6">6</button>
 <button type="button" data-tecla="7">7</button><button type="button" data-tecla="8">8</button><button type="button" data-tecla="9">9</button>
-<button type="button" data-tecla="apagar" class="pequena" aria-label="Apagar">⌫</button><button type="button" data-tecla="0">0</button><button type="button" data-tecla="pular" class="pequena">Pular −2s</button>
+<button type="button" data-tecla="apagar" class="pequena" aria-label="Apagar">⌫</button><button type="button" data-tecla="0">0</button><button type="button" data-tecla="pular" class="pequena" aria-label="Pular: perde uma vida">Pular −❤️</button>
 </div>
 </section>
 
 <section id="tela-fim" hidden>
 <h1>Fim de jogo!</h1>
 <div class="cartao">
-<p class="pequeno" style="margin:0">Contas certas em 60 segundos</p>
+<p class="pequeno" style="margin:0">Contas certas</p>
 <p class="numero-grande" id="fim-acertos">0</p>
 <p class="pequeno" id="fim-detalhe"></p>
 <p class="recorde" id="fim-recorde"></p>

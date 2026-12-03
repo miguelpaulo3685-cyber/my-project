@@ -71,6 +71,17 @@ test('jogo: o nível sobe a cada 5 acertos e para no Mestre', () => {
   assert.strictEqual(j.NIVEIS[j.nivelDe(90) - 1].nome, 'Mestre');
 });
 
+test('jogo: tempo por conta volta cheio, maior nas difíceis, e o Mestre aperta até 7 s', () => {
+  assert.strictEqual(j.TEMPO_POR_NIVEL.length, j.NIVEIS.length);
+  assert.strictEqual(j.tempoDaConta(0), 6);
+  assert.strictEqual(j.tempoDaConta(4), 6);
+  assert.strictEqual(j.tempoDaConta(25), 12); // Misturadas
+  assert.strictEqual(j.tempoDaConta(50), 15); // começo do Mestre
+  assert.strictEqual(j.tempoDaConta(60), 13);
+  assert.strictEqual(j.tempoDaConta(400), 7);
+  assert.strictEqual(j.VIDAS, 3);
+});
+
 test('jogo: emblemas da partida', () => {
   assert.deepStrictEqual(j.emblemasDaPartida({ acertos: 9, erros: 0 }), []);
   assert.deepStrictEqual(j.emblemasDaPartida({ acertos: 14, erros: 0 }), ['jogo_10']);

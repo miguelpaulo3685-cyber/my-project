@@ -35,8 +35,8 @@ async function registrarPartida(pool, usuarioId, partida) {
 }
 
 function registrarJogoContas(app, { pool, auth, limitar, exigirLogin }) {
-  // Uma partida leva 60 s: mais de 40 envios por hora não é gente jogando.
-  const freio = limitar(auth.criarFreio(40, 60 * 60 * 1000), 'Muitas partidas seguidas. Descanse um pouco.', req => `u${req.usuario.id}`);
+  // Partidas que acabam rápido levam uns 20 s: mais de 120 envios por hora não é gente jogando.
+  const freio = limitar(auth.criarFreio(120, 60 * 60 * 1000), 'Muitas partidas seguidas. Descanse um pouco.', req => `u${req.usuario.id}`);
 
   app.get('/api/jogo-contas', exigirLogin, async (req, res) => {
     try {
