@@ -881,3 +881,11 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .cr-mapa .tx-centro { fill: var(--sobre-marca); font-weight: 800; }
 .cr-mapa line { stroke: var(--borda); stroke-width: 2; }
 @media (max-width: 480px) { .cr-trio { grid-template-columns: 1fr 1fr 1fr; } .cr-num { font-size: 22px; } }
+/* Resolução das questões do curso: os passos aparecem um de cada vez, como se a conta fosse montada na hora. */
+.cr-resolucao .au-passos li { opacity: 0; transform: translateY(6px); animation: cr-passo .45s ease forwards; }
+.cr-resolucao .au-passos li:nth-child(2) { animation-delay: .7s; }
+.cr-resolucao .au-passos li:nth-child(3) { animation-delay: 1.4s; }
+.cr-resolucao .au-passos li:nth-child(4) { animation-delay: 2.1s; }
+.cr-resolucao .au-passos li:nth-child(5) { animation-delay: 2.8s; }
+@keyframes cr-passo { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cr-resolucao .au-passos li { animation: none; opacity: 1; transform: none; } }

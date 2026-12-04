@@ -95,8 +95,12 @@ window.cursoMM = {
     tela.innerHTML = `<article class="aula cr-capitulo">${this.barra(id, e)}${html}${e.tipo === 'revisao' ? '<div id="cr-teste-final"></div>' : this.rodape(id, e)}</article>`;
     const raiz = tela.firstElementChild;
     aulasMM.teste(raiz);
-    const fn = this.cursos[id].capitulos?.[e.id];
-    if (fn) this.pararCap = fn(raiz) || null;
+    const fn = this.cursos[id].capitulos?.[e.id], paradas = [];
+    if (fn) paradas.push(fn(raiz));
+    // Filminhos do capítulo: <div class="au-filme" data-filme="nome">, roteiro em cursos[id].filmes
+    const filmes = this.cursos[id].filmes || {};
+    raiz.querySelectorAll('[data-filme]').forEach(el => { if (filmes[el.dataset.filme]) paradas.push(aulasMM.filme(el, filmes[el.dataset.filme])); });
+    this.pararCap = () => paradas.forEach(p => { if (typeof p === 'function') p(); });
     if (e.tipo === 'revisao') this.lista(id, e, raiz.querySelector('#cr-teste-final'));
   },
 

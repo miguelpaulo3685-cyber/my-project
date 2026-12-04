@@ -139,6 +139,161 @@
     }
   };
 
+  // ---------- filminhos dos capítulos (aulasMM.filme): a ideia de cada parte do texto, em movimento ----------
+  const { ator, por } = aulasMM;
+  const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
+  const COR = { azul: '#3f87c9', verde: '#2f9e6a', vermelho: '#c94b4b', amarelo: '#c9971d', roxo: '#8a55c9', cinza: '#7d7d84' };
+  // barra que cresce da esquerda: x e y em % do palco, largura em %
+  const barra = (p, txt, x, y, larg, cor, alto = 26) => {
+    const b = ator(p, txt, x, y, 'au-barra-filme');
+    b.style.cssText += `;width:${larg}%;height:${alto}px;line-height:${alto}px;background:${cor};transform:translate(0,-50%)`;
+    return b;
+  };
+  const largura = (b, larg, txt, cor) => { b.style.width = larg + '%'; if (txt !== undefined) por(b, { html: txt }); if (cor) b.style.background = cor; };
+  const grade = (p, x, y, cel = 11) => ator(p, `<div class="au-grade-filme" style="grid-template-columns:repeat(10, var(--au-cel));--au-cel:${cel}px;gap:2px">${'<b></b>'.repeat(100)}</div>`, x, y);
+  const pinta = (g, teste, cls = 'au-on', passo = 18) => [...g.querySelectorAll('b')].forEach((c, k) => { if (teste(k)) setTimeout(() => { c.className = cls; }, (aulasMM.calmo ? 0 : k * passo)); });
+  const texto = (p, t, x, y, cls = 'au-medio') => ator(p, N(t, cls), x, y);
+  const some = el => por(el, { o: 0 });
+
+  const filmes = {
+    // ----- Capítulo 1 -----
+    'tres-formas': {
+      montar(p) { return { g: grade(p, 28, 50), t: texto(p, '100 quadradinhos', 72, 30), u: por(texto(p, '', 72, 62, 'au-pequeno'), { o: 0 }) }; },
+      passos: [
+        [2200, 'O inteiro: <b>100 quadradinhos</b>.'],
+        [2800, 'Pinte <b>40</b> deles: 40 em cada 100 = <b>40%</b>.', a => { pinta(a.g, k => k < 40); por(a.t, { html: N('40%', 'au-medio au-cor-d') }); }],
+        [2800, 'Como fração: <b>40/100</b>, que simplifica para <b>2/5</b> (dois de cada cinco).', a => { por(a.u, { o: 1, html: N('= 40/100 = 2/5', 'au-medio') }); }],
+        [3000, 'Como decimal: <b>0,4</b>. Três roupas do mesmo número: 40% = 2/5 = 0,4.', a => { por(a.t, { html: N('40% = 2/5 = 0,4', 'au-medio au-certo-txt') }); some(a.u); }]
+      ]
+    },
+    'mais-de-cem': {
+      montar(p) { return { g1: grade(p, 22, 46, 8), g2: por(grade(p, 52, 46, 8), { o: .35 }), t: texto(p, 'antes: 10 mil', 82, 30, 'au-pequeno'), u: por(texto(p, '', 82, 62, 'au-pequeno'), { o: 0 }) }; },
+      passos: [
+        [2400, 'Uma cidade tinha <b>10 mil</b> habitantes: um quadrado inteiro, 100%.', a => pinta(a.g1, () => true, 'au-on', 6)],
+        [3000, 'Passou a ter <b>15 mil</b>: mais <b>meio quadrado</b>.', a => { por(a.g2, { o: 1 }); pinta(a.g2, k => k < 50, 'au-on2', 12); por(a.t, { html: N('agora: 15 mil', 'au-pequeno') }); }],
+        [3200, 'A população atual <b>é 150%</b> da antiga (1,5 vez)…', a => por(a.u, { o: 1, html: N('é 150% = 1,5', 'au-medio au-cor-d') })],
+        [3400, '…e ela <b>cresceu 50%</b>. "É 150% de" e "cresceu 50%" dizem a mesma coisa.', a => por(a.t, { html: N('cresceu 50%', 'au-medio au-certo-txt') })]
+      ]
+    },
+    // ----- Capítulo 2 -----
+    decompor: {
+      montar(p) {
+        return { base: barra(p, '240 = 100%', 6, 18, 80, COR.cinza), b10: barra(p, '', 6, 42, 0, COR.azul), b25: barra(p, '', 6, 62, 0, COR.amarelo), t: por(texto(p, '', 50, 86), { o: 0 }) };
+      },
+      passos: [
+        [2200, 'Quanto é <b>35% de 240</b>? Sem calculadora: quebre 35% em pedaços fáceis.'],
+        [2600, '<b>10%</b> de 240: divida por 10 → <b>24</b>.', a => largura(a.b10, 8, '10% = 24')],
+        [2600, '<b>25%</b> de 240: metade da metade → <b>60</b>.', a => largura(a.b25, 20, '25% = 60')],
+        [3200, '35% = 25% + 10% → 60 + 24 = <b>84</b>.', a => { largura(a.b25, 28, '35% = 84', COR.verde); some(a.b10); por(a.t, { o: 1, html: N('35% de 240 = 84', 'au-medio au-certo-txt') }); }]
+      ]
+    },
+    unidade: {
+      montar(p) { return { g: grade(p, 30, 50), t: texto(p, '30% = 12 alunos', 72, 34), u: por(texto(p, '', 72, 64, 'au-medio'), { o: 0 }) }; },
+      passos: [
+        [2600, '<b>30%</b> de uma turma são <b>12 alunos</b>. Quantos alunos tem a turma?', a => pinta(a.g, k => k < 30)],
+        [2800, 'Divida por 3: <b>10% = 4 alunos</b> (cada linha de 10 quadradinhos).', a => { pinta(a.g, k => k < 30); pinta(a.g, k => k < 10, 'au-on2', 30); por(a.u, { o: 1, html: N('10% = 4', 'au-medio au-cor-u') }); }],
+        [3200, 'Dez linhas formam o todo: <b>100% = 40 alunos</b>.', a => { pinta(a.g, () => true, 'au-on', 5); por(a.t, { html: N('100% = 40', 'au-medio au-certo-txt') }); por(a.u, { html: N('todo = 12 ÷ 0,3', 'au-pequeno') }); }]
+      ]
+    },
+    // ----- Capítulo 3 -----
+    'sobe-desce': {
+      montar(p) { const a = { m: ator(p, '', 56, 38, 'au-marca-cem'), b: barra(p, 'R$ 100', 6, 38, 50, COR.azul, 30), t: texto(p, 'R$ 100 = 100%', 50, 76) }; return a; },
+      passos: [
+        [2200, 'Preço de <b>R$ 100</b>. A linha tracejada marca os 100%.'],
+        [2800, '<b>+20%</b>: × 1,2 → <b>R$ 120</b>.', a => { largura(a.b, 60, 'R$ 120', COR.vermelho); por(a.t, { html: N('100 × 1,2 = 120', 'au-medio') }); }],
+        [3000, '<b>−20%</b> agora é sobre 120: perde R$ 24, e não R$ 20. × 0,8 → <b>R$ 96</b>.', a => { largura(a.b, 48, 'R$ 96', COR.verde); por(a.t, { html: N('120 × 0,8 = 96', 'au-medio') }); }],
+        [3200, 'Fatores: 1,2 × 0,8 = <b>0,96</b>. Perdeu <b>4%</b>: não volta para 100.', a => por(a.t, { html: N('1,2 × 0,8 = 0,96 → −4%', 'au-medio au-certo-txt') })]
+      ]
+    },
+    'dois-descontos': {
+      montar(p) { return { b: barra(p, 'R$ 100', 6, 34, 70, COR.azul, 30), t: texto(p, 'desconto de 20% e depois 10%', 50, 74, 'au-pequeno') }; },
+      passos: [
+        [2200, 'R$ 100 com <b>20%</b> de desconto e depois mais <b>10%</b>. É 30%?'],
+        [2600, '20% de desconto: × 0,8 → <b>R$ 80</b>.', a => largura(a.b, 56, 'R$ 80')],
+        [2800, '10% de desconto sobre os 80: × 0,9 → <b>R$ 72</b>.', a => largura(a.b, 50.4, 'R$ 72', COR.verde)],
+        [3200, '0,8 × 0,9 = 0,72: desconto único de <b>28%</b>, e não 30%.', a => por(a.t, { html: N('0,8 × 0,9 = 0,72 → 28%', 'au-medio au-certo-txt') })]
+      ]
+    },
+    potencia: {
+      montar(p) { return { bs: [0, 1, 2, 3].map(k => barra(p, '', 6, 16 + k * 20, 0, [COR.cinza, COR.azul, COR.roxo, COR.verde][k], 22)), t: por(texto(p, '', 78, 50, 'au-medio'), { o: 0 }) }; },
+      passos: [
+        [2200, '<b>R$ 1.000</b> crescendo <b>10% ao ano</b>.', a => largura(a.bs[0], 40, '1.000')],
+        [2400, 'Ano 1: × 1,1 → <b>1.100</b>.', a => largura(a.bs[1], 44, '1.100')],
+        [2400, 'Ano 2: × 1,1 de novo, sobre 1.100 → <b>1.210</b> (cresceu 110, e não 100).', a => largura(a.bs[2], 48.4, '1.210')],
+        [2600, 'Ano 3: → <b>1.331</b>.', a => largura(a.bs[3], 53.2, '1.331')],
+        [3200, 'Três anos: 1,1 × 1,1 × 1,1 = <b>1,1³ = 1,331</b> → cresceu <b>33,1%</b>, e não 30%.', a => por(a.t, { o: 1, html: N('1,1³ = 1,331', 'au-medio au-certo-txt') })]
+      ]
+    },
+    // ----- Capítulo 4 -----
+    'base-muda': {
+      montar(p) { return { a: barra(p, 'antes: 80', 6, 22, 48, COR.azul), d: barra(p, 'depois: 100', 6, 46, 60, COR.vermelho), t: texto(p, 'diferença: 20', 50, 78) }; },
+      passos: [
+        [2400, 'De <b>80</b> para <b>100</b>: diferença de 20.'],
+        [3000, 'Na ida, a base é o 80: 20 ÷ 80 = <b>+25%</b>.', a => { a.a.style.outline = '3px solid #e9b949'; por(a.t, { html: N('20 ÷ 80 = +25%', 'au-medio au-cor-d') }); }],
+        [3000, 'Na volta, de 100 para 80, a base é o 100: 20 ÷ 100 = <b>−20%</b>.', a => { a.a.style.outline = ''; a.d.style.outline = '3px solid #e9b949'; por(a.t, { html: N('20 ÷ 100 = −20%', 'au-medio') }); }],
+        [3000, 'Mesma diferença, bases diferentes, porcentagens diferentes. A base é sempre o valor de <b>referência</b>.', a => { a.d.style.outline = ''; por(a.t, { html: N('base = valor antigo', 'au-medio au-certo-txt') }); }]
+      ]
+    },
+    voltar: {
+      montar(p) { return { f: barra(p, 'R$ 150 (depois de +25%)', 6, 20, 75, COR.cinza), e: barra(p, '', 6, 46, 0, COR.vermelho), c: barra(p, '', 6, 70, 0, COR.verde) }; },
+      passos: [
+        [2600, 'Depois de um aumento de <b>25%</b>, custa <b>R$ 150</b>. Quanto custava antes?'],
+        [3000, '✗ Tirar 25% de 150 dá <b>R$ 112,50</b>. Errado: o aumento foi sobre o preço antigo, não sobre 150.', a => largura(a.e, 56.25, '150 − 25% = 112,50 ✗')],
+        [3200, '✓ Divida pelo fator: 150 ÷ 1,25 = <b>R$ 120</b>. Confira: 120 × 1,25 = 150.', a => largura(a.c, 60, '150 ÷ 1,25 = 120 ✓')]
+      ]
+    },
+    lucro: {
+      montar(p) { return { c: barra(p, 'custo R$ 80', 6, 24, 48, COR.azul), v: barra(p, 'venda R$ 100', 6, 48, 60, COR.amarelo), t: texto(p, 'lucro: R$ 20', 50, 78) }; },
+      passos: [
+        [2400, 'Custa <b>R$ 80</b> e é vendido por <b>R$ 100</b>. Lucro: R$ 20.'],
+        [3000, 'Lucro <b>sobre o custo</b>: 20 ÷ 80 = <b>25%</b> (o mais comum).', a => { a.c.style.outline = '3px solid #e9b949'; por(a.t, { html: N('20 ÷ 80 = 25%', 'au-medio au-cor-d') }); }],
+        [3000, 'Lucro <b>sobre a venda</b>: 20 ÷ 100 = <b>20%</b>. O enunciado diz qual base usar.', a => { a.c.style.outline = ''; a.v.style.outline = '3px solid #e9b949'; por(a.t, { html: N('20 ÷ 100 = 20%', 'au-medio') }); }]
+      ]
+    },
+    // ----- Capítulo 5 -----
+    subgrupo: {
+      montar(p) { return { g: grade(p, 30, 50), t: texto(p, '100 pessoas', 74, 32), u: por(texto(p, '', 74, 64, 'au-medio'), { o: 0 }) }; },
+      passos: [
+        [2200, 'Cada quadradinho é 1% das pessoas.'],
+        [2800, '<b>60%</b> votaram: as 6 primeiras colunas.', a => { pinta(a.g, k => k % 10 < 6); por(a.t, { html: N('60% votaram', 'au-medio au-cor-d') }); }],
+        [3000, 'Desses, <b>40%</b> votaram em X: 4 das 10 linhas dentro das colunas azuis.', a => pinta(a.g, k => k % 10 < 6 && Math.floor(k / 10) < 4, 'au-on2', 30)],
+        [3200, 'Amarelo: 6 × 4 = <b>24 quadradinhos</b> → 0,4 × 0,6 = <b>24%</b> do total.', a => por(a.u, { o: 1, html: N('0,4 × 0,6 = 24%', 'au-medio au-certo-txt') })]
+      ]
+    },
+    ponderada: {
+      montar(p) {
+        const pessoas = (n, ok, y) => ator(p, `<div style="display:grid;grid-template-columns:repeat(20,9px);gap:2px">${Array.from({ length: n }, (_, k) => `<i style="width:9px;height:9px;border-radius:50%;background:${k < ok ? COR.verde : 'var(--borda)'}"></i>`).join('')}</div>`, 50, y);
+        return { a: pessoas(40, 32, 22), ta: texto(p, 'Turma A: 40 alunos, 80%', 50, 6, 'au-pequeno'), b: pessoas(10, 3, 56), tb: texto(p, 'Turma B: 10 alunos, 30%', 50, 46, 'au-pequeno'), t: texto(p, '', 50, 82) };
+      },
+      passos: [
+        [2600, 'Turma A: <b>32 de 40</b> aprovados (80%). Turma B: <b>3 de 10</b> (30%).'],
+        [3000, '✗ Média simples: (80 + 30) ÷ 2 = 55%. Errado: a turma A tem 4 vezes mais gente.', a => por(a.t, { html: N('(80 + 30) ÷ 2 = 55% ✗', 'au-medio au-errado-txt') })],
+        [3400, '✓ Conte as pessoas: 32 + 3 = <b>35 aprovados de 50</b> → <b>70%</b>.', a => por(a.t, { html: N('35 ÷ 50 = 70% ✓', 'au-medio au-certo-txt') })]
+      ]
+    },
+    // ----- Capítulo 6 -----
+    pp: {
+      montar(p) { return { a: barra(p, '8%', 6, 26, 32, COR.azul), b: barra(p, '', 6, 50, 0, COR.vermelho), t: texto(p, 'desemprego', 50, 80, 'au-pequeno') }; },
+      passos: [
+        [2200, 'O desemprego era <b>8%</b>.'],
+        [2600, 'Passou para <b>10%</b>.', a => largura(a.b, 40, '10%')],
+        [3000, 'Diferença simples: <b>2 pontos percentuais</b>.', a => por(a.t, { html: N('10 − 8 = 2 p.p.', 'au-medio au-cor-d') })],
+        [3200, 'Em relação ao que era: 2 ÷ 8 = <b>25%</b>. As duas frases estão certas.', a => por(a.t, { html: N('2 ÷ 8 = +25%', 'au-medio au-certo-txt') })]
+      ]
+    },
+    poder: {
+      montar(p) {
+        const sacola = n => `<div style="display:flex;gap:4px">${'🍞'.repeat(n)}</div>`;
+        return { s: ator(p, `<span style="font-size:20px">${sacola(10)}</span>`, 50, 30), t: texto(p, 'R$ 100 · pão a R$ 10', 50, 62, 'au-pequeno'), u: por(texto(p, '', 50, 84, 'au-medio'), { o: 0 }) };
+      },
+      passos: [
+        [2400, 'Com <b>R$ 100</b>, e o pão a R$ 10, você compra <b>10 pães</b>.'],
+        [3000, 'Os preços sobem <b>25%</b>: o pão vai a R$ 12,50. Agora R$ 100 compram <b>8 pães</b>.', a => { por(a.s, { html: '<span style="font-size:20px"><div style="display:flex;gap:4px">' + '🍞'.repeat(8) + '</div></span>' }); por(a.t, { html: N('R$ 100 · pão a R$ 12,50', 'au-pequeno') }); }],
+        [3200, 'Perdeu 2 de 10 = <b>20%</b> do poder de compra (1 ÷ 1,25 = 0,8), e não 25%.', a => por(a.u, { o: 1, html: N('1 ÷ 1,25 = 0,8 → −20%', 'au-medio au-certo-txt') })]
+      ]
+    }
+  };
+
   // ---------- questões ----------
   // t: enunciado · a: alternativas · c: índice da certa · r: passos da resolução · armadilha: o erro mais comum
   const basico = [
@@ -227,6 +382,7 @@
       { id: 'enem', tipo: 'lista', grupo: 'ENEM de verdade', icone: '📄', nome: 'Questões reais do ENEM', sobre: 'Questões das provas do INEP (2024 e 2025), com resolução passo a passo.', min: 35, questoes: enemReal },
       { id: 'final', tipo: 'revisao', grupo: 'Fechar', icone: '🏁', nome: 'Revisão e teste final', min: 25, questoes: final }
     ],
-    capitulos
+    capitulos,
+    filmes
   };
 })();
