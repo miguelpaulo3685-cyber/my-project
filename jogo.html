@@ -39,7 +39,7 @@ h2{font-size:1.2rem;margin:28px 0 12px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--destaque);outline-offset:3px}
 .ic{width:1em;height:1em;fill:currentColor;vertical-align:-.13em;flex:none}
-.ic.vazia{opacity:.28}
+.ic.vazia{--ec1:rgba(255,255,255,.09);--ec2:rgba(255,255,255,.035);--eb:rgba(169,179,220,.42);--eg:transparent}
 .cartao{background:var(--sup);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;margin:16px 0}
 .cartao h2{margin-top:0}
 .pequeno{color:var(--fraco);font-size:.9rem;margin:6px 0}
@@ -165,10 +165,23 @@ body.jogando header,body.jogando .so-fora{display:none}
 /* ===== Resultado ===== */
 .chegada{position:relative;overflow:hidden;padding-top:34px;text-align:center}
 .chegada::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-conic-gradient(#f4f3ef 0 25%,#16181b 0 50%) 0 0/16px 16px}
-#fase-estrelas{display:flex;justify-content:center;gap:10px;font-size:3.4rem;line-height:1;margin:12px 0 8px;color:var(--linha)}
-#fase-estrelas span.acesa{color:#f6c21c;animation:estrela .42s var(--ease) both}
-#fase-estrelas .ic{filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
-@keyframes estrela{from{transform:scale(.6) rotate(-12deg);opacity:0}}
+/* Estrelas ganhas: as três em arco (a do meio maior). Cada uma acesa entra girando com um quique, solta um clarão
+   e um anel de faíscas; as não ganhas ficam como encaixes apagados. */
+#fase-estrelas{display:flex;justify-content:center;align-items:flex-end;gap:4px;font-size:3.6rem;line-height:1;margin:14px 0 10px}
+#fase-estrelas span{position:relative;display:grid;place-items:center}
+#fase-estrelas span:nth-child(1){transform:translateY(8px) rotate(-14deg);font-size:.8em}
+#fase-estrelas span:nth-child(2){font-size:1.2em}
+#fase-estrelas span:nth-child(3){transform:translateY(8px) rotate(14deg);font-size:.8em}
+#fase-estrelas .ic{width:1em;height:1em;position:relative;z-index:1}
+#fase-estrelas .acesa .ic{filter:drop-shadow(0 3px 0 rgba(120,60,0,.45)) drop-shadow(0 0 14px rgba(255,200,80,.55));animation:ganha .6s cubic-bezier(.34,1.56,.64,1) var(--atraso,0s) both}
+#fase-estrelas .acesa::before{content:"";position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.9) 0,rgba(255,180,60,.35) 35%,transparent 68%);opacity:0;animation:clarao .9s ease-out var(--atraso,0s) both}
+#fase-estrelas .acesa::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;color:#ffe08a;opacity:0;
+  box-shadow:0 -.62em 0 currentColor,.44em -.44em 0 #fff,.62em 0 0 currentColor,.44em .44em 0 #fff,0 .62em 0 currentColor,-.44em .44em 0 #fff,-.62em 0 0 currentColor,-.44em -.44em 0 #fff;
+  animation:faiscas .7s cubic-bezier(.2,.7,.3,1) calc(var(--atraso,0s) + .18s) both}
+@keyframes ganha{0%{transform:scale(0) rotate(-140deg);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes clarao{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:.28;transform:scale(1)}}
+@keyframes faiscas{0%{opacity:1;transform:scale(.2)}70%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){#fase-estrelas .acesa .ic,#fase-estrelas .acesa::before,#fase-estrelas .acesa::after{animation:none}#fase-estrelas .acesa::after{display:none}#fase-estrelas .acesa::before{opacity:.28}}
 #fase-certas{font-family:var(--titulo);font-size:1.5rem;font-weight:var(--peso);margin:0}
 #fase-velocidade{color:var(--destaque);font-family:var(--titulo);font-weight:700;margin:2px 0 0}
 #fase-conta a,#fim-conta a{color:var(--destaque)}
@@ -302,7 +315,6 @@ footer a{color:var(--fraco)}
 [data-tema="espaco"] #fase-medalha-nome{display:none}
 [data-tema="espaco"] #medalha-3d{margin:0 auto;width:260px;height:200px}
 [data-tema="espaco"] #medalha-3d:not(.pronta){display:none}
-[data-tema="espaco"] #fase-estrelas span.acesa{color:#ffd666}
 [data-tema="espaco"] .chegada::before{background:linear-gradient(90deg,var(--ciano),var(--destaque),#ff5e8a);height:4px}
 [data-tema="espaco"] .chegada{padding-top:24px}
 @media (min-width: 960px){
@@ -454,7 +466,7 @@ footer a{color:var(--fraco)}
 <footer class="so-fora"><p>Site independente, sem vínculo com o INEP ou o MEC.
 <a href="/questoes/">Questões comentadas</a> · <a href="sisu.html">Simulador do SISU</a> · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></p></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/></symbol>
+<symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12.00 2.30 L14.76 9.10 L22.08 9.62 L16.47 14.35 L18.23 21.48 L12.00 17.60 L5.77 21.48 L7.53 14.35 L1.92 9.62 L9.24 9.10Z" style="fill:var(--eb,#c77a12);stroke:var(--eb,#c77a12)" stroke-width="2" stroke-linejoin="round"/><path d="M12 12.9 L12.00 2.30 L14.76 9.10ZM12 12.9 L22.08 9.62 L16.47 14.35ZM12 12.9 L18.23 21.48 L12.00 17.60ZM12 12.9 L5.77 21.48 L7.53 14.35ZM12 12.9 L1.92 9.62 L9.24 9.10Z" style="fill:var(--ec2,#ffb020)"/><path d="M12 12.9 L14.76 9.10 L22.08 9.62ZM12 12.9 L16.47 14.35 L18.23 21.48ZM12 12.9 L12.00 17.60 L5.77 21.48ZM12 12.9 L7.53 14.35 L1.92 9.62ZM12 12.9 L9.24 9.10 L12.00 2.30Z" style="fill:var(--ec1,#ffe98a)"/><path d="M8.4 5.9l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55z" style="fill:var(--eg,#fff)"/></symbol>
 <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 21s-7.4-4.5-9.3-9.3C1.4 8.3 3.6 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7C19.4 16.5 12 21 12 21z"/></symbol>
 <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10.5" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
 </svg>

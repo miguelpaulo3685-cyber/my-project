@@ -681,7 +681,7 @@
     const passou = est > 0;
     $('fase-titulo').textContent = !passou ? 'Quase lá!' : n === FASES ? 'Pista completa!' : `Fase ${n} concluída!`;
     $('fase-nome').textContent = `${PISTA_POR_ID[id].nome}, fase ${n}`;
-    $('fase-estrelas').innerHTML = [1, 2, 3].map(i => `<span class="${i <= est ? 'acesa' : ''}" style="animation-delay:${0.12 + i * 0.16}s">${icone('estrela')}</span>`).join('');
+    $('fase-estrelas').innerHTML = [1, 2, 3].map(i => `<span class="${i <= est ? 'acesa' : 'apagada'}" style="--atraso:${(0.1 + i * 0.24).toFixed(2)}s">${icone('estrela', i <= est ? 'cheia' : 'vazia')}</span>`).join('');
     $('fase-estrelas').setAttribute('aria-label', plural(est, 'estrela', 'estrelas'));
     $('fase-certas').textContent = `${j.certas} de ${CONTAS_POR_FASE} certas`;
     $('fase-velocidade').textContent = velocidade > 0 ? `${velocidade} contas por minuto` : '';
