@@ -85,10 +85,13 @@
     canvas.addEventListener('pointermove', e => { if (inicio) alvo = Math.max(-1, Math.min(1, inicio.a + (e.clientX - inicio.x) / 160)); });
     const soltar = () => { inicio = null; alvo = 0; };
     canvas.addEventListener('pointerup', soltar); canvas.addEventListener('pointercancel', soltar);
+    // Só anima visível, com a aba aberta e na tela inicial.
+    let visivel = true;
+    const conferir = () => ligar(visivel && !document.hidden && (!html.dataset.tela || html.dataset.tela === 'tela-inicio'));
     new ResizeObserver(tamanho).observe(canvas);
     new IntersectionObserver(([e]) => { visivel = e.isIntersecting; conferir(); }).observe(canvas);
-    document.addEventListener('visibilitychange', () => ligar(!document.hidden && (!html.dataset.tela || html.dataset.tela === 'tela-inicio')));
-    new MutationObserver(() => ligar(!document.hidden && (!html.dataset.tela || html.dataset.tela === 'tela-inicio'))).observe(html, { attributes: true, attributeFilter: ['data-tela'] });
+    document.addEventListener('visibilitychange', conferir);
+    new MutationObserver(conferir).observe(html, { attributes: true, attributeFilter: ['data-tela'] });
     tamanho(); ligar(true);
     canvas.classList.add('pronta');
   }

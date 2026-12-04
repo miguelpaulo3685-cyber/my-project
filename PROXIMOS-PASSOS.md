@@ -60,6 +60,12 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - Tela inicial em duas colunas a partir de 960 px (notebook e PC) em todos os visuais; partida centralizada.
 - Quando escolherem: deixar só o tema escolhido (apagar o CSS dos outros) e publicar.
 
+## 04/12/2026 — CONTA TURBO PUBLICADO COM O VISUAL ESPAÇO
+- "Pode publicar" do Miguel/Matheus depois das prévias do Espaço 3D. Padrão do site agora: `espaco` com 3D ligado
+  (só em aparelho que aguenta; `?3d=0` desliga). Os outros visuais continuam por `?tema=a|b|c|mistura|atletismo`.
+- Pendente: decidir se apagamos o CSS dos outros visuais (deixa a página mais leve) e testar num celular de verdade.
+- Servidor: rota `PUT /api/jogo-contas/pistas` e coluna `jogo_contas.pistas` (migração só adiciona, `IF NOT EXISTS`).
+
 ## 04/12/2026 — CONTA TURBO 2: PISTAS
 - Pedido do Miguel/Matheus: estilo e mecânica parecidos com o app de contas de outro criador, mas originais (sem copiar
   nomes, visual nem regras). Ficou: **ritmo** (🐢 Calma sem relógio, 🏎️ Normal, 🚀 Turbo = 60% do tempo), **5 pistas**

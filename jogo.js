@@ -250,11 +250,12 @@
   const token = () => { try { return localStorage.getItem('mm_token'); } catch (e) { return null; } };
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-  // Visual: a (rodovia à noite), b (kart arcade), c (painel do carro), mistura ou atletismo. ?tema= escolhe; senão o padrão.
-  // ?3d=1 (ou TEMA_3D) liga a cena 3D do atletismo, só em aparelho que aguenta (veja pode3D).
+  // Visual: espaco (o padrão do site), a (rodovia à noite), b (kart arcade), c (painel do carro), mistura ou atletismo.
+  // ?tema= escolhe. O 3D do espaço já vem ligado (só em aparelho que aguenta, veja pode3D); ?3d=0 desliga,
+  // ?3d=1 liga o do atletismo. TEMA_PADRAO e TEMA_3D (usados nas prévias) mudam esse padrão.
   const TEMAS = ['a', 'b', 'c', 'mistura', 'atletismo', 'espaco'];
   const temaPedido = new URLSearchParams(location.search).get('tema');
-  const tema = TEMAS.includes(temaPedido) ? temaPedido : (TEMAS.includes(raiz.TEMA_PADRAO) ? raiz.TEMA_PADRAO : 'a');
+  const tema = TEMAS.includes(temaPedido) ? temaPedido : (TEMAS.includes(raiz.TEMA_PADRAO) ? raiz.TEMA_PADRAO : 'espaco');
   document.documentElement.dataset.tema = tema;
   const MEDALHAS = ['', 'bronze', 'prata', 'ouro'];
   const DESTINOS = { soma: 'à Lua', subtracao: 'a Marte', multiplicacao: 'a Júpiter', divisao: 'a Saturno', misturadas: 'a Netuno' };
@@ -322,7 +323,9 @@
     } catch (e) { return false; }
   }
   if (tema === 'espaco') { const fundo = document.querySelector('.ceu .planeta-fundo'); if (fundo) fundo.innerHTML = imgPlaneta('divisao', 'pf-'); }
-  const quer3D = (tema === 'atletismo' || tema === 'espaco') && (new URLSearchParams(location.search).get('3d') === '1' || raiz.TEMA_3D === true);
+  const pedido3D = new URLSearchParams(location.search).get('3d');
+  const quer3D = (tema === 'atletismo' || tema === 'espaco') && pedido3D !== '0' &&
+    (pedido3D === '1' || raiz.TEMA_3D === true || (tema === 'espaco' && raiz.TEMA_3D !== false));
   // Carrega o Three.js (já guardado no site) e a cena só depois que o jogo está pronto para usar.
   function carregar3D() {
     if (!quer3D || !pode3D()) return;
