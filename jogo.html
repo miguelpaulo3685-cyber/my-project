@@ -24,6 +24,8 @@
 @font-face{font-family:Bungee;src:url(fontes/bungee-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(fontes/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Barlow Condensed";src:url(fontes/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(fontes/big-shoulders-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(fontes/big-shoulders-900.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--ease:cubic-bezier(.23,1,.32,1);
   --fundo:#1b1d21;--sup:#262a2f;--linha:#3b3f45;--texto:#f4f3ef;--fraco:#aeb2b8;--destaque:#f6c21c;--bom:#3ccf7f;--ruim:#ff6b5e;--tecla:#2c3035;--tecla-borda:#454a51;
   --titulo:Overpass,"Arial Narrow",system-ui,sans-serif;--peso:900;--raio:14px;--verde:#0b6b45;--vermelho:#d7262e;--preto:#16181b;--botao:#0b6b45;--botao-texto:#fff}
@@ -305,6 +307,114 @@ body.jogando header,body.jogando .so-fora{display:none}
 #ajuda li{padding:8px 0;border-bottom:1px solid var(--linha);font-size:.95rem;line-height:1.45}
 #ajuda li:last-child{border-bottom:0}
 footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var(--fraco)}
+
+/* ===== Atletismo: a página é a pista (tartan), cada pista do jogo é uma raia, estrelas viram medalhas ===== */
+.tartan,#cena-3d,.cronometro,.passada,.n-pista,.raia,.medalhas,#fase-medalha{display:none}
+[data-tema="atletismo"]{--fundo:#a63f26;--sup:#8b331e;--linha:#c96a52;--texto:#ffffff;--fraco:#ffe3d9;--destaque:#f2b705;--bom:#b8f5c8;--ruim:#ffd0c4;--tecla:#fff8f3;--tecla-borda:#e8cfc4;
+  --titulo:"Big Shoulders Display","Arial Narrow",system-ui,sans-serif;--peso:900;--raio:12px;--botao:#1f6b45;--botao-texto:#fff;--ouro:#f2b705;--prata:#d4dbe2;--bronze:#d08a4c}
+[data-tema="atletismo"] body{background:var(--fundo) repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.07) 79px 82px)}
+[data-tema="atletismo"] .topo-cta{background:#fff}
+[data-tema="atletismo"] .hero{position:relative;overflow:hidden;min-height:430px;padding-bottom:18px;background:linear-gradient(180deg,#2b1f3a 0%,#5a2c38 46%,var(--fundo) 100%)}
+[data-tema="atletismo"] .tartan{display:block;position:absolute;left:0;right:0;bottom:0;height:62%;perspective:340px;overflow:hidden;pointer-events:none}
+.tartan-chao{position:absolute;left:50%;bottom:-30px;width:900px;height:420px;margin-left:-450px;transform:rotateX(62deg);transform-origin:50% 100%;
+  background:#b9472d repeating-linear-gradient(90deg,#f6f1e9 0 6px,transparent 6px 150px);background-position:75px 0;display:grid;grid-template-columns:repeat(6,150px);align-items:end;padding-left:75px}
+.tartan-chao::after{content:"";position:absolute;left:0;right:0;bottom:120px;height:10px;background:#f6f1e9}
+.tartan-chao span{font-family:var(--titulo);font-weight:900;font-size:120px;line-height:1;color:#f6f1e9;text-align:center;padding-bottom:10px;opacity:.9}
+[data-tema="atletismo"] #cena-3d{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s var(--ease);touch-action:pan-y;cursor:grab}
+[data-tema="atletismo"] #cena-3d.pronta{opacity:1}
+[data-tema="atletismo"] #cena-3d:active{cursor:grabbing}
+[data-cena3d="on"] .tartan{opacity:0}
+[data-tema="atletismo"] .placa-titulo{margin-top:26px;pointer-events:none}
+[data-tema="atletismo"] .placa-titulo .linha-placa:first-child{display:inline-block;font-family:var(--titulo);font-size:1rem;letter-spacing:.02em;background:var(--ouro);color:#2b1f12;border-radius:6px;padding:2px 9px;opacity:1}
+[data-tema="atletismo"] .placa-titulo .linha-placa:last-child{display:none}
+[data-tema="atletismo"] .placa-titulo h1{font-size:clamp(4.6rem,25vw,8.5rem);line-height:.8;letter-spacing:-.01em;text-transform:uppercase;font-style:italic;text-shadow:0 6px 0 rgba(0,0,0,.25);margin-top:10px}
+[data-tema="atletismo"] .placa-titulo h1 .l2{color:var(--ouro)}
+[data-tema="atletismo"] .placa-titulo h1 br{display:block}
+[data-tema="atletismo"] .cronometro{display:inline-flex;align-items:center;gap:10px;position:relative;margin-top:16px;background:rgba(22,14,26,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;pointer-events:none}
+.cronometro .ic{font-size:1.6rem;color:var(--ouro)}
+.cronometro b{font-family:var(--titulo);font-weight:900;font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}
+.cronometro span{font-size:.78rem;line-height:1.25;color:#fbe4da}
+[data-tema="atletismo"] .sub{color:var(--fraco)}
+/* Velocidade: passadas (traços que encurtam do trote ao sprint) */
+[data-tema="atletismo"] #ritmos button{border:2px solid rgba(255,255,255,.35);padding:12px 4px}
+[data-tema="atletismo"] #ritmos button.ativo{background:#fff;color:#7a2a17;box-shadow:none;border-color:#fff}
+[data-tema="atletismo"] #ritmos button.ativo small{color:#7a2a17}
+[data-tema="atletismo"] .n-padrao{display:none}[data-tema="atletismo"] #ritmos .n-pista{display:inline;font-size:1.3rem;text-transform:uppercase}
+[data-tema="atletismo"] .passada{display:block;width:56px;height:14px;background:repeating-linear-gradient(90deg,currentColor 0 var(--p,14px),transparent var(--p,14px) calc(var(--p,14px) * 1.6));transform:skewX(-20deg)}
+[data-tema="atletismo"] [data-ritmo="calma"] .passada{--p:18px}[data-tema="atletismo"] [data-ritmo="normal"] .passada{--p:9px}[data-tema="atletismo"] [data-ritmo="turbo"] .passada{--p:4px}
+/* Raias */
+[data-tema="atletismo"] #pistas{gap:0;border-top:4px solid #f6f1e9}
+[data-tema="atletismo"] .pista{background:transparent;color:#fff;border-radius:0;border-bottom:4px solid #f6f1e9;padding:14px 4px 14px 0;gap:12px;transition:background-color .18s ease,transform .16s var(--ease)}
+[data-tema="atletismo"] .escudo,[data-tema="atletismo"] .estrada::before{display:none}
+[data-tema="atletismo"] .raia{display:block;flex:none;width:58px;text-align:center;font-family:var(--titulo);font-weight:900;font-size:3.4rem;line-height:.9;color:#f6f1e9;font-style:italic}
+[data-tema="atletismo"] .pista .info{order:2}
+[data-tema="atletismo"] .pista .nome{font-size:1.6rem;text-transform:uppercase;letter-spacing:.01em}
+[data-tema="atletismo"] .pista .resumo{opacity:1;color:var(--fraco)}
+[data-tema="atletismo"] .estrada{height:6px;background:rgba(255,255,255,.22);border-radius:99px;margin:10px 0 6px}
+[data-tema="atletismo"] .estrada i{background:var(--ouro)}
+[data-tema="atletismo"] .estrada em{color:#fff;font-size:1.3rem}
+[data-tema="atletismo"] .andamento .est{display:none}
+[data-tema="atletismo"] .medalhas{display:flex;flex-direction:column;gap:3px;order:3;font-family:var(--titulo);font-weight:900;font-size:.95rem}
+.medalhas span{display:inline-flex;align-items:center;gap:5px}
+.medalhas i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.m-ouro i{background:var(--ouro)}.m-prata i{background:var(--prata)}.m-bronze i{background:var(--bronze)}
+/* Corrida infinita e cartões */
+[data-tema="atletismo"] .corrida{background:#2b1f3a;box-shadow:0 4px 0 #1a1224}
+[data-tema="atletismo"] .corrida b{text-transform:uppercase;font-size:1.7rem;font-style:italic}
+[data-tema="atletismo"] .cartao{background:var(--sup);border-color:rgba(255,255,255,.18)}
+[data-tema="atletismo"] .emblema{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.2)}
+[data-tema="atletismo"] .emblema small{color:#ffe3d9}
+/* Mapa: marcadores com a cor da medalha */
+[data-tema="atletismo"] .placa-mapa{background:#2b1f3a;color:#fff;box-shadow:none;border-left:0}
+[data-tema="atletismo"] .placa-mapa .escudo{display:grid;background:var(--ouro);color:#2b1f12}
+[data-tema="atletismo"] .placa-mapa h1{text-transform:uppercase;font-style:italic;font-size:2.4rem}
+[data-tema="atletismo"] .fase{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.35)}
+[data-tema="atletismo"] .fase.feita{background:#fff;color:#2b1f12;border-color:#fff}
+[data-tema="atletismo"] .fase.feita small{display:none}
+[data-tema="atletismo"] .fase.feita::after{content:"";width:16px;height:16px;border-radius:50%;margin-top:2px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+[data-tema="atletismo"] .fase.m-ouro::after{background:var(--ouro)}[data-tema="atletismo"] .fase.m-prata::after{background:var(--prata)}[data-tema="atletismo"] .fase.m-bronze::after{background:var(--bronze)}
+[data-tema="atletismo"] .fase.atual{background:var(--ouro);color:#2b1f12;border-color:var(--ouro);box-shadow:0 0 0 3px var(--fundo),0 0 0 5px var(--ouro)}
+[data-tema="atletismo"] .fase.atual .km,[data-tema="atletismo"] .fase.atual small{color:#2b1f12}
+/* Partida: placar eletrônico de estádio */
+[data-tema="atletismo"] #quadro-conta,[data-tema="atletismo"] #tela-jogo[class*="c-"] #quadro-conta{background:#141015 radial-gradient(rgba(255,176,0,.10) 1.2px,transparent 1.6px) 0 0/7px 7px;color:#ffb000;box-shadow:inset 0 0 0 6px #2b1f3a,0 8px 0 rgba(0,0,0,.25);border-radius:14px}
+[data-tema="atletismo"] #conta{text-shadow:0 0 18px rgba(255,176,0,.45);letter-spacing:.04em}
+[data-tema="atletismo"] #resposta{color:#fff}
+[data-tema="atletismo"] #teclado button{color:#2b1f12}
+[data-tema="atletismo"] #barra{background:var(--ouro)}
+/* Resultado: medalha (CSS; a 3D entra por cima quando carrega) */
+[data-tema="atletismo"] #fase-estrelas{display:none}
+[data-tema="atletismo"] #fase-medalha{display:block;position:relative;margin:6px auto 4px;width:220px}
+#medalha-3d{display:block;width:220px;height:220px;opacity:0;transition:opacity .4s var(--ease);touch-action:pan-y;cursor:grab}
+#medalha-3d.pronta{opacity:1}
+.medalha-css{position:absolute;left:50%;top:40px;width:140px;height:140px;margin-left:-70px;border-radius:50%;display:grid;place-items:center;font-size:4.2rem;color:rgba(0,0,0,.28);
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),transparent 40%),var(--m,#888);box-shadow:inset 0 0 0 9px rgba(0,0,0,.12),0 10px 0 rgba(0,0,0,.25);animation:medalha .5s var(--ease) both}
+.medalha-css::before{content:"";position:absolute;left:50%;top:-46px;width:58px;height:58px;margin-left:-29px;background:linear-gradient(90deg,#1f8f3a 50%,#f2c400 50%);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%);z-index:-1}
+@keyframes medalha{from{opacity:0;transform:translateY(-18px) scale(.9) rotate(-10deg)}}
+.m-ouro .medalha-css{--m:var(--ouro)}.m-prata .medalha-css{--m:var(--prata)}.m-bronze .medalha-css{--m:var(--bronze)}
+.m-nenhuma .medalha-css{--m:rgba(255,255,255,.18);box-shadow:none;color:rgba(255,255,255,.5)}
+#medalha-3d.pronta+.medalha-css{display:none}
+#fase-medalha-nome{font-family:var(--titulo);font-weight:900;font-size:1.6rem;text-transform:uppercase;font-style:italic;margin:0}
+[data-tema="atletismo"] .chegada::before{background:repeating-linear-gradient(90deg,#f6f1e9 0 6px,transparent 6px 60px),#b9472d;height:12px}
+
+/* ===== Notebook e PC: tela inicial em duas colunas, partida centralizada ===== */
+@media (hover: hover){.pista:hover{filter:brightness(1.06)}[data-tema="atletismo"] .pista:hover{background:rgba(255,255,255,.07)}.fase:not(.trancada):hover{transform:translateY(-2px)}#ritmos button:hover{background:color-mix(in srgb,var(--sup) 60%,transparent)}}
+@media (min-width: 960px){
+  header,main,footer{max-width:1080px}
+  #tela-inicio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px;grid-template-areas:"hero hero" "a b" "c b";align-items:start}
+  #tela-inicio>.hero{grid-area:hero}#tela-inicio>.col-a{grid-area:a}#tela-inicio>.col-b{grid-area:b}#tela-inicio>.col-c{grid-area:c}
+  #tela-inicio>#aviso-desafio{grid-column:1/-1}
+  .placa-titulo{max-width:620px}
+  [data-tema="a"] .placa-titulo,[data-tema="mistura"] .placa-titulo{margin-left:auto;margin-right:auto}
+  [data-tema="a"] .postes,[data-tema="mistura"] .postes{max-width:620px;margin:0 auto}
+  [data-tema="c"] #painel-vel{max-width:560px;margin-left:auto;margin-right:auto}
+  [data-tema="mistura"] #painel-vel{max-width:560px;margin-left:auto;margin-right:auto}
+  [data-tema="atletismo"] .hero{min-height:520px;border-radius:0 0 24px 24px}
+  [data-tema="atletismo"] .placa-titulo{max-width:none}
+  [data-tema="atletismo"] .placa-titulo h1{font-size:9.5rem}
+  #tela-mapa,#tela-fase,#tela-fim{max-width:720px;margin:0 auto}
+  #tela-jogo{max-width:560px;margin:0 auto}
+  .so-fora.cartao{max-width:720px}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}#aviso-nivel.aparece{opacity:1}}
 </style>
 <script src="jogo.js" defer></script>
@@ -319,6 +429,9 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
   <div class="postes" aria-hidden="true"><i></i><i></i></div>
   <svg class="kart" viewBox="0 0 160 90" aria-hidden="true"><rect x="18" y="30" width="118" height="30" rx="12" fill="#00b4ff" stroke="#141414" stroke-width="4"/><rect x="58" y="12" width="40" height="24" rx="8" fill="#fff" stroke="#141414" stroke-width="4"/><circle cx="40" cy="66" r="16" fill="#141414"/><circle cx="40" cy="66" r="6" fill="#ffe14d"/><circle cx="116" cy="66" r="16" fill="#141414"/><circle cx="116" cy="66" r="6" fill="#ffe14d"/><path d="M2 40h12M0 50h12M4 60h10" stroke="#141414" stroke-width="4" stroke-linecap="round"/></svg>
   <div class="pista3d" aria-hidden="true"><div class="asfalto"><i class="faixa"></i></div></div>
+  <div class="tartan" aria-hidden="true"><div class="tartan-chao"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
+  <canvas id="cena-3d" aria-hidden="true"></canvas>
+  <div class="cronometro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5v3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b id="crono-numero">–</b><span>contas por minuto<br>na última fase</span></div>
   <div id="painel-vel">
     <svg viewBox="0 0 300 200" role="img" aria-labelledby="vel-numero vel-texto">
       <path class="vel-arco-fundo" d="M54.7 185 A110 110 0 1 1 245.3 185"/>
@@ -331,20 +444,26 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
     <div class="vel-info"><div id="vel-numero">–</div><div id="vel-texto">jogue uma fase para medir sua velocidade</div></div>
   </div>
 </div>
+<div class="col-a">
 <p class="sub">Escolha a velocidade e uma pista. Cada pista tem 50 fases, das contas de cabeça às de milhar.</p>
 <p id="aviso-desafio" hidden></p>
 <h2>Velocidade</h2>
 <div id="ritmos" role="radiogroup" aria-label="Velocidade das pistas">
-<button type="button" role="radio" data-ritmo="calma"><span class="limite">40</span><span class="marcha">1</span><b><span class="n-padrao">Calma</span><span class="n-modo">ECO</span></b><small>sem relógio</small></button>
-<button type="button" role="radio" data-ritmo="normal"><span class="limite">80</span><span class="marcha">2</span><b><span class="n-padrao">Normal</span><span class="n-modo">NORMAL</span></b><small>tempo justo</small></button>
-<button type="button" role="radio" data-ritmo="turbo"><span class="limite">120</span><span class="marcha">3</span><b><span class="n-padrao">Turbo</span><span class="n-modo">SPORT</span></b><small>tempo curto</small></button>
+<button type="button" role="radio" data-ritmo="calma"><span class="passada" aria-hidden="true"></span><span class="limite">40</span><span class="marcha">1</span><b><span class="n-padrao">Calma</span><span class="n-modo">ECO</span><span class="n-pista">Trote</span></b><small>sem relógio</small></button>
+<button type="button" role="radio" data-ritmo="normal"><span class="passada" aria-hidden="true"></span><span class="limite">80</span><span class="marcha">2</span><b><span class="n-padrao">Normal</span><span class="n-modo">NORMAL</span><span class="n-pista">Corrida</span></b><small>tempo justo</small></button>
+<button type="button" role="radio" data-ritmo="turbo"><span class="passada" aria-hidden="true"></span><span class="limite">120</span><span class="marcha">3</span><b><span class="n-padrao">Turbo</span><span class="n-modo">SPORT</span><span class="n-pista">Sprint</span></b><small>tempo curto</small></button>
 </div>
+</div>
+<div class="col-b">
 <h2>Pistas</h2>
 <div id="pistas"></div>
+</div>
+<div class="col-c">
 <button type="button" class="corrida" id="comecar"><span class="linha1"><b>Corrida infinita</b><span class="vidas-inicio" id="vidas-inicio" aria-label="3 vidas"></span></span><small>Todas as contas misturadas, do fácil ao Mestre. Cada acerto enche o relógio de novo.</small><span class="giro" id="giro"></span><span class="recorde" id="recorde-inicio">…</span></button>
 <div class="cartao">
 <h2>Emblemas da Corrida</h2>
 <div class="emblemas" id="emblemas-inicio"></div>
+</div>
 </div>
 </section>
 
@@ -393,6 +512,7 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <div class="cartao chegada" style="margin-top:22px">
 <h1 id="fase-titulo"></h1>
 <p class="pequeno" id="fase-nome"></p>
+<div id="fase-medalha" class="medalha"><canvas id="medalha-3d" aria-hidden="true"></canvas><span class="medalha-css" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-estrela"></use></svg></span><p id="fase-medalha-nome"></p></div>
 <div id="fase-estrelas" role="img"></div>
 <p id="fase-certas"></p>
 <p id="fase-velocidade"></p>

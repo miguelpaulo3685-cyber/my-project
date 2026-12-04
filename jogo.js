@@ -250,11 +250,34 @@
   const token = () => { try { return localStorage.getItem('mm_token'); } catch (e) { return null; } };
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-  // Visual: a (rodovia à noite), b (kart arcade), c (painel do carro) ou mistura. ?tema= escolhe; senão o padrão.
-  const TEMAS = ['a', 'b', 'c', 'mistura'];
+  // Visual: a (rodovia à noite), b (kart arcade), c (painel do carro), mistura ou atletismo. ?tema= escolhe; senão o padrão.
+  // ?3d=1 (ou TEMA_3D) liga a cena 3D do atletismo, só em aparelho que aguenta (veja pode3D).
+  const TEMAS = ['a', 'b', 'c', 'mistura', 'atletismo'];
   const temaPedido = new URLSearchParams(location.search).get('tema');
   const tema = TEMAS.includes(temaPedido) ? temaPedido : (TEMAS.includes(raiz.TEMA_PADRAO) ? raiz.TEMA_PADRAO : 'a');
   document.documentElement.dataset.tema = tema;
+  const MEDALHAS = ['', 'bronze', 'prata', 'ouro'];
+  function pode3D() {
+    try {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      if (navigator.connection && navigator.connection.saveData) return false;
+      if ((navigator.deviceMemory || 4) < 4 || (navigator.hardwareConcurrency || 4) < 4) return false;
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch (e) { return false; }
+  }
+  const quer3D = tema === 'atletismo' && (new URLSearchParams(location.search).get('3d') === '1' || raiz.TEMA_3D === true);
+  // Carrega o Three.js (já guardado no site) e a cena só depois que o jogo está pronto para usar.
+  function carregar3D() {
+    if (!quer3D || !pode3D()) return;
+    const carregar = src => new Promise((ok, falha) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = falha; document.head.append(s); });
+    const passos = [];
+    if (!raiz.THREE) passos.push(() => carregar('aulas/vendor/three-r128.min.js'));
+    if (!raiz.ContaTurbo3D) passos.push(() => carregar('jogo-3d.js'));
+    passos.reduce((p, f) => p.then(f), Promise.resolve())
+      .then(() => { document.documentElement.dataset.cena3d = 'on'; raiz.ContaTurbo3D.iniciar(); })
+      .catch(() => { /* sem 3D: fica a versão em CSS */ });
+  }
   const icone = (id, classe = '') => `<svg class="ic ${classe}" aria-hidden="true"><use href="#i-${id}"></use></svg>`;
 
   const desafio = lerDesafio(location.search);
@@ -269,6 +292,7 @@
   const TELAS = ['tela-inicio', 'tela-mapa', 'tela-jogo', 'tela-fase', 'tela-fim'];
   function mostrar(tela) {
     for (const t of TELAS) $(t).hidden = t !== tela;
+    document.documentElement.dataset.tela = tela;
     document.body.classList.toggle('jogando', tela === 'tela-jogo');
     window.scrollTo(0, 0);
   }
@@ -299,6 +323,8 @@
           <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i><em style="left:${pct}%">${icone('carro')}</em></span>
           <span class="andamento"><span>${feitas >= FASES ? 'Pista completa' : `Fase ${feitas + 1} de ${FASES}`}</span><span class="est">${icone('estrela')}${est}</span></span></span>
         <span class="selo" aria-hidden="true">${icone('estrela')}${est}</span>
+        <span class="raia" aria-hidden="true">${PISTAS.indexOf(p) + 1}</span>
+        <span class="medalhas" aria-hidden="true">${[3, 2, 1].map(n => `<span class="m-${MEDALHAS[n]}"><i></i>${estrelasDe(prog, p.id).filter(x => x === n).length}</span>`).join('')}</span>
       </button>`;
     }).join('');
     const rec = recordeAtual();
@@ -318,6 +344,7 @@
     const tem = Number.isFinite(v) && v > 0;
     const fracao = tem ? Math.min(1, v / VEL_MAX) : 0;
     $('vel-numero').textContent = tem ? v : '–';
+    $('crono-numero').textContent = tem ? v : '–';
     $('vel-texto').textContent = tem ? 'contas por minuto na sua última fase' : 'jogue uma fase para medir sua velocidade';
     // O arco e o ponteiro vão de -120° (zero) a +120° (60 por minuto).
     requestAnimationFrame(() => {
@@ -364,7 +391,7 @@
     let html = '';
     for (let n = 1; n <= FASES; n++) {
       const est = e[n - 1] || 0, aberta = n <= livre;
-      const classe = est ? 'feita' : aberta ? 'atual' : 'trancada';
+      const classe = (est ? 'feita' : aberta ? 'atual' : 'trancada') + (est ? ` m-${MEDALHAS[est]}` : '');
       html += `<button type="button" class="fase ${classe}" data-fase="${n}" ${aberta ? '' : 'disabled'} aria-label="Fase ${n}${est ? `, ${est} estrelas` : aberta ? ', liberada' : ', trancada'}">
         <span class="km">km</span><b>${n}</b><small>${est ? textoEstrelas(est) : aberta ? 'jogar' : icone('cadeado')}</small></button>`;
     }
@@ -617,6 +644,9 @@
     $('fase-estrelas').setAttribute('aria-label', plural(est, 'estrela', 'estrelas'));
     $('fase-certas').textContent = `${j.certas} de ${CONTAS_POR_FASE} certas`;
     $('fase-velocidade').textContent = velocidade > 0 ? `${velocidade} contas por minuto` : '';
+    $('fase-medalha').className = `medalha m-${MEDALHAS[est] || 'nenhuma'}`;
+    $('fase-medalha-nome').textContent = est ? `Medalha de ${MEDALHAS[est]}` : 'Sem medalha desta vez';
+    document.dispatchEvent(new CustomEvent('ct:medalha', { detail: { estrelas: est } }));
     $('fase-dica').textContent = !passou ? `Para passar, acerte pelo menos ${PARA_PASSAR}. Tenta de novo: as contas mudam.`
       : est < 3 && j.certas === CONTAS_POR_FASE && j.ritmo === 'calma' ? 'No ritmo Calma vale até 2 estrelas. Jogue no Normal ou no Turbo para a terceira.'
       : est > antes && antes ? `Melhorou: antes eram ${plural(antes, 'estrela', 'estrelas')}.`
@@ -772,4 +802,5 @@
   ligar();
   desenharInicio();
   carregarConta();
+  if (document.readyState === 'complete') carregar3D(); else addEventListener('load', carregar3D, { once: true });
 })(this);

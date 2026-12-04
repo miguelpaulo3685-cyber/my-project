@@ -15,6 +15,7 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - Testes: `npm test`. O GitHub roda os testes a cada envio para o master.
 
 ## Regras combinadas
+- **Skills (Matheus, 04/12):** só usar skills quando Miguel ou Matheus pedirem, e sempre perguntar quais skills querem usar.
 
 - Desenvolver num branch e **publicar no master só com o "sim" explícito** de Miguel ou Matheus.
 - **Nunca** escrever segredos (chaves do Brevo/Resend, ADMIN_KEY, SEGREDO_IMAGENS, senhas) no
@@ -34,6 +35,13 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   melhor nível já alcançado. Ícones desenhados (símbolos SVG no fim do jogo.html) no lugar dos emojis.
 - Fontes no próprio site em `fontes/` (Overpass, Bungee, Barlow Condensed; licença OFL junto). Guias seguidos: Frontend
   Design, Taste, Impeccable, Emil Kowalski (animação), Vercel Web Design Guidelines (lidos dos repositórios públicos).
+- **5º visual, pedido do Matheus ("me surpreenda"): `atletismo`** — a página é a pista (tartan), cada pista do jogo é
+  uma raia numerada, estrelas viram medalhas (bronze/prata/ouro), velocidade Trote/Corrida/Sprint, placar eletrônico na
+  partida, fonte Big Shoulders Display. **Com 3D** (`?tema=atletismo&3d=1`): `jogo-3d.js` com o Three.js r128 de
+  `aulas/vendor/` — pista de estádio que corre no topo (arrastar inclina a câmera) e medalha 3D que gira com o dedo;
+  só carrega depois do jogo pronto e em aparelho que aguenta (`pode3D`: sem movimento reduzido, sem economia de dados,
+  memória ≥ 4 GB, WebGL); pausa fora da tela. **Sem 3D**: o mesmo visual em CSS.
+- Tela inicial em duas colunas a partir de 960 px (notebook e PC) em todos os visuais; partida centralizada.
 - Quando escolherem: deixar só o tema escolhido (apagar o CSS dos outros) e publicar.
 
 ## 04/12/2026 — CONTA TURBO 2: PISTAS
