@@ -273,7 +273,7 @@
   // ---------- Tela inicial ----------
   function desenharInicio() {
     const prog = progresso();
-    $('total-estrelas').textContent = `⭐ ${totalDeEstrelas(prog)}`;
+    $('total-estrelas').textContent = `★ ${totalDeEstrelas(prog)}`;
     for (const b of document.querySelectorAll('#ritmos button')) {
       const ativo = b.dataset.ritmo === j.ritmo;
       b.classList.toggle('ativo', ativo);
@@ -282,10 +282,10 @@
     $('pistas').innerHTML = PISTAS.map(p => {
       const feitas = fasesPassadas(prog, p.id), pct = Math.round(100 * feitas / FASES);
       return `<button type="button" class="pista c-${p.id}" data-pista="${p.id}">
-        <span class="op" aria-hidden="true">${p.op}</span>
-        <span class="info"><b>${p.nome}</b><small>${p.resumo}</small>
+        <span class="escudo" aria-hidden="true">${p.op}</span>
+        <span class="info"><span class="nome">${p.nome}</span><span class="resumo">${p.resumo}</span>
           <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i><em style="left:${pct}%">🏎️</em></span>
-          <small class="andamento">${feitas >= FASES ? '🏁 Pista completa' : `Fase ${feitas + 1} de ${FASES}`} · ⭐ ${estrelasDaPista(prog, p.id)}</small></span>
+          <span class="andamento"><span>${feitas >= FASES ? '🏁 Pista completa' : `Fase ${feitas + 1} de ${FASES}`}</span><span>★ ${estrelasDaPista(prog, p.id)}</span></span></span>
       </button>`;
     }).join('');
     const rec = recordeAtual();
@@ -321,15 +321,17 @@
     j.pista = id;
     j.fase = 'mapa';
     const p = PISTA_POR_ID[id], prog = progresso(), e = estrelasDe(prog, id), livre = faseLiberada(prog, id);
-    $('mapa-titulo').textContent = `${p.op}  ${p.nome}`;
-    $('mapa-titulo').className = `c-${id}`;
-    $('mapa-resumo').textContent = `${p.resumo}. ⭐ ${estrelasDaPista(prog, id)} de ${FASES * 3} · ritmo ${{ calma: '🐢 Calma', normal: '🏎️ Normal', turbo: '🚀 Turbo' }[j.ritmo]}`;
+    $('mapa-placa').className = `placa-mapa c-${id}`;
+    $('mapa-escudo').textContent = p.op;
+    $('mapa-titulo').textContent = p.nome;
+    $('mapa-sobre').textContent = p.resumo;
+    $('mapa-resumo').innerHTML = `<span>★ ${estrelasDaPista(prog, id)} de ${FASES * 3}</span><span>Velocidade ${{ calma: '40, Calma', normal: '80, Normal', turbo: '120, Turbo' }[j.ritmo]}</span>`;
     let html = '';
     for (let n = 1; n <= FASES; n++) {
       const est = e[n - 1] || 0, aberta = n <= livre;
       const classe = est ? 'feita' : aberta ? 'atual' : 'trancada';
       html += `<button type="button" class="fase ${classe}" data-fase="${n}" ${aberta ? '' : 'disabled'} aria-label="Fase ${n}${est ? `, ${est} estrelas` : aberta ? ', liberada' : ', trancada'}">
-        <b>${aberta ? n : '🔒'}</b><small>${est ? textoEstrelas(est) : aberta ? 'jogar' : ''}</small></button>`;
+        <span class="km">km</span><b>${n}</b><small>${est ? textoEstrelas(est) : aberta ? 'jogar' : '🔒'}</small></button>`;
     }
     $('mapa-fases').innerHTML = html;
     $('mapa-fases').className = `fases c-${id}`;
@@ -351,6 +353,7 @@
     $('segundos-linha').hidden = pista && j.ritmo === 'calma';
     $('sem-relogio').hidden = !(pista && j.ritmo === 'calma');
     $('teclado').querySelector('[data-tecla="pular"]').textContent = pista ? 'Pular' : 'Pular −❤️';
+    $('tela-jogo').className = pista ? `c-${j.pista}` : '';
     $('barra').style.transform = 'scaleX(1)';
     $('resposta').textContent = '';
     $('resposta').className = '';
@@ -375,7 +378,7 @@
     Object.assign(j, { modo: 'corrida', fase: 'contagem', semente: desafio ? desafio.semente : novaSemente(), acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS, digitado: '' });
     j.proxima = criarSequencia(j.semente);
     prepararTela();
-    $('nivel').textContent = `Nível 1 · ${NIVEIS[0].nome}`;
+    $('nivel').textContent = `Nível 1: ${NIVEIS[0].nome}`;
     $('segundos').textContent = TEMPO_POR_NIVEL[0];
     desenharVidas();
     contagemEComeca();
@@ -384,7 +387,7 @@
   function comecarFase(id, n) {
     Object.assign(j, { modo: 'pista', fase: 'contagem', pista: id, nFase: n, r: aleatorioCom(novaSemente()), feitas: 0, certas: 0, marcas: [], erros: 0, digitado: '', ultima: null });
     prepararTela();
-    $('nivel').textContent = `${PISTA_POR_ID[id].nome} · Fase ${n}`;
+    $('nivel').textContent = `${PISTA_POR_ID[id].nome}, fase ${n}`;
     $('segundos').textContent = tempoNaPista(id, n, j.ritmo) || '';
     desenharPontos();
     contagemEComeca();
@@ -544,7 +547,7 @@
   }
 
   function subiuDeNivel(n) {
-    $('nivel').textContent = `Nível ${n} · ${NIVEIS[n - 1].nome}`;
+    $('nivel').textContent = `Nível ${n}: ${NIVEIS[n - 1].nome}`;
     const aviso = $('aviso-nivel');
     aviso.textContent = `Nível ${n}: ${NIVEIS[n - 1].nome}${NIVEIS[n - 1].dica ? `\n${NIVEIS[n - 1].dica}` : ''}`;
     aviso.classList.remove('aparece'); void aviso.offsetWidth; aviso.classList.add('aparece');
@@ -570,7 +573,7 @@
     mostrar('tela-fase');
     const passou = est > 0;
     $('fase-titulo').textContent = !passou ? 'Quase lá!' : n === FASES ? '🏁 Pista completa!' : `Fase ${n} concluída!`;
-    $('fase-nome').textContent = `${PISTA_POR_ID[id].nome} · Fase ${n}`;
+    $('fase-nome').textContent = `${PISTA_POR_ID[id].nome}, fase ${n}`;
     $('fase-estrelas').innerHTML = [1, 2, 3].map(i => `<span class="${i <= est ? 'acesa' : ''}" style="animation-delay:${i * 0.18}s">★</span>`).join('');
     $('fase-estrelas').setAttribute('aria-label', plural(est, 'estrela', 'estrelas'));
     $('fase-certas').textContent = `${j.certas} de ${CONTAS_POR_FASE} certas`;
@@ -623,7 +626,10 @@
 
     mostrar('tela-fim');
     $('fim-acertos').textContent = j.acertos;
-    $('fim-detalhe').textContent = `Chegou ao nível ${nivelDe(j.acertos)} (${NIVEIS[nivelDe(j.acertos) - 1].nome}) · ${plural(j.erros, 'resposta errada', 'respostas erradas')}${j.estouros ? ` · ${j.estouros}× o tempo acabou` : ''}${j.pulos ? ` · ${plural(j.pulos, 'pulo', 'pulos')}` : ''}`;
+    const extras = [plural(j.erros, 'resposta errada', 'respostas erradas')];
+    if (j.estouros) extras.push(`o tempo acabou ${j.estouros === 1 ? '1 vez' : `${j.estouros} vezes`}`);
+    if (j.pulos) extras.push(plural(j.pulos, 'pulo', 'pulos'));
+    $('fim-detalhe').textContent = `Chegou ao nível ${nivelDe(j.acertos)} (${NIVEIS[nivelDe(j.acertos) - 1].nome}). ${extras.join(', ')}.`;
     const novoRecorde = j.acertos > recordeAntes && j.acertos > 0;
     $('fim-recorde').textContent = novoRecorde ? `🏆 Novo recorde! (antes: ${recordeAntes})` : `Seu recorde: ${Math.max(recordeAntes, j.acertos)}`;
     $('fim-recorde').classList.toggle('novo', novoRecorde);
