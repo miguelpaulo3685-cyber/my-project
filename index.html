@@ -2769,7 +2769,7 @@
       .grade-areas { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
       .area-topo { flex-direction: column-reverse; padding: 16px 14px 10px; gap: 10px; }
       .area h2 { font-size: 1.05rem; margin-bottom: 4px; }
-      .area .sobre { font-size: .78rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .area .sobre { display: none; } /* menos letras: no celular o cartão fica só com o nome da área */
       .area .emblema { width: 40px; height: 40px; border-radius: 12px; }
       .area .emblema svg { width: 21px; height: 21px; }
       .area .figuras { width: 100%; }
@@ -2826,7 +2826,7 @@
     #aba-feed { order: 1; } #aba-trilhas { order: 2; } #aba-reels { order: 3; } #aba-conversa { order: 4; }
     #aba-conversa { position: relative; }
     .selo-aba { position: absolute; top: 4px; left: 50%; margin-left: 6px; }
-    #vivo-comunidade { display: none !important; } /* Comunidade sem nada acima dos stories (pedido do Miguel, 04/12) */
+    #vivo-comunidade, #vivo-treinar { display: none !important; } /* Comunidade sem nada acima dos stories (pedido do Miguel, 04/12) */
     .indicador, #btn-mensagens { display: none !important; }
     .gaveta-linha { border: 0; border-top: 1px solid var(--borda); margin: 8px 6px; }
     .gaveta a.aba { text-decoration: none; }
@@ -3655,7 +3655,6 @@
     <div class="cabecalho-secao">
       <h1>Treinar <button class="botao-ajuda" onclick="abrirAjuda('treinar')" aria-label="Como funciona o treino">?</button>
         <button class="vivo" id="vivo-treinar" onclick="abrirComunidade('agora')" title="Ver a comunidade" hidden></button></h1>
-      <p>Questões reais do ENEM, de 2009 a 2025.</p>
     </div>
 
     <div id="aviso-topo"></div>
@@ -3663,7 +3662,7 @@
 
     <section class="guia" id="guia" aria-label="Começar a treinar">
       <b>Bora treinar?</b>
-      <p>5 questões reais do ENEM, uns 10 minutos. No fim sai a sua nota.</p>
+      <p>5 questões do ENEM · 10 min</p>
       <div class="atalhos-treino" id="atalhos-treino"></div>
     </section>
 
@@ -3676,7 +3675,7 @@
       <span id="texto-status">Verificando conexão…</span>
     </div>
 
-    <h2 class="titulo-areas">Ou escolha uma área</h2>
+    <h2 class="titulo-areas">Áreas</h2>
     <div class="grade-areas" id="grade-areas"></div>
     <p class="onde-salva" id="onde-salva"></p>
   </main>
@@ -4796,7 +4795,7 @@ function desenharTrilha() {
   if (testeTrilha) return desenharTesteTrilha();
   const tr = TRILHAS[trilhaMateria], t = lerTrilha(), atual = moduloAtual(t).k;
   alvo.innerHTML = `<div class="cabecalho-secao"><h1>${tr.icone} Trilha de ${tr.nome}</h1>
-      <p>Cada módulo terminado abre o próximo. Já sabe o assunto? Faça o teste do módulo e pule para o seguinte.</p>
+      <p>Um módulo por vez.</p>
       <div class="tc-materias tm-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, x]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${x.icone} ${x.nome}</button>`).join('')}</div></div>
     <ol class="trilha-mapa">${tr.modulos.map((m, k) => {
       const aberto = moduloAberto(t, tr.modulos, k), passou = passouModulo(t, m), feitas = m.aulas.filter(([id]) => t.aulas[id]).length;
