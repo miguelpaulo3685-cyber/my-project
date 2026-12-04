@@ -2826,6 +2826,7 @@
     #aba-feed { order: 1; } #aba-trilhas { order: 2; } #aba-reels { order: 3; } #aba-conversa { order: 4; }
     #aba-conversa { position: relative; }
     .selo-aba { position: absolute; top: 4px; left: 50%; margin-left: 6px; }
+    #vivo-comunidade { display: none !important; } /* Comunidade sem nada acima dos stories (pedido do Miguel, 04/12) */
     .indicador, #btn-mensagens { display: none !important; }
     .gaveta-linha { border: 0; border-top: 1px solid var(--borda); margin: 8px 6px; }
     .gaveta a.aba { text-decoration: none; }
@@ -2842,6 +2843,7 @@
       .abas .aba { flex-direction: row !important; padding: 9px 15px !important; gap: 8px !important; font-size: .93rem !important; white-space: nowrap; }
       .abas .aba svg { width: 19px !important; height: 19px !important; }
       .abas .aba .nome-aba { opacity: 1 !important; }
+      .selo-aba { top: 0; left: auto; right: 0; margin-left: 0; }
       .marca { margin-right: 0; }
       .topo-interno { flex-wrap: nowrap !important; }
     }
