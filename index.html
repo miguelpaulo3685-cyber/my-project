@@ -2764,6 +2764,98 @@
       #aba-feed.ativa::after { display: none; }
       body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); --altura-nav: 60px; }
     }
+    /* Treinar no celular (pedido do Miguel, 04/12): as áreas lado a lado, duas por linha, como na Redação. */
+    @media (max-width: 700px) {
+      .grade-areas { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+      .area-topo { flex-direction: column-reverse; padding: 16px 14px 10px; gap: 10px; }
+      .area h2 { font-size: 1.05rem; margin-bottom: 4px; }
+      .area .sobre { font-size: .78rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .area .emblema { width: 40px; height: 40px; border-radius: 12px; }
+      .area .emblema svg { width: 21px; height: 21px; }
+      .area .figuras { width: 100%; }
+      .area-rodape { flex-wrap: wrap; gap: 8px; padding: 10px 12px 12px; }
+      .area-rodape .metrica:nth-child(3) { display: none; }
+      .area-rodape .acao { width: 100%; margin: 0; }
+      .tri-area { font-size: .72rem; padding: 6px 12px 10px; }
+    }
+
+    /* ===================== QUADRADOS QUE CRESCEM (pedido do Miguel, 04/12) ===================== */
+    .quadros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 20px; }
+    .quadros:empty { display: none; }
+    .quadro {
+      aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left;
+      padding: 14px; border-radius: 18px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto);
+      font: inherit; cursor: pointer; transition: border-color .18s, transform .18s cubic-bezier(.23,1,.32,1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .quadro svg { width: 28px; height: 28px; color: var(--marca-texto); }
+    .quadro b { font-size: .95rem; line-height: 1.2; }
+    .quadro:active { transform: scale(.96); }
+    @media (hover: hover) { .quadro:hover { border-color: var(--marca); } }
+    @media (min-width: 701px) { .quadros { max-width: 560px; } }
+    .zoom-quadro {
+      position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px;
+      background: rgba(0,0,0,.42); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      opacity: 0; transition: opacity .22s;
+    }
+    .zoom-quadro.aberto { opacity: 1; }
+    .zq-cartao {
+      position: relative; width: min(88vw, 74vh, 520px); aspect-ratio: 1; border-radius: 30px; padding: 28px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; color: #fff;
+      background: radial-gradient(120% 90% at 85% 8%, var(--marca) 0, color-mix(in srgb, var(--marca) 45%, #000) 45%, #050a07 100%);
+      box-shadow: 0 30px 80px rgba(0,0,0,.55);
+      transform: translate(var(--de-x, 0), var(--de-y, 0)) scale(.25); transition: transform .34s cubic-bezier(.23,1,.32,1);
+    }
+    .zoom-quadro.aberto .zq-cartao { transform: none; }
+    .zq-icone { position: absolute; top: 26px; left: 26px; }
+    .zq-icone svg { width: 46px; height: 46px; stroke-width: 1.5; }
+    .zq-detalhe { position: absolute; top: 30px; right: 26px; max-width: 55%; text-align: right; font-size: .82rem; font-weight: 700; background: rgba(0,0,0,.35); padding: 6px 11px; border-radius: 999px; }
+    .zq-cartao h2 { margin: 0; font-size: clamp(1.9rem, 8vw, 2.9rem); line-height: 1; letter-spacing: -.03em; color: #fff; }
+    .zq-cartao p { margin: 10px 0 20px; font-size: 1.05rem; opacity: .88; }
+    .zq-entrar { border: 0; border-radius: 999px; padding: 13px 26px; background: #fff; color: #000; font: inherit; font-weight: 800; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { .zq-cartao, .zoom-quadro { transition: none; } }
+
+    /* ===================== NAVEGAÇÃO (pedido do Miguel, 04/12) =====================
+       Em todos os aparelhos: menu de 3 linhas e o M no alto à esquerda; perfil, sino e aparência à direita.
+       Barra com 4 abas: Comunidade (casinha), Trilhas, Reels e Conversa. No celular ela fica embaixo
+       (só os ícones); no tablet e no computador, no meio do topo. Treinar, Simulados, Arena, Redação
+       e o resto ficam no menu de 3 linhas. */
+    #btn-menu { display: flex; }
+    #btn-menu.no-menu { border-color: var(--marca); color: var(--marca-texto); }
+    .abas .aba-menu, .abas .aba-extra { display: none !important; }
+    #aba-feed { order: 1; } #aba-trilhas { order: 2; } #aba-reels { order: 3; } #aba-conversa { order: 4; }
+    #aba-conversa { position: relative; }
+    .selo-aba { position: absolute; top: 4px; left: 50%; margin-left: 6px; }
+    .indicador, #btn-mensagens { display: none !important; }
+    .gaveta-linha { border: 0; border-top: 1px solid var(--borda); margin: 8px 6px; }
+    .gaveta a.aba { text-decoration: none; }
+    .gaveta .aba-menu { display: flex; }
+    .gaveta .aba .nome-aba { opacity: 1 !important; }
+    @media (min-width: 701px) {
+      body { padding-left: 0 !important; }
+      .topo-interno { position: relative; }
+      .abas, .abas:hover, .abas:focus-within {
+        position: static !important; width: auto !important; height: auto; flex-direction: row !important; gap: 4px !important;
+        margin: 0 auto !important; padding: 0 !important; overflow: visible !important; box-shadow: none !important;
+        background: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      }
+      .abas .aba { flex-direction: row !important; padding: 9px 15px !important; gap: 8px !important; font-size: .93rem !important; white-space: nowrap; }
+      .abas .aba svg { width: 19px !important; height: 19px !important; }
+      .abas .aba .nome-aba { opacity: 1 !important; }
+      .marca { margin-right: 0; }
+      .topo-interno { flex-wrap: nowrap !important; }
+    }
+    /* Tablet e telas médias: abas mais compactas para tudo caber numa linha só. */
+    @media (min-width: 701px) and (max-width: 1100px) {
+      .abas .aba { padding: 8px 10px !important; gap: 6px !important; font-size: .88rem !important; }
+      .nome-marca em { display: none; }
+    }
+    @media (max-width: 700px) {
+      .abas { grid-template-columns: repeat(4, 1fr) !important; }
+      #aba-feed svg { width: 25px; height: 25px; padding: 0; border-radius: 0; background: none; color: inherit; box-shadow: none; }
+      #aba-feed.ativa::after { display: block; }
+      .selo-aba { top: 6px; }
+    }
     @media (prefers-reduced-motion: reduce) { .gaveta, .gaveta-fundo { transition: none; } }
 
     /* ===================== ESTILO SERRA ===================== */
@@ -3468,30 +3560,40 @@
       <nav class="abas">
         <button class="aba" id="aba-feed" onclick="trocarAbaComunidade('agora')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.9-3.2 3-5 5.5-5s4.6 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.2 14.6c2.6-.4 4.6 1.3 5.3 4.4"/>
+            <path d="M3.5 10.5 12 3.5l8.5 7V19.5a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1z"/>
           </svg><span class="nome-aba">Comunidade</span>
         </button>
-        <button class="aba aba-celular" id="aba-reels" onclick="irPara('reels')">
+        <button class="aba" id="aba-trilhas" onclick="irPara('trilha')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.8"/>
+          </svg><span class="nome-aba">Trilhas</span>
+        </button>
+        <button class="aba" id="aba-reels" onclick="irPara('reels')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M3.5 8.5h17M8.5 3.5l2.5 5M14 3.5l2.5 5"/><path d="M10.2 12v5l4.3-2.5z" fill="currentColor"/>
           </svg><span class="nome-aba">Reels</span>
         </button>
-        <button class="aba" id="aba-arena" onclick="abrirArena()">
+        <button class="aba" id="aba-conversa" onclick="abrirMensagens()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 11.5a8 8 0 0 1-11.9 7L3.5 20l1.6-4.6A8 8 0 1 1 20.5 11.5z"/>
+          </svg><span class="nome-aba">Conversa</span><span class="selo-sino selo-aba escondido" id="selo-conversa"></span>
+        </button>
+        <button class="aba aba-menu" id="aba-arena" onclick="abrirArena()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/>
           </svg><span class="nome-aba">Arena</span>
         </button>
-        <button class="aba ativa" id="aba-treinar" onclick="irPara('treinar')">
+        <button class="aba aba-menu ativa" id="aba-treinar" onclick="irPara('treinar')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>
           </svg><span class="nome-aba">Treinar</span>
         </button>
-        <button class="aba" id="aba-simulado" onclick="irPara('simulado')">
+        <button class="aba aba-menu" id="aba-simulado" onclick="irPara('simulado')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M9 3.5V6h6V3.5M8 11h8M8 14.5h8M8 18h5"/>
           </svg><span class="nome-aba">Simulado</span>
         </button>
-        <button class="aba" id="aba-redacao" onclick="abrirRedacoes()">
+        <button class="aba aba-menu" id="aba-redacao" onclick="abrirRedacoes()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15.5 4.5 19.5 8.5 9 19H5v-4z"/><path d="M13.5 6.5l4 4"/><path d="M13 20h7"/>
           </svg><span class="nome-aba">Redação</span>
@@ -3541,6 +3643,10 @@
 
   <div class="gaveta-fundo" onclick="fecharGaveta()"></div>
   <nav class="gaveta" id="gaveta" aria-label="Menu" aria-hidden="true" inert></nav>
+  <div class="zoom-quadro escondido" id="zoom-quadro" role="dialog" aria-modal="true" aria-label="Abrir" onclick="if (event.target === this) fecharQuadro()" onpointerleave="if (event.pointerType === 'mouse') fecharQuadro()">
+    <div class="zq-cartao"><span class="zq-icone"></span><span class="zq-detalhe" hidden></span>
+      <h2></h2><p>Você não está sozinho.</p><button class="zq-entrar" onclick="entrarNoQuadro()">Entrar</button></div>
+  </div>
 
   <!-- ===================== TREINAR ===================== -->
   <main class="pagina" id="tela-treinar">
@@ -3552,8 +3658,6 @@
 
     <div id="aviso-topo"></div>
 
-    <section class="trilha-cartao" id="trilha-cartao" aria-label="O que cai no ENEM: sua trilha de estudo"></section>
-    <div id="cartao-rumo"></div>
 
     <section class="guia" id="guia" aria-label="Começar a treinar">
       <b>Bora treinar?</b>
@@ -3562,8 +3666,7 @@
     </section>
 
     <div id="junto-treinar"></div>
-    <div class="atalhos-inicio"><div id="atalho-arena"></div><div id="cartao-desafio"></div>
-      <div><a class="atalho-inicio" href="jogo.html"><span class="icone">⏱️</span><span><b>Conta Turbo</b><small>Até onde você chega nas contas antes de o tempo acabar? Jogo de cálculo mental.</small></span></a></div></div>
+    <div class="quadros" id="quadros-treinar"></div>
     <div id="convite-app"></div>
 
     <div class="faixa-status escondido" id="faixa-status">
@@ -3637,15 +3740,10 @@
 
   <!-- ===================== COMUNIDADE ===================== -->
   <main class="pagina escondido" id="tela-comunidade">
-    <div class="cabecalho-secao">
-      <h1>Comunidade <button class="botao-ajuda" onclick="abrirAjuda('comunidade')" aria-label="Como funciona a comunidade">?</button>
-        <span class="vivo" id="vivo-comunidade" hidden></span>
-        <button class="btn-icone lupa" onclick="abrirBuscaPessoas()" aria-label="Encontrar pessoas" title="Encontrar pessoas">🔍</button></h1>
-      <p>Gente estudando junto, agora. Ninguém passa no ENEM sozinho.</p>
-    </div>
+    <span class="vivo" id="vivo-comunidade" hidden></span>
     <div class="subabas" id="subabas-comunidade"></div>
     <div id="metas-topo"></div>
-    <div class="atalhos-inicio atalhos-comunidade" id="atalhos-comunidade"></div>
+    <div class="quadros" id="atalhos-comunidade"></div>
     <div id="faixa-reels"></div>
     <div id="conteudo-comunidade"></div>
   </main>
@@ -4524,9 +4622,8 @@ function irPara(tela) {
   const treinando = ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'desafio', 'rumo'].includes(tela);
   registrarUso(PARTE_DA_TELA[tela]);
   if (tela !== 'aula') fecharAula();
-  document.getElementById('aba-treinar').classList.toggle('ativa', treinando);
-  const reelsNaBarra = matchMedia('(max-width: 700px)').matches; // no celular os Reels têm aba própria
-  document.getElementById('aba-feed').classList.toggle('ativa', ['feed', 'comunidade'].includes(tela) || (tela === 'reels' && !reelsNaBarra));
+  document.getElementById('aba-treinar').classList.toggle('ativa', treinando && !['trilha', 'aula'].includes(tela));
+  document.getElementById('aba-feed').classList.toggle('ativa', ['feed', 'comunidade'].includes(tela));
   document.getElementById('aba-reels').classList.toggle('ativa', tela === 'reels');
   document.getElementById('btn-perfil').classList.toggle('ativo', ['perfil', 'config'].includes(tela));
   document.getElementById('aba-arena').classList.toggle('ativa', tela === 'arena');
@@ -4543,13 +4640,15 @@ function irPara(tela) {
   if (tela !== 'reels') pararReels();
   if (tela === 'reels') abrirReels();
   document.getElementById('aba-simulado').classList.toggle('ativa', tela === 'simulado' || tela === 'prova');
-  document.getElementById('btn-menu').classList.toggle('no-menu', ['arena', 'redacao', 'config'].includes(tela)); // a tela atual está no menu
+  document.getElementById('aba-trilhas').classList.toggle('ativa', ['trilha', 'aula'].includes(tela));
+  document.getElementById('aba-conversa').classList.toggle('ativa', tela === 'mensagens');
+  document.getElementById('btn-menu').classList.toggle('no-menu', treinando && !['trilha', 'aula'].includes(tela) || ['simulado', 'prova', 'arena', 'redacao', 'config'].includes(tela)); // a tela atual está no menu
   if (tela !== 'prova') pararRelogioProva();
   if (tela === 'simulado') abrirSimulado();
   if (tela !== 'questao') pararCronometro();
   window.scrollTo(0, 0);
   if (tela === 'trilha') desenharTrilha();
-  if (tela === 'treinar') { desenharCartaoTrilha(); desenharCartaoRumo(); desenharAreas(); desenharGuia(); desenharCartaoDesafio(); desenharAtalhoArena(); desenharPulso(); }
+  if (tela === 'treinar') { desenharQuadrosTreinar(); desenharAreas(); desenharGuia(); desenharPulso(); }
   if (tela !== 'desafio') pararRelogioDesafio();
   if (tela === 'feed') { abaComunidade = 'feed'; desenharSubabas(); abrirFeed(); }
   if (tela === 'comunidade') mostrarComunidade();
@@ -4654,6 +4753,7 @@ function trocarMateriaTrilha(id) {
 
 function desenharCartaoTrilha() {
   const alvo = document.getElementById('trilha-cartao');
+  if (!alvo) return; // a trilha tem aba própria (Trilhas); o cartão saiu do Treinar
   if (!TRILHAS) {
     if (!alvo.innerHTML) alvo.innerHTML = '<div class="tc-topo"><span class="tc-selo">O que cai no ENEM</span><b>Sua trilha de estudo</b><small>Carregando…</small></div>';
     indiceTrilhas().then(desenharCartaoTrilha).catch(() => { alvo.querySelector('small').textContent = 'Não consegui abrir a trilha agora. Confira a internet.'; });
@@ -4693,8 +4793,7 @@ function desenharTrilha() {
   if (!TRILHAS) { alvo.innerHTML = '<p class="pista">Abrindo a trilha…</p>'; indiceTrilhas().then(desenharTrilha); return; }
   if (testeTrilha) return desenharTesteTrilha();
   const tr = TRILHAS[trilhaMateria], t = lerTrilha(), atual = moduloAtual(t).k;
-  alvo.innerHTML = `<button class="acao discreta pequena" style="margin:0 0 14px" onclick="irPara('treinar')">← Voltar para o Treinar</button>
-    <div class="cabecalho-secao"><h1>${tr.icone} Trilha de ${tr.nome}</h1>
+  alvo.innerHTML = `<div class="cabecalho-secao"><h1>${tr.icone} Trilha de ${tr.nome}</h1>
       <p>Cada módulo terminado abre o próximo. Já sabe o assunto? Faça o teste do módulo e pule para o seguinte.</p>
       <div class="tc-materias tm-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, x]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${x.icone} ${x.nome}</button>`).join('')}</div></div>
     <ol class="trilha-mapa">${tr.modulos.map((m, k) => {
@@ -4821,17 +4920,20 @@ function registrarUso(parte, origem) {
     .then(r => { if (!r.ok) desfazer(); }).catch(desfazer);
 }
 
-// Menu de 3 barras do celular: Arena, Redação, Aparência, Feedback e Configurações (copiados das abas, com a ativa acesa).
+// Menu de 3 linhas (todos os aparelhos): copia as abas do menu, com a ativa acesa.
 function abrirGaveta() {
   const gaveta = document.getElementById('gaveta');
   const copia = id => { const b = document.getElementById(id).cloneNode(true); b.removeAttribute('id'); b.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); return b; };
   gaveta.innerHTML = `<div class="gaveta-topo"><div class="marca"><span class="selo">M</span><span class="nome-marca">M&amp;M <em>Estudos</em></span></div>
     <button class="btn-icone" onclick="fecharGaveta()" aria-label="Fechar o menu">✕</button></div>`;
-  // Só o que não está à vista no celular (o resto fica na barra de baixo e no topo).
-  ['aba-arena', 'aba-redacao'].forEach(id => gaveta.append(copia(id)));
-  gaveta.insertAdjacentHTML('beforeend', `<button class="aba" onclick="abrirAparencia()"><span aria-hidden="true" style="width:21px;text-align:center">🎨</span><span class="nome-aba">Aparência</span></button>`);
+  // Menu vertical (pedido do Miguel, 04/12): Treinar, Simulados, Arena e Redação; depois o resto.
+  // As 4 abas da barra (Comunidade, Trilhas, Reels, Conversa) e o topo (perfil, sino, aparência) não se repetem aqui.
+  ['aba-treinar', 'aba-simulado', 'aba-arena', 'aba-redacao'].forEach(id => gaveta.append(copia(id)));
+  gaveta.insertAdjacentHTML('beforeend', `<a class="aba" href="sisu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="nome-aba">Simulador do SISU</span></a>
+    <button class="aba" onclick="abrirComunidade('agora'); abrirBuscaPessoas()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nome-aba">Encontrar pessoas</span></button>
+    <hr class="gaveta-linha">`);
   ['aba-feedback', 'aba-config'].forEach(id => gaveta.append(copia(id)));
-  gaveta.querySelectorAll('button.aba').forEach(b => b.addEventListener('click', fecharGaveta));
+  gaveta.querySelectorAll('.aba').forEach(b => b.addEventListener('click', fecharGaveta));
   gaveta.removeAttribute('inert'); gaveta.setAttribute('aria-hidden', 'false');
   document.body.classList.add('gaveta-aberta');
   document.getElementById('btn-menu').setAttribute('aria-expanded', 'true');
@@ -5171,6 +5273,14 @@ function girarFiguras(card) {
   };
   card.addEventListener('mouseenter', () => { carregar(); relogio = setInterval(proxima, 3000); });
   card.addEventListener('mouseleave', () => { clearInterval(relogio); proxima(); });
+  // Toque (celular e tablet): ao rolar, cada vez que o cartão volta para a tela ele mostra outra figura.
+  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    let visto = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && visto) { carregar(); proxima(); }
+      if (e.isIntersecting) visto = true;
+    }, { threshold: 0.6 }).observe(card);
+  }
 }
 
 function linhaTri(n) {
@@ -9578,9 +9688,11 @@ let relogioConversa = null;
 async function atualizarSeloMensagens() {
   try {
     const { nao_lidas: n } = await api('/api/mensagens/nao-lidas');
-    const selo = document.getElementById('selo-mensagens');
-    selo.textContent = n > 9 ? '9+' : n;
-    selo.classList.toggle('escondido', !n);
+    ['selo-mensagens', 'selo-conversa'].forEach(id => {
+      const selo = document.getElementById(id);
+      selo.textContent = n > 9 ? '9+' : n;
+      selo.classList.toggle('escondido', !n);
+    });
   } catch (e) { /* tenta de novo no próximo ciclo */ }
 }
 
@@ -9824,6 +9936,7 @@ const diasAte = data => Math.max(0, Math.ceil((new Date(data) - Date.now()) / 86
 
 async function desenharCartaoDesafio() {
   const alvo = document.getElementById('cartao-desafio');
+  if (!alvo) return;
   try { await buscarDesafio(); } catch (e) { alvo.innerHTML = ''; return; }
   const d = desafio;
   const faltam = diasAte(d.termina_em);
@@ -9838,6 +9951,7 @@ async function desenharCartaoDesafio() {
 // Atalho da Arena no Treinar: revanche pendente, Arena da noite ou jogar com amigos.
 async function desenharAtalhoArena() {
   const alvo = document.getElementById('atalho-arena');
+  if (!alvo) return; // a revanche fica na aba da Arena
   if (!alvo) return;
   let detalhe = '', titulo = '';
   if (usuarioLogado) {
@@ -10319,7 +10433,7 @@ function faseLocal(t = agoraNoServidor()) {
 // ---------- presença e progresso (chamado ao entrar e ao sair da conta) ----------
 function iniciarComunidade() {
   clearInterval(relogioPresenca);
-  if (!document.getElementById('tela-treinar').classList.contains('escondido')) { desenharPulso(); desenharAtalhoArena(); desenharCartaoDesafio(); }
+  if (!document.getElementById('tela-treinar').classList.contains('escondido')) desenharPulso();
   if (!usuarioLogado) {
     salaAtual = null; meuProgresso = null;
     document.getElementById('ind-sequencia').classList.add('escondido');
@@ -10380,9 +10494,9 @@ function trocarAbaComunidade(aba) {
 // o que está rolando). Salas, Perguntas, Redações e Feed abrem pelos atalhos
 // e ganham um botão de voltar.
 const ATALHOS_COMUNIDADE = [
-  ['salas', '⏱️', 'Salas de estudo', 'Estudar junto no mesmo relógio'],
-  ['perguntas', '🙋', 'Perguntas', 'Tire uma dúvida ou ajude alguém'],
-  ['feed', '👥', 'Grupos', 'Turmas e grupos de estudo']
+  ['salas', 'sala', 'Salas de estudo'],
+  ['perguntas', 'pergunta', 'Perguntas'],
+  ['feed', 'grupo', 'Grupos']
 ];
 
 function desenharSubabas() {
@@ -10393,12 +10507,10 @@ function desenharSubabas() {
   const faixa = document.getElementById('faixa-reels');
   const atalhos = document.getElementById('atalhos-comunidade');
   if (abaComunidade !== 'agora') { faixa.innerHTML = ''; atalhos.innerHTML = ''; document.getElementById('metas-topo').innerHTML = ''; return; }
-  atalhos.innerHTML = ATALHOS_COMUNIDADE.map(([id, icone, nome, sobre]) =>
-    `<button class="atalho-inicio" onclick="trocarAbaComunidade('${id}')"><span class="icone">${icone}</span>
-      <span><b>${id === 'salas' && salaAtual ? 'Sua sala' : nome}</b><small>${sobre}</small></span></button>`).join('');
-  // No celular os Reels têm aba própria na barra de baixo: o destaque some da Comunidade (pedido do Miguel, 01/12).
-  if (matchMedia('(max-width: 700px)').matches) { faixa.innerHTML = ''; return; }
-  desenharFaixaReels();
+  atalhos.innerHTML = ATALHOS_COMUNIDADE.map(([id, icone, nome]) =>
+    htmlQuadro({ acao: id, icone, titulo: id === 'salas' && salaAtual ? 'Sua sala' : nome, frase: 'Você não está sozinho.' })).join('');
+  // Os Reels têm aba própria em todos os aparelhos (pedido do Miguel, 04/12): o destaque saiu da Comunidade.
+  faixa.innerHTML = '';
 }
 
 // Destaque de Reels no alto da Comunidade: um vídeo deitado por vez. Passa
@@ -10537,6 +10649,76 @@ function mostrarComunidade() {
   desenharAgora();
 }
 
+// ---------- quadrados que crescem (pedido do Miguel, 04/12) ----------
+// Quadrados pequenos lado a lado. Tocando (celular e tablet) ou com o mouse em cima (computador), o quadrado
+// cresce até ocupar a tela, com o fundo embaçado: título, uma frase e o botão Entrar.
+const ICONES_QUADRO = {
+  sala: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9.5 2.5h5"/>',
+  pergunta: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5M12 17.2v.1"/>',
+  grupo: '<circle cx="9" cy="8.5" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 19.5c.6-3.4 3-5 6-5s5.4 1.6 6 5M15.5 14.6c2.6-.3 4.8 1.1 5.5 4.4"/>',
+  alvo: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor"/>',
+  raio: '<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>',
+  trofeu: '<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0zM7.5 6H4.5a3 3 0 0 0 3 3.5M16.5 6h3a3 3 0 0 1-3 3.5M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/>'
+};
+const svgQuadro = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES_QUADRO[n] || ''}</svg>`;
+function htmlQuadro({ acao, icone, titulo, frase, link, detalhe }) {
+  const dados = `data-acao="${escapar(acao || '')}" data-link="${escapar(link || '')}" data-icone="${escapar(icone)}" data-titulo="${escapar(titulo)}" data-frase="${escapar(frase || '')}" data-detalhe="${escapar(detalhe || '')}"`;
+  return `<button type="button" class="quadro" ${dados} onclick="abrirQuadro(this)" onpointerenter="quadroMouse(this, event)" onpointerleave="quadroSaiu(event)">
+    ${svgQuadro(icone)}<b>${escapar(titulo)}</b></button>`;
+}
+// O que o botão Entrar de cada quadrado faz (a página não roda código montado a partir de texto).
+const ACOES_QUADRO = {
+  salas: () => trocarAbaComunidade('salas'),
+  perguntas: () => trocarAbaComunidade('perguntas'),
+  feed: () => trocarAbaComunidade('feed'),
+  rumo: () => usuarioLogado ? abrirRumo() : abrirConta('criar'),
+  desafio: () => usuarioLogado ? abrirDesafio() : abrirConta('criar')
+};
+let quadroRelogio = 0, quadroDe = null;
+// Treinar: Rumo ao curso, Conta Turbo e Desafio da semana nos mesmos quadrados da Comunidade.
+function desenharQuadrosTreinar() {
+  const alvo = document.getElementById('quadros-treinar');
+  if (!alvo) return;
+  alvo.innerHTML = htmlQuadro({ acao: 'rumo', icone: 'alvo', titulo: 'Rumo ao curso', frase: 'Veja quanto falta para o curso dos sonhos.' })
+    + htmlQuadro({ link: 'jogo.html', icone: 'raio', titulo: 'Conta Turbo', frase: 'Até onde você chega nas contas?' })
+    + htmlQuadro({ acao: 'desafio', icone: 'trofeu', titulo: 'Desafio da semana', frase: 'Questões novas toda semana. Dispute com a turma.' });
+}
+function abrirQuadro(btn) {
+  clearTimeout(quadroRelogio);
+  const z = document.getElementById('zoom-quadro');
+  quadroDe = btn;
+  z.querySelector('.zq-icone').innerHTML = svgQuadro(btn.dataset.icone);
+  z.querySelector('h2').textContent = btn.dataset.titulo;
+  z.querySelector('p').textContent = btn.dataset.frase || 'Você não está sozinho.';
+  const det = z.querySelector('.zq-detalhe'); det.textContent = btn.dataset.detalhe; det.hidden = !btn.dataset.detalhe;
+  // O quadro grande nasce de onde está o pequeno.
+  const r = btn.getBoundingClientRect(), c = z.querySelector('.zq-cartao');
+  c.style.setProperty('--de-x', `${r.left + r.width / 2 - innerWidth / 2}px`);
+  c.style.setProperty('--de-y', `${r.top + r.height / 2 - innerHeight / 2}px`);
+  z.classList.remove('escondido');
+  requestAnimationFrame(() => z.classList.add('aberto'));
+  z.querySelector('.zq-entrar').focus({ preventScroll: true });
+}
+function fecharQuadro() {
+  clearTimeout(quadroRelogio);
+  const z = document.getElementById('zoom-quadro');
+  if (!z || z.classList.contains('escondido')) return;
+  z.classList.remove('aberto');
+  setTimeout(() => { if (!z.classList.contains('aberto')) z.classList.add('escondido'); }, 220);
+  if (quadroDe) quadroDe.focus({ preventScroll: true });
+}
+function entrarNoQuadro() {
+  const b = quadroDe;
+  fecharQuadro();
+  if (!b) return;
+  if (b.dataset.link) location.href = b.dataset.link;
+  else if (ACOES_QUADRO[b.dataset.acao]) ACOES_QUADRO[b.dataset.acao]();
+}
+// Mouse: abre depois de um instante parado em cima (passar por cima rapidinho não abre).
+function quadroMouse(btn, e) { if (e.pointerType !== 'mouse') return; clearTimeout(quadroRelogio); quadroRelogio = setTimeout(() => abrirQuadro(btn), 260); }
+function quadroSaiu(e) { if (e.pointerType === 'mouse') clearTimeout(quadroRelogio); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharQuadro(); });
+
 const htmlConvite = texto => `<div class="painel vazio"><span class="cara">👋</span>${texto || 'Crie sua conta grátis para ver quem está estudando, contar sua meta do dia, entrar nas salas de estudo e tirar dúvidas com a comunidade.'}<br>
   <button class="acao" style="margin:16px auto 0" onclick="abrirConta('criar')">Criar conta grátis</button></div>`;
 
@@ -10557,12 +10739,13 @@ async function desenharAgora() {
   // que a comunidade posta no perfil. No computador, o seu progresso, quem
   // chegou e o que comemorar ficam ao lado das fotos.
   topo.innerHTML = htmlStories();
-  alvo.innerHTML = htmlPulsoGrande()
-    + '<h2 class="titulo-parte">Minha turma</h2>' + htmlBoasVindas() + '<div id="bloco-dupla"></div><div id="bloco-colegas"></div>' + `
-    <div class="grade-agora">
-      <aside class="lado-agora">${htmlMeuProgresso()}<div id="bloco-comemorar"></div><div id="bloco-chegaram"></div></aside>
+  // Pedido do Miguel (04/12): o feed de fotos vem logo depois dos quadrados, como no Instagram.
+  // Turma, dupla e "chegou agora" continuam, mais abaixo, até decidirmos o lugar deles.
+  alvo.innerHTML = `<div class="grade-agora">
       <section class="coluna-fotos" id="fotos-comunidade">${htmlFotos()}</section>
-    </div>`;
+      <aside class="lado-agora">${htmlMeuProgresso()}<div id="bloco-comemorar"></div><div id="bloco-chegaram"></div></aside>
+    </div>` + htmlPulsoGrande()
+    + '<h2 class="titulo-parte">Minha turma</h2>' + htmlBoasVindas() + '<div id="bloco-dupla"></div><div id="bloco-colegas"></div>';
   carregarAcolhimento();
   carregarFotos();
 }
@@ -10879,7 +11062,6 @@ function htmlStories() {
   const eu = { nome: usuarioLogado.username, foto: usuarioLogado.foto };
   const sozinho = !lista.some(m => !m.meu);
   return `<section class="faixa-metas" aria-label="Metas de hoje">
-    <div class="titulo-metas"><b>Metas de hoje</b><small>o que a turma vai estudar · somem em 24 h</small></div>
     <div class="metas-rolagem">
       ${minha ? '' : `<button class="meta-cartao nova" onclick="escreverMeta()" aria-label="Postar a sua meta de hoje">
         <span class="meta-papel"><span class="meta-mais">＋</span><span class="meta-texto">O que você vai estudar hoje?</span></span>
@@ -10895,7 +11077,6 @@ function htmlStories() {
 function htmlMetasConvite() {
   const exemplos = ['3 blocos de Matemática', 'Redação sobre o tema do ano', 'Revisar Fotossíntese'];
   return `<section class="faixa-metas" aria-label="Metas de hoje">
-    <div class="titulo-metas"><b>Metas de hoje</b><small>crie a sua conta para ver as da turma</small></div>
     <div class="metas-rolagem">
       ${exemplos.map((t, i) => `<button class="meta-cartao exemplo" style="--h:${corDaPessoa(i + 3)}" onclick="abrirConta('criar')" aria-label="Criar conta para ver as metas">
         <span class="meta-papel"><span class="meta-texto">${t}</span></span><span class="meta-bolha">?</span><small>Exemplo</small></button>`).join('')}
