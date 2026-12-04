@@ -48,6 +48,10 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   estrelas que vem na direção da tela (mais rápido no Hiperespaço), planeta com anéis, atmosfera e lua, nave que
   atravessa a tela a cada ~6 s (arrastar inclina a câmera) e, no resultado, a nave girando com as estrelas ganhas em
   órbita. **Sem 3D**: nave em SVG passando e Saturno em SVG. Prévias montadas com `montar-previa.py` (scratchpad).
+  Revisão 2 (Matheus: "foguete feio, fogo feio, Saturno estranho, animação travada"): nave nova (caça com asas delta,
+  3 motores, deriva, luzes que piscam), fogo com shader que tremula + rastro de faíscas, voo em curva olhando para onde
+  vai; Saturno com faixas finas, anéis C/B/Cassini/A e sombra do planeta no anel. Travamento: planetas viraram `<img>`
+  (SVG com filtro era redesenhado a cada quadro), sem `backdrop-filter` no hero e as estrelas em CSS param quando o 3D liga.
 - Tela inicial em duas colunas a partir de 960 px (notebook e PC) em todos os visuais; partida centralizada.
 - Quando escolherem: deixar só o tema escolhido (apagar o CSS dos outros) e publicar.
 

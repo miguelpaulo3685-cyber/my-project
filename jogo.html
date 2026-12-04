@@ -409,15 +409,18 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 [data-tema="espaco"] .hero{position:relative;overflow:hidden;min-height:440px;padding-bottom:18px;background:radial-gradient(120% 70% at 85% 0%,#2a1d63 0%,transparent 55%),radial-gradient(90% 60% at 0% 100%,#0e3a5c 0%,transparent 60%),#070b1f}
 [data-tema="espaco"] .ceu{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .ceu i{position:absolute;inset:-50% 0 0 0;background-repeat:repeat}
-.estrelas-1{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 140px 90px,#cfe8ff,transparent),radial-gradient(1.2px 1.2px at 260px 160px,#fff,transparent),radial-gradient(1px 1px at 80px 220px,#ffe7c2,transparent);background-size:300px 260px;animation:estrelas 40s linear infinite}
-.estrelas-2{background-image:radial-gradient(2px 2px at 60px 60px,#fff,transparent),radial-gradient(1.6px 1.6px at 210px 190px,#bfe9ff,transparent);background-size:420px 380px;animation:estrelas 22s linear infinite;opacity:.8}
+.estrelas-1{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 140px 90px,#cfe8ff,transparent),radial-gradient(1.2px 1.2px at 260px 160px,#fff,transparent),radial-gradient(1px 1px at 80px 220px,#ffe7c2,transparent);background-size:300px 260px;animation:estrelas 40s linear infinite;will-change:transform}
+.estrelas-2{background-image:radial-gradient(2px 2px at 60px 60px,#fff,transparent),radial-gradient(1.6px 1.6px at 210px 190px,#bfe9ff,transparent);background-size:420px 380px;animation:estrelas 22s linear infinite;opacity:.8;will-change:transform}
 @keyframes estrelas{to{transform:translateY(33%)}}
 .ceu .planeta-fundo{inset:auto;right:-60px;bottom:-120px;width:300px;height:300px}
-.ceu .planeta-fundo svg,[data-tema="espaco"] .planeta svg{display:block;width:100%;height:100%;overflow:visible}
-.ceu .planeta-fundo svg{filter:drop-shadow(0 0 40px rgba(251,231,180,.25))}
-.nave-css{position:absolute;width:110px;height:44px;left:-130px;top:58%;animation:passa 7s cubic-bezier(.45,0,.2,1) 1.2s infinite;filter:drop-shadow(-14px 0 10px rgba(255,138,61,.6))}
-@keyframes passa{0%{transform:translate(0,0) rotate(-4deg)}55%,100%{transform:translate(calc(100vw + 280px),-120px) rotate(-12deg)}}
-[data-cena3d="on"] .ceu .nave-css,[data-cena3d="on"] .ceu .planeta-fundo{display:none}
+.ceu .planeta-fundo img,[data-tema="espaco"] .planeta img{display:block;width:200%;height:200%;max-width:none;margin:-50%;pointer-events:none;user-select:none}
+.nave-css{position:absolute;width:150px;height:53px;left:-170px;top:56%;animation:passa 8s linear 1.2s infinite;will-change:transform}
+@keyframes passa{0%{transform:translate(0,30px) rotate(-2deg)}30%{transform:translate(calc(50vw + 85px),-30px) rotate(-7deg)}60%,100%{transform:translate(calc(100vw + 340px),-120px) rotate(-12deg)}}
+.nave-css .fogo{transform-box:fill-box;transform-origin:100% 50%;animation:fogo .16s ease-in-out infinite alternate}
+@keyframes fogo{from{transform:scaleX(.8) scaleY(.92)}to{transform:scaleX(1.08) scaleY(1.04)}}
+.nave-css .luz{animation:luz 1.4s steps(1) infinite}@keyframes luz{0%{opacity:1}10%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.estrelas-1,.estrelas-2,.nave-css .fogo,.nave-css .luz{animation:none}.nave-css{display:none}}
+[data-cena3d="on"] .ceu .nave-css,[data-cena3d="on"] .ceu i{display:none}
 [data-tema="espaco"] #cena-3d{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s var(--ease);touch-action:pan-y;cursor:grab}
 [data-tema="espaco"] #cena-3d.pronta{opacity:1}
 [data-tema="espaco"] .placa-titulo{margin-top:28px;pointer-events:none}
@@ -426,7 +429,7 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 [data-tema="espaco"] .placa-titulo .linha-placa:last-child{display:none}
 [data-tema="espaco"] .placa-titulo h1{font-size:clamp(3.6rem,19vw,7.6rem);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;margin-top:8px}
 [data-tema="espaco"] .placa-titulo h1 .l2{background:linear-gradient(90deg,#ffb36b,#ff8a3d 45%,#ff5e8a);-webkit-background-clip:text;background-clip:text;color:transparent}
-[data-tema="espaco"] .cronometro{display:inline-flex;align-items:center;gap:10px;position:relative;margin-top:16px;background:rgba(7,11,31,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(94,231,255,.35);border-radius:12px;padding:8px 14px;pointer-events:none}
+[data-tema="espaco"] .cronometro{display:inline-flex;align-items:center;gap:10px;position:relative;margin-top:16px;background:rgba(7,11,31,.8);border:1px solid rgba(94,231,255,.35);border-radius:12px;padding:8px 14px;pointer-events:none}
 [data-tema="espaco"] .cronometro .ic{color:var(--ciano)}
 [data-tema="espaco"] .cronometro b{font-family:var(--titulo);font-weight:700;font-size:2rem;color:#fff}
 [data-tema="espaco"] .cronometro span{color:var(--fraco)}
@@ -446,7 +449,6 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 [data-tema="espaco"] .pista{background:linear-gradient(100deg,rgba(16,23,58,.95),rgba(16,23,58,.75));color:var(--texto);border:1px solid var(--linha);border-radius:18px;padding:14px 16px 14px 14px;overflow:hidden;transition:border-color .18s ease,transform .16s var(--ease)}
 [data-tema="espaco"] .escudo{display:none}
 [data-tema="espaco"] .planeta{display:block;flex:none;width:58px;height:58px}
-[data-tema="espaco"] .planeta svg{filter:drop-shadow(0 0 10px var(--atm))}
 [data-tema="espaco"] .p-divisao{margin-inline:6px}
 [data-tema="espaco"] .destino{display:block;font-family:var(--titulo);font-weight:600;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cor)}
 [data-tema="espaco"] .pista .nome{font-size:1.35rem}
@@ -527,7 +529,7 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
   <div class="postes" aria-hidden="true"><i></i><i></i></div>
   <svg class="kart" viewBox="0 0 160 90" aria-hidden="true"><rect x="18" y="30" width="118" height="30" rx="12" fill="#00b4ff" stroke="#141414" stroke-width="4"/><rect x="58" y="12" width="40" height="24" rx="8" fill="#fff" stroke="#141414" stroke-width="4"/><circle cx="40" cy="66" r="16" fill="#141414"/><circle cx="40" cy="66" r="6" fill="#ffe14d"/><circle cx="116" cy="66" r="16" fill="#141414"/><circle cx="116" cy="66" r="6" fill="#ffe14d"/><path d="M2 40h12M0 50h12M4 60h10" stroke="#141414" stroke-width="4" stroke-linecap="round"/></svg>
   <div class="pista3d" aria-hidden="true"><div class="asfalto"><i class="faixa"></i></div></div>
-  <div class="ceu" aria-hidden="true"><i class="estrelas-1"></i><i class="estrelas-2"></i><i class="planeta-fundo"></i><svg class="nave-css" viewBox="0 0 120 48"><path d="M8 24 L34 14 H78 C96 14 110 19 116 24 C110 29 96 34 78 34 H34 Z" fill="#e9eefc"/><path d="M40 14 L58 2 H70 L62 14 Z M40 34 L58 46 H70 L62 34 Z" fill="#5ee7ff"/><path d="M84 18 C92 18 100 21 104 24 C100 27 92 30 84 30 Z" fill="#1a2350"/><path d="M8 24 L0 18 V30 Z" fill="#ff8a3d"/></svg></div>
+  <div class="ceu" aria-hidden="true"><i class="estrelas-1"></i><i class="estrelas-2"></i><i class="planeta-fundo"></i><svg class="nave-css" viewBox="0 0 170 60"><defs><linearGradient id="nc-casco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#d5ddf5"/><stop offset="1" stop-color="#8793c4"/></linearGradient><linearGradient id="nc-vidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fefff"/><stop offset=".45" stop-color="#1b3a7a"/><stop offset="1" stop-color="#0b1840"/></linearGradient><linearGradient id="nc-fogo" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></linearGradient><radialGradient id="nc-brilho"><stop offset="0" stop-color="#ffb070" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient></defs><ellipse cx="46" cy="31" rx="24" ry="13" fill="url(#nc-brilho)"/><g class="fogo"><path d="M48 24C30 25 12 28 2 31C12 34 30 37 48 38Z" fill="url(#nc-fogo)"/><path d="M48 27.5C38 28.5 30 30 22 31C30 32 38 33.5 48 34.5Z" fill="#eaf6ff" opacity=".9"/></g><path d="M60 22H74L64 6H57Z" fill="#4a5590"/><path d="M64 6H57L58 10H65Z" fill="#ff8a3d"/><rect x="45" y="23" width="9" height="16" rx="2" fill="#2a3158"/><path d="M52 22H112C136 22 156 26 168 31C156 36 136 40 112 40H52Z" fill="url(#nc-casco)"/><path d="M74 22h7v18h-7z" fill="#ff8a3d"/><path d="M112 22.5C120 14 138 15 148 27C138 25.5 124 24.5 112 24.5Z" fill="url(#nc-vidro)"/><path d="M60 36H100L80 52H64Z" fill="#5664a8"/><path d="M64 52H80L78 54.5H63Z" fill="#ff8a3d"/><circle class="luz" cx="65" cy="53" r="1.8" fill="#ff4d6a"/></svg></div>
   <div class="tartan" aria-hidden="true"><div class="tartan-chao"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
   <canvas id="cena-3d" aria-hidden="true"></canvas>
   <div class="cronometro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5v3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b id="crono-numero">–</b><span>contas por minuto<br>na última fase</span></div>

@@ -289,22 +289,29 @@
     }[id];
     if (!P) return '';
     const g = P.inclina ? ` transform="rotate(${P.inclina} 50 50)"` : '';
+    // Anéis: C (fraco), B (o mais claro), a divisão de Cassini (o vão), A e a borda fina de fora.
     const aneis = metade => `<g clip-path="url(#${k}${metade})" fill="none">
-      <ellipse cx="50" cy="50" rx="58" ry="12" stroke="#b89a68" stroke-opacity=".55" stroke-width="5"/>
-      <ellipse cx="50" cy="50" rx="66" ry="14" stroke="#f1dcae" stroke-opacity=".9" stroke-width="8"/>
-      <ellipse cx="50" cy="50" rx="74.5" ry="16" stroke="#d9bd88" stroke-opacity=".75" stroke-width="5"/>
-      <ellipse cx="50" cy="50" rx="79" ry="17" stroke="#c7a873" stroke-opacity=".4" stroke-width="2"/></g>`;
-    return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs>${P.defs}
+      <ellipse cx="50" cy="50" rx="54" ry="11.6" stroke="#8f7d62" stroke-opacity=".35" stroke-width="3.5"/>
+      <ellipse cx="50" cy="50" rx="59" ry="12.7" stroke="#e8d3a4" stroke-opacity=".85" stroke-width="5"/>
+      <ellipse cx="50" cy="50" rx="64" ry="13.8" stroke="#f4e4bc" stroke-opacity=".95" stroke-width="5"/>
+      <ellipse cx="50" cy="50" rx="71" ry="15.3" stroke="#d9c194" stroke-opacity=".8" stroke-width="4.5"/>
+      <ellipse cx="50" cy="50" rx="75.2" ry="16.2" stroke="#cdb385" stroke-opacity=".55" stroke-width="2"/></g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 160 160"><defs>${P.defs}
+      <radialGradient id="${k}g" r=".5"><stop offset=".78" stop-color="${P.atm}" stop-opacity=".32"/><stop offset="1" stop-color="${P.atm}" stop-opacity="0"/></radialGradient>
       <clipPath id="${k}c"><circle cx="50" cy="50" r="40"/></clipPath>
       <clipPath id="${k}t"><rect x="-40" y="-40" width="180" height="90"/></clipPath>
       <clipPath id="${k}f"><rect x="-40" y="50" width="180" height="90"/></clipPath>
       <radialGradient id="${k}s" cx=".3" cy=".28" r=".9"><stop offset=".32" stop-color="#050818" stop-opacity="0"/><stop offset=".62" stop-color="#050818" stop-opacity=".5"/><stop offset=".82" stop-color="#050818" stop-opacity=".9"/><stop offset="1" stop-color="#050818" stop-opacity=".98"/></radialGradient>
       <radialGradient id="${k}l" cx=".3" cy=".27" r=".4"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <radialGradient id="${k}a" r=".5"><stop offset=".72" stop-color="${P.atm}" stop-opacity="0"/><stop offset="1" stop-color="${P.atm}" stop-opacity=".6"/></radialGradient></defs>
+      <circle cx="50" cy="50" r="50" fill="url(#${k}g)"/>
       <g${g}>${P.anel ? aneis('t') : ''}<g clip-path="url(#${k}c)">${P.sup}</g></g>
       <circle cx="50" cy="50" r="40" fill="url(#${k}a)"/><circle cx="50" cy="50" r="40" fill="url(#${k}s)"/><circle cx="50" cy="50" r="40" fill="url(#${k}l)"/>
       ${P.anel ? `<g${g}>${aneis('f')}</g>` : ''}</svg>`;
   }
+  // Vira <img>: o navegador desenha o planeta uma vez e guarda; SVG com filtros solto na página é redesenhado
+  // sempre que algo anima por perto (era isso que deixava a tela travando).
+  const imgPlaneta = (id, k) => `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgPlaneta(id, k))}" alt="" decoding="async" draggable="false">`;
   function pode3D() {
     try {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -314,7 +321,7 @@
       return !!(c.getContext('webgl2') || c.getContext('webgl'));
     } catch (e) { return false; }
   }
-  if (tema === 'espaco') { const fundo = document.querySelector('.ceu .planeta-fundo'); if (fundo) fundo.innerHTML = svgPlaneta('divisao', 'pf-'); }
+  if (tema === 'espaco') { const fundo = document.querySelector('.ceu .planeta-fundo'); if (fundo) fundo.innerHTML = imgPlaneta('divisao', 'pf-'); }
   const quer3D = (tema === 'atletismo' || tema === 'espaco') && (new URLSearchParams(location.search).get('3d') === '1' || raiz.TEMA_3D === true);
   // Carrega o Three.js (já guardado no site) e a cena só depois que o jogo está pronto para usar.
   function carregar3D() {
@@ -368,7 +375,7 @@
       return `<button type="button" class="pista c-${p.id}" data-pista="${p.id}" aria-label="${p.nome}: ${feitas >= FASES ? 'pista completa' : `fase ${feitas + 1} de ${FASES}`}, ${plural(est, 'estrela', 'estrelas')}">
         <span class="escudo" aria-hidden="true">${p.op}</span>
         <svg class="anel" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="anel-fundo"></circle><circle cx="32" cy="32" r="26" class="anel-cheio" stroke-dasharray="${arco} 163.4" transform="rotate(-90 32 32)"></circle><text x="32" y="42" text-anchor="middle">${p.op}</text></svg>
-        <span class="planeta p-${p.id}" aria-hidden="true">${tema === 'espaco' ? svgPlaneta(p.id, 'pl-' + p.id) : ''}</span>
+        <span class="planeta p-${p.id}" aria-hidden="true">${tema === 'espaco' ? imgPlaneta(p.id, 'pl-' + p.id) : ''}</span>
         <span class="info"><span class="destino">Rumo ${DESTINOS[p.id]}</span><span class="nome">${p.nome}</span><span class="resumo">${p.resumo}</span>
           <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i><em style="left:${pct}%">${icone('carro')}</em></span>
           <span class="andamento"><span>${feitas >= FASES ? 'Pista completa' : `Fase ${feitas + 1} de ${FASES}`}</span><span class="est">${icone('estrela')}${est}</span></span></span>
@@ -434,7 +441,7 @@
     j.fase = 'mapa';
     const p = PISTA_POR_ID[id], prog = progresso(), e = estrelasDe(prog, id), livre = faseLiberada(prog, id);
     $('mapa-placa').className = `placa-mapa c-${id}`;
-    if (tema === 'espaco') { $('mapa-escudo').className = 'escudo planeta p-' + id; $('mapa-escudo').innerHTML = svgPlaneta(id, 'pm-'); }
+    if (tema === 'espaco') { $('mapa-escudo').className = 'escudo planeta p-' + id; $('mapa-escudo').innerHTML = imgPlaneta(id, 'pm-'); }
     else $('mapa-escudo').textContent = p.op;
     $('mapa-titulo').textContent = p.nome;
     $('mapa-sobre').textContent = p.resumo;
