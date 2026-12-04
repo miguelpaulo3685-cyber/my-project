@@ -1,19 +1,30 @@
-// Conta Turbo (jogo.html): guarda o recorde de quem tem conta e entrega os emblemas
-// do jogo no baú (arena_itens, raridade 'jogo'). As regras (níveis, emblemas, o que
+// Conta Turbo (jogo.html): guarda o recorde da Corrida infinita, as estrelas das pistas
+// (coluna pistas, JSON) de quem tem conta e entrega os emblemas do jogo no baú (arena_itens, raridade 'jogo'). As regras (níveis, emblemas, o que
 // vale como partida) moram em jogo.js, o mesmo arquivo que roda na página.
 //
 // O jogo roda no aparelho, então o servidor não tem como provar a partida: só recusa
 // números impossíveis e segura o ritmo de envio. Por isso as recompensas são só visuais
 // e não há ranking público.
 
-const { partidaValida, emblemasDaPartida, EMBLEMAS, MAX_ACERTOS } = require('./jogo');
+const { partidaValida, emblemasDaPartida, EMBLEMAS, MAX_ACERTOS, limparProgresso, juntarProgresso } = require('./jogo');
 
 const IDS_EMBLEMAS = EMBLEMAS.map(e => e.id);
 
 async function estado(pool, usuarioId) {
-  const r = (await pool.query('SELECT recorde, partidas FROM jogo_contas WHERE usuario_id = $1', [usuarioId])).rows[0];
+  const r = (await pool.query('SELECT recorde, partidas, pistas FROM jogo_contas WHERE usuario_id = $1', [usuarioId])).rows[0];
   const tem = (await pool.query('SELECT item FROM arena_itens WHERE usuario_id = $1 AND item = ANY($2)', [usuarioId, IDS_EMBLEMAS])).rows.map(x => x.item);
-  return { recorde: r ? r.recorde : 0, partidas: r ? r.partidas : 0, tem };
+  return { recorde: r ? r.recorde : 0, partidas: r ? r.partidas : 0, tem, pistas: limparProgresso(r && r.pistas) };
+}
+
+// Estrelas das pistas: junta o que veio do aparelho com o que já estava salvo (fica a melhor nota de cada fase).
+async function salvarPistas(pool, usuarioId, pistas) {
+  const r = (await pool.query('SELECT pistas FROM jogo_contas WHERE usuario_id = $1', [usuarioId])).rows[0];
+  const juntas = juntarProgresso(r && r.pistas, pistas);
+  await pool.query(
+    `INSERT INTO jogo_contas (usuario_id, pistas) VALUES ($1, $2)
+     ON CONFLICT (usuario_id) DO UPDATE SET pistas = EXCLUDED.pistas, updated_at = NOW()`,
+    [usuarioId, JSON.stringify(juntas)]);
+  return juntas;
 }
 
 // Grava a partida: soma uma partida, sobe o recorde se for o caso e entrega os emblemas novos.
@@ -57,7 +68,18 @@ function registrarJogoContas(app, { pool, auth, limitar, exigirLogin }) {
       res.status(500).json({ error: 'Não consegui salvar a partida agora.' });
     }
   });
+
+  app.put('/api/jogo-contas/pistas', exigirLogin, freio, async (req, res) => {
+    const p = req.body && req.body.pistas;
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return res.status(400).json({ error: 'Progresso inválido.' });
+    try {
+      res.json({ pistas: await salvarPistas(pool, req.usuario.id, p) });
+    } catch (erro) {
+      console.error('Erro ao salvar as pistas do Conta Turbo:', erro.message);
+      res.status(500).json({ error: 'Não consegui salvar o progresso agora.' });
+    }
+  });
 }
 
 module.exports = registrarJogoContas;
-Object.assign(module.exports, { estado, registrarPartida });
+Object.assign(module.exports, { estado, registrarPartida, salvarPistas });

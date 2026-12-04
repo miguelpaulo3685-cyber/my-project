@@ -25,7 +25,17 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
-## 03/12/2026 — CONTA TURBO (jogo de contas), no ramo, falta o "pode publicar"
+## 04/12/2026 — CONTA TURBO 2: PISTAS (no ramo, falta o "pode publicar")
+- Pedido do Miguel/Matheus: estilo e mecânica parecidos com o app de contas de outro criador, mas originais (sem copiar
+  nomes, visual nem regras). Ficou: **ritmo** (🐢 Calma sem relógio, 🏎️ Normal, 🚀 Turbo = 60% do tempo), **5 pistas**
+  (Soma, Subtração, Multiplicação, Divisão, Misturadas) com **50 fases de 10 contas**, uma tentativa por conta;
+  8 certas passa (⭐), 9 = ⭐⭐, 10 = ⭐⭐⭐ (Calma vale no máximo 2). Passar libera a fase seguinte. Progresso numa
+  estrada com carrinho; mapa de fases com cadeados. A Corrida infinita (3 vidas, desafio no WhatsApp, emblemas) continua.
+- Regras em `jogo.js` (`PISTAS`, `faixaMult`, `tempoNaPista`, `estrelasDaFase`, `juntarProgresso`); estrelas no aparelho
+  e na conta: coluna `jogo_contas.pistas` (JSONB) e `PUT /api/jogo-contas/pistas` (junta ficando com a melhor nota).
+- Botão ? com a explicação do jogo (pedido do Miguel) no lugar dos textos da tela inicial.
+
+## 03/12/2026 — CONTA TURBO (jogo de contas), publicado
 - `jogo.html` + `jogo.js`: quantas contas a pessoa acerta antes de o tempo acabar. A cada 5 certas sobe o nível (11 níveis: soma,
   subtração, soma maior, tabuada, divisão, misturadas, dois dígitos, multiplicação, porcentagem, frações e potências, Mestre).
   Pedido do Miguel: nível 6 "Misturadas" (duas operações básicas juntas, × e ÷ antes de + e −) e o Mestre só com

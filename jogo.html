@@ -7,16 +7,17 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark light">
 <title>Conta Turbo: jogo de cálculo mental para o ENEM | M&amp;M Estudos</title>
-<meta name="description" content="Quantas contas você acerta antes de o tempo acabar? Jogo grátis de cálculo mental: soma, tabuada, divisão, contas misturadas, porcentagem e frações. A cada 5 certas o nível sobe. Desafie os amigos no WhatsApp.">
+<meta name="description" content="Jogo grátis de cálculo mental para o ENEM: 5 pistas (soma, subtração, multiplicação, divisão e contas misturadas) com 50 fases cada, 3 ritmos e a Corrida infinita. Desafie os amigos no WhatsApp.">
 <link rel="canonical" href="https://mmestudos.com.br/jogo.html">
 <meta property="og:title" content="Conta Turbo: até onde você chega nas contas?">
 <meta property="og:description" content="Jogo grátis de cálculo mental. Desafie os amigos com as mesmas contas.">
 <meta property="og:image" content="https://mmestudos.com.br/img/icone-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <style>
-:root{--fundo:#0e0d0b;--cartao:#1a1815;--borda:#2e2a24;--texto:#f3eee6;--fraco:#b3aa9c;--destaque:#f2c14e;--bom:#3cc48a;--ruim:#e0605a;--tecla:#24211d}
-@media (prefers-color-scheme: light){:root{--fundo:#f7f3ec;--cartao:#fff;--borda:#e4dccd;--texto:#1d1a16;--fraco:#5f574b;--destaque:#a8740a;--bom:#13804f;--ruim:#b8322c;--tecla:#efe8dc}}
+:root{--fundo:#0e0d0b;--cartao:#1a1815;--borda:#2e2a24;--texto:#f3eee6;--fraco:#b3aa9c;--destaque:#f2c14e;--bom:#3cc48a;--ruim:#e0605a;--tecla:#24211d;--soma:#3ccf7f;--subtracao:#ff7a66;--multiplicacao:#f2c14e;--divisao:#5aa9ff;--misturadas:#b392ff;--estrada:#2a2722}
+@media (prefers-color-scheme: light){:root{--fundo:#f7f3ec;--cartao:#fff;--borda:#e4dccd;--texto:#1d1a16;--fraco:#5f574b;--destaque:#a8740a;--bom:#13804f;--ruim:#b8322c;--tecla:#efe8dc;--soma:#1f9d55;--subtracao:#d9472f;--multiplicacao:#b97c06;--divisao:#2a74c9;--misturadas:#7c4ddb;--estrada:#e9e1d3}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header,main,footer{max-width:560px;margin:0 auto;padding:0 16px}
 header{display:flex;justify-content:space-between;align-items:center;padding-top:18px}
@@ -42,9 +43,6 @@ h1{font-size:1.7rem;line-height:1.2;margin:22px 0 4px}
 .botao.leve{background:transparent;color:var(--texto);border:1px solid var(--borda);font-size:1rem;padding:12px}
 .recorde{font-weight:800;font-size:1.05rem;margin:4px 0 0}
 #aviso-desafio,#fim-desafio{background:var(--destaque);color:#1d1a16;border-radius:12px;padding:10px 14px;font-weight:700;margin:12px 0}
-.niveis{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
-.niveis li{background:var(--fundo);border:1px solid var(--borda);border-radius:999px;padding:3px 10px;font-size:.8rem;color:var(--fraco)}
-.niveis li b{color:var(--texto)}
 .emblemas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .emblema{background:var(--fundo);border:1px solid var(--borda);border-radius:12px;padding:8px 6px;text-align:center;opacity:.55}
 .emblema.tem{opacity:1}.emblema.novo{border-color:var(--destaque);box-shadow:0 0 0 2px var(--destaque)}
@@ -85,6 +83,61 @@ body.jogando header,body.jogando .so-fora{display:none}
 #fim-novos{font-weight:700;color:var(--destaque)}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var(--fraco)}
+/* Pistas */
+.c-soma{--cor:var(--soma)}.c-subtracao{--cor:var(--subtracao)}.c-multiplicacao{--cor:var(--multiplicacao)}.c-divisao{--cor:var(--divisao)}.c-misturadas{--cor:var(--misturadas)}
+.topo-dir{display:flex;align-items:center;gap:8px;margin-top:18px}
+.topo-dir .ajuda{margin-top:0}
+#total-estrelas{font-weight:800;border:2px solid var(--borda);border-radius:999px;padding:7px 12px;white-space:nowrap;background:var(--cartao)}
+.rotulo{font-size:.8rem;font-weight:700;color:var(--fraco);margin:18px 0 6px}
+#ritmos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ritmos button{background:var(--cartao);color:var(--texto);border:2px solid var(--borda);border-radius:16px;padding:10px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
+#ritmos button span{font-size:1.5rem}
+#ritmos button b{font-size:.98rem}
+#ritmos button small{font-size:.72rem;color:var(--fraco)}
+#ritmos button.ativo{border-color:var(--destaque);background:color-mix(in srgb,var(--destaque) 14%,var(--cartao))}
+#pistas{display:grid;gap:10px}
+.pista{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--cartao);color:var(--texto);border:2px solid var(--borda);border-left:6px solid var(--cor);border-radius:18px;padding:12px 14px;font:inherit;cursor:pointer}
+.pista:hover,.pista:focus-visible{border-color:var(--cor)}
+.pista .op{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:2rem;font-weight:900;color:#fff;background:var(--cor)}
+.pista .info{flex:1;min-width:0;display:flex;flex-direction:column}
+.pista b{font-size:1.1rem;font-weight:800}
+.pista small{color:var(--fraco);font-size:.8rem;line-height:1.3}
+.estrada{position:relative;display:block;height:10px;border-radius:999px;background:var(--estrada);margin:10px 0 6px;background-image:repeating-linear-gradient(90deg,transparent 0 8px,color-mix(in srgb,var(--fraco) 35%,transparent) 8px 14px);background-size:100% 2px;background-repeat:no-repeat;background-position:0 50%}
+.estrada i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--cor);min-width:6px}
+.estrada em{position:absolute;top:50%;transform:translate(-50%,-55%) scaleX(-1);font-style:normal;font-size:1.05rem;line-height:1}
+.pista .andamento{font-weight:700;color:var(--texto)}
+.corrida{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--ruim) 22%,var(--cartao)),var(--cartao));color:var(--texto);border:2px solid color-mix(in srgb,var(--ruim) 55%,var(--borda));border-radius:18px;padding:14px;font:inherit;cursor:pointer}
+.corrida .op{flex:none;font-size:1.6rem;letter-spacing:-2px}
+.corrida b{display:block;font-size:1.1rem;font-weight:800}
+.corrida small{display:block;color:var(--fraco);font-size:.82rem;line-height:1.35}
+.corrida .recorde{margin:4px 0 0;font-size:.9rem;color:var(--destaque)}
+/* Mapa de fases */
+.voltar{background:none;border:0;color:var(--fraco);font:inherit;font-size:.95rem;cursor:pointer;padding:16px 0 0}
+#mapa-titulo{color:var(--cor);margin-top:8px}
+.fases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+.fase{aspect-ratio:1;border-radius:14px;border:2px solid var(--borda);background:var(--cartao);color:var(--texto);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px}
+.fase b{font-size:1.15rem;font-weight:800;line-height:1.1}
+.fase small{font-size:.68rem;color:var(--multiplicacao);letter-spacing:1px;line-height:1.2}
+.fase.feita{border-color:color-mix(in srgb,var(--cor) 60%,var(--borda));background:color-mix(in srgb,var(--cor) 12%,var(--cartao))}
+.fase.atual{border-color:var(--cor);box-shadow:0 0 0 3px color-mix(in srgb,var(--cor) 30%,transparent)}
+.fase.atual small{color:var(--cor);letter-spacing:0;font-weight:700}
+.fase.trancada{opacity:.45;cursor:default}
+#tela-mapa .botao{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));box-shadow:0 6px 20px rgba(0,0,0,.25)}
+/* Partida em pista */
+#pontos-fase{display:flex;gap:5px}
+#pontos-fase i{width:14px;height:14px;border-radius:50%;background:var(--borda)}
+#pontos-fase i.ok{background:var(--bom)}#pontos-fase i.nao{background:var(--ruim)}
+#pontos-fase i.agora{box-shadow:inset 0 0 0 2px var(--destaque)}
+#sem-relogio{font-size:.85rem;color:var(--fraco)}
+/* Fim de fase */
+#fase-estrelas{display:flex;justify-content:center;gap:10px;font-size:3.4rem;line-height:1;margin:10px 0}
+#fase-estrelas span{color:var(--borda)}
+#fase-estrelas span.acesa{color:var(--multiplicacao);animation:estrela .45s both}
+@keyframes estrela{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){#fase-estrelas span.acesa{animation:none}}
+#fase-certas{font-size:1.4rem;font-weight:800;text-align:center;margin:0}
+#fase-dica,#fase-nome{text-align:center}
+#fase-conta a{color:var(--destaque)}
 </style>
 <script src="jogo.js" defer></script>
 </head>
@@ -92,36 +145,43 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <header><a href="/?origem=jogo">M&amp;M Estudos</a><a class="topo-cta" href="/?origem=jogo">Treinar grátis</a></header>
 <main>
 <section id="tela-inicio">
-<div class="titulo"><h1>⏱️ Conta Turbo</h1><button type="button" id="abrir-ajuda" class="ajuda" aria-label="Como funciona o jogo">?</button></div>
-<p class="sub">Quantas contas você acerta antes de o tempo acabar? A cada 5 certas, o nível sobe.</p>
+<div class="titulo"><h1>⏱️ Conta Turbo</h1><div class="topo-dir"><span id="total-estrelas" title="Estrelas nas pistas">⭐ 0</span><button type="button" id="abrir-ajuda" class="ajuda" aria-label="Como funciona o jogo">?</button></div></div>
+<p class="sub">Escolha o ritmo e uma pista. Cada pista tem 50 fases, do básico ao difícil.</p>
 <p id="aviso-desafio" hidden></p>
-<div class="cartao">
-<p class="recorde" id="recorde-inicio">…</p>
-<button type="button" class="botao principal" id="comecar">Começar</button>
+<p class="rotulo">Ritmo</p>
+<div id="ritmos" role="radiogroup" aria-label="Ritmo das pistas">
+<button type="button" role="radio" data-ritmo="calma"><span>🐢</span><b>Calma</b><small>sem relógio</small></button>
+<button type="button" role="radio" data-ritmo="normal"><span>🏎️</span><b>Normal</b><small>tempo justo</small></button>
+<button type="button" role="radio" data-ritmo="turbo"><span>🚀</span><b>Turbo</b><small>tempo curto</small></button>
 </div>
+<p class="rotulo">Pistas</p>
+<div id="pistas"></div>
+<button type="button" class="corrida" id="comecar"><span class="op" aria-hidden="true">❤️❤️❤️</span><span><b>Corrida infinita</b><small>Todas as contas misturadas, do fácil ao Mestre. Cada acerto enche o relógio de novo. 3 vidas.</small><span class="recorde" id="recorde-inicio">…</span></span></button>
 <div class="cartao">
-<h2>Os níveis</h2>
-<ol class="niveis">
-<li><b>1</b> Soma</li><li><b>2</b> Subtração</li><li><b>3</b> Soma maior</li><li><b>4</b> Tabuada</li><li><b>5</b> Divisão</li><li><b>6</b> Misturadas</li>
-<li><b>7</b> Dois dígitos</li><li><b>8</b> Multiplicação</li><li><b>9</b> Porcentagem</li><li><b>10</b> Frações e potências</li><li><b>11</b> Mestre</li>
-</ol>
-</div>
-<div class="cartao">
-<h2>Seus emblemas</h2>
+<h2>Emblemas da Corrida</h2>
 <div class="emblemas" id="emblemas-inicio"></div>
 </div>
+</section>
+
+<section id="tela-mapa" hidden>
+<button type="button" class="voltar" id="mapa-voltar">← Pistas</button>
+<h1 id="mapa-titulo"></h1>
+<p class="sub" id="mapa-resumo"></p>
+<div class="fases" id="mapa-fases"></div>
+<button type="button" class="botao principal" id="jogar-fase">Jogar</button>
 </section>
 
 <dialog id="ajuda" aria-labelledby="ajuda-titulo">
 <h2 id="ajuda-titulo" tabindex="-1">Como funciona</h2>
 <ul>
-<li><b>⏱️ Cada conta tem o seu tempo.</b> Acertou, a próxima vem com o tempo cheio de novo.</li>
-<li><b>⌨️ Digite a resposta.</b> Quando estiver certa, a próxima conta aparece sozinha. Errou? Apague e tente de novo, mas o tempo continua correndo.</li>
-<li><b>❤️ Você tem 3 vidas.</b> Deixou o tempo acabar ou pulou a conta, perde uma. Acabaram as vidas, acaba o jogo.</li>
-<li><b>📈 A cada 5 certas, o nível sobe.</b> São 11 níveis, da soma ao Mestre. As contas difíceis dão mais tempo.</li>
+<li><b>🛣️ Pistas:</b> Soma, Subtração, Multiplicação, Divisão e Misturadas. Cada uma tem 50 fases de 10 contas, e as contas vão ficando maiores.</li>
+<li><b>⭐ Estrelas:</b> acerte 8 para passar de fase (1 estrela), 9 para 2 estrelas e as 10 para 3. Passou, a próxima fase abre.</li>
+<li><b>🐢🏎️🚀 Ritmo:</b> Calma não tem relógio (vale até 2 estrelas), Normal dá um tempo justo e Turbo, um tempo curto. Nas pistas, cada conta tem uma tentativa.</li>
+<li><b>❤️ Corrida infinita:</b> todas as contas misturadas, do fácil ao Mestre. Acertou, o relógio enche de novo. Errou, tente outra vez; deixou o tempo acabar ou pulou, perde uma das 3 vidas.</li>
 <li><b>🧮 Contas misturadas:</b> faça primeiro o que está entre parênteses, depois × e ÷, e por último + e −. Ex.: 2 + 3 × 4 = 14.</li>
-<li><b>🔥 Desafie os amigos.</b> No fim, o botão do WhatsApp manda um link com as mesmas contas que você jogou.</li>
-<li><b>🏅 Emblemas:</b> 10, 20, 30, 40 e 50 acertos numa partida, e 15 sem nenhum erro. Entre na conta para guardar no seu baú.</li>
+<li><b>🔥 Desafie os amigos:</b> no fim da Corrida, o botão do WhatsApp manda um link com as mesmas contas que você jogou.</li>
+<li><b>🏅 Emblemas da Corrida:</b> 10, 20, 30, 40 e 50 acertos numa partida, e 15 sem nenhum erro.</li>
+<li><b>💾 Progresso:</b> fica salvo neste aparelho. Entre na sua conta para levar as estrelas e os emblemas para qualquer lugar.</li>
 <li><b>💻 No computador</b>, use o teclado: números para responder, ⌫ para apagar e → para pular.</li>
 </ul>
 <button type="button" class="botao principal" id="fechar-ajuda">Entendi</button>
@@ -130,7 +190,7 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <section id="tela-jogo" hidden aria-label="Partida">
 <div class="topo-jogo"><button type="button" id="sair">← Sair</button><span id="nivel">Nível 1 · Soma</span><span>✅ <span id="placar">0</span></span></div>
 <div id="tempo"><div id="barra"></div></div>
-<div class="linha-tempo"><span id="vidas" aria-label="3 de 3 vidas">❤️❤️❤️</span><span><span id="segundos">6</span> s</span></div>
+<div class="linha-tempo"><span id="vidas" aria-label="3 de 3 vidas">❤️❤️❤️</span><span id="pontos-fase" hidden></span><span id="segundos-linha"><span id="segundos">6</span> s</span><span id="sem-relogio" hidden>🐢 sem relógio</span></div>
 <div id="quadro-conta">
 <div id="aviso-nivel" aria-live="polite"></div>
 <div id="conta" aria-live="polite"></div>
@@ -144,8 +204,21 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 </div>
 </section>
 
+<section id="tela-fase" hidden>
+<div class="cartao" style="margin-top:22px">
+<h1 id="fase-titulo" style="text-align:center;margin-top:4px"></h1>
+<p class="pequeno" id="fase-nome"></p>
+<div id="fase-estrelas" role="img"></div>
+<p id="fase-certas"></p>
+<p class="pequeno" id="fase-dica"></p>
+<button type="button" class="botao principal" id="fase-proxima">Próxima fase</button>
+<div class="duas"><button type="button" class="botao leve" id="fase-repetir">Repetir</button><button type="button" class="botao leve" id="fase-mapa">Ver fases</button></div>
+<p class="pequeno" id="fase-conta" aria-live="polite"></p>
+</div>
+</section>
+
 <section id="tela-fim" hidden>
-<h1>Fim de jogo!</h1>
+<h1>Fim da corrida!</h1>
 <div class="cartao">
 <p class="pequeno" style="margin:0">Contas certas</p>
 <p class="numero-grande" id="fim-acertos">0</p>
@@ -154,6 +227,7 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <p id="fim-desafio" hidden></p>
 <p class="pequeno" id="fim-conta" aria-live="polite"></p>
 <button type="button" class="botao principal" id="de-novo">Jogar de novo</button>
+<button type="button" class="botao leve" id="fim-voltar">Voltar às pistas</button>
 <a class="botao zap" id="compartilhar" href="#" target="_blank" rel="noopener">Desafiar no WhatsApp</a>
 <div class="duas"><button type="button" class="botao leve" id="copiar">Copiar link</button><a class="botao leve" href="/?treinar=matematica&amp;origem=jogo">Questões de Matemática</a></div>
 </div>

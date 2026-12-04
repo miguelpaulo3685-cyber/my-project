@@ -135,3 +135,69 @@ test('jogo: registrar partida sobe o recorde e entrega só os emblemas novos', a
   assert.strictEqual(r2.partidas, 2);
   assert.strictEqual(r2.novo_recorde, false);
 });
+
+// ===================== Pistas =====================
+const { salvarPistas } = require('../jogo-contas');
+
+test('pistas: toda conta das 50 fases de cada pista é inteira, não negativa, certa e cabe no teclado', () => {
+  for (const p of j.PISTAS) {
+    for (let f = 1; f <= j.FASES; f++) {
+      const r = j.aleatorioCom(f * 131 + p.id.length);
+      for (let k = 0; k < 40; k++) {
+        const [texto, resposta] = p.gerar(r, f);
+        assert.ok(Number.isInteger(resposta) && resposta >= 0, `${p.id} f${f}: ${texto} = ${resposta}`);
+        assert.ok(String(resposta).length <= 5, `${p.id} f${f}: ${texto}`);
+        assert.strictEqual(calcular(texto), resposta, `${p.id} f${f}: ${texto}`);
+      }
+    }
+  }
+});
+
+test('pistas: as contas crescem com a fase', () => {
+  const media = (id, f) => { const r = j.aleatorioCom(7), p = j.PISTAS.find(x => x.id === id); let s = 0; for (let i = 0; i < 200; i++) s += p.gerar(r, f)[1]; return s / 200; };
+  for (const id of ['soma', 'subtracao', 'multiplicacao', 'divisao']) {
+    assert.ok(media(id, 1) < media(id, 25) && media(id, 25) < media(id, 50), id);
+  }
+  // A divisão é sempre exata e a pista de Soma usa só +.
+  const r = j.aleatorioCom(3);
+  for (let i = 0; i < 100; i++) assert.match(j.PISTAS[0].gerar(r, 40)[0], /^[\d +]+$/);
+});
+
+test('pistas: tempo por ritmo e estrelas da fase', () => {
+  assert.strictEqual(j.tempoNaPista('soma', 10, 'calma'), null);
+  assert.strictEqual(j.tempoNaPista('soma', 1, 'normal'), 6);
+  assert.ok(j.tempoNaPista('soma', 1, 'turbo') < j.tempoNaPista('soma', 1, 'normal'));
+  assert.ok(j.tempoNaPista('misturadas', 50, 'normal') > j.tempoNaPista('soma', 50, 'normal'));
+  assert.ok(j.tempoNaPista('soma', 1, 'turbo') >= 3);
+  assert.deepStrictEqual([7, 8, 9, 10].map(c => j.estrelasDaFase(c, 'normal')), [0, 1, 2, 3]);
+  assert.strictEqual(j.estrelasDaFase(10, 'calma'), 2);
+  assert.strictEqual(j.estrelasDaFase(10, 'turbo'), 3);
+});
+
+test('pistas: progresso só aceita o formato certo e junta ficando com a melhor nota', () => {
+  assert.deepStrictEqual(j.limparProgresso({ soma: { estrelas: [3, 9, -1, 2.5, 'x', 1] }, hack: { estrelas: [3] } }), { soma: { estrelas: [3, 0, 0, 0, 0, 1] } });
+  assert.deepStrictEqual(j.limparProgresso('lixo'), {});
+  assert.strictEqual(j.limparProgresso({ soma: { estrelas: Array(80).fill(3) } }).soma.estrelas.length, 50);
+  const junto = j.juntarProgresso({ soma: { estrelas: [1, 3] } }, { soma: { estrelas: [2, 0, 1] }, divisao: { estrelas: [3] } });
+  assert.deepStrictEqual(junto, { soma: { estrelas: [2, 3, 1] }, divisao: { estrelas: [3] } });
+  assert.strictEqual(j.fasesPassadas(junto, 'soma'), 3);
+  assert.strictEqual(j.faseLiberada(junto, 'soma'), 4);
+  assert.strictEqual(j.faseLiberada({}, 'soma'), 1);
+  assert.strictEqual(j.faseLiberada({ soma: { estrelas: Array(50).fill(1) } }, 'soma'), 50);
+  assert.strictEqual(j.fasesPassadas({ soma: { estrelas: [3, 0, 3] } }, 'soma'), 1); // buraco na fase 2
+  assert.strictEqual(j.totalDeEstrelas(junto), 9);
+});
+
+test('pistas: o servidor junta o progresso do aparelho com o da conta', async () => {
+  let salvo = { soma: { estrelas: [3, 1] } };
+  const pool = {
+    async query(sql, p) {
+      if (sql.startsWith('SELECT pistas FROM')) return { rows: [{ pistas: salvo }] };
+      if (sql.includes('INSERT INTO jogo_contas')) { salvo = JSON.parse(p[1]); return { rowCount: 1 }; }
+      throw new Error('SQL inesperado: ' + sql);
+    }
+  };
+  const r = await salvarPistas(pool, 1, { soma: { estrelas: [1, 2, 2] }, falsa: { estrelas: [3] } });
+  assert.deepStrictEqual(r, { soma: { estrelas: [3, 2, 2] } });
+  assert.deepStrictEqual(salvo, r);
+});

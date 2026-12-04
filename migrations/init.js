@@ -904,6 +904,8 @@ async function runMigrations() {
         recorde_em TIMESTAMP,
         updated_at TIMESTAMP DEFAULT NOW()
       );
+      -- Estrelas de cada fase das pistas: { "soma": { "estrelas": [3, 2, ...] }, ... }
+      ALTER TABLE jogo_contas ADD COLUMN IF NOT EXISTS pistas JSONB NOT NULL DEFAULT '{}';
     `);
 
     console.log('✅ Todas as tabelas criadas com sucesso!');

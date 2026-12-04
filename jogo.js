@@ -1,8 +1,10 @@
-// Conta Turbo (jogo.html): quantas contas você acerta antes de o tempo acabar.
-// Cada conta tem o seu relógio, que volta cheio a cada acerto. Deixar o tempo acabar
-// (ou pular) custa uma das 3 vidas. A cada 5 certas o nível sobe (soma, subtração, tabuada... até porcentagem e frações
-// do jeito que cai no ENEM). Regras puras em cima (também usadas pelo servidor em
-// jogo-contas.js e nos testes), tela embaixo.
+// Conta Turbo (jogo.html). Dois modos:
+// - Pistas: Soma, Subtração, Multiplicação, Divisão e Misturadas, com 50 fases de 10 contas cada.
+//   Passa a fase com 8 certas; 8 = 1 estrela, 9 = 2, 10 = 3 (no ritmo Calma, sem relógio, no máximo 2).
+//   O ritmo (Calma, Normal, Turbo) muda o tempo de cada conta.
+// - Corrida infinita: cada conta tem o seu relógio, que volta cheio a cada acerto. Deixar o tempo
+//   acabar (ou pular) custa uma das 3 vidas. A cada 5 certas o nível sobe, da soma ao Mestre.
+// Regras puras em cima (também usadas pelo servidor em jogo-contas.js e nos testes), tela embaixo.
 //
 // Desafio: as contas saem de uma semente. Quem recebe o link ?d=<semente>&r=<acertos>
 // joga exatamente as mesmas contas: a k-ésima conta de cada nível é sempre a mesma,
@@ -136,7 +138,105 @@
   }
   const linkDoDesafio = (semente, acertos) => `https://mmestudos.com.br/jogo.html?d=${(semente >>> 0).toString(36)}&r=${acertos}`;
 
-  const api = { POR_NIVEL, VIDAS, TEMPO_POR_NIVEL, tempoDaConta, MAX_ACERTOS, NIVEIS, nivelDe, aleatorioCom, criarSequencia, EMBLEMAS, emblemasDaPartida, partidaValida, lerDesafio, linkDoDesafio };
+  // ===================== Pistas =====================
+  const FASES = 50, CONTAS_POR_FASE = 10, PARA_PASSAR = 8;
+  const RITMOS = ['calma', 'normal', 'turbo'];
+  const FATOR_DO_RITMO = { normal: 1, turbo: 0.6 }; // calma: sem relógio
+
+  // O maior número da soma cresce devagar: 6 na fase 1, ~16 na 10, ~90 na 25, ~1.580 na 50.
+  const teto = f => Math.round(5 * Math.pow(1.122, f));
+  // [a mínimo, a máximo, b mínimo, b máximo] da multiplicação (e da divisão, ao contrário).
+  function faixaMult(f) {
+    if (f <= 8) return [2, f + 1, 2, 10];            // tabuada, um número de cada vez
+    if (f <= 16) return [2, 12, 2, 12];              // tabuada completa até 12
+    if (f <= 30) return [11, 9 + (f - 16) * 3, 3, 9]; // dois dígitos × um dígito
+    return [12, 51 + (f - 30) * 2, 11, 11 + (f - 30)]; // dois dígitos × dois dígitos
+  }
+
+  const PISTAS = [
+    { id: 'soma', nome: 'Soma', op: '+', resumo: 'de 3 + 4 até contas de milhar', gerar: (r, f) => {
+      const M = teto(f), m = Math.max(1, Math.floor(M / 4));
+      if (f >= 35 && r() < 0.35) {
+        const h = Math.floor(M / 2), a = inteiro(r, m, h), b = inteiro(r, m, h), c = inteiro(r, m, h);
+        return [`${a} + ${b} + ${c}`, a + b + c];
+      }
+      const a = inteiro(r, m, M), b = inteiro(r, m, M); return [`${a} + ${b}`, a + b];
+    } },
+    { id: 'subtracao', nome: 'Subtração', op: '−', resumo: 'de 8 − 3 até contas de milhar', gerar: (r, f) => {
+      const M = Math.round(teto(f) * 1.3), a = inteiro(r, Math.max(2, Math.floor(M / 3)), M), b = inteiro(r, 1, a - 1);
+      return [`${a} − ${b}`, a - b];
+    } },
+    { id: 'multiplicacao', nome: 'Multiplicação', op: '×', resumo: 'da tabuada até 91 × 31', gerar: (r, f) => {
+      const [a1, a2, b1, b2] = faixaMult(f), a = inteiro(r, a1, a2), b = inteiro(r, b1, b2);
+      return r() < 0.5 ? [`${a} × ${b}`, a * b] : [`${b} × ${a}`, a * b];
+    } },
+    { id: 'divisao', nome: 'Divisão', op: '÷', resumo: 'sempre exata, até 2.821 ÷ 31', gerar: (r, f) => {
+      const [a1, a2, b1, b2] = faixaMult(f), q = inteiro(r, a1, a2), d = inteiro(r, Math.max(2, b1), b2);
+      return [`${q * d} ÷ ${d}`, q];
+    } },
+    { id: 'misturadas', nome: 'Misturadas', op: '±', resumo: 'as quatro juntas, com parênteses no fim', gerar: (r, f) => {
+      if (f <= 15) return NIVEIS[5].gerar(r);  // duas operações
+      if (f <= 35) return NIVEIS[10].gerar(r); // três ou quatro números, parênteses
+      const t = inteiro(r, 0, 3);
+      if (t === 0) { const a = inteiro(r, 10, 40), b = inteiro(r, 10, 40), c = inteiro(r, 2, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
+      if (t === 1) {
+        let a = inteiro(r, 6, 15), b = inteiro(r, 6, 15), c = inteiro(r, 2, 9), d = inteiro(r, 2, 9);
+        if (a * b < c * d) [a, b, c, d] = [c, d, a, b];
+        return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d];
+      }
+      if (t === 2) { const c = inteiro(r, 2, 9), k = inteiro(r, 3, 15), b = inteiro(r, 5, 60); return [`(${b + c * k} − ${b}) ÷ ${c}`, k]; }
+      const a = inteiro(r, 6, 15), b = inteiro(r, 3, 9), d = inteiro(r, 2, 9), q = inteiro(r, 2, 12);
+      return [`${a} × ${b} + ${d * q} ÷ ${d}`, a * b + q];
+    } }
+  ];
+  const PISTA_POR_ID = Object.fromEntries(PISTAS.map(p => [p.id, p]));
+
+  // Segundos para cada conta numa fase (null no ritmo Calma: sem relógio).
+  function tempoNaPista(id, f, ritmo) {
+    if (!FATOR_DO_RITMO[ritmo]) return null;
+    const base = { soma: 6 + f * 0.14, subtracao: 6 + f * 0.14, multiplicacao: 7 + f * 0.2, divisao: 7 + f * 0.2, misturadas: 10 + f * 0.2 }[id];
+    return Math.max(3, Math.round(base * FATOR_DO_RITMO[ritmo]));
+  }
+
+  // 8 certas = 1 estrela, 9 = 2, 10 = 3. Sem relógio (Calma), no máximo 2.
+  function estrelasDaFase(certas, ritmo) {
+    if (certas < PARA_PASSAR) return 0;
+    if (certas === PARA_PASSAR) return 1;
+    if (certas < CONTAS_POR_FASE) return 2;
+    return ritmo === 'calma' ? 2 : 3;
+  }
+
+  // Progresso: { soma: { estrelas: [3, 2, 0, ...] }, ... } (posição = fase - 1). Só aceita o formato certo.
+  function limparProgresso(p) {
+    const saida = {};
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return saida;
+    for (const { id } of PISTAS) {
+      const e = p[id] && Array.isArray(p[id].estrelas) ? p[id].estrelas : null;
+      if (e && e.length) saida[id] = { estrelas: e.slice(0, FASES).map(x => (Number.isInteger(x) && x >= 0 && x <= 3 ? x : 0)) };
+    }
+    return saida;
+  }
+  // Junta dois progressos (do aparelho e da conta) ficando com a melhor nota de cada fase.
+  function juntarProgresso(a, b) {
+    const A = limparProgresso(a), B = limparProgresso(b), saida = {};
+    for (const { id } of PISTAS) {
+      const ea = A[id] ? A[id].estrelas : [], eb = B[id] ? B[id].estrelas : [];
+      const n = Math.max(ea.length, eb.length);
+      if (n) saida[id] = { estrelas: Array.from({ length: n }, (_, i) => Math.max(ea[i] || 0, eb[i] || 0)) };
+    }
+    return saida;
+  }
+  const estrelasDe = (prog, id) => (prog && prog[id] ? prog[id].estrelas : []);
+  // Fases passadas em sequência desde a 1: a seguinte é a que está liberada.
+  function fasesPassadas(prog, id) { const e = estrelasDe(prog, id); let n = 0; while (n < e.length && e[n] > 0) n++; return n; }
+  const faseLiberada = (prog, id) => Math.min(FASES, fasesPassadas(prog, id) + 1);
+  const estrelasDaPista = (prog, id) => estrelasDe(prog, id).reduce((s, x) => s + x, 0);
+  const totalDeEstrelas = prog => PISTAS.reduce((s, p) => s + estrelasDaPista(prog, p.id), 0);
+
+  const api = {
+    POR_NIVEL, VIDAS, TEMPO_POR_NIVEL, tempoDaConta, MAX_ACERTOS, NIVEIS, nivelDe, aleatorioCom, criarSequencia, EMBLEMAS, emblemasDaPartida, partidaValida, lerDesafio, linkDoDesafio,
+    FASES, CONTAS_POR_FASE, PARA_PASSAR, RITMOS, PISTAS, faixaMult, tempoNaPista, estrelasDaFase, limparProgresso, juntarProgresso, fasesPassadas, faseLiberada, estrelasDaPista, totalDeEstrelas
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
 
@@ -146,25 +246,53 @@
   const $ = id => document.getElementById(id);
   const lerLocal = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } };
   const gravarLocal = d => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) { /* aba anônima: segue sem guardar */ } };
+  const atualizarLocal = mudar => { const d = lerLocal(); mudar(d); gravarLocal(d); return d; };
   const token = () => { try { return localStorage.getItem('mm_token'); } catch (e) { return null; } };
+  const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
   const desafio = lerDesafio(location.search);
-  let conta = null; // dados da conta da pessoa no servidor: { recorde, partidas, tem: [ids] }
-  const j = { fase: 'inicio', semente: 0, proxima: null, acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS, texto: '', resposta: 0, digitado: '', fimEm: 0, duracao: 0, quadro: 0, limpar: 0 };
+  let conta = null; // dados da conta no servidor: { recorde, partidas, tem: [ids], pistas }
+  const j = {
+    modo: 'corrida', fase: 'inicio', semente: 0, proxima: null, acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS,
+    pista: null, nFase: 1, ritmo: 'normal', r: null, feitas: 0, certas: 0, marcas: [],
+    texto: '', resposta: 0, digitado: '', fimEm: 0, duracao: 0, quadro: 0, limpar: 0
+  };
+  j.ritmo = RITMOS.includes(lerLocal().ritmo) ? lerLocal().ritmo : 'normal';
 
+  const TELAS = ['tela-inicio', 'tela-mapa', 'tela-jogo', 'tela-fase', 'tela-fim'];
   function mostrar(tela) {
-    for (const t of ['tela-inicio', 'tela-jogo', 'tela-fim']) $(t).hidden = t !== tela;
+    for (const t of TELAS) $(t).hidden = t !== tela;
     document.body.classList.toggle('jogando', tela === 'tela-jogo');
+    window.scrollTo(0, 0);
   }
 
+  const progresso = () => juntarProgresso(lerLocal().pistas, conta && conta.pistas);
   function recordeAtual() { return Math.max(lerLocal().recorde || 0, conta ? conta.recorde : 0); }
+  const textoEstrelas = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 
+  // ---------- Tela inicial ----------
   function desenharInicio() {
+    const prog = progresso();
+    $('total-estrelas').textContent = `⭐ ${totalDeEstrelas(prog)}`;
+    for (const b of document.querySelectorAll('#ritmos button')) {
+      const ativo = b.dataset.ritmo === j.ritmo;
+      b.classList.toggle('ativo', ativo);
+      b.setAttribute('aria-checked', ativo);
+    }
+    $('pistas').innerHTML = PISTAS.map(p => {
+      const feitas = fasesPassadas(prog, p.id), pct = Math.round(100 * feitas / FASES);
+      return `<button type="button" class="pista c-${p.id}" data-pista="${p.id}">
+        <span class="op" aria-hidden="true">${p.op}</span>
+        <span class="info"><b>${p.nome}</b><small>${p.resumo}</small>
+          <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i><em style="left:${pct}%">🏎️</em></span>
+          <small class="andamento">${feitas >= FASES ? '🏁 Pista completa' : `Fase ${feitas + 1} de ${FASES}`} · ⭐ ${estrelasDaPista(prog, p.id)}</small></span>
+      </button>`;
+    }).join('');
     const rec = recordeAtual();
-    $('recorde-inicio').textContent = rec ? `Seu recorde: ${rec} ${rec === 1 ? 'conta' : 'contas'}` : 'Você ainda não jogou. Bora?';
+    $('recorde-inicio').textContent = rec ? `Recorde: ${plural(rec, 'conta', 'contas')}` : 'Ainda sem recorde';
     if (desafio && desafio.alvo !== null) {
       $('aviso-desafio').hidden = false;
-      $('aviso-desafio').textContent = `🔥 Desafio: alguém acertou ${desafio.alvo} ${desafio.alvo === 1 ? 'conta' : 'contas'} com estas mesmas contas. Você consegue passar?`;
+      $('aviso-desafio').textContent = `🔥 Desafio na Corrida infinita: alguém acertou ${plural(desafio.alvo, 'conta', 'contas')} com estas mesmas contas. Você consegue passar?`;
     }
     desenharEmblemas($('emblemas-inicio'), new Set([...(lerLocal().emblemas || []), ...(conta ? conta.tem : [])]), new Set());
   }
@@ -182,21 +310,55 @@
     }
   }
 
+  function escolherRitmo(r) {
+    j.ritmo = r;
+    atualizarLocal(d => { d.ritmo = r; });
+    desenharInicio();
+  }
+
+  // ---------- Mapa de fases de uma pista ----------
+  function abrirMapa(id) {
+    j.pista = id;
+    j.fase = 'mapa';
+    const p = PISTA_POR_ID[id], prog = progresso(), e = estrelasDe(prog, id), livre = faseLiberada(prog, id);
+    $('mapa-titulo').textContent = `${p.op}  ${p.nome}`;
+    $('mapa-titulo').className = `c-${id}`;
+    $('mapa-resumo').textContent = `${p.resumo}. ⭐ ${estrelasDaPista(prog, id)} de ${FASES * 3} · ritmo ${{ calma: '🐢 Calma', normal: '🏎️ Normal', turbo: '🚀 Turbo' }[j.ritmo]}`;
+    let html = '';
+    for (let n = 1; n <= FASES; n++) {
+      const est = e[n - 1] || 0, aberta = n <= livre;
+      const classe = est ? 'feita' : aberta ? 'atual' : 'trancada';
+      html += `<button type="button" class="fase ${classe}" data-fase="${n}" ${aberta ? '' : 'disabled'} aria-label="Fase ${n}${est ? `, ${est} estrelas` : aberta ? ', liberada' : ', trancada'}">
+        <b>${aberta ? n : '🔒'}</b><small>${est ? textoEstrelas(est) : aberta ? 'jogar' : ''}</small></button>`;
+    }
+    $('mapa-fases').innerHTML = html;
+    $('mapa-fases').className = `fases c-${id}`;
+    $('jogar-fase').textContent = fasesPassadas(prog, id) >= FASES ? `Jogar a fase ${FASES} de novo` : `Jogar a fase ${livre}`;
+    $('jogar-fase').dataset.fase = livre;
+    mostrar('tela-mapa');
+  }
+
   function novaSemente() {
     try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch (e) { return Math.floor(Math.random() * 4294967296); }
   }
 
-  function comecar() {
-    Object.assign(j, { fase: 'contagem', semente: desafio ? desafio.semente : novaSemente(), acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS, digitado: '' });
-    j.proxima = criarSequencia(j.semente);
-    mostrar('tela-jogo');
-    window.scrollTo(0, 0);
-    $('placar').textContent = '0';
-    $('nivel').textContent = `Nível 1 · ${NIVEIS[0].nome}`;
+  // ---------- Partida (os dois modos usam a mesma tela) ----------
+  function prepararTela() {
+    const pista = j.modo === 'pista';
+    $('vidas').hidden = pista;
+    $('pontos-fase').hidden = !pista;
+    $('tempo').hidden = pista && j.ritmo === 'calma';
+    $('segundos-linha').hidden = pista && j.ritmo === 'calma';
+    $('sem-relogio').hidden = !(pista && j.ritmo === 'calma');
+    $('teclado').querySelector('[data-tecla="pular"]').textContent = pista ? 'Pular' : 'Pular −❤️';
     $('barra').style.transform = 'scaleX(1)';
-    $('segundos').textContent = TEMPO_POR_NIVEL[0];
-    desenharVidas();
     $('resposta').textContent = '';
+    $('resposta').className = '';
+    $('placar').textContent = '0';
+    mostrar('tela-jogo');
+  }
+
+  function contagemEComeca() {
     let n = 3;
     const contar = () => {
       if (j.fase !== 'contagem') return;
@@ -209,51 +371,119 @@
     contar();
   }
 
+  function comecar() { // Corrida infinita
+    Object.assign(j, { modo: 'corrida', fase: 'contagem', semente: desafio ? desafio.semente : novaSemente(), acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS, digitado: '' });
+    j.proxima = criarSequencia(j.semente);
+    prepararTela();
+    $('nivel').textContent = `Nível 1 · ${NIVEIS[0].nome}`;
+    $('segundos').textContent = TEMPO_POR_NIVEL[0];
+    desenharVidas();
+    contagemEComeca();
+  }
+
+  function comecarFase(id, n) {
+    Object.assign(j, { modo: 'pista', fase: 'contagem', pista: id, nFase: n, r: aleatorioCom(novaSemente()), feitas: 0, certas: 0, marcas: [], erros: 0, digitado: '', ultima: null });
+    prepararTela();
+    $('nivel').textContent = `${PISTA_POR_ID[id].nome} · Fase ${n}`;
+    $('segundos').textContent = tempoNaPista(id, n, j.ritmo) || '';
+    desenharPontos();
+    contagemEComeca();
+  }
+
   function proximaConta() {
-    const nivel = nivelDe(j.acertos);
-    [j.texto, j.resposta] = j.proxima(nivel);
+    if (j.modo === 'pista') {
+      let c = PISTA_POR_ID[j.pista].gerar(j.r, j.nFase);
+      for (let i = 0; i < 5 && c[0] === j.ultima; i++) c = PISTA_POR_ID[j.pista].gerar(j.r, j.nFase);
+      [j.texto, j.resposta] = c;
+      j.ultima = j.texto;
+      const s = tempoNaPista(j.pista, j.nFase, j.ritmo);
+      j.duracao = s ? s * 1000 : 0;
+    } else {
+      [j.texto, j.resposta] = j.proxima(nivelDe(j.acertos));
+      j.duracao = tempoDaConta(j.acertos) * 1000; // o relógio volta cheio a cada conta nova
+    }
     j.digitado = '';
     $('conta').textContent = j.texto;
     $('resposta').textContent = '';
     $('resposta').className = '';
-    // O relógio volta cheio a cada conta nova.
-    j.duracao = tempoDaConta(j.acertos) * 1000;
     j.fimEm = performance.now() + j.duracao;
   }
 
   function relogio() {
     if (j.fase !== 'jogando') return;
+    if (!j.duracao) return; // ritmo Calma: sem relógio
     const resta = Math.max(0, j.fimEm - performance.now());
     $('barra').style.transform = `scaleX(${resta / j.duracao})`;
     $('segundos').textContent = Math.ceil(resta / 1000);
     $('tempo').classList.toggle('acabando', resta < 2500);
-    if (resta <= 0) { j.estouros++; return perderVida('Tempo!'); }
+    if (resta <= 0) {
+      if (j.modo === 'pista') return errouNaPista('Tempo!');
+      j.estouros++;
+      return perderVida('Tempo!');
+    }
     j.quadro = requestAnimationFrame(relogio);
   }
+
+  function seguirRelogio() { cancelAnimationFrame(j.quadro); if (j.duracao) j.quadro = requestAnimationFrame(relogio); }
 
   function desenharVidas() {
     $('vidas').textContent = '❤️'.repeat(j.vidas) + '🤍'.repeat(VIDAS - j.vidas);
     $('vidas').setAttribute('aria-label', `${j.vidas} de ${VIDAS} vidas`);
   }
 
-  // Tempo esgotado ou pulo: mostra a resposta certa, tira uma vida e segue (ou acaba).
+  function desenharPontos() {
+    $('pontos-fase').innerHTML = Array.from({ length: CONTAS_POR_FASE }, (_, i) =>
+      `<i class="${i < j.marcas.length ? (j.marcas[i] ? 'ok' : 'nao') : i === j.marcas.length ? 'agora' : ''}"></i>`).join('');
+    $('pontos-fase').setAttribute('aria-label', `${j.certas} certas de ${j.marcas.length} contas`);
+  }
+
+  // Corrida: tempo esgotado ou pulo mostra a resposta certa, tira uma vida e segue (ou acaba).
   function perderVida(motivo) {
     j.fase = 'pausa';
     cancelAnimationFrame(j.quadro);
     clearTimeout(j.limpar);
     j.vidas--;
     desenharVidas();
-    piscar('erro');
-    if (navigator.vibrate) navigator.vibrate(80);
-    $('resposta').className = 'errado';
-    $('resposta').textContent = `${motivo} Era ${j.resposta}`;
+    mostrarErro(motivo, 80);
     setTimeout(() => {
       if (j.fase !== 'pausa') return; // saiu do jogo
       if (j.vidas <= 0) return terminar();
       j.fase = 'jogando';
       proximaConta();
-      j.quadro = requestAnimationFrame(relogio);
+      seguirRelogio();
     }, 1100);
+  }
+
+  // Pista: cada conta tem uma tentativa. Errou, o tempo acabou ou pulou: mostra a certa e vai para a próxima.
+  function errouNaPista(motivo) {
+    j.fase = 'pausa';
+    cancelAnimationFrame(j.quadro);
+    clearTimeout(j.limpar);
+    j.erros++;
+    marcar(false);
+    mostrarErro(motivo, 60);
+    setTimeout(() => {
+      if (j.fase !== 'pausa') return;
+      if (j.feitas >= CONTAS_POR_FASE) return terminarFase();
+      j.fase = 'jogando';
+      proximaConta();
+      seguirRelogio();
+    }, 1000);
+  }
+
+  function mostrarErro(motivo, vibrar) {
+    piscar('erro');
+    if (navigator.vibrate) navigator.vibrate(vibrar);
+    $('resposta').className = 'errado';
+    $('resposta').textContent = `${motivo ? motivo + ' ' : ''}Era ${j.resposta}`;
+  }
+
+  function marcar(ok) {
+    j.marcas.push(ok);
+    j.feitas++;
+    if (ok) j.certas++;
+    $('placar').textContent = j.certas;
+    desenharPontos();
   }
 
   function digitar(d) {
@@ -267,7 +497,15 @@
   }
 
   function conferir() {
-    if (Number(j.digitado) === j.resposta) {
+    const certo = Number(j.digitado) === j.resposta;
+    if (j.modo === 'pista') {
+      if (!certo) return errouNaPista('');
+      marcar(true);
+      piscar('certo');
+      if (j.feitas >= CONTAS_POR_FASE) return terminarFase();
+      return proximaConta();
+    }
+    if (certo) {
       const antes = nivelDe(j.acertos);
       j.acertos++;
       $('placar').textContent = j.acertos;
@@ -293,6 +531,7 @@
 
   function pular() {
     if (j.fase !== 'jogando') return;
+    if (j.modo === 'pista') return errouNaPista('Pulou.');
     j.pulos++;
     perderVida('Pulou.');
   }
@@ -311,7 +550,63 @@
     aviso.classList.remove('aparece'); void aviso.offsetWidth; aviso.classList.add('aparece');
   }
 
-  async function terminar() {
+  function sair() {
+    if (!['jogando', 'contagem', 'pausa'].includes(j.fase)) return;
+    cancelAnimationFrame(j.quadro);
+    if (j.modo === 'pista') return abrirMapa(j.pista);
+    j.fase = 'inicio';
+    mostrar('tela-inicio');
+    desenharInicio();
+  }
+
+  // ---------- Fim de uma fase ----------
+  function terminarFase() {
+    j.fase = 'fimfase';
+    cancelAnimationFrame(j.quadro);
+    const id = j.pista, n = j.nFase, est = estrelasDaFase(j.certas, j.ritmo);
+    const antes = estrelasDe(progresso(), id)[n - 1] || 0;
+    const nova = Array(n).fill(0); nova[n - 1] = est;
+    const local = atualizarLocal(d => { d.pistas = juntarProgresso(d.pistas, { [id]: { estrelas: nova } }); });
+    mostrar('tela-fase');
+    const passou = est > 0;
+    $('fase-titulo').textContent = !passou ? 'Quase lá!' : n === FASES ? '🏁 Pista completa!' : `Fase ${n} concluída!`;
+    $('fase-nome').textContent = `${PISTA_POR_ID[id].nome} · Fase ${n}`;
+    $('fase-estrelas').innerHTML = [1, 2, 3].map(i => `<span class="${i <= est ? 'acesa' : ''}" style="animation-delay:${i * 0.18}s">★</span>`).join('');
+    $('fase-estrelas').setAttribute('aria-label', plural(est, 'estrela', 'estrelas'));
+    $('fase-certas').textContent = `${j.certas} de ${CONTAS_POR_FASE} certas`;
+    $('fase-dica').textContent = !passou ? `Para passar, acerte pelo menos ${PARA_PASSAR}. Tenta de novo: as contas mudam.`
+      : est < 3 && j.certas === CONTAS_POR_FASE && j.ritmo === 'calma' ? 'No ritmo Calma vale até 2 estrelas. Jogue no Normal ou no Turbo para a terceira.'
+      : est > antes && antes ? `Melhorou: antes eram ${plural(antes, 'estrela', 'estrelas')}.`
+      : est < 3 ? 'Acerte as 10 para ganhar 3 estrelas.' : 'Perfeito: 10 de 10!';
+    $('fase-proxima').hidden = !(passou && n < FASES);
+    $('fase-proxima').textContent = `Próxima: fase ${n + 1}`;
+    salvarPistasNaConta(juntarProgresso(local.pistas, conta && conta.pistas));
+  }
+
+  async function salvarPistasNaConta(pistas) {
+    const aviso = $('fase-conta'), t = token();
+    if (!t) {
+      aviso.textContent = '';
+      const a = document.createElement('a'); a.href = '/?origem=jogo'; a.textContent = 'Entre na sua conta';
+      aviso.append(a, ' para guardar o progresso das pistas em qualquer aparelho.');
+      return;
+    }
+    aviso.textContent = '';
+    try {
+      const r = await fetch(`${API_URL}/api/jogo-contas/pistas`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify({ pistas })
+      });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      conta = Object.assign(conta || { recorde: 0, partidas: 0, tem: [] }, { pistas: juntarProgresso(conta && conta.pistas, d.pistas) });
+      aviso.textContent = 'Progresso salvo na sua conta.';
+    } catch (e) {
+      aviso.textContent = 'Não consegui salvar na conta agora, mas o progresso ficou neste aparelho.';
+    }
+  }
+
+  // ---------- Fim da Corrida infinita ----------
+  function terminar() {
     j.fase = 'fim';
     cancelAnimationFrame(j.quadro);
     const partida = { acertos: j.acertos, erros: j.erros };
@@ -320,12 +615,15 @@
     const ganhos = emblemasDaPartida(partida);
     const tinha = new Set([...(local.emblemas || []), ...(conta ? conta.tem : [])]);
     const novos = new Set(ganhos.filter(id => !tinha.has(id)));
-    gravarLocal({ recorde: Math.max(local.recorde || 0, j.acertos), partidas: (local.partidas || 0) + 1, emblemas: [...new Set([...(local.emblemas || []), ...ganhos])] });
+    atualizarLocal(d => {
+      d.recorde = Math.max(d.recorde || 0, j.acertos);
+      d.partidas = (d.partidas || 0) + 1;
+      d.emblemas = [...new Set([...(d.emblemas || []), ...ganhos])];
+    });
 
     mostrar('tela-fim');
-    window.scrollTo(0, 0);
     $('fim-acertos').textContent = j.acertos;
-    $('fim-detalhe').textContent = `Chegou ao nível ${nivelDe(j.acertos)} (${NIVEIS[nivelDe(j.acertos) - 1].nome}) · ${j.erros} ${j.erros === 1 ? 'resposta errada' : 'respostas erradas'}${j.estouros ? ` · ${j.estouros}× o tempo acabou` : ''}${j.pulos ? ` · ${j.pulos} ${j.pulos === 1 ? 'pulo' : 'pulos'}` : ''}`;
+    $('fim-detalhe').textContent = `Chegou ao nível ${nivelDe(j.acertos)} (${NIVEIS[nivelDe(j.acertos) - 1].nome}) · ${plural(j.erros, 'resposta errada', 'respostas erradas')}${j.estouros ? ` · ${j.estouros}× o tempo acabou` : ''}${j.pulos ? ` · ${plural(j.pulos, 'pulo', 'pulos')}` : ''}`;
     const novoRecorde = j.acertos > recordeAntes && j.acertos > 0;
     $('fim-recorde').textContent = novoRecorde ? `🏆 Novo recorde! (antes: ${recordeAntes})` : `Seu recorde: ${Math.max(recordeAntes, j.acertos)}`;
     $('fim-recorde').classList.toggle('novo', novoRecorde);
@@ -338,11 +636,11 @@
     desenharEmblemas($('emblemas-fim'), new Set([...tinha, ...ganhos]), novos);
     $('fim-novos').textContent = novos.size ? `Emblema novo: ${[...novos].map(id => { const e = EMBLEMAS.find(x => x.id === id); return `${e.emoji} ${e.nome}`; }).join(', ')}` : '';
     $('compartilhar').href = 'https://wa.me/?text=' + encodeURIComponent(
-      `Acertei ${j.acertos} ${j.acertos === 1 ? 'conta' : 'contas'} no Conta Turbo ⏱️ e cheguei no nível ${nivelDe(j.acertos)}. Com as mesmas contas, você consegue passar? ${linkDoDesafio(j.semente, j.acertos)}`);
-    salvarNaConta(partida, novos);
+      `Acertei ${plural(j.acertos, 'conta', 'contas')} no Conta Turbo ⏱️ e cheguei no nível ${nivelDe(j.acertos)}. Com as mesmas contas, você consegue passar? ${linkDoDesafio(j.semente, j.acertos)}`);
+    salvarNaConta(partida);
   }
 
-  async function salvarNaConta(partida, novosLocais) {
+  async function salvarNaConta(partida) {
     const aviso = $('fim-conta');
     const t = token();
     if (!t) {
@@ -359,7 +657,7 @@
       if (r.status === 401) { aviso.textContent = 'Sua sessão expirou. Entre de novo no site para salvar os próximos recordes.'; return; }
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
-      conta = { recorde: d.recorde, partidas: d.partidas, tem: d.tem };
+      conta = Object.assign(conta || {}, { recorde: d.recorde, partidas: d.partidas, tem: d.tem });
       aviso.textContent = d.novos.length ? 'Salvo! Os emblemas novos já estão no seu baú.' : 'Salvo na sua conta.';
     } catch (e) {
       aviso.textContent = 'Não consegui salvar na conta agora, mas o recorde ficou guardado neste aparelho.';
@@ -373,17 +671,20 @@
       const r = await fetch(`${API_URL}/api/jogo-contas`, { headers: { Authorization: 'Bearer ' + t } });
       if (!r.ok) return;
       const d = await r.json();
-      conta = { recorde: d.recorde, partidas: d.partidas, tem: d.tem };
+      conta = { recorde: d.recorde, partidas: d.partidas, tem: d.tem, pistas: limparProgresso(d.pistas) };
       if (j.fase === 'inicio') desenharInicio();
+      else if (j.fase === 'mapa') abrirMapa(j.pista);
     } catch (e) { /* sem internet ou servidor acordando: segue com o que está no aparelho */ }
   }
 
   async function copiarLink() {
     const link = linkDoDesafio(j.semente, j.acertos);
     try { await navigator.clipboard.writeText(link); $('copiar').textContent = 'Link copiado!'; }
-    catch (e) { window.prompt('Copie o link do desafio:', link); }
+    catch (e) { $('copiar').textContent = 'Não deu para copiar'; }
     setTimeout(() => { $('copiar').textContent = 'Copiar link'; }, 2000);
   }
+
+  function voltarAoInicio() { j.fase = 'inicio'; mostrar('tela-inicio'); desenharInicio(); }
 
   function ligar() {
     // O teclado responde no toque (pointerdown), sem esperar o "click", que no celular atrasa.
@@ -394,15 +695,24 @@
     }
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (j.fase === 'jogando') {
-        if (/^[0-9]$/.test(e.key)) { e.preventDefault(); digitar(e.key); }
-        else if (e.key === 'Backspace') { e.preventDefault(); apagar(); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); pular(); }
-      } else if (e.key === 'Enter' && (j.fase === 'inicio' || j.fase === 'fim') && !$('ajuda').open && !(e.target.closest && e.target.closest('a, button'))) {
-        e.preventDefault(); comecar();
-      }
+      if (j.fase !== 'jogando') return;
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); digitar(e.key); }
+      else if (e.key === 'Backspace') { e.preventDefault(); apagar(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); pular(); }
     });
+    $('ritmos').addEventListener('click', e => { const b = e.target.closest('[data-ritmo]'); if (b) escolherRitmo(b.dataset.ritmo); });
+    $('pistas').addEventListener('click', e => { const b = e.target.closest('[data-pista]'); if (b) abrirMapa(b.dataset.pista); });
+    $('mapa-fases').addEventListener('click', e => { const b = e.target.closest('[data-fase]'); if (b && !b.disabled) comecarFase(j.pista, Number(b.dataset.fase)); });
+    $('jogar-fase').addEventListener('click', () => comecarFase(j.pista, Number($('jogar-fase').dataset.fase)));
+    $('mapa-voltar').addEventListener('click', voltarAoInicio);
+    $('fase-proxima').addEventListener('click', () => comecarFase(j.pista, j.nFase + 1));
+    $('fase-repetir').addEventListener('click', () => comecarFase(j.pista, j.nFase));
+    $('fase-mapa').addEventListener('click', () => abrirMapa(j.pista));
     $('comecar').addEventListener('click', comecar);
+    $('de-novo').addEventListener('click', comecar);
+    $('fim-voltar').addEventListener('click', voltarAoInicio);
+    $('copiar').addEventListener('click', copiarLink);
+    $('sair').addEventListener('click', sair);
     const ajuda = $('ajuda');
     $('abrir-ajuda').addEventListener('click', () => {
       if (ajuda.showModal) ajuda.showModal(); else ajuda.setAttribute('open', '');
@@ -410,9 +720,6 @@
     });
     $('fechar-ajuda').addEventListener('click', () => { if (ajuda.close) ajuda.close(); else ajuda.removeAttribute('open'); });
     ajuda.addEventListener('click', e => { if (e.target === ajuda && ajuda.close) ajuda.close(); }); // toque fora fecha
-    $('de-novo').addEventListener('click', comecar);
-    $('copiar').addEventListener('click', copiarLink);
-    $('sair').addEventListener('click', () => { if (['jogando', 'contagem', 'pausa'].includes(j.fase)) { j.fase = 'inicio'; cancelAnimationFrame(j.quadro); mostrar('tela-inicio'); desenharInicio(); } });
   }
 
   ligar();
