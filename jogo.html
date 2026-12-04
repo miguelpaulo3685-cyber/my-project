@@ -26,6 +26,8 @@
 @font-face{font-family:"Barlow Condensed";src:url(fontes/barlow-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Big Shoulders Display";src:url(fontes/big-shoulders-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Big Shoulders Display";src:url(fontes/big-shoulders-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url(fontes/chakra-petch-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url(fontes/chakra-petch-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--ease:cubic-bezier(.23,1,.32,1);
   --fundo:#1b1d21;--sup:#262a2f;--linha:#3b3f45;--texto:#f4f3ef;--fraco:#aeb2b8;--destaque:#f6c21c;--bom:#3ccf7f;--ruim:#ff6b5e;--tecla:#2c3035;--tecla-borda:#454a51;
   --titulo:Overpass,"Arial Narrow",system-ui,sans-serif;--peso:900;--raio:14px;--verde:#0b6b45;--vermelho:#d7262e;--preto:#16181b;--botao:#0b6b45;--botao-texto:#fff}
@@ -396,6 +398,102 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 #fase-medalha-nome{font-family:var(--titulo);font-weight:900;font-size:1.6rem;text-transform:uppercase;font-style:italic;margin:0}
 [data-tema="atletismo"] .chegada::before{background:repeating-linear-gradient(90deg,#f6f1e9 0 6px,transparent 6px 60px),#b9472d;height:12px}
 
+/* ===== Espaço: corrida espacial. Cada pista é uma viagem a um planeta; estrelas de avaliação são estrelas coletadas ===== */
+.ceu,.planeta,.destino,.n-espaco{display:none}
+[data-tema="espaco"]{--fundo:#070b1f;--sup:#10173a;--linha:#27325f;--texto:#eef2ff;--fraco:#a9b3dc;--destaque:#ff8a3d;--ciano:#5ee7ff;--bom:#5ef0b0;--ruim:#ff6b8a;--tecla:#131b42;--tecla-borda:#2b3670;
+  --titulo:"Chakra Petch",Overpass,system-ui,sans-serif;--peso:700;--raio:14px;--botao:#ff8a3d;--botao-texto:#1b0d02}
+[data-tema="espaco"] body{background:var(--fundo) radial-gradient(1.2px 1.2px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 36%,#fff6,transparent),radial-gradient(1.4px 1.4px at 40% 72%,#fff7,transparent),radial-gradient(1px 1px at 88% 82%,#fff5,transparent);background-size:340px 340px}
+[data-tema="espaco"] .topo-cta{background:var(--destaque);color:#1b0d02!important}
+[data-tema="espaco"] #total-estrelas{background:rgba(255,214,102,.14);color:#ffd666;border:1px solid rgba(255,214,102,.45)}
+[data-tema="espaco"] .ajuda{background:transparent;color:var(--ciano);box-shadow:inset 0 0 0 1.5px var(--ciano)}
+[data-tema="espaco"] .hero{position:relative;overflow:hidden;min-height:440px;padding-bottom:18px;background:radial-gradient(120% 70% at 85% 0%,#2a1d63 0%,transparent 55%),radial-gradient(90% 60% at 0% 100%,#0e3a5c 0%,transparent 60%),#070b1f}
+[data-tema="espaco"] .ceu{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ceu i{position:absolute;inset:-50% 0 0 0;background-repeat:repeat}
+.estrelas-1{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 140px 90px,#cfe8ff,transparent),radial-gradient(1.2px 1.2px at 260px 160px,#fff,transparent),radial-gradient(1px 1px at 80px 220px,#ffe7c2,transparent);background-size:300px 260px;animation:estrelas 40s linear infinite}
+.estrelas-2{background-image:radial-gradient(2px 2px at 60px 60px,#fff,transparent),radial-gradient(1.6px 1.6px at 210px 190px,#bfe9ff,transparent);background-size:420px 380px;animation:estrelas 22s linear infinite;opacity:.8}
+@keyframes estrelas{to{transform:translateY(33%)}}
+.ceu .planeta-fundo{inset:auto;right:-60px;bottom:-120px;width:300px;height:300px}
+.ceu .planeta-fundo svg,[data-tema="espaco"] .planeta svg{display:block;width:100%;height:100%;overflow:visible}
+.ceu .planeta-fundo svg{filter:drop-shadow(0 0 40px rgba(251,231,180,.25))}
+.nave-css{position:absolute;width:110px;height:44px;left:-130px;top:58%;animation:passa 7s cubic-bezier(.45,0,.2,1) 1.2s infinite;filter:drop-shadow(-14px 0 10px rgba(255,138,61,.6))}
+@keyframes passa{0%{transform:translate(0,0) rotate(-4deg)}55%,100%{transform:translate(calc(100vw + 280px),-120px) rotate(-12deg)}}
+[data-cena3d="on"] .ceu .nave-css,[data-cena3d="on"] .ceu .planeta-fundo{display:none}
+[data-tema="espaco"] #cena-3d{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s var(--ease);touch-action:pan-y;cursor:grab}
+[data-tema="espaco"] #cena-3d.pronta{opacity:1}
+[data-tema="espaco"] .placa-titulo{margin-top:28px;pointer-events:none}
+[data-tema="espaco"] .placa-titulo .linha-placa:first-child{display:inline-flex;gap:8px;align-items:center;font-family:var(--titulo);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ciano);opacity:1}
+[data-tema="espaco"] .placa-titulo .linha-placa:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ciano);box-shadow:0 0 10px var(--ciano)}
+[data-tema="espaco"] .placa-titulo .linha-placa:last-child{display:none}
+[data-tema="espaco"] .placa-titulo h1{font-size:clamp(3.6rem,19vw,7.6rem);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;margin-top:8px}
+[data-tema="espaco"] .placa-titulo h1 .l2{background:linear-gradient(90deg,#ffb36b,#ff8a3d 45%,#ff5e8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-tema="espaco"] .cronometro{display:inline-flex;align-items:center;gap:10px;position:relative;margin-top:16px;background:rgba(7,11,31,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(94,231,255,.35);border-radius:12px;padding:8px 14px;pointer-events:none}
+[data-tema="espaco"] .cronometro .ic{color:var(--ciano)}
+[data-tema="espaco"] .cronometro b{font-family:var(--titulo);font-weight:700;font-size:2rem;color:#fff}
+[data-tema="espaco"] .cronometro span{color:var(--fraco)}
+[data-tema="espaco"] .sub{color:var(--fraco)}
+[data-tema="espaco"] h2{text-transform:uppercase;letter-spacing:.06em;font-size:1rem;color:var(--ciano)}
+/* Velocidade */
+[data-tema="espaco"] #ritmos button{border:1px solid var(--linha);background:rgba(16,23,58,.6);padding:12px 4px}
+[data-tema="espaco"] #ritmos button.ativo{background:linear-gradient(180deg,rgba(255,138,61,.22),rgba(255,138,61,.06));border-color:var(--destaque);box-shadow:0 0 0 1px var(--destaque),0 8px 24px rgba(255,138,61,.18)}
+[data-tema="espaco"] .n-padrao{display:none}[data-tema="espaco"] #ritmos .n-espaco{display:inline;font-size:1.05rem}
+[data-tema="espaco"] .passada{display:block;width:54px;height:12px;background:repeating-linear-gradient(90deg,var(--ciano) 0 var(--p,14px),transparent var(--p,14px) calc(var(--p,14px) * 1.8));opacity:.85;border-radius:2px}
+[data-tema="espaco"] #ritmos button.ativo .passada{background:repeating-linear-gradient(90deg,var(--destaque) 0 var(--p,14px),transparent var(--p,14px) calc(var(--p,14px) * 1.8))}
+[data-tema="espaco"] [data-ritmo="calma"] .passada{--p:3px}[data-tema="espaco"] [data-ritmo="normal"] .passada{--p:10px}[data-tema="espaco"] [data-ritmo="turbo"] .passada{--p:30px}
+/* Pistas = viagens */
+.p-soma{--atm:rgba(223,230,245,.35)}.p-subtracao{--atm:rgba(255,154,107,.4)}.p-multiplicacao{--atm:rgba(255,217,168,.35)}.p-divisao{--atm:rgba(251,231,180,.35)}.p-misturadas{--atm:rgba(143,196,255,.45)}
+[data-tema="espaco"] .c-soma{--cor:#c9ced8}[data-tema="espaco"] .c-subtracao{--cor:#ff7a4d}[data-tema="espaco"] .c-multiplicacao{--cor:#e2ad73}[data-tema="espaco"] .c-divisao{--cor:#f0d78f}[data-tema="espaco"] .c-misturadas{--cor:#6f95ff}
+[data-tema="espaco"] #pistas{gap:12px}
+[data-tema="espaco"] .pista{background:linear-gradient(100deg,rgba(16,23,58,.95),rgba(16,23,58,.75));color:var(--texto);border:1px solid var(--linha);border-radius:18px;padding:14px 16px 14px 14px;overflow:hidden;transition:border-color .18s ease,transform .16s var(--ease)}
+[data-tema="espaco"] .escudo{display:none}
+[data-tema="espaco"] .planeta{display:block;flex:none;width:58px;height:58px}
+[data-tema="espaco"] .planeta svg{filter:drop-shadow(0 0 10px var(--atm))}
+[data-tema="espaco"] .p-divisao{margin-inline:6px}
+[data-tema="espaco"] .destino{display:block;font-family:var(--titulo);font-weight:600;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cor)}
+[data-tema="espaco"] .pista .nome{font-size:1.35rem}
+[data-tema="espaco"] .pista .resumo{color:var(--fraco);opacity:1}
+[data-tema="espaco"] .estrada{height:4px;background:var(--linha);border-radius:99px;margin:12px 0 7px}
+[data-tema="espaco"] .estrada::before{display:none}
+[data-tema="espaco"] .estrada i{background:linear-gradient(90deg,transparent,var(--cor))}
+[data-tema="espaco"] .estrada em{display:none}
+[data-tema="espaco"] .estrada i::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--cor)}
+[data-tema="espaco"] .andamento{font-family:var(--titulo);font-weight:600}
+[data-tema="espaco"] .andamento .est{color:#ffd666}
+/* Corrida infinita e cartões */
+[data-tema="espaco"] .corrida{background:radial-gradient(120% 140% at 100% 0%,rgba(255,94,138,.28),transparent 55%),#10173a;border:1px solid rgba(255,94,138,.45);padding-top:18px}
+[data-tema="espaco"] .corrida::before{display:none}
+[data-tema="espaco"] .corrida b{text-transform:uppercase}
+[data-tema="espaco"] .corrida .recorde{color:#ffd666}
+[data-tema="espaco"] .giro{display:grid}
+[data-tema="espaco"] .giro i.aceso{background:var(--ciano)}[data-tema="espaco"] .giro i.aceso.amarelo{background:#ffd666}[data-tema="espaco"] .giro i.aceso.vermelho{background:#ff5e8a}
+[data-tema="espaco"] .cartao{background:rgba(16,23,58,.8)}
+[data-tema="espaco"] .emblema{background:rgba(7,11,31,.6)}
+/* Mapa */
+[data-tema="espaco"] .placa-mapa{background:linear-gradient(100deg,#10173a,#1a2152);color:var(--texto);box-shadow:inset 0 0 0 1px var(--linha)}
+[data-tema="espaco"] .placa-mapa .escudo{display:grid;background:var(--cor);color:#070b1f}
+[data-tema="espaco"] .placa-mapa .escudo.planeta{display:block;flex:none;background:none;box-shadow:none;border:0;border-radius:0;width:64px;height:64px;margin-inline:6px}
+[data-tema="espaco"] .fase{background:rgba(16,23,58,.7);border-color:var(--linha)}
+[data-tema="espaco"] .fase.feita{background:#18215a;color:var(--texto);border-color:color-mix(in srgb,var(--cor) 50%,var(--linha))}
+[data-tema="espaco"] .fase.feita .km{color:var(--fraco)}[data-tema="espaco"] .fase.feita small{color:#ffd666}
+[data-tema="espaco"] .fase.atual{color:#070b1f}[data-tema="espaco"] .fase.atual .km,[data-tema="espaco"] .fase.atual small{color:#070b1f}
+/* Partida: painel da cabine */
+[data-tema="espaco"] #quadro-conta,[data-tema="espaco"] #tela-jogo[class*="c-"] #quadro-conta{background:radial-gradient(90% 70% at 50% 20%,rgba(94,231,255,.10),transparent 70%),#0b1130;color:#fff;border-radius:18px;
+  box-shadow:inset 0 0 0 1px rgba(94,231,255,.35),0 0 40px rgba(94,231,255,.08)}
+[data-tema="espaco"] #quadro-conta::before,[data-tema="espaco"] #quadro-conta::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--ciano);opacity:.8}
+[data-tema="espaco"] #quadro-conta::before{left:12px;top:12px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+[data-tema="espaco"] #quadro-conta::after{right:12px;bottom:12px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+[data-tema="espaco"] #conta{text-shadow:0 0 22px rgba(94,231,255,.35)}
+[data-tema="espaco"] #resposta{color:var(--ciano)}
+[data-tema="espaco"] #barra{background:linear-gradient(90deg,var(--destaque),#ff5e8a)}
+/* Resultado: estrelas coletadas e a nave (3D, quando carrega) */
+[data-tema="espaco"] #fase-medalha{display:block}
+[data-tema="espaco"] #fase-medalha .medalha-css,[data-tema="espaco"] #fase-medalha-nome{display:none}
+[data-tema="espaco"] #medalha-3d{margin:0 auto;width:260px;height:200px}
+[data-tema="espaco"] #medalha-3d:not(.pronta){display:none}
+[data-tema="espaco"] #fase-estrelas span.acesa{color:#ffd666}
+[data-tema="espaco"] .chegada::before{background:linear-gradient(90deg,var(--ciano),var(--destaque),#ff5e8a);height:4px}
+[data-tema="espaco"] .chegada{padding-top:24px}
+@media (min-width: 960px){[data-tema="espaco"] .hero{min-height:540px;border-radius:0 0 24px 24px}[data-tema="espaco"] .placa-titulo h1{font-size:8.4rem}}
+
 /* ===== Notebook e PC: tela inicial em duas colunas, partida centralizada ===== */
 @media (hover: hover){.pista:hover{filter:brightness(1.06)}[data-tema="atletismo"] .pista:hover{background:rgba(255,255,255,.07)}.fase:not(.trancada):hover{transform:translateY(-2px)}#ritmos button:hover{background:color-mix(in srgb,var(--sup) 60%,transparent)}}
 @media (min-width: 960px){
@@ -429,6 +527,7 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
   <div class="postes" aria-hidden="true"><i></i><i></i></div>
   <svg class="kart" viewBox="0 0 160 90" aria-hidden="true"><rect x="18" y="30" width="118" height="30" rx="12" fill="#00b4ff" stroke="#141414" stroke-width="4"/><rect x="58" y="12" width="40" height="24" rx="8" fill="#fff" stroke="#141414" stroke-width="4"/><circle cx="40" cy="66" r="16" fill="#141414"/><circle cx="40" cy="66" r="6" fill="#ffe14d"/><circle cx="116" cy="66" r="16" fill="#141414"/><circle cx="116" cy="66" r="6" fill="#ffe14d"/><path d="M2 40h12M0 50h12M4 60h10" stroke="#141414" stroke-width="4" stroke-linecap="round"/></svg>
   <div class="pista3d" aria-hidden="true"><div class="asfalto"><i class="faixa"></i></div></div>
+  <div class="ceu" aria-hidden="true"><i class="estrelas-1"></i><i class="estrelas-2"></i><i class="planeta-fundo"></i><svg class="nave-css" viewBox="0 0 120 48"><path d="M8 24 L34 14 H78 C96 14 110 19 116 24 C110 29 96 34 78 34 H34 Z" fill="#e9eefc"/><path d="M40 14 L58 2 H70 L62 14 Z M40 34 L58 46 H70 L62 34 Z" fill="#5ee7ff"/><path d="M84 18 C92 18 100 21 104 24 C100 27 92 30 84 30 Z" fill="#1a2350"/><path d="M8 24 L0 18 V30 Z" fill="#ff8a3d"/></svg></div>
   <div class="tartan" aria-hidden="true"><div class="tartan-chao"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
   <canvas id="cena-3d" aria-hidden="true"></canvas>
   <div class="cronometro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5v3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><b id="crono-numero">–</b><span>contas por minuto<br>na última fase</span></div>
@@ -449,9 +548,9 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <p id="aviso-desafio" hidden></p>
 <h2>Velocidade</h2>
 <div id="ritmos" role="radiogroup" aria-label="Velocidade das pistas">
-<button type="button" role="radio" data-ritmo="calma"><span class="passada" aria-hidden="true"></span><span class="limite">40</span><span class="marcha">1</span><b><span class="n-padrao">Calma</span><span class="n-modo">ECO</span><span class="n-pista">Trote</span></b><small>sem relógio</small></button>
-<button type="button" role="radio" data-ritmo="normal"><span class="passada" aria-hidden="true"></span><span class="limite">80</span><span class="marcha">2</span><b><span class="n-padrao">Normal</span><span class="n-modo">NORMAL</span><span class="n-pista">Corrida</span></b><small>tempo justo</small></button>
-<button type="button" role="radio" data-ritmo="turbo"><span class="passada" aria-hidden="true"></span><span class="limite">120</span><span class="marcha">3</span><b><span class="n-padrao">Turbo</span><span class="n-modo">SPORT</span><span class="n-pista">Sprint</span></b><small>tempo curto</small></button>
+<button type="button" role="radio" data-ritmo="calma"><span class="passada" aria-hidden="true"></span><span class="limite">40</span><span class="marcha">1</span><b><span class="n-padrao">Calma</span><span class="n-modo">ECO</span><span class="n-pista">Trote</span><span class="n-espaco">Cruzeiro</span></b><small>sem relógio</small></button>
+<button type="button" role="radio" data-ritmo="normal"><span class="passada" aria-hidden="true"></span><span class="limite">80</span><span class="marcha">2</span><b><span class="n-padrao">Normal</span><span class="n-modo">NORMAL</span><span class="n-pista">Corrida</span><span class="n-espaco">Dobra</span></b><small>tempo justo</small></button>
+<button type="button" role="radio" data-ritmo="turbo"><span class="passada" aria-hidden="true"></span><span class="limite">120</span><span class="marcha">3</span><b><span class="n-padrao">Turbo</span><span class="n-modo">SPORT</span><span class="n-pista">Sprint</span><span class="n-espaco">Hiperespaço</span></b><small>tempo curto</small></button>
 </div>
 </div>
 <div class="col-b">

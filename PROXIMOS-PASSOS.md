@@ -41,6 +41,13 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   `aulas/vendor/` — pista de estádio que corre no topo (arrastar inclina a câmera) e medalha 3D que gira com o dedo;
   só carrega depois do jogo pronto e em aparelho que aguenta (`pode3D`: sem movimento reduzido, sem economia de dados,
   memória ≥ 4 GB, WebGL); pausa fora da tela. **Sem 3D**: o mesmo visual em CSS.
+- **6º visual, pedido do Matheus ("tipo espaço, corrida espacial, nave 3D passando"): `espaco`** — cada pista é uma
+  viagem (Rumo à Lua, Marte, Júpiter, Saturno, Netuno), velocidade Cruzeiro/Dobra/Hiperespaço, painel de nave na
+  partida, fonte Chakra Petch. Planetas em SVG desenhados no `jogo.js` (`svgPlaneta`: textura com ruído, faixas que
+  ondulam, lado da noite, brilho da atmosfera, anéis por trás e pela frente). **Com 3D** (`?tema=espaco&3d=1`): campo de
+  estrelas que vem na direção da tela (mais rápido no Hiperespaço), planeta com anéis, atmosfera e lua, nave que
+  atravessa a tela a cada ~6 s (arrastar inclina a câmera) e, no resultado, a nave girando com as estrelas ganhas em
+  órbita. **Sem 3D**: nave em SVG passando e Saturno em SVG. Prévias montadas com `montar-previa.py` (scratchpad).
 - Tela inicial em duas colunas a partir de 960 px (notebook e PC) em todos os visuais; partida centralizada.
 - Quando escolherem: deixar só o tema escolhido (apagar o CSS dos outros) e publicar.
 

@@ -252,11 +252,59 @@
 
   // Visual: a (rodovia à noite), b (kart arcade), c (painel do carro), mistura ou atletismo. ?tema= escolhe; senão o padrão.
   // ?3d=1 (ou TEMA_3D) liga a cena 3D do atletismo, só em aparelho que aguenta (veja pode3D).
-  const TEMAS = ['a', 'b', 'c', 'mistura', 'atletismo'];
+  const TEMAS = ['a', 'b', 'c', 'mistura', 'atletismo', 'espaco'];
   const temaPedido = new URLSearchParams(location.search).get('tema');
   const tema = TEMAS.includes(temaPedido) ? temaPedido : (TEMAS.includes(raiz.TEMA_PADRAO) ? raiz.TEMA_PADRAO : 'a');
   document.documentElement.dataset.tema = tema;
   const MEDALHAS = ['', 'bronze', 'prata', 'ouro'];
+  const DESTINOS = { soma: 'à Lua', subtracao: 'a Marte', multiplicacao: 'a Júpiter', divisao: 'a Saturno', misturadas: 'a Netuno' };
+  // Planetas do visual espaço, desenhados em SVG: superfície com textura (ruído e faixas que ondulam),
+  // sombra do lado da noite, brilho da atmosfera na borda e anéis que passam por trás e pela frente.
+  // k é um prefixo para os ids não se repetirem na página (cada planeta aparece uma vez por prefixo).
+  function svgPlaneta(id, k) {
+    const y = lat => (50 - 40 * Math.sin(lat * Math.PI / 180)).toFixed(1); // faixas mais finas perto dos polos, como numa esfera
+    const faixas = lista => lista.map(([de, ate, cor]) => `<rect x="-15" y="${y(ate)}" width="130" height="${(y(de) - y(ate) + 0.8).toFixed(1)}" fill="${cor}"/>`).join('');
+    const ruido = (freq, forca, semente) => `<filter id="${k}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="5" seed="${semente}"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${forca} 0 0 0 ${(-forca / 2.4).toFixed(2)}"/></filter>`;
+    const ondas = escala => `<filter id="${k}d" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.16" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="${escala}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+    const borrao = `<filter id="${k}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter>`;
+    const cratera = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#a3a9b6"/><circle cx="${cx + r * .18}" cy="${cy + r * .18}" r="${r * .78}" fill="#7d8494"/>`;
+    const P = {
+      soma: { atm: '#dfe6f5', defs: ruido(0.07, 2, 4) + borrao, sup: `<rect width="100" height="100" fill="#bcc2ce"/>
+        <g filter="url(#${k}b)" fill="#7f8697" opacity=".6"><ellipse cx="38" cy="42" rx="13" ry="9"/><ellipse cx="60" cy="33" rx="9" ry="6"/><ellipse cx="56" cy="60" rx="14" ry="7"/></g>
+        ${cratera(30, 64, 5)}${cratera(70, 66, 4)}${cratera(46, 24, 3)}${cratera(73, 45, 3.5)}${cratera(23, 44, 2.6)}${cratera(52, 80, 3)}
+        <rect width="100" height="100" filter="url(#${k}n)" opacity=".6"/>` },
+      subtracao: { atm: '#ff9a6b', defs: ruido(0.06, 2, 9) + borrao, sup: `<rect width="100" height="100" fill="#c9562c"/>
+        <g filter="url(#${k}b)"><ellipse cx="44" cy="54" rx="17" ry="7" transform="rotate(-18 44 54)" fill="#7a2b14" opacity=".65"/><ellipse cx="66" cy="40" rx="10" ry="5" fill="#86331a" opacity=".55"/><ellipse cx="30" cy="34" rx="8" ry="5" fill="#e88a55" opacity=".6"/><ellipse cx="60" cy="72" rx="12" ry="5" fill="#e07a48" opacity=".5"/></g>
+        <ellipse cx="50" cy="12" rx="17" ry="5" fill="#fff4ee" filter="url(#${k}b)"/>
+        <rect width="100" height="100" filter="url(#${k}n)" opacity=".6"/>` },
+      multiplicacao: { atm: '#ffd9a8', inclina: -10, defs: ondas(10) + ruido(0.09, 1.6, 2) + borrao, sup: `<g filter="url(#${k}d)">${faixas([[-90, -62, '#a8774f'], [-62, -44, '#e9d2ac'], [-44, -30, '#b36c3c'], [-30, -16, '#f2e0c2'], [-16, -6, '#c98d52'], [-6, 8, '#f6e8cf'], [8, 22, '#9c5a2f'], [22, 34, '#e4c497'], [34, 50, '#b97a45'], [50, 66, '#ecd7b4'], [66, 90, '#a37450']])}
+        <ellipse cx="62" cy="63" rx="9" ry="5" fill="#e8b48a"/><ellipse cx="62" cy="63" rx="6.5" ry="3.4" fill="#c0503a"/></g>
+        <rect width="100" height="100" filter="url(#${k}n)" opacity=".5"/>` },
+      divisao: { atm: '#fbe7b4', inclina: -20, anel: true, defs: ondas(5) + ruido(0.09, 1.4, 5), sup: `<g filter="url(#${k}d)">${faixas([[-90, -60, '#cfae73'], [-60, -40, '#efdcae'], [-40, -24, '#dcbd85'], [-24, -8, '#f5e6bd'], [-8, 6, '#e6c98f'], [6, 20, '#f7ebc8'], [20, 36, '#d8b67b'], [36, 56, '#f0deb0'], [56, 90, '#c9a66b']])}</g>
+        <ellipse cx="50" cy="56" rx="64" ry="11" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="5"/>
+        <rect width="100" height="100" filter="url(#${k}n)" opacity=".4"/>` },
+      misturadas: { atm: '#8fc4ff', inclina: -6, defs: ondas(6) + ruido(0.08, 1.4, 8) + borrao, sup: `<g filter="url(#${k}d)">${faixas([[-90, -55, '#2a48b8'], [-55, -30, '#3d68e2'], [-30, -12, '#5585f3'], [-12, 10, '#3a63dc'], [10, 30, '#4c7bee'], [30, 60, '#3157cc'], [60, 90, '#2441a6']])}</g>
+        <g filter="url(#${k}b)"><ellipse cx="42" cy="57" rx="7" ry="4" fill="#172a7e"/><ellipse cx="38" cy="36" rx="12" ry="1.6" fill="#e6f1ff" opacity=".8"/><ellipse cx="64" cy="66" rx="9" ry="1.3" fill="#e6f1ff" opacity=".7"/><ellipse cx="47" cy="53" rx="6" ry="1.2" fill="#e6f1ff" opacity=".7"/></g>
+        <rect width="100" height="100" filter="url(#${k}n)" opacity=".4"/>` }
+    }[id];
+    if (!P) return '';
+    const g = P.inclina ? ` transform="rotate(${P.inclina} 50 50)"` : '';
+    const aneis = metade => `<g clip-path="url(#${k}${metade})" fill="none">
+      <ellipse cx="50" cy="50" rx="58" ry="12" stroke="#b89a68" stroke-opacity=".55" stroke-width="5"/>
+      <ellipse cx="50" cy="50" rx="66" ry="14" stroke="#f1dcae" stroke-opacity=".9" stroke-width="8"/>
+      <ellipse cx="50" cy="50" rx="74.5" ry="16" stroke="#d9bd88" stroke-opacity=".75" stroke-width="5"/>
+      <ellipse cx="50" cy="50" rx="79" ry="17" stroke="#c7a873" stroke-opacity=".4" stroke-width="2"/></g>`;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs>${P.defs}
+      <clipPath id="${k}c"><circle cx="50" cy="50" r="40"/></clipPath>
+      <clipPath id="${k}t"><rect x="-40" y="-40" width="180" height="90"/></clipPath>
+      <clipPath id="${k}f"><rect x="-40" y="50" width="180" height="90"/></clipPath>
+      <radialGradient id="${k}s" cx=".3" cy=".28" r=".9"><stop offset=".32" stop-color="#050818" stop-opacity="0"/><stop offset=".62" stop-color="#050818" stop-opacity=".5"/><stop offset=".82" stop-color="#050818" stop-opacity=".9"/><stop offset="1" stop-color="#050818" stop-opacity=".98"/></radialGradient>
+      <radialGradient id="${k}l" cx=".3" cy=".27" r=".4"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${k}a" r=".5"><stop offset=".72" stop-color="${P.atm}" stop-opacity="0"/><stop offset="1" stop-color="${P.atm}" stop-opacity=".6"/></radialGradient></defs>
+      <g${g}>${P.anel ? aneis('t') : ''}<g clip-path="url(#${k}c)">${P.sup}</g></g>
+      <circle cx="50" cy="50" r="40" fill="url(#${k}a)"/><circle cx="50" cy="50" r="40" fill="url(#${k}s)"/><circle cx="50" cy="50" r="40" fill="url(#${k}l)"/>
+      ${P.anel ? `<g${g}>${aneis('f')}</g>` : ''}</svg>`;
+  }
   function pode3D() {
     try {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -266,7 +314,8 @@
       return !!(c.getContext('webgl2') || c.getContext('webgl'));
     } catch (e) { return false; }
   }
-  const quer3D = tema === 'atletismo' && (new URLSearchParams(location.search).get('3d') === '1' || raiz.TEMA_3D === true);
+  if (tema === 'espaco') { const fundo = document.querySelector('.ceu .planeta-fundo'); if (fundo) fundo.innerHTML = svgPlaneta('divisao', 'pf-'); }
+  const quer3D = (tema === 'atletismo' || tema === 'espaco') && (new URLSearchParams(location.search).get('3d') === '1' || raiz.TEMA_3D === true);
   // Carrega o Three.js (já guardado no site) e a cena só depois que o jogo está pronto para usar.
   function carregar3D() {
     if (!quer3D || !pode3D()) return;
@@ -319,7 +368,8 @@
       return `<button type="button" class="pista c-${p.id}" data-pista="${p.id}" aria-label="${p.nome}: ${feitas >= FASES ? 'pista completa' : `fase ${feitas + 1} de ${FASES}`}, ${plural(est, 'estrela', 'estrelas')}">
         <span class="escudo" aria-hidden="true">${p.op}</span>
         <svg class="anel" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="anel-fundo"></circle><circle cx="32" cy="32" r="26" class="anel-cheio" stroke-dasharray="${arco} 163.4" transform="rotate(-90 32 32)"></circle><text x="32" y="42" text-anchor="middle">${p.op}</text></svg>
-        <span class="info"><span class="nome">${p.nome}</span><span class="resumo">${p.resumo}</span>
+        <span class="planeta p-${p.id}" aria-hidden="true">${tema === 'espaco' ? svgPlaneta(p.id, 'pl-' + p.id) : ''}</span>
+        <span class="info"><span class="destino">Rumo ${DESTINOS[p.id]}</span><span class="nome">${p.nome}</span><span class="resumo">${p.resumo}</span>
           <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i><em style="left:${pct}%">${icone('carro')}</em></span>
           <span class="andamento"><span>${feitas >= FASES ? 'Pista completa' : `Fase ${feitas + 1} de ${FASES}`}</span><span class="est">${icone('estrela')}${est}</span></span></span>
         <span class="selo" aria-hidden="true">${icone('estrela')}${est}</span>
@@ -384,7 +434,8 @@
     j.fase = 'mapa';
     const p = PISTA_POR_ID[id], prog = progresso(), e = estrelasDe(prog, id), livre = faseLiberada(prog, id);
     $('mapa-placa').className = `placa-mapa c-${id}`;
-    $('mapa-escudo').textContent = p.op;
+    if (tema === 'espaco') { $('mapa-escudo').className = 'escudo planeta p-' + id; $('mapa-escudo').innerHTML = svgPlaneta(id, 'pm-'); }
+    else $('mapa-escudo').textContent = p.op;
     $('mapa-titulo').textContent = p.nome;
     $('mapa-sobre').textContent = p.resumo;
     $('mapa-resumo').innerHTML = `<span>${icone('estrela')} ${estrelasDaPista(prog, id)} de ${FASES * 3}</span><span>Velocidade ${{ calma: '40, Calma', normal: '80, Normal', turbo: '120, Turbo' }[j.ritmo]}</span>`;
