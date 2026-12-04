@@ -25,7 +25,18 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
-## 04/12/2026 — CONTA TURBO 2: PISTAS (no ramo, falta o "pode publicar")
+## 04/12/2026 — CONTA TURBO: 4 VISUAIS PARA ESCOLHER (no ramo, falta escolher e o "pode publicar")
+- O mesmo jogo com 4 visuais, por `data-tema` no `<html>` (`?tema=a|b|c|mistura` na URL; padrão `a`, ou `window.TEMA_PADRAO`):
+  **A** rodovia à noite (placa suspensa, estrada animada que acelera com a velocidade escolhida), **B** kart arcade
+  (amarelo, contorno grosso, marchas 1/2/3, fonte Bungee), **C** painel do carro (velocímetro, modos ECO/NORMAL/SPORT,
+  mostradores redondos, fonte Barlow Condensed), **mistura** (placas + velocímetro + adesivos de estrelas).
+- Velocímetro real: contas certas por minuto da última fase (só o tempo diante das contas). Conta-giros da Corrida:
+  melhor nível já alcançado. Ícones desenhados (símbolos SVG no fim do jogo.html) no lugar dos emojis.
+- Fontes no próprio site em `fontes/` (Overpass, Bungee, Barlow Condensed; licença OFL junto). Guias seguidos: Frontend
+  Design, Taste, Impeccable, Emil Kowalski (animação), Vercel Web Design Guidelines (lidos dos repositórios públicos).
+- Quando escolherem: deixar só o tema escolhido (apagar o CSS dos outros) e publicar.
+
+## 04/12/2026 — CONTA TURBO 2: PISTAS
 - Pedido do Miguel/Matheus: estilo e mecânica parecidos com o app de contas de outro criador, mas originais (sem copiar
   nomes, visual nem regras). Ficou: **ritmo** (🐢 Calma sem relógio, 🏎️ Normal, 🚀 Turbo = 60% do tempo), **5 pistas**
   (Soma, Subtração, Multiplicação, Divisão, Misturadas) com **50 fases de 10 contas**, uma tentativa por conta;

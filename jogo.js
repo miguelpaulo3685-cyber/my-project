@@ -250,11 +250,18 @@
   const token = () => { try { return localStorage.getItem('mm_token'); } catch (e) { return null; } };
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
+  // Visual: a (rodovia à noite), b (kart arcade), c (painel do carro) ou mistura. ?tema= escolhe; senão o padrão.
+  const TEMAS = ['a', 'b', 'c', 'mistura'];
+  const temaPedido = new URLSearchParams(location.search).get('tema');
+  const tema = TEMAS.includes(temaPedido) ? temaPedido : (TEMAS.includes(raiz.TEMA_PADRAO) ? raiz.TEMA_PADRAO : 'a');
+  document.documentElement.dataset.tema = tema;
+  const icone = (id, classe = '') => `<svg class="ic ${classe}" aria-hidden="true"><use href="#i-${id}"></use></svg>`;
+
   const desafio = lerDesafio(location.search);
   let conta = null; // dados da conta no servidor: { recorde, partidas, tem: [ids], pistas }
   const j = {
     modo: 'corrida', fase: 'inicio', semente: 0, proxima: null, acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS,
-    pista: null, nFase: 1, ritmo: 'normal', r: null, feitas: 0, certas: 0, marcas: [],
+    pista: null, nFase: 1, ritmo: 'normal', r: null, feitas: 0, certas: 0, marcas: [], tempoAtivo: 0, contaDesde: 0,
     texto: '', resposta: 0, digitado: '', fimEm: 0, duracao: 0, quadro: 0, limpar: 0
   };
   j.ritmo = RITMOS.includes(lerLocal().ritmo) ? lerLocal().ritmo : 'normal';
@@ -268,12 +275,15 @@
 
   const progresso = () => juntarProgresso(lerLocal().pistas, conta && conta.pistas);
   function recordeAtual() { return Math.max(lerLocal().recorde || 0, conta ? conta.recorde : 0); }
-  const textoEstrelas = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+  const textoEstrelas = n => [1, 2, 3].map(i => icone('estrela', i <= n ? 'cheia' : 'vazia')).join('');
 
   // ---------- Tela inicial ----------
   function desenharInicio() {
     const prog = progresso();
-    $('total-estrelas').textContent = `★ ${totalDeEstrelas(prog)}`;
+    $('total-estrelas').innerHTML = `${icone('estrela')}<span>${totalDeEstrelas(prog)}</span>`;
+    document.documentElement.dataset.ritmo = j.ritmo;
+    desenharVelocimetro();
+    desenharGiro();
     for (const b of document.querySelectorAll('#ritmos button')) {
       const ativo = b.dataset.ritmo === j.ritmo;
       b.classList.toggle('ativo', ativo);
@@ -281,20 +291,45 @@
     }
     $('pistas').innerHTML = PISTAS.map(p => {
       const feitas = fasesPassadas(prog, p.id), pct = Math.round(100 * feitas / FASES);
-      return `<button type="button" class="pista c-${p.id}" data-pista="${p.id}">
+      const est = estrelasDaPista(prog, p.id), arco = (163.4 * Math.max(feitas, 0.4) / FASES).toFixed(1);
+      return `<button type="button" class="pista c-${p.id}" data-pista="${p.id}" aria-label="${p.nome}: ${feitas >= FASES ? 'pista completa' : `fase ${feitas + 1} de ${FASES}`}, ${plural(est, 'estrela', 'estrelas')}">
         <span class="escudo" aria-hidden="true">${p.op}</span>
+        <svg class="anel" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="anel-fundo"></circle><circle cx="32" cy="32" r="26" class="anel-cheio" stroke-dasharray="${arco} 163.4" transform="rotate(-90 32 32)"></circle><text x="32" y="42" text-anchor="middle">${p.op}</text></svg>
         <span class="info"><span class="nome">${p.nome}</span><span class="resumo">${p.resumo}</span>
-          <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i><em style="left:${pct}%">🏎️</em></span>
-          <span class="andamento"><span>${feitas >= FASES ? '🏁 Pista completa' : `Fase ${feitas + 1} de ${FASES}`}</span><span>★ ${estrelasDaPista(prog, p.id)}</span></span></span>
+          <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i><em style="left:${pct}%">${icone('carro')}</em></span>
+          <span class="andamento"><span>${feitas >= FASES ? 'Pista completa' : `Fase ${feitas + 1} de ${FASES}`}</span><span class="est">${icone('estrela')}${est}</span></span></span>
+        <span class="selo" aria-hidden="true">${icone('estrela')}${est}</span>
       </button>`;
     }).join('');
     const rec = recordeAtual();
     $('recorde-inicio').textContent = rec ? `Recorde: ${plural(rec, 'conta', 'contas')}` : 'Ainda sem recorde';
+    $('vidas-inicio').innerHTML = icone('coracao').repeat(VIDAS);
     if (desafio && desafio.alvo !== null) {
       $('aviso-desafio').hidden = false;
       $('aviso-desafio').textContent = `🔥 Desafio na Corrida infinita: alguém acertou ${plural(desafio.alvo, 'conta', 'contas')} com estas mesmas contas. Você consegue passar?`;
     }
     desenharEmblemas($('emblemas-inicio'), new Set([...(lerLocal().emblemas || []), ...(conta ? conta.tem : [])]), new Set());
+  }
+
+  // Velocímetro: contas certas por minuto na última fase de pista (0 a 60).
+  const VEL_MAX = 60;
+  function desenharVelocimetro() {
+    const v = lerLocal().velocidade;
+    const tem = Number.isFinite(v) && v > 0;
+    const fracao = tem ? Math.min(1, v / VEL_MAX) : 0;
+    $('vel-numero').textContent = tem ? v : '–';
+    $('vel-texto').textContent = tem ? 'contas por minuto na sua última fase' : 'jogue uma fase para medir sua velocidade';
+    // O arco e o ponteiro vão de -120° (zero) a +120° (60 por minuto).
+    requestAnimationFrame(() => {
+      $('vel-ponteiro').style.transform = `rotate(${-120 + 240 * fracao}deg)`;
+      $('vel-arco').style.strokeDashoffset = (1 - fracao).toFixed(3);
+    });
+  }
+  // Conta-giros da Corrida: um traço por nível, aceso até o melhor nível já alcançado.
+  function desenharGiro() {
+    const melhor = lerLocal().melhorNivel || 0;
+    $('giro').innerHTML = NIVEIS.map((n, i) => `<i class="${i < melhor ? 'aceso' : ''}${i >= 8 ? ' vermelho' : i >= 5 ? ' amarelo' : ''}" title="${n.nome}"></i>`).join('');
+    $('giro').setAttribute('aria-label', melhor ? `Melhor nível: ${melhor} de ${NIVEIS.length}` : 'Nenhum nível ainda');
   }
 
   function desenharEmblemas(alvo, tem, novos) {
@@ -325,13 +360,13 @@
     $('mapa-escudo').textContent = p.op;
     $('mapa-titulo').textContent = p.nome;
     $('mapa-sobre').textContent = p.resumo;
-    $('mapa-resumo').innerHTML = `<span>★ ${estrelasDaPista(prog, id)} de ${FASES * 3}</span><span>Velocidade ${{ calma: '40, Calma', normal: '80, Normal', turbo: '120, Turbo' }[j.ritmo]}</span>`;
+    $('mapa-resumo').innerHTML = `<span>${icone('estrela')} ${estrelasDaPista(prog, id)} de ${FASES * 3}</span><span>Velocidade ${{ calma: '40, Calma', normal: '80, Normal', turbo: '120, Turbo' }[j.ritmo]}</span>`;
     let html = '';
     for (let n = 1; n <= FASES; n++) {
       const est = e[n - 1] || 0, aberta = n <= livre;
       const classe = est ? 'feita' : aberta ? 'atual' : 'trancada';
       html += `<button type="button" class="fase ${classe}" data-fase="${n}" ${aberta ? '' : 'disabled'} aria-label="Fase ${n}${est ? `, ${est} estrelas` : aberta ? ', liberada' : ', trancada'}">
-        <span class="km">km</span><b>${n}</b><small>${est ? textoEstrelas(est) : aberta ? 'jogar' : '🔒'}</small></button>`;
+        <span class="km">km</span><b>${n}</b><small>${est ? textoEstrelas(est) : aberta ? 'jogar' : icone('cadeado')}</small></button>`;
     }
     $('mapa-fases').innerHTML = html;
     $('mapa-fases').className = `fases c-${id}`;
@@ -352,7 +387,7 @@
     $('tempo').hidden = pista && j.ritmo === 'calma';
     $('segundos-linha').hidden = pista && j.ritmo === 'calma';
     $('sem-relogio').hidden = !(pista && j.ritmo === 'calma');
-    $('teclado').querySelector('[data-tecla="pular"]').textContent = pista ? 'Pular' : 'Pular −❤️';
+    $('teclado').querySelector('[data-tecla="pular"]').textContent = pista ? 'Pular' : 'Pular (−1 vida)';
     $('tela-jogo').className = pista ? `c-${j.pista}` : '';
     $('barra').style.transform = 'scaleX(1)';
     $('resposta').textContent = '';
@@ -385,7 +420,7 @@
   }
 
   function comecarFase(id, n) {
-    Object.assign(j, { modo: 'pista', fase: 'contagem', pista: id, nFase: n, r: aleatorioCom(novaSemente()), feitas: 0, certas: 0, marcas: [], erros: 0, digitado: '', ultima: null });
+    Object.assign(j, { modo: 'pista', fase: 'contagem', pista: id, nFase: n, r: aleatorioCom(novaSemente()), feitas: 0, certas: 0, marcas: [], erros: 0, digitado: '', ultima: null, tempoAtivo: 0 });
     prepararTela();
     $('nivel').textContent = `${PISTA_POR_ID[id].nome}, fase ${n}`;
     $('segundos').textContent = tempoNaPista(id, n, j.ritmo) || '';
@@ -409,7 +444,8 @@
     $('conta').textContent = j.texto;
     $('resposta').textContent = '';
     $('resposta').className = '';
-    j.fimEm = performance.now() + j.duracao;
+    j.contaDesde = performance.now();
+    j.fimEm = j.contaDesde + j.duracao;
   }
 
   function relogio() {
@@ -430,7 +466,7 @@
   function seguirRelogio() { cancelAnimationFrame(j.quadro); if (j.duracao) j.quadro = requestAnimationFrame(relogio); }
 
   function desenharVidas() {
-    $('vidas').textContent = '❤️'.repeat(j.vidas) + '🤍'.repeat(VIDAS - j.vidas);
+    $('vidas').innerHTML = icone('coracao').repeat(j.vidas) + icone('coracao', 'perdido').repeat(VIDAS - j.vidas);
     $('vidas').setAttribute('aria-label', `${j.vidas} de ${VIDAS} vidas`);
   }
 
@@ -482,6 +518,7 @@
   }
 
   function marcar(ok) {
+    j.tempoAtivo += performance.now() - j.contaDesde; // só o tempo diante das contas, sem as pausas
     j.marcas.push(ok);
     j.feitas++;
     if (ok) j.certas++;
@@ -569,14 +606,17 @@
     const id = j.pista, n = j.nFase, est = estrelasDaFase(j.certas, j.ritmo);
     const antes = estrelasDe(progresso(), id)[n - 1] || 0;
     const nova = Array(n).fill(0); nova[n - 1] = est;
-    const local = atualizarLocal(d => { d.pistas = juntarProgresso(d.pistas, { [id]: { estrelas: nova } }); });
+    const minutos = j.tempoAtivo / 60000;
+    const velocidade = minutos > 0 ? Math.round(j.certas / minutos) : 0;
+    const local = atualizarLocal(d => { d.pistas = juntarProgresso(d.pistas, { [id]: { estrelas: nova } }); if (velocidade > 0) d.velocidade = Math.min(999, velocidade); });
     mostrar('tela-fase');
     const passou = est > 0;
-    $('fase-titulo').textContent = !passou ? 'Quase lá!' : n === FASES ? '🏁 Pista completa!' : `Fase ${n} concluída!`;
+    $('fase-titulo').textContent = !passou ? 'Quase lá!' : n === FASES ? 'Pista completa!' : `Fase ${n} concluída!`;
     $('fase-nome').textContent = `${PISTA_POR_ID[id].nome}, fase ${n}`;
-    $('fase-estrelas').innerHTML = [1, 2, 3].map(i => `<span class="${i <= est ? 'acesa' : ''}" style="animation-delay:${i * 0.18}s">★</span>`).join('');
+    $('fase-estrelas').innerHTML = [1, 2, 3].map(i => `<span class="${i <= est ? 'acesa' : ''}" style="animation-delay:${0.12 + i * 0.16}s">${icone('estrela')}</span>`).join('');
     $('fase-estrelas').setAttribute('aria-label', plural(est, 'estrela', 'estrelas'));
     $('fase-certas').textContent = `${j.certas} de ${CONTAS_POR_FASE} certas`;
+    $('fase-velocidade').textContent = velocidade > 0 ? `${velocidade} contas por minuto` : '';
     $('fase-dica').textContent = !passou ? `Para passar, acerte pelo menos ${PARA_PASSAR}. Tenta de novo: as contas mudam.`
       : est < 3 && j.certas === CONTAS_POR_FASE && j.ritmo === 'calma' ? 'No ritmo Calma vale até 2 estrelas. Jogue no Normal ou no Turbo para a terceira.'
       : est > antes && antes ? `Melhorou: antes eram ${plural(antes, 'estrela', 'estrelas')}.`
@@ -620,6 +660,7 @@
     const novos = new Set(ganhos.filter(id => !tinha.has(id)));
     atualizarLocal(d => {
       d.recorde = Math.max(d.recorde || 0, j.acertos);
+      d.melhorNivel = Math.max(d.melhorNivel || 0, nivelDe(j.acertos));
       d.partidas = (d.partidas || 0) + 1;
       d.emblemas = [...new Set([...(d.emblemas || []), ...ganhos])];
     });
@@ -631,7 +672,7 @@
     if (j.pulos) extras.push(plural(j.pulos, 'pulo', 'pulos'));
     $('fim-detalhe').textContent = `Chegou ao nível ${nivelDe(j.acertos)} (${NIVEIS[nivelDe(j.acertos) - 1].nome}). ${extras.join(', ')}.`;
     const novoRecorde = j.acertos > recordeAntes && j.acertos > 0;
-    $('fim-recorde').textContent = novoRecorde ? `🏆 Novo recorde! (antes: ${recordeAntes})` : `Seu recorde: ${Math.max(recordeAntes, j.acertos)}`;
+    $('fim-recorde').textContent = novoRecorde ? `Novo recorde! Antes eram ${recordeAntes}.` : `Seu recorde: ${Math.max(recordeAntes, j.acertos)}`;
     $('fim-recorde').classList.toggle('novo', novoRecorde);
     if (desafio && desafio.alvo !== null) {
       const v = j.acertos - desafio.alvo;
