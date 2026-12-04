@@ -2767,16 +2767,16 @@
     /* Treinar no celular (pedido do Miguel, 04/12): as áreas lado a lado, duas por linha, como na Redação. */
     @media (max-width: 700px) {
       .grade-areas { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
-      .area-topo { flex-direction: column-reverse; padding: 16px 14px 10px; gap: 10px; }
-      .area h2 { font-size: 1.05rem; margin-bottom: 4px; }
+      /* Quadrado como os cartões da Redação: ícone no alto, nome embaixo, o cartão inteiro abre a área. */
+      .area { aspect-ratio: 1; cursor: pointer; }
+      .area-topo { flex-direction: column-reverse; justify-content: space-between; align-items: flex-start; padding: 16px; gap: 10px; flex: 1; }
+      .area h2 { font-size: 1.05rem; margin-bottom: 0; }
+      .area .area-rodape, .area .tri-area { display: none; }
+      .area .barra-area { order: 5; }
       .area .sobre { display: none; } /* menos letras: no celular o cartão fica só com o nome da área */
       .area .emblema { width: 40px; height: 40px; border-radius: 12px; }
       .area .emblema svg { width: 21px; height: 21px; }
       .area .figuras { width: 100%; }
-      .area-rodape { flex-wrap: wrap; gap: 8px; padding: 10px 12px 12px; }
-      .area-rodape .metrica:nth-child(3) { display: none; }
-      .area-rodape .acao { width: 100%; margin: 0; }
-      .tri-area { font-size: .72rem; padding: 6px 12px 10px; }
     }
 
     /* ===================== QUADRADOS QUE CRESCEM (pedido do Miguel, 04/12) ===================== */
@@ -2814,6 +2814,67 @@
     .zq-cartao p { margin: 10px 0 20px; font-size: 1.05rem; opacity: .88; }
     .zq-entrar { border: 0; border-radius: 999px; padding: 13px 26px; background: #fff; color: #000; font: inherit; font-weight: 800; cursor: pointer; }
     @media (prefers-reduced-motion: reduce) { .zq-cartao, .zoom-quadro { transition: none; } }
+    /* Com cena: o cartão fica mais alto (cena num espaço próprio, acima do título). */
+    .zq-cartao:has(.zq-cena:not(:empty)) { aspect-ratio: auto; width: min(88vw, 440px); }
+    .zq-cartao:has(.zq-cena:not(:empty)) .zq-icone { position: static; margin-bottom: 14px; }
+    .zq-cena { width: 100%; height: 210px; margin: 0 0 18px; display: grid; place-items: center; }
+    .zq-cena video { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+    .zq-cena:empty { display: none; }
+    @keyframes cq-entra { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+    @keyframes cq-pop { from { opacity: 0; transform: scale(.4); } }
+    .cq-sala { display: grid; place-items: center; position: relative; width: 100%; }
+    .cq-anel-caixa { position: relative; width: 120px; height: 120px; }
+    .cq-anel-caixa svg { width: 100%; height: 100%; }
+    .cq-trilho { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 8; }
+    .cq-anel { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 314; transform: rotate(-90deg); transform-origin: 60px 60px; animation: cq-anel 6s linear infinite; }
+    @keyframes cq-anel { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 314; } }
+    .cq-relogio { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+    .cq-bolhas, .cq-grupo { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; flex-wrap: wrap; }
+    .cq-bolhas small { width: 100%; text-align: center; font-size: .78rem; opacity: .8; margin-top: 4px; }
+    .cq-bolha { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; color: #fff; border: 2px solid rgba(0,0,0,.35);
+      background: hsl(var(--h) 60% 45%); animation: cq-pop .4s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * .25s) both; }
+    .cq-grupo { position: relative; width: 190px; height: 150px; margin: 0; }
+    .cq-grupo .cq-bolha { position: absolute; left: 50%; top: 50%; margin: -17px; transform: rotate(calc(var(--i) * 60deg)) translateY(-60px) rotate(calc(var(--i) * -60deg)); }
+    .cq-centro { width: 62px; height: 62px; border-radius: 50%; background: #fff; color: #063; display: grid; place-items: center; font-weight: 800; animation: cq-pop .5s 1.4s both; }
+    .cq-chat { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .cq-msg { margin: 0; max-width: 88%; padding: 7px 11px; line-height: 1.3; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,.16); font-size: .88rem; animation: cq-entra .45s ease-out calc(var(--i) * .9s) both; }
+    .cq-msg.cq-resp { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: #fff; color: #063; font-weight: 600; }
+    .cq-rumo { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .cq-rumo small { opacity: .85; font-size: .82rem; }
+    .cq-nota { font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .cq-barra { position: relative; height: 12px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: visible; }
+    .cq-barra i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: #fff; width: 62%; animation: cq-barra 2.2s cubic-bezier(.23,1,.32,1) both; }
+    .cq-barra em { position: absolute; left: 96%; top: -6px; bottom: -6px; width: 3px; border-radius: 3px; background: #ffd666; }
+    @keyframes cq-barra { from { width: 20%; } to { width: 94%; } }
+    .cq-selo { align-self: flex-start; margin-top: 4px; font-size: .8rem; font-weight: 800; background: #ffd666; color: #3a2a00; padding: 4px 10px; border-radius: 99px; animation: cq-pop .4s 2.2s both; }
+    .cq-turbo { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .cq-conta { font-weight: 700; font-size: 1.05rem; background: rgba(0,0,0,.25); padding: 5px 12px; border-radius: 10px; animation: cq-entra .35s ease-out calc(var(--i) * .5s) both; }
+    .cq-vel { font-size: 2.2rem; line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .cq-turbo small { opacity: .8; font-size: .78rem; }
+    .cq-ranking { display: flex; gap: 8px; width: 100%; }
+    .cq-ranking ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .cq-pos li { height: 36px; display: grid; place-items: center; font-weight: 800; opacity: .75; }
+    .cq-nomes { flex: 1; }
+    .cq-nomes li { height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: rgba(255,255,255,.12); font-weight: 600; font-size: .9rem; }
+    .cq-voce { position: relative; z-index: 1; background: #fff !important; color: #063; animation: cq-sobe 2.4s cubic-bezier(.23,1,.32,1) .6s both; }
+    .cq-desce { animation: cq-desce 2.4s cubic-bezier(.23,1,.32,1) .6s both; }
+    @keyframes cq-sobe { to { transform: translateY(-84px); } }
+    @keyframes cq-desce { to { transform: translateY(42px); } }
+    .rumo-fio { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin: 0 0 14px; padding: 12px 14px; border-radius: 16px;
+      background: var(--superficie); border: 1px solid var(--borda); color: var(--texto); font: inherit; cursor: pointer; }
+    .rumo-fio:hover { border-color: var(--marca); }
+    .rf-alvo { font-size: 1.4rem; }
+    .rf-info { flex: 1; min-width: 0; }
+    .rf-info b { display: block; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rf-info small { color: var(--texto-fraco); font-size: .8rem; }
+    .rf-barra { display: block; height: 5px; border-radius: 99px; background: var(--superficie-2); margin-top: 6px; overflow: hidden; }
+    .rf-barra i { display: block; height: 100%; border-radius: 99px; background: var(--marca); }
+    .rf-ir { font-size: 1.6rem; color: var(--texto-fraco); }
+    .rumo-resultado { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; margin: 14px 0 0; padding: 14px 16px; border-radius: 16px;
+      background: var(--superficie); border: 1px solid var(--borda); color: var(--texto); font: inherit; font-size: .95rem; cursor: pointer; }
+    .rumo-resultado > span:first-child { font-size: 1.4rem; }
+    .rumo-resultado.subiu { border-color: var(--marca); background: var(--marca-suave); }
+    .rumo-resultado .rf-barra { margin-top: 8px; }
 
     /* ===================== EXPLORAR (lupa) e + ===================== */
     .titulo-bloco.so-filtros { justify-content: flex-start; }
@@ -3683,7 +3744,7 @@
   <div class="gaveta-fundo" onclick="fecharGaveta()"></div>
   <nav class="gaveta" id="gaveta" aria-label="Menu" aria-hidden="true" inert></nav>
   <div class="zoom-quadro escondido" id="zoom-quadro" role="dialog" aria-modal="true" aria-label="Abrir" onclick="if (event.target === this) fecharQuadro()" onpointerleave="if (event.pointerType === 'mouse') fecharQuadro()">
-    <div class="zq-cartao"><span class="zq-icone"></span><span class="zq-detalhe" hidden></span>
+    <div class="zq-cartao"><span class="zq-icone"></span><span class="zq-detalhe" hidden></span><div class="zq-cena" aria-hidden="true"></div>
       <h2></h2><p>Você não está sozinho.</p><button class="zq-entrar" onclick="entrarNoQuadro()">Entrar</button></div>
   </div>
 
@@ -3697,6 +3758,7 @@
     <div id="aviso-topo"></div>
 
 
+    <div id="rumo-fio"></div>
     <section class="guia" id="guia" aria-label="Começar a treinar">
       <b>Bora treinar?</b>
       <p>5 questões do ENEM · 10 min</p>
@@ -3764,6 +3826,7 @@
         </div>
       </div>
 
+      <div id="res-rumo"></div>
       <div id="res-compartilhar"></div>
       <div id="res-visita"></div>
       <div id="res-junto"></div>
@@ -4696,7 +4759,7 @@ function irPara(tela) {
   if (tela !== 'questao') pararCronometro();
   window.scrollTo(0, 0);
   if (tela === 'trilha') desenharTrilha();
-  if (tela === 'treinar') { desenharQuadrosTreinar(); desenharAreas(); desenharGuia(); desenharPulso(); }
+  if (tela === 'treinar') { desenharQuadrosTreinar(); desenharRumoFio(); desenharAreas(); desenharGuia(); desenharPulso(); }
   if (tela !== 'desafio') pararRelogioDesafio();
   if (tela === 'feed') { abaComunidade = 'feed'; desenharSubabas(); abrirFeed(); }
   if (tela === 'comunidade') mostrarComunidade();
@@ -4978,7 +5041,6 @@ function abrirGaveta() {
   // As 4 abas da barra (Comunidade, Trilhas, Reels, Conversa) e o topo (perfil, sino, aparência) não se repetem aqui.
   ['aba-treinar', 'aba-simulado', 'aba-arena', 'aba-redacao'].forEach(id => gaveta.append(copia(id)));
   gaveta.insertAdjacentHTML('beforeend', `<a class="aba" href="sisu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="nome-aba">Simulador do SISU</span></a>
-    <button class="aba" onclick="abrirComunidade('agora'); abrirBuscaPessoas()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nome-aba">Encontrar pessoas</span></button>
     <hr class="gaveta-linha">`);
   ['aba-feedback', 'aba-config'].forEach(id => gaveta.append(copia(id)));
   gaveta.querySelectorAll('.aba').forEach(b => b.addEventListener('click', fecharGaveta));
@@ -5277,7 +5339,7 @@ function desenharAreas() {
     const p = progresso[a.id] || { feitas: 0, acertos: 0 };
     const taxa = p.feitas ? Math.round((p.acertos / p.feitas) * 100) : 0;
     return `
-      <article class="area">
+      <article class="area" onclick="if (!event.target.closest('button')) abrirMateria('${a.id}')">
         <div class="figuras" aria-hidden="true">${a.figuras.map(([img, foco], i) =>
           `<img ${i === inicio ? 'src' : 'data-src'}="img/areas/${img.includes('.') ? img : img + '.webp'}" alt="" ${i === inicio && a === AREAS[0] ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"
                 ${i === inicio ? 'class="ativa"' : ''} style="--foco:${foco}">`).join('')}</div>
@@ -6076,7 +6138,7 @@ function mostrarResultado() {
 
   desenharFimDaVisita();
   irPara('resultado');
-  mostrarNotaTriDoBloco();
+  mostrarNotaTriDoBloco().then(mostrarRumoNoResultado).catch(() => {});
 }
 
 async function mostrarNotaTriDoBloco() {
@@ -10724,6 +10786,69 @@ const ACOES_QUADRO = {
 };
 let quadroRelogio = 0, quadroDe = null;
 
+// ---------- Rumo ao curso sempre à vista (pedido do Miguel, 04/12) ----------
+// Depois de escolher o curso, ele não some: um fio fino no alto do Treinar mostra quanto falta, e
+// cada treino termina dizendo se a pessoa chegou mais perto.
+let rumoVisto = null; // o último rumo mostrado, para comparar depois do treino
+async function desenharRumoFio() {
+  const alvo = document.getElementById('rumo-fio');
+  if (!alvo) return;
+  if (!usuarioLogado) { alvo.innerHTML = ''; return; }
+  let r; try { r = await api('/api/rumo'); } catch (e) { alvo.innerHTML = ''; return; }
+  if (!r.meta) { alvo.innerHTML = ''; return; }
+  rumoVisto = r;
+  const texto = !r.valida ? `faça mais ${plural(r.faltam_notas, 'área', 'áreas')} para liberar a sua nota` : r.passou ? 'você passaria hoje! 🎓' : `faltam ${r.falta} pontos`;
+  alvo.innerHTML = `<button class="rumo-fio" onclick="abrirRumo()"><span class="rf-alvo" aria-hidden="true">🎯</span>
+    <span class="rf-info"><b>${escapar(r.meta.curso_nome)}</b><small>${escapar(texto)}</small>
+      <span class="rf-barra"><i style="width:${r.valida ? r.pct : 4}%"></i></span></span><span class="rf-ir" aria-hidden="true">›</span></button>`;
+}
+async function mostrarRumoNoResultado() {
+  const alvo = document.getElementById('res-rumo');
+  if (!alvo) return;
+  alvo.innerHTML = '';
+  if (!usuarioLogado) return;
+  let r; try { r = await api('/api/rumo'); } catch (e) { return; }
+  if (!r.meta || !r.valida) return;
+  const antes = rumoVisto && rumoVisto.valida && rumoVisto.meta && rumoVisto.meta.curso_nome === r.meta.curso_nome ? rumoVisto.falta : null;
+  const chegou = antes !== null ? antes - r.falta : 0;
+  rumoVisto = r;
+  const frase = r.passou ? `Com essa nota você passaria em <b>${escapar(r.meta.curso_nome)}</b>! 🎓`
+    : chegou > 0 ? `<b>${chegou} ${chegou === 1 ? 'ponto' : 'pontos'} mais perto</b> de ${escapar(r.meta.curso_nome)}. Faltam ${r.falta}.`
+    : `Faltam <b>${r.falta} pontos</b> para ${escapar(r.meta.curso_nome)}. Cada treino conta.`;
+  alvo.innerHTML = `<button class="rumo-resultado${chegou > 0 || r.passou ? ' subiu' : ''}" onclick="abrirRumo()"><span aria-hidden="true">🎯</span><span>${frase}
+    <span class="rf-barra"><i style="width:${r.pct}%"></i></span></span></button>`;
+}
+
+// ---------- cenas curtas dentro dos quadrados abertos ----------
+// Uma animação de poucos segundos que mostra o que tem lá dentro. Para trocar por um vídeo de vocês,
+// é só pôr o arquivo em VIDEOS_QUADRO (ex.: { alvo: 'videos/rumo.mp4' }): o vídeo entra no lugar da cena.
+const VIDEOS_QUADRO = {};
+let cenaRelogios = [];
+function pararCena() { cenaRelogios.forEach(clearInterval); cenaRelogios = []; }
+function cenaDoQuadro(icone) {
+  if (VIDEOS_QUADRO[icone]) return `<video src="${escapar(VIDEOS_QUADRO[icone])}" autoplay muted loop playsinline></video>`;
+  const bolhas = (nomes) => nomes.map((n, i) => `<span class="cq-bolha" style="--i:${i};--h:${(i * 67 + 120) % 360}">${n}</span>`).join('');
+  return {
+    sala: `<div class="cq-sala"><div class="cq-anel-caixa"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="cq-trilho"/><circle cx="60" cy="60" r="50" class="cq-anel"/></svg>
+      <b class="cq-relogio" data-cena="relogio">25:00</b></div><div class="cq-bolhas">${bolhas(['A', 'R', 'J', 'P', 'L'])}<small>estudando junto</small></div></div>`,
+    pergunta: `<div class="cq-chat"><p class="cq-msg" style="--i:0">Alguém explica a questão 136?</p><p class="cq-msg cq-resp" style="--i:1">80 × 0,85 = 68. A resposta é a B ✓</p><p class="cq-msg" style="--i:2">Valeu!! Agora entendi 🙌</p></div>`,
+    grupo: `<div class="cq-grupo">${bolhas(['A', 'R', 'J', 'P', 'L', 'G'])}<span class="cq-centro">3º B</span></div>`,
+    alvo: `<div class="cq-rumo"><small>Medicina · nota de corte 780</small><b class="cq-nota" data-cena="nota">640</b><span class="cq-barra"><i></i><em></em></span><span class="cq-selo">faltam 12 pontos</span></div>`,
+    raio: `<div class="cq-turbo"><span class="cq-conta" style="--i:0">7 × 8 = 56 ✓</span><span class="cq-conta" style="--i:1">144 ÷ 12 = 12 ✓</span><span class="cq-conta" style="--i:2">25% de 80 = 20 ✓</span><b class="cq-vel" data-cena="vel">0</b><small>contas por minuto</small></div>`,
+    trofeu: `<div class="cq-ranking"><ol class="cq-pos"><li>1º</li><li>2º</li><li>3º</li><li>4º</li></ol><ol class="cq-nomes"><li class="cq-desce">Ana</li><li class="cq-desce">Rafael</li><li class="cq-voce">Você 🏆</li><li>Júlia</li></ol></div>`
+  }[icone] || '';
+}
+function animarCena(raiz) {
+  pararCena();
+  const contar = (el, de, ate, ms, fim) => { const t0 = performance.now(); cenaRelogios.push(setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms); el.textContent = fim ? fim(Math.round(de + (ate - de) * k)) : Math.round(de + (ate - de) * k);
+  }, 40)); };
+  const rel = raiz.querySelector('[data-cena="relogio"]');
+  if (rel) { let s = 25 * 60; cenaRelogios.push(setInterval(() => { s = s > 0 ? s - 7 : 25 * 60; rel.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 120)); }
+  const nota = raiz.querySelector('[data-cena="nota"]'); if (nota) contar(nota, 640, 768, 2200);
+  const vel = raiz.querySelector('[data-cena="vel"]'); if (vel) contar(vel, 0, 42, 1800);
+}
+
 // ---------- + (postar) e Explorar (pedido do Miguel, 04/12) ----------
 function postarNaComunidade() {
   if (!usuarioLogado) return abrirConta('criar');
@@ -10790,6 +10915,7 @@ function abrirQuadro(btn) {
   z.querySelector('h2').textContent = btn.dataset.titulo;
   z.querySelector('p').textContent = btn.dataset.frase || 'Você não está sozinho.';
   const det = z.querySelector('.zq-detalhe'); det.textContent = btn.dataset.detalhe; det.hidden = !btn.dataset.detalhe;
+  const cena = z.querySelector('.zq-cena'); cena.innerHTML = matchMedia('(prefers-reduced-motion: reduce)').matches && !VIDEOS_QUADRO[btn.dataset.icone] ? '' : cenaDoQuadro(btn.dataset.icone); animarCena(cena);
   // O quadro grande nasce de onde está o pequeno.
   const r = btn.getBoundingClientRect(), c = z.querySelector('.zq-cartao');
   c.style.setProperty('--de-x', `${r.left + r.width / 2 - innerWidth / 2}px`);
@@ -10803,7 +10929,8 @@ function fecharQuadro() {
   const z = document.getElementById('zoom-quadro');
   if (!z || z.classList.contains('escondido')) return;
   z.classList.remove('aberto');
-  setTimeout(() => { if (!z.classList.contains('aberto')) z.classList.add('escondido'); }, 220);
+  pararCena();
+  setTimeout(() => { if (!z.classList.contains('aberto')) { z.classList.add('escondido'); z.querySelector('.zq-cena').innerHTML = ''; } }, 220);
   if (quadroDe) quadroDe.focus({ preventScroll: true });
 }
 function entrarNoQuadro() {
