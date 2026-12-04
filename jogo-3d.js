@@ -195,7 +195,7 @@
     '  float corpo = pow(1.0 - t, 1.7) * (0.55 + 0.6 * n);',
     '  float lado = pow(abs(dot(normalize(vN), normalize(vV))), 1.6);',
     '  vec3 c = mix(corLonge, corPerto, smoothstep(0.25, 0.95, 1.0 - t));',
-    '  gl_FragColor = vec4(c, clamp(corpo * lado * forca, 0.0, 1.0));',
+    '  gl_FragColor = vec4(c * 1.6, clamp(corpo * lado * forca, 0.0, 1.0));',
     '}'].join('\n');
   function criarFogo(raio, comprimento, corPerto, corLonge) {
     const geo = new THREE.ConeGeometry(raio, comprimento, 24, 6, true);
@@ -210,12 +210,12 @@
   // dois motores laterais e um central, deriva, faixa laranja e luzes de navegação que piscam. Nariz para +z.
   function criarNave() {
     const raizNave = new THREE.Group();
-    const casco = new THREE.MeshPhongMaterial({ color: 0xf1f4ff, specular: 0xc8d6ff, shininess: 90 });
+    const casco = new THREE.MeshPhongMaterial({ color: 0xe6eaf8, specular: 0x8796c0, shininess: 70 });
     const grafite = new THREE.MeshPhongMaterial({ color: 0x5664a8, emissive: 0x0d1430, specular: 0x9fb0f0, shininess: 60 });
     const laranja = new THREE.MeshPhongMaterial({ color: 0xff8a3d, emissive: 0x3a1500, specular: 0xffd0a0, shininess: 70 });
     const vidro = new THREE.MeshPhongMaterial({ color: 0x0b1840, emissive: 0x05203a, specular: 0xffffff, shininess: 160 });
     const metal = new THREE.MeshPhongMaterial({ color: 0x8a92b4, specular: 0xffffff, shininess: 110 });
-    const quente = new THREE.MeshBasicMaterial({ color: 0xffc58a });
+    const quente = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc58a).multiplyScalar(2.6) });
     const add = (geo, mat, x = 0, y = 0, z = 0, sy = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.y = sy; raizNave.add(m); return m; };
     // Fuselagem (perfil girado no torno, depois achatada em cima e embaixo).
     const perfil = [[0, -1.95], [0.3, -1.93], [0.43, -1.55], [0.48, -0.6], [0.47, 0.3], [0.39, 1.0], [0.25, 1.6], [0.1, 2.05], [0, 2.2]];
@@ -239,7 +239,7 @@
     const luzes = [];
     for (const lado of [1, -1]) {
       add(new THREE.BoxGeometry(0.07, 0.08, 0.5), laranja, lado * 2.1, 0.08, -1.2);
-      luzes.push(add(new THREE.SphereGeometry(0.055, 10, 8), new THREE.MeshBasicMaterial({ color: lado > 0 ? 0x5ef0b0 : 0xff4d6a }), lado * 2.12, 0.08, -0.92));
+      luzes.push(add(new THREE.SphereGeometry(0.055, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(lado > 0 ? 0x5ef0b0 : 0xff4d6a).multiplyScalar(2.6) }), lado * 2.12, 0.08, -0.92));
       // Motor lateral (nacele) com bocal e brilho quente lá dentro.
       const nac = new THREE.CylinderGeometry(0.19, 0.23, 1.5, 28); nac.rotateX(Math.PI / 2);
       add(nac, metal, lado * 0.66, -0.1, -1.1);
@@ -339,10 +339,151 @@
     })));
   }
   function luzesDoEspaco(cena) {
-    cena.add(new THREE.HemisphereLight(0xb4c6ff, 0x3a2a5a, 0.75));
-    const sol = new THREE.DirectionalLight(0xfff1dc, 1.25); sol.position.set(-8, 5, 4); cena.add(sol);
+    cena.add(new THREE.HemisphereLight(0xb4c6ff, 0x3a2a5a, 0.6));
+    const sol = new THREE.DirectionalLight(0xfff1dc, 1.05); sol.position.set(-8, 5, 4); cena.add(sol);
     const contra = new THREE.DirectionalLight(0x5ee7ff, 0.6); contra.position.set(6, 2, -8); cena.add(contra); // brilho ciano nas bordas
     return sol;
+  }
+
+  // ---- 1. Estrelas calculadas na placa de vídeo: o deslocamento é um "mod" no shader (zero trabalho por estrela no
+  // processador). Tamanhos puxados para o pequeno (a maioria fraquinha, poucas fortes), quatro cores e um leve piscar.
+  function criarEstrelas(N) {
+    const pos = new Float32Array(N * 3), tam = new Float32Array(N), cor = new Float32Array(N * 3), fase = new Float32Array(N);
+    const paleta = [[1, 1, 1, 0.5], [0.72, 0.84, 1, 0.3], [1, 0.87, 0.68, 0.15], [1, 0.66, 0.58, 0.05]];
+    for (let i = 0; i < N; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 140; pos[i * 3 + 1] = (Math.random() - 0.5) * 90; pos[i * 3 + 2] = -Math.random() * 300;
+      tam[i] = 0.05 + Math.pow(Math.random(), 3) * 0.28;
+      let r = Math.random(), k = 0; while (k < paleta.length - 1 && r > paleta[k][3]) { r -= paleta[k][3]; k++; }
+      cor.set(paleta[k].slice(0, 3), i * 3); fase[i] = Math.random() * 6.283;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('aTam', new THREE.BufferAttribute(tam, 1));
+    geo.setAttribute('aCor', new THREE.BufferAttribute(cor, 3)); geo.setAttribute('aFase', new THREE.BufferAttribute(fase, 1));
+    const pontos = new THREE.Points(geo, aditivo(new THREE.ShaderMaterial({
+      uniforms: { uAvanco: { value: 0 }, uTempo: { value: 0 }, uEscala: { value: 400 } },
+      vertexShader: [
+        'attribute float aTam; attribute vec3 aCor; attribute float aFase; uniform float uAvanco; uniform float uTempo; uniform float uEscala;',
+        'varying vec3 vCor; varying float vA;',
+        'void main(){',
+        '  vec3 p = position; p.z = mod(p.z + uAvanco, 300.0) - 290.0;',
+        '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+        '  float pisca = 0.72 + 0.28 * sin(uTempo * (1.2 + aFase * 0.4) + aFase * 7.0);',
+        '  gl_PointSize = clamp(aTam * uEscala / -mv.z, 1.0, 22.0);',
+        '  vA = smoothstep(-290.0, -190.0, p.z) * (1.0 - smoothstep(3.0, 10.0, p.z)) * pisca;',
+        '  vCor = aCor; gl_Position = projectionMatrix * mv;',
+        '}'].join('\n'),
+      fragmentShader: 'varying vec3 vCor; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; float k = smoothstep(0.5, 0.0, d); k *= k; gl_FragColor = vec4(vCor * (0.6 + k * 1.4), k * vA); }'
+    })));
+    pontos.frustumCulled = false;
+    return pontos;
+  }
+  // ---- 2. Rastro em fita: uma tira que segue o bocal, sempre virada para a câmera, afinando e sumindo no fim.
+  function criarFita(n, largura, corPerto, corLonge, vida = 0.5) {
+    const hist = Array.from({ length: n }, () => new THREE.Vector3()), idade = new Float32Array(n).fill(9);
+    const pos = new Float32Array(n * 6), tt = new Float32Array(n * 2), idx = [];
+    for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('aT', new THREE.BufferAttribute(tt, 1)); geo.setIndex(idx);
+    const mat = aditivo(new THREE.ShaderMaterial({
+      uniforms: { corPerto: { value: new THREE.Color(corPerto) }, corLonge: { value: new THREE.Color(corLonge) }, forca: { value: 0 } },
+      vertexShader: 'attribute float aT; varying float vT; void main(){ vT = aT; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform vec3 corPerto; uniform vec3 corLonge; uniform float forca; varying float vT; void main(){ float f = clamp(1.0 - vT, 0.0, 1.0); vec3 c = mix(corLonge, corPerto, f * f * f); gl_FragColor = vec4(c * 1.15, f * f * 0.55 * forca); }',
+      side: THREE.DoubleSide
+    }));
+    const malha = new THREE.Mesh(geo, mat); malha.frustumCulled = false;
+    let vazia = true;
+    const tg = new THREE.Vector3(), cam = new THREE.Vector3(), lado = new THREE.Vector3();
+    return {
+      malha,
+      limpar() { vazia = true; mat.uniforms.forca.value = 0; },
+      empurrar(cabeca, posCamera, dt) {
+        if (vazia) { hist.forEach(h => h.copy(cabeca)); idade.fill(9); vazia = false; }
+        for (let i = n - 1; i > 0; i--) { hist[i].copy(hist[i - 1]); idade[i] = idade[i - 1] + dt; }
+        hist[0].copy(cabeca); idade[0] = 0; mat.uniforms.forca.value = 1;
+        for (let i = 0; i < n; i++) {
+          const k = Math.min(1, idade[i] / vida); tt[i * 2] = tt[i * 2 + 1] = k;
+          tg.subVectors(hist[Math.max(0, i - 1)], hist[Math.min(n - 1, i + 1)]);
+          if (tg.lengthSq() < 1e-8) tg.set(1, 0, 0);
+          cam.subVectors(posCamera, hist[i]);
+          lado.crossVectors(tg, cam).normalize().multiplyScalar(largura * Math.pow(1 - k, 0.7));
+          pos[i * 6] = hist[i].x + lado.x; pos[i * 6 + 1] = hist[i].y + lado.y; pos[i * 6 + 2] = hist[i].z + lado.z;
+          pos[i * 6 + 3] = hist[i].x - lado.x; pos[i * 6 + 4] = hist[i].y - lado.y; pos[i * 6 + 5] = hist[i].z - lado.z;
+        }
+        geo.attributes.position.needsUpdate = true; geo.attributes.aT.needsUpdate = true;
+      }
+    };
+  }
+  // ---- 3. Nebulosas: manchas de nuvem colorida bem suaves no fundo (textura pequena, desenhada uma vez).
+  function texturaNebulosa(semente, [r, g, b]) {
+    const L = 128, c = document.createElement('canvas'); c.width = c.height = L;
+    const ctx = c.getContext('2d'), img = ctx.createImageData(L, L), n = ruido2D(semente);
+    for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
+      const dx = x / L - 0.5, dy = y / L - 0.5, d = Math.sqrt(dx * dx + dy * dy) * 2;
+      const nuvem = n(x / L * 4 + semente, y / L * 4, 5);
+      const a = Math.max(0, Math.min(1, (nuvem - 0.32) * 2.4)) * Math.max(0, 1 - d * d) * 255;
+      const o = (y * L + x) * 4; img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = a;
+    }
+    ctx.putImageData(img, 0, 0);
+    return new THREE.CanvasTexture(c);
+  }
+  function criarNebulosas(cena) {
+    return [[3, [150, 80, 255], -70, 28, -235, 230, 0.32], [8, [40, 150, 255], 75, -24, -250, 270, 0.26], [13, [255, 90, 170], 18, 44, -265, 170, 0.18]].map(([s, cor, x, y, z, tam, op]) => {
+      const m = aditivo(new THREE.SpriteMaterial({ map: texturaNebulosa(s, cor), opacity: op })); m.fog = false;
+      const sp = new THREE.Sprite(m); sp.position.set(x, y, z); sp.scale.set(tam, tam * 0.7, 1); cena.add(sp); return sp;
+    });
+  }
+  // ---- 4. Bloom (brilho que "estoura"): a cena é desenhada numa imagem com cores acima de 1, só o que passa de 1
+  // (fogo, luzes, centro das estrelas) é borrado em meia e em um quarto da resolução e somado de volta.
+  // Só em notebook/PC (mouse e tela larga) com WebGL2; ?bloom=0 ou ?bloom=1 força.
+  const querBloom = (() => {
+    const pedido = new URLSearchParams(location.search).get('bloom');
+    if (pedido === '0' || pedido === '1') return pedido === '1';
+    return matchMedia('(pointer: fine)').matches && innerWidth >= 900;
+  })();
+  function criarBloom(renderer, forca = 0.7) {
+    if (!querBloom || !renderer.capabilities.isWebGL2) return null;
+    const cenaRT = new THREE.WebGLMultisampleRenderTarget(1, 1, { type: THREE.HalfFloatType }); cenaRT.samples = 4;
+    const op = { type: THREE.HalfFloatType, depthBuffer: false };
+    const [a, b, c, d] = [0, 0, 0, 0].map(() => new THREE.WebGLRenderTarget(1, 1, op));
+    const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    const mat = (uniforms, fs) => new THREE.ShaderMaterial({ uniforms, vertexShader: VS, fragmentShader: fs, blending: THREE.NoBlending, depthTest: false, depthWrite: false });
+    const claro = mat({ t: { value: null } }, 'uniform sampler2D t; varying vec2 vUv; void main(){ vec3 c = texture2D(t, vUv).rgb; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(1.6, 2.8, l), 1.0); }');
+    const borra = mat({ t: { value: null }, passo: { value: new THREE.Vector2() } },
+      'uniform sampler2D t; uniform vec2 passo; varying vec2 vUv; void main(){ vec3 s = texture2D(t, vUv).rgb * 0.227; s += (texture2D(t, vUv + passo * 1.385).rgb + texture2D(t, vUv - passo * 1.385).rgb) * 0.316; s += (texture2D(t, vUv + passo * 3.231).rgb + texture2D(t, vUv - passo * 3.231).rgb) * 0.070; gl_FragColor = vec4(s, 1.0); }');
+    const junta = mat({ cena: { value: cenaRT.texture }, b1: { value: a.texture }, b2: { value: d.texture }, forca: { value: forca } },
+      'uniform sampler2D cena; uniform sampler2D b1; uniform sampler2D b2; uniform float forca; varying vec2 vUv; void main(){ vec4 c = texture2D(cena, vUv); vec3 b = texture2D(b1, vUv).rgb * 0.6 + texture2D(b2, vUv).rgb * 0.9; gl_FragColor = vec4(min(c.rgb + b * forca, vec3(1.0)), c.a); }');
+    const quadCena = new THREE.Scene(), quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), claro);
+    quad.frustumCulled = false; quadCena.add(quad);
+    const passe = (m, alvo) => { quad.material = m; renderer.setRenderTarget(alvo); renderer.render(quadCena, quadCam); };
+    const borrar = (de, para, x, y) => { borra.uniforms.t.value = de.texture; borra.uniforms.passo.value.set(x / de.width, y / de.height); passe(borra, para); };
+    return {
+      tamanho(w, h) { const pr = renderer.getPixelRatio(); cenaRT.setSize(w * pr, h * pr); a.setSize(w * pr / 2, h * pr / 2); b.setSize(w * pr / 2, h * pr / 2); c.setSize(w * pr / 4, h * pr / 4); d.setSize(w * pr / 4, h * pr / 4); },
+      desenhar(cena, camera) {
+        renderer.setRenderTarget(cenaRT); renderer.clear(); renderer.render(cena, camera);
+        claro.uniforms.t.value = cenaRT.texture; passe(claro, a);
+        borrar(a, b, 1, 0); borrar(b, a, 0, 1);       // meia resolução
+        borrar(a, c, 1, 0); borrar(c, d, 0, 1);       // um quarto: brilho mais largo
+        passe(junta, null);
+      },
+      soltar() { [cenaRT, a, b, c, d].forEach(r => r.dispose()); [claro, borra, junta].forEach(m => m.dispose()); quad.geometry.dispose(); }
+    };
+  }
+  // ---- 5. Modo leve automático: mede o tempo dos quadros; se ficar lento (abaixo de ~42 quadros/s por 2 s seguidos),
+  // desliga um efeito por vez: bloom, depois resolução cheia, depois metade das estrelas e as faíscas.
+  function vigiaDeQuadros(aoPiorar) {
+    let soma = 0, n = 0, aquecendo = 1.5, nivel = 0, ruins = 0;
+    return {
+      reiniciar() { soma = 0; n = 0; aquecendo = 1.5; },
+      medir(dtReal) {
+        if (dtReal > 0.25) { this.reiniciar(); return; }            // aba voltou, travada pontual: ignora
+        if (aquecendo > 0) { aquecendo -= dtReal; return; }
+        soma += dtReal; n++;
+        if (soma < 2) return;
+        const media = soma / n; soma = 0; n = 0;
+        ruins = media > 1 / 42 ? ruins + 1 : 0;
+        if (ruins >= 1 && nivel < 3) { nivel++; ruins = 0; aquecendo = 1; aoPiorar(nivel); html.dataset.qualidade3d = String(nivel); }
+      }
+    };
   }
 
   const VEL_ESPACO = { calma: 6, normal: 16, turbo: 42 };
@@ -361,15 +502,12 @@
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 400); camera.position.set(0, 0, 10);
     cena.fog = new THREE.Fog(0x070b1f, 40, 260); // estrelas longe somem aos poucos
     const sol = luzesDoEspaco(cena);
-    const brilho = texturaBrilho('rgba(220,235,255,1)');
-    // Estrelas que vêm na direção da câmera.
-    const N = 1400, pos = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * 120; pos[i * 3 + 1] = (Math.random() - 0.5) * 80; pos[i * 3 + 2] = -Math.random() * 300; }
-    const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    cena.add(new THREE.Points(geo, aditivo(new THREE.PointsMaterial({ color: 0xffffff, size: 0.55, map: brilho, sizeAttenuation: true }))));
+    let bloom = criarBloom(renderer);
+    const N = 1800, estrelas = criarEstrelas(N); cena.add(estrelas);
+    const nebulosas = criarNebulosas(cena);
     // Saturno: faixas, atmosfera discreta, anéis com sombra do planeta e uma lua.
     const planeta = new THREE.Group();
-    const globo = new THREE.Mesh(new THREE.SphereGeometry(5, 72, 48), new THREE.MeshPhongMaterial({ map: texturaSaturno(), shininess: 4, specular: 0x111111 }));
+    const globo = new THREE.Mesh(new THREE.SphereGeometry(5, 72, 48), new THREE.MeshPhongMaterial({ map: texturaSaturno(), shininess: 4, specular: 0x111111, emissive: 0x0d0a06 }));
     const dirSol = sol.position.clone().normalize();
     const anel = criarAnel(6.3, 11.6, dirSol); anel.rotation.x = Math.PI / 2.9;
     planeta.add(globo, criarAtmosfera(5, 0xffe2b0, 0.5), anel);
@@ -379,8 +517,10 @@
     cena.add(planeta);
     // Nave e o rastro de faíscas que ela deixa.
     const nave = criarNave(); nave.scale.setScalar(0.85); cena.add(nave);
-    const antes = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]; let temAntes = false;
-    const R = 360, rPos = new Float32Array(R * 3), rCor = new Float32Array(R * 3), rVel = new Float32Array(R * 3), rVida = new Float32Array(R);
+    const antes = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]; let temAntes = false, faiscas = true;
+    const fitas = [criarFita(40, 0.1, 0xffb46b, 0xff3d10, 0.45), criarFita(40, 0.1, 0xffb46b, 0xff3d10, 0.45), criarFita(44, 0.15, 0xbfe2ff, 0xff5a1a, 0.55)];
+    fitas.forEach(f => cena.add(f.malha));
+    const R = 200, rPos = new Float32Array(R * 3), rCor = new Float32Array(R * 3), rVel = new Float32Array(R * 3), rVida = new Float32Array(R);
     const rGeo = new THREE.BufferGeometry();
     rGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3)); rGeo.setAttribute('color', new THREE.BufferAttribute(rCor, 3));
     const rastro = new THREE.Points(rGeo, aditivo(new THREE.PointsMaterial({ size: 0.34, map: texturaBrilho('rgba(255,170,90,1)'), vertexColors: true, sizeAttenuation: true })));
@@ -390,9 +530,16 @@
     const P = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
     let t = 0, ultimo = performance.now(), ativo = true, quadro = 0, inclina = 0, alvo = 0;
     const CICLO = 7.5, DURA = 4.6;
+    const vigia = vigiaDeQuadros(nivel => {
+      if (nivel === 1 && bloom) { bloom.soltar(); bloom = null; }
+      else if (nivel <= 2) { renderer.setPixelRatio(1); tamanho(); }
+      else { estrelas.geometry.setDrawRange(0, N / 2); faiscas = false; }
+    });
     function tamanho() {
       const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+      estrelas.material.uniforms.uEscala.value = h * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
+      if (bloom) bloom.tamanho(w, h);
       planeta.position.x = Math.min(19, 5 + 7 * camera.aspect);
       // Trajetória: entra por trás da borda esquerda, passa perto da tela fazendo curva e some ao longe à direita.
       const meia = 5.2 * camera.aspect;
@@ -402,11 +549,12 @@
     }
     function passo(agora) {
       quadro = 0; if (!ativo) return;
-      const dt = Math.max(0, Math.min(0.05, (agora - ultimo) / 1000)); ultimo = agora; t += dt;
+      const real = Math.max(0, (agora - ultimo) / 1000), dt = Math.min(0.05, real); ultimo = agora; t += dt;
+      vigia.medir(real);
       const v = VEL_ESPACO[html.dataset.ritmo] || VEL_ESPACO.normal;
-      const p = geo.attributes.position.array;
-      for (let i = 0; i < N; i++) { p[i * 3 + 2] += v * dt; if (p[i * 3 + 2] > 10) p[i * 3 + 2] -= 300; }
-      geo.attributes.position.needsUpdate = true;
+      estrelas.material.uniforms.uAvanco.value = (estrelas.material.uniforms.uAvanco.value + v * dt) % 300;
+      estrelas.material.uniforms.uTempo.value = t;
+      nebulosas.forEach((n, i) => { n.material.rotation = Math.sin(t * 0.03 + i) * 0.15; });
       globo.rotation.y += dt * 0.05;
       lua.position.set(Math.cos(t * 0.3) * 14, Math.sin(t * 0.3) * 1.5, Math.sin(t * 0.3) * 14);
       // Passagem da nave pela curva, sempre olhando para onde vai e inclinando na curva.
@@ -424,7 +572,8 @@
         // Faíscas espalhadas entre a posição do quadro anterior e a atual: o rastro sai contínuo, sem pontilhado.
         nave.userData.bocais.forEach((b, n) => {
           tmp.copy(b); nave.localToWorld(tmp);
-          for (let k = 0; k < 3; k++) {
+          fitas[n].empurrar(tmp, camera.position, dt);
+          for (let k = 0; k < (faiscas ? 1 : 0); k++) {
             const i = proxima; proxima = (proxima + 1) % R;
             const f = temAntes ? Math.random() : 1;
             rPos[i * 3] = antes[n].x + (tmp.x - antes[n].x) * f; rPos[i * 3 + 1] = antes[n].y + (tmp.y - antes[n].y) * f; rPos[i * 3 + 2] = antes[n].z + (tmp.z - antes[n].z) * f;
@@ -434,7 +583,7 @@
           antes[n].copy(tmp);
         });
         temAntes = true;
-      } else { nave.visible = false; temAntes = false; }
+      } else { if (nave.visible) fitas.forEach(f => f.limpar()); nave.visible = false; temAntes = false; }
       for (let i = 0; i < R; i++) {
         if (rVida[i] <= 0) { rCor[i * 3] = rCor[i * 3 + 1] = rCor[i * 3 + 2] = 0; continue; }
         rVida[i] -= dt * 2.2;
@@ -445,10 +594,10 @@
       rGeo.attributes.position.needsUpdate = true; rGeo.attributes.color.needsUpdate = true;
       inclina += (alvo - inclina) * Math.min(1, dt * 6);
       camera.position.x = inclina * 1.5; camera.lookAt(inclina * 0.5, 0, -10);
-      renderer.render(cena, camera);
+      if (bloom) bloom.desenhar(cena, camera); else renderer.render(cena, camera);
       quadro = requestAnimationFrame(passo);
     }
-    function ligar(sim) { ativo = sim; if (sim && !quadro) { ultimo = performance.now(); quadro = requestAnimationFrame(passo); } }
+    function ligar(sim) { ativo = sim; if (sim && !quadro) { ultimo = performance.now(); vigia.reiniciar(); quadro = requestAnimationFrame(passo); } }
     let inicio = null;
     canvas.addEventListener('pointerdown', e => { inicio = { x: e.clientX, a: alvo }; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener('pointermove', e => { if (inicio) alvo = Math.max(-1, Math.min(1, inicio.a + (e.clientX - inicio.x) / 160)); });
@@ -482,14 +631,15 @@
     let angulo = -0.6, giro = 0.6, arrasto = null, vivo = true, quadro = 0, ultimo = performance.now(), t = 0;
     const w = canvas.clientWidth || 260, h = canvas.clientHeight || 200;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const bloom = criarBloom(renderer, 0.35); if (bloom) bloom.tamanho(w, h);
     function passo(agora) {
       if (!vivo) return;
       const dt = Math.max(0, Math.min(0.05, (agora - ultimo) / 1000)); ultimo = agora; t += dt;
       if (!arrasto) { angulo += giro * dt; giro += (0.6 - giro) * Math.min(1, dt * 1.5); }
       nave.rotation.set(0.12, angulo, Math.sin(t * 1.3) * 0.12); nave.position.y = Math.sin(t * 1.4) * 0.12;
-      nave.userData.atualizar(t, 0.8);
+      nave.userData.atualizar(t, 0.65);
       orbita.children.forEach((e, i) => { const a = e.userData.angulo + t * 0.7; e.position.set(Math.cos(a) * 3, Math.sin(a * 2) * 0.3 + 0.3, Math.sin(a) * 1.6); e.rotation.y = t * 2 + i; });
-      renderer.render(cena, camera);
+      if (bloom) bloom.desenhar(cena, camera); else renderer.render(cena, camera);
       quadro = requestAnimationFrame(passo);
     }
     const baixo = e => { arrasto = { x: e.clientX, a: angulo, t: performance.now() }; canvas.setPointerCapture(e.pointerId); };
@@ -504,6 +654,7 @@
       canvas.removeEventListener('pointerdown', baixo); canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerup', solta); canvas.removeEventListener('pointercancel', solta);
       cena.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+      if (bloom) bloom.soltar();
       renderer.dispose();
     };
   }

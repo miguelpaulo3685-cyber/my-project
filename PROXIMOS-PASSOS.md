@@ -52,6 +52,11 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
   3 motores, deriva, luzes que piscam), fogo com shader que tremula + rastro de faíscas, voo em curva olhando para onde
   vai; Saturno com faixas finas, anéis C/B/Cassini/A e sombra do planeta no anel. Travamento: planetas viraram `<img>`
   (SVG com filtro era redesenhado a cada quadro), sem `backdrop-filter` no hero e as estrelas em CSS param quando o 3D liga.
+  Revisão 3 (ideias de 5 repositórios de espaço que o Miguel mandou; nenhum tem licença, então nada foi copiado,
+  tudo reescrito): estrelas na placa de vídeo (deslocamento por `mod` no shader, piscam, 4 cores), rastro em fita que
+  some em ~0,5 s, nebulosas suaves no fundo, bloom próprio (cena em HalfFloat, borrão em 1/2 e 1/4) só com mouse e tela
+  ≥ 900 px (`?bloom=0|1` força) e modo leve automático: abaixo de ~42 quadros/s desliga bloom → resolução cheia →
+  metade das estrelas e faíscas (`data-qualidade3d` no `<html>` mostra o nível).
 - Tela inicial em duas colunas a partir de 960 px (notebook e PC) em todos os visuais; partida centralizada.
 - Quando escolherem: deixar só o tema escolhido (apagar o CSS dos outros) e publicar.
 
