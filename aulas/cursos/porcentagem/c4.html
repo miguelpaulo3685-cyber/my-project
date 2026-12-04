@@ -1,0 +1,70 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 4</div>
+  <h1>Variação percentual, voltar ao original e lucro</h1>
+  <p class="au-abre">"Aumentou quanto por cento?", "quanto custava antes?" e "qual foi o lucro?": as três perguntas em que mais gente erra a <b>base</b>.</p>
+</header>
+
+<section class="cr-sim" aria-label="Antes e depois">
+  <h3>Antes e depois: a base muda tudo</h3>
+  <div class="au-controle"><label for="c4-a">Antes</label><input id="c4-a" type="range" min="10" max="200" step="5" value="80"><output id="c4-oa">80</output></div>
+  <div class="au-controle"><label for="c4-d">Depois</label><input id="c4-d" type="range" min="10" max="200" step="5" value="100"><output id="c4-od">100</output></div>
+  <div class="au-precos">
+    <div class="au-preco"><span>Antes</span><div class="au-trilho"><i id="c4-ba"></i><b id="c4-va"></b></div></div>
+    <div class="au-preco"><span>Depois</span><div class="au-trilho"><i id="c4-bd"></i><b id="c4-vd"></b></div></div>
+  </div>
+  <div class="cr-trio">
+    <div><small>Diferença</small><span class="cr-num" id="c4-dif">20</span></div>
+    <div><small>Sobre o "antes"</small><span class="cr-num" id="c4-ida">+25%</span></div>
+    <div><small>Voltando</small><span class="cr-num" id="c4-volta">−20%</span></div>
+  </div>
+  <div class="au-recado" id="c4-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Variação percentual</h2>
+  <p class="au-formula">variação = (novo − antigo) ÷ antigo</p>
+  <p>A base é sempre o valor de <b>referência</b>, quase sempre o mais <b>antigo</b>. De 80 para 100: (100 − 80) ÷ 80 = 0,25 → <b>+25%</b>. De 100 para 80: (80 − 100) ÷ 100 = −0,20 → <b>−20%</b>.</p>
+  <p>Mesma diferença de 20, porcentagens diferentes, porque as bases são diferentes. No simulador, veja que a ida e a volta nunca têm a mesma porcentagem (a não ser que não mude nada).</p>
+  <p>Atalho com fator: novo ÷ antigo = 100 ÷ 80 = 1,25 → aumento de 25%.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Voltar ao valor original</h2>
+  <p>Se você sabe o valor <b>depois</b> da mudança, o original é o valor final <b>dividido pelo fator</b>.</p>
+  <p class="au-formula">original = final ÷ fator</p>
+  <ul class="au-pegadinhas">
+    <li>Depois de um aumento de 25%, custa R$ 150 → original = 150 ÷ 1,25 = <b>R$ 120</b>.</li>
+    <li>Depois de um desconto de 40%, custa R$ 90 → original = 90 ÷ 0,6 = <b>R$ 150</b>.</li>
+  </ul>
+  <p><b>O erro clássico:</b> tirar 25% de 150 (dá 112,50) para "desfazer" um aumento de 25%. Errado, porque o aumento foi calculado sobre 120, e não sobre 150.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Lucro sobre o custo × lucro sobre a venda</h2>
+  <p>Uma peça custa R$ 80 para a loja e é vendida por R$ 100. O lucro é R$ 20. Mas "quanto por cento"?</p>
+  <ul class="au-pegadinhas">
+    <li><b>Sobre o custo</b> (o mais comum): 20 ÷ 80 = <b>25%</b>.</li>
+    <li><b>Sobre o preço de venda</b>: 20 ÷ 100 = <b>20%</b>.</li>
+  </ul>
+  <p>O ENEM diz qual é a base ("lucro de 25% sobre o custo"). Se disser "vende com 60% de lucro sobre o custo", o preço de venda é custo × 1,6.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> antes de qualquer conta, pergunte "por cento <b>de quê</b>?". A palavra depois de "sobre" ou "em relação a" é a base.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="0" data-porque="(54 − 45) ÷ 45 = 9 ÷ 45 = 0,2 → 20%.">
+    <p>O preço da passagem foi de R$ 4,50 para R$ 5,40. Qual foi o aumento percentual?</p>
+    <button type="button" class="au-alt">20%</button><button type="button" class="au-alt">16,7%</button><button type="button" class="au-alt">9%</button><button type="button" class="au-alt">0,9%</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="Original × 1,08 = 270 → original = 270 ÷ 1,08 = 250.">
+    <p>Após um reajuste de 8%, a conta de luz ficou R$ 270. Quanto era antes?</p>
+    <button type="button" class="au-alt">R$ 248,40</button><button type="button" class="au-alt">R$ 262,00</button><button type="button" class="au-alt">R$ 250,00</button><button type="button" class="au-alt">R$ 291,60</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="1" data-porque="Venda = custo × 1,4 = 50 × 1,4 = 70.">
+    <p>Um comerciante quer lucrar 40% sobre o custo de um produto que custou R$ 50. Por quanto deve vender?</p>
+    <button type="button" class="au-alt">R$ 54</button><button type="button" class="au-alt">R$ 70</button><button type="button" class="au-alt">R$ 83,33</button><button type="button" class="au-alt">R$ 90</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

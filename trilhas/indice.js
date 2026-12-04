@@ -45,7 +45,9 @@ window.TRILHAS_MM = {
     'funcoes-linguagem', 'variacao-linguistica', 'generos-textuais', 'interpretacao-texto', 'coesao-coerencia', 'figuras-de-linguagem', 'pronomes-referencia', 'conectivos', 'pontuacao', 'quinhentismo-barroco', 'arcadismo', 'romantismo', 'realismo-naturalismo', 'parnasianismo-simbolismo', 'pre-modernismo', 'semana-22', 'modernismo-30', 'poesia-contemporanea', 'vanguardas', 'arte-brasileira', 'corpo-movimento', 'ingles-espanhol'],
   // Aulas com o bloco "Nível cursinho" (aulas/fundo/<id>.html): teoria completa, como o ENEM cobra,
   // questões resolvidas, exercícios e resumo. Pedido do Miguel (04/12): profundidade de cursinho.
-  fundo: ['razao', 'proporcao', 'regra-de-tres', 'porcentagem', 'juros'],
+  fundo: ['razao', 'proporcao', 'regra-de-tres', 'juros'],
+  // Assuntos que viraram curso completo (aulas/curso.js + aulas/cursos/<id>/): número de etapas de cada um.
+  cursos: { porcentagem: 12 },
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [

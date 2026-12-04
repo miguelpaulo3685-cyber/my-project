@@ -1,0 +1,61 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 6</div>
+  <h1>Porcentagem no mundo real</h1>
+  <p class="au-abre">Ofertas de mercado, pontos percentuais, inflação e impostos. É aqui que o ENEM esconde a porcentagem no meio de um texto longo.</p>
+</header>
+
+<section class="cr-sim" aria-label="Comparador de ofertas">
+  <h3>Qual oferta é melhor? Você vai levar <output id="c6-on">3</output> unidades</h3>
+  <div class="au-controle"><label for="c6-n">Unidades</label><input id="c6-n" type="range" min="1" max="6" step="1" value="3"><output id="c6-on2">3</output></div>
+  <div class="au-controle"><label for="c6-pr">Preço (R$)</label><input id="c6-pr" type="range" min="2" max="20" step="1" value="6"><output id="c6-opr">R$ 6</output></div>
+  <div class="au-rolar"><table class="au-tabela" id="c6-tabela"></table></div>
+  <div class="au-recado" id="c6-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Ofertas: transforme tudo em desconto</h2>
+  <p>Para comparar, calcule <b>quanto você paga de verdade</b> pela quantidade que vai levar e divida pelo preço cheio.</p>
+  <ul class="au-pegadinhas">
+    <li><b>Leve 3, pague 2</b>: paga 2 de 3 → desconto de 1/3 ≈ <b>33,3%</b> (só se levar múltiplos de 3).</li>
+    <li><b>2ª unidade pela metade</b>: em 2 unidades paga 1,5 → desconto de 0,5/2 = <b>25%</b>.</li>
+    <li><b>Leve 4, pague 3</b>: desconto de 1/4 = <b>25%</b>.</li>
+  </ul>
+  <p>Repare no simulador: a melhor oferta depende de <b>quantas unidades</b> você leva. Com 1 unidade, "leve 3 pague 2" não serve para nada.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Ponto percentual</h2>
+  <p>Quando a própria grandeza já é uma porcentagem (taxa de desemprego, juros, aprovação), existem dois jeitos de falar da mudança:</p>
+  <ul class="au-pegadinhas">
+    <li>De 10% para 12%: subiu <b>2 pontos percentuais</b> (diferença simples).</li>
+    <li>De 10% para 12%: subiu <b>20%</b> (2 ÷ 10, em relação ao que era).</li>
+  </ul>
+  <p>As duas frases são verdadeiras. A pegadinha é misturar: "a taxa Selic subiu 1%" pode querer dizer 1 ponto (de 10% para 11%) ou 1% do valor (de 10% para 10,1%).</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Inflação e poder de compra</h2>
+  <p>Se os preços sobem 25% e o salário não muda, quanto o salário perdeu de poder de compra? Não é 25%. Com o mesmo dinheiro, você compra 1 ÷ 1,25 = 0,8 do que comprava → perdeu <b>20%</b>.</p>
+  <p>Inflação de vários meses se acumula como fator: 2%, 3% e 1% → 1,02 × 1,03 × 1,01 ≈ 1,0611 → <b>6,11%</b> no trimestre.</p>
+  <p>Ganho real: salário subiu 10% e a inflação foi 4%. Ganho real = 1,10 ÷ 1,04 ≈ 1,0577 → cerca de <b>5,8%</b> (e não 6%).</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Impostos e taxas</h2>
+  <p>Gorjeta de 10%: conta de R$ 80 vira R$ 88 (fator 1,1). Imposto de 20% <b>sobre o lucro</b>: só incide no lucro, não na receita toda. Leia sempre <b>sobre o quê</b> a taxa incide. Em tabelas progressivas (imposto de renda), cada faixa paga a sua taxa só na parte do valor que está dentro dela.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> no mundo real, a porcentagem vem disfarçada. Sublinhe a base ("sobre o lucro", "em relação ao ano anterior", "dos entrevistados") antes de fazer qualquer conta.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="2" data-porque="De 8% para 10%: 2 pontos percentuais. Em relação ao que era: 2 ÷ 8 = 25%.">
+    <p>O desemprego passou de 8% para 10%. Qual frase está correta?</p>
+    <button type="button" class="au-alt">Subiu 2%</button><button type="button" class="au-alt">Subiu 20%</button><button type="button" class="au-alt">Subiu 2 pontos percentuais, ou seja, 25%</button><button type="button" class="au-alt">Subiu 10 pontos</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="0" data-porque="Com o mesmo dinheiro, compra 1 ÷ 1,6 = 0,625 do que comprava: perdeu 37,5%.">
+    <p>Os preços subiram 60% e o salário ficou igual. Quanto o salário perdeu de poder de compra?</p>
+    <button type="button" class="au-alt">37,5%</button><button type="button" class="au-alt">60%</button><button type="button" class="au-alt">40%</button><button type="button" class="au-alt">62,5%</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

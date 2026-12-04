@@ -4,7 +4,7 @@
 // então dois aparelhos ao mesmo tempo não apagam o progresso um do outro.
 
 const ID_VALIDO = /^[a-z0-9-]{1,40}$/;
-const MAXIMO_DE_ITENS = 300;
+const MAXIMO_DE_ITENS = 3000; // cada assunto que vira curso guarda também as etapas (<id>--<etapa>)
 
 function limpar(dados) {
   const aulas = {}, testes = {};

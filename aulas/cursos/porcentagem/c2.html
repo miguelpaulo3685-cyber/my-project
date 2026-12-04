@@ -1,0 +1,74 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 2</div>
+  <h1>Os três cálculos de porcentagem</h1>
+  <p class="au-abre">Toda questão de porcentagem simples esconde três números: a <b>parte</b>, o <b>todo</b> e a <b>taxa</b>. A prova te dá dois e pede o terceiro.</p>
+</header>
+
+<section class="cr-sim" aria-label="Calculadora parte, todo e taxa">
+  <h3>Escolha o que você quer descobrir</h3>
+  <div class="au-atalhos" role="group" aria-label="O que descobrir" id="c2-modos">
+    <button type="button" data-modo="parte" aria-pressed="true">A parte</button>
+    <button type="button" data-modo="taxa" aria-pressed="false">A taxa (%)</button>
+    <button type="button" data-modo="todo" aria-pressed="false">O todo</button>
+  </div>
+  <div class="cr-campos">
+    <label id="c2-l-a">Taxa (%)<input id="c2-a" type="number" inputmode="decimal" value="35" step="any"></label>
+    <label id="c2-l-b">Todo<input id="c2-b" type="number" inputmode="decimal" value="240" step="any"></label>
+  </div>
+  <div class="au-partes" role="img" id="c2-barra"><i id="c2-parte"></i><i id="c2-resto"></i></div>
+  <p class="au-formula" id="c2-conta"></p>
+  <div class="au-recado" id="c2-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>1. Achar a parte: "p% de x"</h2>
+  <p class="au-formula">parte = taxa × todo</p>
+  <p>"De" vira <b>vezes</b>. 35% de 240 = 0,35 × 240 = <b>84</b>. Sem calculadora, decomponha a taxa em pedaços fáceis:</p>
+  <ul class="au-pegadinhas">
+    <li>35% = 25% + 10% → 60 + 24 = <b>84</b>.</li>
+    <li>15% = 10% + 5% → 10% de 240 = 24; 5% é a metade = 12; total <b>36</b>.</li>
+    <li>99% = 100% − 1% → 240 − 2,4 = <b>237,6</b>.</li>
+  </ul>
+  <p>Truque da <b>troca</b>: p% de x = x% de p. Então 8% de 25 é o mesmo que 25% de 8 = <b>2</b>. Escolha a ordem mais fácil.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>2. Achar a taxa: "quanto por cento é?"</h2>
+  <p class="au-formula">taxa = parte ÷ todo (× 100 para ver em %)</p>
+  <p>Num grupo de 80 pessoas, 28 preferem futebol: 28 ÷ 80 = 0,35 = <b>35%</b>. O cuidado é saber <b>quem é o todo</b>. Leia a pergunta: "quanto por cento <b>dos homens</b>" faz dos homens o todo, e não o grupo inteiro.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>3. Achar o todo: "p% de quanto dá tal valor?"</h2>
+  <p class="au-formula">todo = parte ÷ taxa</p>
+  <p>Se 30% de uma turma são 12 alunos, a turma tem 12 ÷ 0,30 = <b>40</b> alunos. Pela lógica: 30% são 12, então 10% são 4, e 100% são 40.</p>
+  <p class="cr-ideia"><b>Método da unidade:</b> sempre que travar, descubra quanto vale <b>1%</b> (ou 10%) e multiplique. Funciona nos três casos e não depende de decorar fórmula.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>E a regra de três?</h2>
+  <p>Ela resolve os três casos também, porque porcentagem é proporção:</p>
+  <div class="au-rolar"><table class="au-tabela">
+    <tr><th>Valor</th><th>%</th></tr><tr><td>240</td><td>100</td></tr><tr><td>x</td><td>35</td></tr>
+  </table></div>
+  <p>100x = 240 × 35 → x = 84. É mais lento que multiplicar pelo decimal, mas é seguro quando o enunciado confunde.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="15% de 80 = 10% (8) + 5% (4) = 12.">
+    <p>Quanto é 15% de 80?</p>
+    <button type="button" class="au-alt">8</button><button type="button" class="au-alt">12</button><button type="button" class="au-alt">15</button><button type="button" class="au-alt">65</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="Se 40% são 18, então 10% são 4,5 e 100% são 45.">
+    <p>40% de um número é 18. Que número é esse?</p>
+    <button type="button" class="au-alt">7,2</button><button type="button" class="au-alt">25</button><button type="button" class="au-alt">45</button><button type="button" class="au-alt">58</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="0" data-porque="O todo agora são os 50 meninos: 20 ÷ 50 = 40%. Quem divide por 120 (a escola toda) erra.">
+    <p>Uma escola tem 120 alunos, sendo 50 meninos. Desses meninos, 20 jogam futebol. Quanto por cento <b>dos meninos</b> joga futebol?</p>
+    <button type="button" class="au-alt">40%</button><button type="button" class="au-alt">16,7%</button><button type="button" class="au-alt">20%</button><button type="button" class="au-alt">41,7%</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

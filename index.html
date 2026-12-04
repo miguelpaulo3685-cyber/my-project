@@ -5040,7 +5040,7 @@ function desenharTrilha() {
   const aulasDe = (m, k) => `<div class="tm-aulas">${m.aulas.map(([id, nome, icone]) => {
       const pronta = aulaPronta(id), feita = t.aulas[id];
       return `<button class="tm-aula${feita ? ' feita' : ''}${pronta ? '' : ' breve'}" onclick="abrirAulaDaTrilha('${id}')">
-        <span class="tm-icone">${feita ? '✓' : icone}</span><span><b>${escapar(nome)}</b>${feita ? '<small>Feita</small>' : pronta ? '' : '<small>Em breve</small>'}</span>${pronta && !feita ? '<i>▶</i>' : ''}</button>`;
+        <span class="tm-icone">${feita ? '✓' : icone}</span><span><b>${escapar(nome)}</b>${feita ? '<small>Feita</small>' : pronta ? (window.TRILHAS_MM?.cursos?.[id] ? `<small>Curso completo · ${Object.keys(t.aulas).filter(k => k.startsWith(id + '--')).length}/${TRILHAS_MM.cursos[id]} etapas</small>` : '') : '<small>Em breve</small>'}</span>${pronta && !feita ? '<i>▶</i>' : ''}</button>`;
     }).join('')}</div>
     ${m.teste ? `<button class="tm-teste" onclick="comecarTesteTrilha('${m.id}')">📝 <span><b>Teste do módulo ${k + 1}</b>
       <small>${QUESTOES_POR_TESTE} questões · passa com ${NOTA_PARA_PASSAR}${(t.testes[m.id] ?? t.testes[TESTES_ANTIGOS[m.id]]) !== undefined ? ` · melhor: ${t.testes[m.id] ?? t.testes[TESTES_ANTIGOS[m.id]]}/${QUESTOES_POR_TESTE}` : ''}</small></span></button>` : ''}`;
@@ -5133,6 +5133,7 @@ function arquivoDaAula(caminho) {
 
 function fecharAula() {
   aulaPedida = null;
+  if (window.cursoMM) cursoMM.parar();
   if (pararAula) { try { pararAula(); } catch (e) { /* a aula já saiu da tela */ } pararAula = null; }
   document.getElementById('tela-aula').innerHTML = '';
 }
@@ -5221,12 +5222,36 @@ function aulaFixa() {
 addEventListener('resize', aulaFixa);
 const olhoNaAula = typeof ResizeObserver === 'function' ? new ResizeObserver(aulaFixa) : null; // o carrinho do mercadinho cresce
 
+// Assunto que já virou curso (trilhas/indice.js, "cursos"): abre a tela de etapas (aulas/curso.js).
+// A aula interativa de sempre continua sendo a 1ª etapa (Base).
+let cursoNaBase = null;
+async function abrirCurso(id) {
+  const tela = document.getElementById('tela-aula');
+  irPara('aula');
+  fecharAula();
+  aulaPedida = id;
+  registrarUso('aulas');
+  tela.innerHTML = '<p class="pista">Abrindo o curso…</p>';
+  try {
+    await Promise.all([arquivoDaAula('aulas/base.css'), arquivoDaAula('aulas/base.js'), arquivoDaAula('aulas/curso.js')]);
+    await arquivoDaAula(`aulas/cursos/${id}/curso.js`);
+    if (aulaPedida !== id) return;
+    cursoMM.abrir(id);
+  } catch (e) {
+    if (aulaPedida !== id) return;
+    tela.innerHTML = `<p class="pista" style="margin-bottom:12px">Não consegui abrir agora. Confira a internet e tente de novo.</p><button class="acao" onclick="abrirCurso('${id}')">Tentar de novo</button>`;
+  }
+}
 async function abrirAula(id) {
   const solta = AULAS.some(a => a.id === id);
   if (!solta && !PRONTAS.has(id)) { if (!TRILHAS) return indiceTrilhas().then(() => { if (PRONTAS.has(id)) abrirAula(id); }); return; }
+  const noCurso = !solta && cursoNaBase === id;
+  cursoNaBase = null;
+  if (!solta && !noCurso && window.TRILHAS_MM?.cursos?.[id]) return abrirCurso(id);
   const tela = document.getElementById('tela-aula');
   const daTrilha = !solta;
-  const voltar = `<button class="acao discreta pequena" style="align-self:flex-start;margin:0" onclick="irPara('${daTrilha ? 'trilha' : 'treinar'}')">← Voltar para ${daTrilha ? 'a trilha' : 'o Treinar'}</button>`;
+  const voltar = noCurso ? `<button class="acao discreta pequena" style="align-self:flex-start;margin:0" onclick="cursoMM.abrir('${id}')">← Voltar para o curso</button>`
+    : `<button class="acao discreta pequena" style="align-self:flex-start;margin:0" onclick="irPara('${daTrilha ? 'trilha' : 'treinar'}')">← Voltar para ${daTrilha ? 'a trilha' : 'o Treinar'}</button>`;
   irPara('aula');
   fecharAula();
   aulaPedida = id;
@@ -5254,7 +5279,10 @@ async function abrirAula(id) {
     if (blocos.length) { const texto = document.createElement('div'); texto.className = 'au-texto'; blocos[0].before(texto); texto.append(...blocos); }
     aulasMM.teste(raiz);
     raiz.querySelectorAll('[data-treinar]').forEach(b => b.addEventListener('click', () => abrirMateria(b.dataset.treinar)));
-    raiz.querySelectorAll('[data-concluir]').forEach(b => b.addEventListener('click', () => concluirAulaDaTrilha(b.dataset.concluir)));
+    raiz.querySelectorAll('[data-concluir]').forEach(b => {
+      if (noCurso) { b.textContent = '✓ Concluir a base e seguir →'; b.addEventListener('click', () => cursoMM.concluirEtapa(id, 'base')); }
+      else b.addEventListener('click', () => concluirAulaDaTrilha(b.dataset.concluir));
+    });
     pararAula = aulasMM.aulas[id](raiz);
     aulaFixa();
     if (olhoNaAula) { olhoNaAula.disconnect(); const cena = raiz.querySelector(':scope > .au-cena'); if (cena) olhoNaAula.observe(cena); }

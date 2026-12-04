@@ -1,0 +1,55 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 5</div>
+  <h1>Porcentagem de porcentagem e misturas</h1>
+  <p class="au-abre">Pesquisas, eleições e vacinação: grupos dentro de grupos. E quando juntamos dois grupos com porcentagens diferentes, a média não é a média simples.</p>
+</header>
+
+<section class="cr-sim" aria-label="Grupo dentro de grupo">
+  <h3>Um grupo dentro do outro</h3>
+  <div class="au-controle"><label for="c5-g">Grupo</label><input id="c5-g" type="range" min="0" max="100" step="5" value="60"><output id="c5-og">60%</output></div>
+  <div class="au-controle"><label for="c5-s">Deles…</label><input id="c5-s" type="range" min="0" max="100" step="5" value="45"><output id="c5-os">45%</output></div>
+  <div class="cr-area" id="c5-area" role="img"><i id="c5-faixa"></i><em id="c5-miolo"></em></div>
+  <p class="au-formula" id="c5-conta"></p>
+  <div class="au-recado" id="c5-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Grupos dentro de grupos: multiplique</h2>
+  <p>"60% dos eleitores votaram, e 45% <b>dos que votaram</b> escolheram o candidato X." Que parte do total votou em X?</p>
+  <p class="au-formula">0,45 × 0,60 = 0,27 → 27% do total</p>
+  <p>No retângulo acima, a faixa azul é o grupo (60% da largura) e o quadrado verde é o subgrupo. A área verde é a porcentagem do total. Repare: a porcentagem do subgrupo <b>em relação ao total</b> é sempre menor (ou igual) do que em relação ao grupo.</p>
+  <p>Pode ter três níveis: 50% são mulheres, 40% delas trabalham, 25% dessas trabalham em casa → 0,5 × 0,4 × 0,25 = 0,05 = <b>5%</b> do total.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Juntando dois grupos: média ponderada</h2>
+  <p>Turma A: 40 alunos, 80% aprovados. Turma B: 10 alunos, 30% aprovados. Qual a porcentagem de aprovados nas duas juntas?</p>
+  <p>A média simples daria (80 + 30) ÷ 2 = 55%. <b>Errado.</b> A turma A pesa mais porque tem mais gente. Conte as pessoas:</p>
+  <ul class="au-pegadinhas">
+    <li>Aprovados em A: 0,8 × 40 = 32. Em B: 0,3 × 10 = 3.</li>
+    <li>Total: 35 aprovados de 50 → 35 ÷ 50 = <b>70%</b>.</li>
+  </ul>
+  <p class="au-formula">% juntos = (p₁ · n₁ + p₂ · n₂) ÷ (n₁ + n₂)</p>
+  <p>O resultado sempre fica <b>entre</b> as duas porcentagens, mais perto da do grupo maior.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>O complemento: "pelo menos" e "não"</h2>
+  <p>Se 35% não fizeram a tarefa, 65% fizeram. Às vezes é mais fácil calcular o que <b>não</b> acontece e subtrair de 100%. Em pesquisas com "e/ou", desenhe dois círculos (diagrama de Venn) e some com cuidado para não contar duas vezes quem está nos dois.</p>
+  <p>Exemplo: 60% leem jornal, 50% veem TV e 20% fazem os dois. Quem faz pelo menos um: 60 + 50 − 20 = <b>90%</b>. Quem não faz nenhum: <b>10%</b>.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> "dos que…", "deles", "entre esses": é subgrupo, então multiplique. Grupos de tamanhos diferentes juntos: conte as pessoas, não tire a média das porcentagens.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="0,30 × 0,40 = 0,12 → 12% do total de alunos.">
+    <p>Em uma escola, 40% dos alunos estudam à noite e, desses, 30% trabalham. Que porcentagem dos alunos da escola estuda à noite e trabalha?</p>
+    <button type="button" class="au-alt">70%</button><button type="button" class="au-alt">12%</button><button type="button" class="au-alt">10%</button><button type="button" class="au-alt">30%</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="3" data-porque="Vacinados: 0,9 × 300 + 0,6 × 100 = 270 + 60 = 330 de 400 → 82,5%.">
+    <p>Bairro A: 300 crianças, 90% vacinadas. Bairro B: 100 crianças, 60% vacinadas. Qual a porcentagem de vacinadas nos dois bairros juntos?</p>
+    <button type="button" class="au-alt">75%</button><button type="button" class="au-alt">60%</button><button type="button" class="au-alt">90%</button><button type="button" class="au-alt">82,5%</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
