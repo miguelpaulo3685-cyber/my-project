@@ -250,13 +250,9 @@
   const token = () => { try { return localStorage.getItem('mm_token'); } catch (e) { return null; } };
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-  // Visual: espaco (o padrão do site), a (rodovia à noite), b (kart arcade), c (painel do carro), mistura ou atletismo.
-  // ?tema= escolhe. O 3D do espaço já vem ligado (só em aparelho que aguenta, veja pode3D); ?3d=0 desliga,
-  // ?3d=1 liga o do atletismo. TEMA_PADRAO e TEMA_3D (usados nas prévias) mudam esse padrão.
-  const TEMAS = ['a', 'b', 'c', 'mistura', 'atletismo', 'espaco'];
-  const temaPedido = new URLSearchParams(location.search).get('tema');
-  const tema = TEMAS.includes(temaPedido) ? temaPedido : (TEMAS.includes(raiz.TEMA_PADRAO) ? raiz.TEMA_PADRAO : 'espaco');
-  document.documentElement.dataset.tema = tema;
+  // Visual: corrida espacial (data-tema="espaco" no <html>). O 3D já vem ligado, só em aparelho que aguenta
+  // (veja pode3D); ?3d=0 ou TEMA_3D = false (prévias) desliga e fica a versão em CSS.
+  document.documentElement.dataset.tema = 'espaco';
   const MEDALHAS = ['', 'bronze', 'prata', 'ouro'];
   const DESTINOS = { soma: 'à Lua', subtracao: 'a Marte', multiplicacao: 'a Júpiter', divisao: 'a Saturno', misturadas: 'a Netuno' };
   // Planetas do visual espaço, desenhados em SVG: superfície com textura (ruído e faixas que ondulam),
@@ -322,10 +318,9 @@
       return !!(c.getContext('webgl2') || c.getContext('webgl'));
     } catch (e) { return false; }
   }
-  if (tema === 'espaco') { const fundo = document.querySelector('.ceu .planeta-fundo'); if (fundo) fundo.innerHTML = imgPlaneta('divisao', 'pf-'); }
+  const fundo = document.querySelector('.ceu .planeta-fundo'); if (fundo) fundo.innerHTML = imgPlaneta('divisao', 'pf-');
   const pedido3D = new URLSearchParams(location.search).get('3d');
-  const quer3D = (tema === 'atletismo' || tema === 'espaco') && pedido3D !== '0' &&
-    (pedido3D === '1' || raiz.TEMA_3D === true || (tema === 'espaco' && raiz.TEMA_3D !== false));
+  const quer3D = pedido3D !== '0' && raiz.TEMA_3D !== false;
   // Carrega o Three.js (já guardado no site) e a cena só depois que o jogo está pronto para usar.
   function carregar3D() {
     if (!quer3D || !pode3D()) return;
@@ -374,17 +369,12 @@
     }
     $('pistas').innerHTML = PISTAS.map(p => {
       const feitas = fasesPassadas(prog, p.id), pct = Math.round(100 * feitas / FASES);
-      const est = estrelasDaPista(prog, p.id), arco = (163.4 * Math.max(feitas, 0.4) / FASES).toFixed(1);
+      const est = estrelasDaPista(prog, p.id);
       return `<button type="button" class="pista c-${p.id}" data-pista="${p.id}" aria-label="${p.nome}: ${feitas >= FASES ? 'pista completa' : `fase ${feitas + 1} de ${FASES}`}, ${plural(est, 'estrela', 'estrelas')}">
-        <span class="escudo" aria-hidden="true">${p.op}</span>
-        <svg class="anel" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="anel-fundo"></circle><circle cx="32" cy="32" r="26" class="anel-cheio" stroke-dasharray="${arco} 163.4" transform="rotate(-90 32 32)"></circle><text x="32" y="42" text-anchor="middle">${p.op}</text></svg>
-        <span class="planeta p-${p.id}" aria-hidden="true">${tema === 'espaco' ? imgPlaneta(p.id, 'pl-' + p.id) : ''}</span>
+        <span class="planeta p-${p.id}" aria-hidden="true">${imgPlaneta(p.id, 'pl-' + p.id)}</span>
         <span class="info"><span class="destino">Rumo ${DESTINOS[p.id]}</span><span class="nome">${p.nome}</span><span class="resumo">${p.resumo}</span>
-          <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i><em style="left:${pct}%">${icone('carro')}</em></span>
+          <span class="estrada" aria-hidden="true"><i style="width:${pct}%"></i></span>
           <span class="andamento"><span>${feitas >= FASES ? 'Pista completa' : `Fase ${feitas + 1} de ${FASES}`}</span><span class="est">${icone('estrela')}${est}</span></span></span>
-        <span class="selo" aria-hidden="true">${icone('estrela')}${est}</span>
-        <span class="raia" aria-hidden="true">${PISTAS.indexOf(p) + 1}</span>
-        <span class="medalhas" aria-hidden="true">${[3, 2, 1].map(n => `<span class="m-${MEDALHAS[n]}"><i></i>${estrelasDe(prog, p.id).filter(x => x === n).length}</span>`).join('')}</span>
       </button>`;
     }).join('');
     const rec = recordeAtual();
@@ -398,19 +388,10 @@
   }
 
   // Velocímetro: contas certas por minuto na última fase de pista (0 a 60).
-  const VEL_MAX = 60;
   function desenharVelocimetro() {
     const v = lerLocal().velocidade;
     const tem = Number.isFinite(v) && v > 0;
-    const fracao = tem ? Math.min(1, v / VEL_MAX) : 0;
-    $('vel-numero').textContent = tem ? v : '–';
     $('crono-numero').textContent = tem ? v : '–';
-    $('vel-texto').textContent = tem ? 'contas por minuto na sua última fase' : 'jogue uma fase para medir sua velocidade';
-    // O arco e o ponteiro vão de -120° (zero) a +120° (60 por minuto).
-    requestAnimationFrame(() => {
-      $('vel-ponteiro').style.transform = `rotate(${-120 + 240 * fracao}deg)`;
-      $('vel-arco').style.strokeDashoffset = (1 - fracao).toFixed(3);
-    });
   }
   // Conta-giros da Corrida: um traço por nível, aceso até o melhor nível já alcançado.
   function desenharGiro() {
@@ -444,8 +425,7 @@
     j.fase = 'mapa';
     const p = PISTA_POR_ID[id], prog = progresso(), e = estrelasDe(prog, id), livre = faseLiberada(prog, id);
     $('mapa-placa').className = `placa-mapa c-${id}`;
-    if (tema === 'espaco') { $('mapa-escudo').className = 'escudo planeta p-' + id; $('mapa-escudo').innerHTML = imgPlaneta(id, 'pm-'); }
-    else $('mapa-escudo').textContent = p.op;
+    $('mapa-escudo').className = 'escudo planeta p-' + id; $('mapa-escudo').innerHTML = imgPlaneta(id, 'pm-');
     $('mapa-titulo').textContent = p.nome;
     $('mapa-sobre').textContent = p.resumo;
     $('mapa-resumo').innerHTML = `<span>${icone('estrela')} ${estrelasDaPista(prog, id)} de ${FASES * 3}</span><span>Velocidade ${{ calma: '40, Calma', normal: '80, Normal', turbo: '120, Turbo' }[j.ritmo]}</span>`;

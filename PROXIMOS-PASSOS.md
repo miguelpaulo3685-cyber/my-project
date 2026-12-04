@@ -61,9 +61,11 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - Quando escolherem: deixar só o tema escolhido (apagar o CSS dos outros) e publicar.
 
 ## 04/12/2026 — CONTA TURBO PUBLICADO COM O VISUAL ESPAÇO
-- "Pode publicar" do Miguel/Matheus depois das prévias do Espaço 3D. Padrão do site agora: `espaco` com 3D ligado
-  (só em aparelho que aguenta; `?3d=0` desliga). Os outros visuais continuam por `?tema=a|b|c|mistura|atletismo`.
-- Pendente: decidir se apagamos o CSS dos outros visuais (deixa a página mais leve) e testar num celular de verdade.
+- "Pode publicar" do Miguel/Matheus depois das prévias do Espaço 3D, e em seguida: "quero só o tema do espaço".
+  Ficou só o `espaco`, com 3D ligado (só em aparelho que aguenta; `?3d=0` desliga). Os visuais A, B, C, Mistura e
+  Atletismo foram apagados (CSS, marcação, fontes Bungee/Barlow/Big Shoulders e a cena 3D da pista/medalha); estão
+  no histórico do git (commit 69f1ed8) se um dia quiserem de volta. CSS do jogo caiu de ~51 KB para ~28 KB.
+- Pendente: testar num celular de verdade.
 - Servidor: rota `PUT /api/jogo-contas/pistas` e coluna `jogo_contas.pistas` (migração só adiciona, `IF NOT EXISTS`).
 
 ## 04/12/2026 — CONTA TURBO 2: PISTAS
