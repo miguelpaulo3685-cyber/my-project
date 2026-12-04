@@ -116,7 +116,7 @@ function cabeca({ titulo, descricao, url, jsonld }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' https:; script-src 'self'; connect-src https://enem-api-cbo6.onrender.com http://localhost:3000; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark light">
 <title>${escapar(titulo)}</title>
@@ -139,6 +139,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 }
 const RODAPE = `<footer><p>Questões do ENEM elaboradas pelo INEP. Resoluções comentadas pela equipe do M&amp;M Estudos. Site independente, sem vínculo com o INEP ou o MEC.
 <a href="/questoes/">Todas as questões comentadas</a> · <a href="/sisu.html">Simulador do SISU</a> · <a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a></p></footer>
+<script src="/medir.js" data-parte="questoes" defer></script>
 </body>
 </html>
 `;
@@ -208,7 +209,7 @@ ${Object.keys(porAno).sort((a, b) => b - a).map(ano => `<section class="cartao">
 
 function sitemap(todas) {
   const fixas = [
-    ['/', 'weekly', '1.0'], ['/questoes/', 'weekly', '0.8'], ['/sisu.html', 'weekly', '0.8'],
+    ['/', 'weekly', '1.0'], ['/questoes/', 'weekly', '0.8'], ['/sisu.html', 'weekly', '0.8'], ['/jogo.html', 'monthly', '0.7'],
     ['/privacidade.html', 'yearly', '0.3'], ['/termos.html', 'yearly', '0.3']
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>

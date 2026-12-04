@@ -160,3 +160,13 @@ test('funil: a chegada conta como parte e a consulta separa por origem', () => {
   assert.match(c.SQL_FUNIL, /parte = 'treinar'/);
   assert.match(c.SQL_CONTAS_7, /INTERVAL '7 days'/);
 });
+
+test('páginas de entrada (questões, SISU, Conta Turbo) contam como parte e guardam origem', () => {
+  const c = require('../crescimento');
+  for (const p of ['questoes', 'sisu', 'jogo']) {
+    assert.strictEqual(c.lerParte(p), p);
+    assert.ok(c.ENTRADAS.includes(p));
+  }
+  assert.match(c.SQL_FUNIL, /DISTINCT ON \(quem\)/);
+  assert.match(c.SQL_FUNIL, /origem IS NOT NULL/);
+});

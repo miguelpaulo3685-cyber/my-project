@@ -21,10 +21,13 @@ const EMBLEMAS_CONVITE = [
 ];
 
 // Uso de cada parte do site (painel "Quem usa cada parte"). Lista fechada, como as origens.
-const PARTES = ['chegada', 'treinar', 'aulas', 'comunidade', 'simulado', 'arena', 'redacao', 'reels', 'mensagens', 'desafio', 'rumo'];
+const PARTES = ['chegada', 'treinar', 'aulas', 'comunidade', 'simulado', 'arena', 'redacao', 'reels', 'mensagens', 'desafio', 'rumo', 'questoes', 'sisu', 'jogo'];
+// Páginas por onde alguém pode chegar ao site (além da página principal): guardam a origem também.
+const ENTRADAS = ['chegada', 'questoes', 'sisu', 'jogo'];
 const NOMES_PARTE = {
   chegada: 'Abriu o site', treinar: 'Treinar (fez questões)', aulas: 'O que cai no ENEM (aulas)', comunidade: 'Comunidade', simulado: 'Simulado',
-  arena: 'Arena', redacao: 'Redação', reels: 'Reels', mensagens: 'Mensagens', desafio: 'Desafio da semana', rumo: 'Rumo ao curso'
+  arena: 'Arena', redacao: 'Redação', reels: 'Reels', mensagens: 'Mensagens', desafio: 'Desafio da semana', rumo: 'Rumo ao curso',
+  questoes: 'Página de questão comentada (Google)', sisu: 'Página do simulador do SISU', jogo: 'Página do Conta Turbo'
 };
 const lerParte = valor => (PARTES.includes(valor) ? valor : null);
 // Visitante sem conta: o site manda um código sorteado no aparelho; aqui ele vira um resumo (hash),
@@ -75,10 +78,13 @@ const SQL_PESSOAS = `
   LEFT JOIN uso_partes p ON p.dia = d::date
   GROUP BY d ORDER BY d`;
 
-// Funil dos últimos 7 dias: aparelhos que abriram o site, por origem da visita, e quantos deles
+// Funil dos últimos 7 dias: aparelhos que chegaram (pela página principal ou por uma página de
+// entrada), pela primeira origem de fora (Instagram, Google...) de cada um, e quantos deles
 // fizeram questões (Treinar) nos mesmos 7 dias. Contas novas por origem vêm de usuarios.origem.
 const SQL_FUNIL = `
-  WITH c AS (SELECT quem, COALESCE(origem, 'direto') AS origem FROM uso_partes WHERE parte = 'chegada' AND dia > ${HOJE} - 7),
+  WITH c AS (SELECT DISTINCT ON (quem) quem, COALESCE(origem, 'direto') AS origem FROM uso_partes
+              WHERE dia > ${HOJE} - 7 AND (parte = 'chegada' OR (parte IN ('questoes', 'sisu', 'jogo') AND origem IS NOT NULL))
+              ORDER BY quem, dia, COALESCE(origem, 'direto') IN ('questao', 'sisu', 'jogo', 'direto')),
        t AS (SELECT DISTINCT quem FROM uso_partes WHERE parte = 'treinar' AND dia > ${HOJE} - 7)
   SELECT c.origem, COUNT(DISTINCT c.quem)::int AS chegaram,
          COUNT(DISTINCT c.quem) FILTER (WHERE c.quem IN (SELECT quem FROM t))::int AS comecaram
@@ -199,8 +205,10 @@ function registrarCrescimento(app, { pool, exigirModerador }) {
   app.post('/api/uso', async (req, res) => {
     const parte = lerParte(req.body?.parte), q = quemUsou(req.usuario, req.body?.visitante);
     if (!parte || !q) return res.status(400).json({ error: 'Pedido inválido.' });
-    // A origem (de onde a visita veio) só é guardada na chegada.
-    const origem = parte === 'chegada' ? (lerOrigem(req.body?.origem) || 'direto') : null;
+    // A origem (de onde a visita veio) só é guardada na chegada e nas páginas de entrada.
+    // Numa página de entrada aberta de dentro do próprio site, o aparelho não manda origem.
+    const origem = parte === 'chegada' ? (lerOrigem(req.body?.origem) || 'direto')
+      : ENTRADAS.includes(parte) ? lerOrigem(req.body?.origem) : null;
     try {
       await pool.query(`INSERT INTO uso_partes (dia, parte, quem, conta, origem) VALUES (${HOJE}, $1, $2, $3, $4) ON CONFLICT DO NOTHING`, [parte, q.quem, q.conta, origem]);
     } catch (erro) { console.error('Erro ao registrar uso:', erro.message); }
@@ -276,4 +284,4 @@ function registrarCrescimento(app, { pool, exigirModerador }) {
 }
 
 module.exports = registrarCrescimento;
-Object.assign(module.exports, { SQL_FUNIL, SQL_CONTAS_7, SQL_PESSOAS, SQL_METAS_SEMANAS, metaDaSemana, contasPrevistas, condicoesPro, SQL_USO, PARTES, lerParte, quemUsou, marcaDoVisitante, juntarRespostasDoVisitante, SQL_COMUNIDADE, ORIGENS, NOMES_ORIGEM, EMBLEMAS_CONVITE, lerOrigem, lerConvite, registrarOrigem });
+Object.assign(module.exports, { SQL_FUNIL, SQL_CONTAS_7, SQL_PESSOAS, SQL_METAS_SEMANAS, metaDaSemana, contasPrevistas, condicoesPro, SQL_USO, PARTES, ENTRADAS, lerParte, quemUsou, marcaDoVisitante, juntarRespostasDoVisitante, SQL_COMUNIDADE, ORIGENS, NOMES_ORIGEM, EMBLEMAS_CONVITE, lerOrigem, lerConvite, registrarOrigem });
