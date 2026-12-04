@@ -1905,7 +1905,13 @@
     .tc-materias span, .tc-materias button { flex: none; font-family: inherit; background: transparent; cursor: pointer; font-size: .78rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--borda); color: var(--texto-fraco); }
     .tc-materias button.ativa { background: var(--marca); color: var(--sobre-marca); border-color: var(--marca); }
     .tc-materias span { cursor: default; opacity: .75; }
-    .tm-materias { margin: 12px 0 0; padding: 0; }
+    /* Trilhas (pedido do Miguel, 04/12): as matérias ficam numa barra com fundo próprio, para não se
+       confundirem com a imagem de fundo escolhida em Aparência. */
+    .tm-materias { margin: 12px 0 0; padding: 5px; gap: 4px; background: var(--superficie); border: 1px solid var(--borda);
+      border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.18); position: sticky; top: calc(var(--altura-topo, 60px) + 6px); z-index: 5; }
+    .tm-materias button { border-color: transparent; background: transparent; padding: 8px 14px; font-size: .82rem; color: var(--texto-fraco); }
+    .tm-materias button:hover { background: var(--superficie-2); color: var(--texto); }
+    .tm-materias button.ativa { box-shadow: 0 2px 8px var(--marca-sombra); }
     .tc-materias i { font-style: normal; font-weight: 500; opacity: .75; }
     .tc-atual {
       width: 100%; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; cursor: pointer;
@@ -2984,6 +2990,36 @@
       #aba-feed.ativa::after { display: block; }
       .selo-aba { top: 6px; }
     }
+    /* Computador (pedido do Miguel, 04/12): a barra de abas fica EMBAIXO, no centro, com ícone e nome;
+       o menu vertical fica sempre à vista na esquerda, só com os ícones, e mostra os nomes no hover. */
+    @media (min-width: 1024px) and (hover: hover) {
+      body.menu-fixo { padding-left: 72px !important; padding-bottom: 96px; }
+      body.menu-fixo #btn-menu, body.menu-fixo .gaveta-fundo, body.menu-fixo .gaveta-topo .btn-icone { display: none !important; }
+      body.menu-fixo .abas, body.menu-fixo .abas:hover, body.menu-fixo .abas:focus-within {
+        position: fixed !important; left: calc(50% + 36px) !important; right: auto !important; top: auto !important; bottom: 18px !important;
+        transform: translateX(-50%); z-index: 90; width: auto !important; height: auto; margin: 0 !important;
+        flex-direction: row !important; gap: 4px !important; padding: 6px !important; border-radius: 999px;
+        background: var(--superficie) !important; border: 1px solid var(--borda) !important;
+        box-shadow: 0 12px 34px rgba(0,0,0,.28) !important;
+      }
+      body.menu-fixo .abas .aba { flex-direction: row !important; padding: 10px 18px !important; border-radius: 999px; }
+      body.menu-fixo .gaveta {
+        transform: none; width: 72px; padding: 16px 12px; overflow-x: hidden; z-index: 95; box-shadow: none;
+        transition: width .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s;
+      }
+      body.menu-fixo .gaveta:hover, body.menu-fixo .gaveta:focus-within { width: 232px; box-shadow: 12px 0 40px rgba(0,0,0,.25); }
+      body.menu-fixo .gaveta .aba { padding: 12px 13px; white-space: nowrap; }
+      body.menu-fixo .gaveta .aba svg { flex: 0 0 auto; }
+      body.menu-fixo .gaveta .aba .nome-aba, body.menu-fixo .gaveta .nome-marca { opacity: 0 !important; transition: opacity .15s; }
+      body.menu-fixo .gaveta:hover .aba .nome-aba, body.menu-fixo .gaveta:focus-within .aba .nome-aba,
+      body.menu-fixo .gaveta:hover .nome-marca, body.menu-fixo .gaveta:focus-within .nome-marca { opacity: 1 !important; }
+      body.menu-fixo .gaveta-topo { padding: 4px 4px 14px; }
+      body.menu-fixo .topo .marca { display: none; }
+      body.menu-fixo .indicadores { margin-left: auto; }
+      body.menu-fixo.modo-foco { padding-left: 0 !important; padding-bottom: 0; }
+      body.menu-fixo.modo-foco .gaveta, body.menu-fixo.modo-foco .abas { display: none !important; }
+      body.menu-fixo .chip-sala, body.menu-fixo .toast-sim { bottom: 96px; }
+    }
     @media (prefers-reduced-motion: reduce) { .gaveta, .gaveta-fundo { transition: none; } }
 
     /* ===================== ESTILO SERRA ===================== */
@@ -3778,7 +3814,7 @@
   <div class="gaveta-fundo" onclick="fecharGaveta()"></div>
   <nav class="gaveta" id="gaveta" aria-label="Menu" aria-hidden="true" inert></nav>
   <div class="zoom-quadro escondido" id="zoom-quadro" role="dialog" aria-modal="true" aria-label="Abrir" onclick="if (event.target === this) fecharQuadro()">
-    <div class="zq-cartao" onpointerleave="if (event.pointerType === 'mouse') fecharQuadro()"><span class="zq-icone"></span><span class="zq-detalhe" hidden></span><div class="zq-cena" aria-hidden="true"></div>
+    <div class="zq-cartao" onpointermove="quadroMouseDentro(event)" onpointerleave="quadroMouseFora(event)"><span class="zq-icone"></span><span class="zq-detalhe" hidden></span><div class="zq-cena" aria-hidden="true"></div>
       <h2></h2><p>Você não está sozinho.</p><button class="zq-entrar" onclick="entrarNoQuadro()">Entrar</button></div>
   </div>
 
@@ -4121,6 +4157,52 @@ function formatarEnunciado(texto) {
 
 function guardar(chave, valor) {
   try { valor === null ? localStorage.removeItem(chave) : localStorage.setItem(chave, valor); } catch (e) {}
+  if (CHAVE_DA_CONTA.test(chave)) avisarPreferencia();
+}
+// Preferências que seguem a conta (celular e PC iguais): aparência e nível do treino.
+var CHAVE_DA_CONTA = /^mm_(tema|cores|estilo|nivel_bloco|embalo_bloco)$/;
+var trazendoPreferencias = false, esperaPreferencias = null;
+function preferenciasDoAparelho() {
+  const p = {};
+  ['mm_tema', 'mm_cores', 'mm_estilo', 'mm_nivel_bloco', 'mm_embalo_bloco'].forEach(c => { const v = ler(c); if (v != null) p[c] = v; });
+  return p;
+}
+function avisarPreferencia() {
+  let logado = false;
+  try { logado = !!usuarioLogado; } catch (e) { return; } // ainda carregando a página
+  if (!logado || trazendoPreferencias) return;
+  clearTimeout(esperaPreferencias);
+  esperaPreferencias = setTimeout(() => {
+    fetch(`${API_URL}/api/preferencias`, { method: 'PUT', headers: { 'Content-Type': 'application/json', ...cabecalhoAuth() },
+      body: JSON.stringify({ preferencias: preferenciasDoAparelho() }) }).catch(() => {});
+  }, 1500);
+}
+// Ao abrir com conta: o que está na conta vale neste aparelho. Conta sem nada
+// guardado ainda recebe o que este aparelho tem.
+async function trazerPreferencias() {
+  if (!usuarioLogado) return;
+  let p = null;
+  try {
+    const r = await fetch(`${API_URL}/api/preferencias`, { headers: cabecalhoAuth() });
+    if (!r.ok) return;
+    p = (await r.json()).preferencias;
+  } catch (e) { return; }
+  if (!p || !Object.keys(p).length) { avisarPreferencia(); return; }
+  let mudou = false;
+  trazendoPreferencias = true;
+  for (const [c, v] of Object.entries(p)) {
+    if (CHAVE_DA_CONTA.test(c) && typeof v === 'string' && ler(c) !== v) { guardar(c, v); mudou = true; }
+  }
+  trazendoPreferencias = false;
+  if (!mudou) return;
+  try {
+    const salvas = JSON.parse(ler(CHAVE_CORES));
+    if (salvas && COR_VALIDA.test(salvas.principal) && COR_VALIDA.test(salvas.secundaria)) {
+      cores = { principal: salvas.principal, secundaria: salvas.secundaria, fundo: COR_VALIDA.test(salvas.fundo) ? salvas.fundo : null };
+    }
+  } catch (e) {}
+  aplicarEstilo(estiloGuardado());
+  aplicarTema(ler(CHAVE_TEMA) || 'escuro');
 }
 function ler(chave) {
   try { return localStorage.getItem(chave); } catch (e) { return null; }
@@ -4790,6 +4872,7 @@ function irPara(tela) {
   document.getElementById('aba-conversa').classList.toggle('ativa', tela === 'mensagens');
   document.getElementById('aba-explorar').classList.toggle('ativa', ['explorar', 'reels'].includes(tela));
   if (tela === 'explorar') desenharExplorar();
+  marcarMenuFixo();
   document.getElementById('btn-menu').classList.toggle('no-menu', treinando && !['trilha', 'aula'].includes(tela) || ['simulado', 'prova', 'arena', 'redacao', 'config'].includes(tela)); // a tela atual está no menu
   if (tela !== 'prova') pararRelogioProva();
   if (tela === 'simulado') abrirSimulado();
@@ -5085,9 +5168,12 @@ function registrarUso(parte, origem) {
 }
 
 // Menu de 3 linhas (todos os aparelhos): copia as abas do menu, com a ativa acesa.
-function abrirGaveta() {
+// No computador (pedido do Miguel, 04/12) o menu vertical fica sempre à vista, só com os ícones;
+// passando o mouse, ele abre e mostra os nomes. No celular continua abrindo pelo botão de 3 linhas.
+const MENU_FIXO = matchMedia('(min-width: 1024px) and (hover: hover)');
+function preencherGaveta() {
   const gaveta = document.getElementById('gaveta');
-  const copia = id => { const b = document.getElementById(id).cloneNode(true); b.removeAttribute('id'); b.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); return b; };
+  const copia = id => { const b = document.getElementById(id).cloneNode(true); b.removeAttribute('id'); b.dataset.de = id; b.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); return b; };
   gaveta.innerHTML = `<div class="gaveta-topo"><div class="marca"><span class="selo">M</span><span class="nome-marca">M&amp;M <em>Estudos</em></span></div>
     <button class="btn-icone" onclick="fecharGaveta()" aria-label="Fechar o menu">✕</button></div>`;
   // Menu vertical (pedido do Miguel, 04/12): Treinar, Simulados, Arena e Redação; depois o resto.
@@ -5098,11 +5184,27 @@ function abrirGaveta() {
   ['aba-feedback', 'aba-config'].forEach(id => gaveta.append(copia(id)));
   gaveta.querySelectorAll('.aba').forEach(b => b.addEventListener('click', fecharGaveta));
   gaveta.removeAttribute('inert'); gaveta.setAttribute('aria-hidden', 'false');
+}
+function marcarMenuFixo() {
+  document.querySelectorAll('#gaveta [data-de]').forEach(b => b.classList.toggle('ativa', !!document.getElementById(b.dataset.de)?.classList.contains('ativa')));
+}
+function ajustarMenuFixo() {
+  const gaveta = document.getElementById('gaveta');
+  document.body.classList.toggle('menu-fixo', MENU_FIXO.matches);
+  if (MENU_FIXO.matches) { preencherGaveta(); marcarMenuFixo(); }
+  else if (!document.body.classList.contains('gaveta-aberta')) { gaveta.setAttribute('inert', ''); gaveta.setAttribute('aria-hidden', 'true'); }
+}
+MENU_FIXO.addEventListener?.('change', ajustarMenuFixo);
+function abrirGaveta() {
+  if (MENU_FIXO.matches) return;
+  preencherGaveta();
+  const gaveta = document.getElementById('gaveta');
   document.body.classList.add('gaveta-aberta');
   document.getElementById('btn-menu').setAttribute('aria-expanded', 'true');
   gaveta.querySelector('.aba.ativa, .aba')?.focus();
 }
 function fecharGaveta() {
+  if (MENU_FIXO.matches) { marcarMenuFixo(); return; }
   if (!document.body.classList.contains('gaveta-aberta')) return;
   const gaveta = document.getElementById('gaveta');
   document.body.classList.remove('gaveta-aberta');
@@ -5132,13 +5234,21 @@ async function abrirAula(id) {
   tela.innerHTML = '<p class="pista">Abrindo a aula…</p>';
   try {
     await Promise.all([arquivoDaAula('aulas/base.css'), arquivoDaAula('aulas/base.js')]);
-    const [html] = await Promise.all([
+    // Nível cursinho: só as aulas da lista têm (trilhas/indice.js, "fundo"); se falhar, a aula abre sem ele.
+    const temFundo = daTrilha && (window.TRILHAS_MM?.fundo || []).includes(id);
+    const [html, fundo] = await Promise.all([
       fetch(`aulas/${id}.html`).then(r => { if (!r.ok) throw new Error('aula ' + r.status); return r.text(); }),
+      temFundo ? fetch(`aulas/fundo/${id}.html`).then(r => (r.ok ? r.text() : '')).catch(() => '') : '',
       arquivoDaAula(`aulas/${id}.js`)
     ]);
     if (aulaPedida !== id) return; // o aluno já saiu ou abriu outra
     tela.innerHTML = `<article class="aula">${voltar}${html}</article>`;
     const raiz = tela.firstElementChild;
+    if (fundo) {
+      const fim = raiz.querySelector('[data-concluir]')?.closest('.au-bloco');
+      const caixa = document.createElement('div'); caixa.innerHTML = fundo;
+      if (fim) fim.before(...caixa.children); else raiz.append(...caixa.children);
+    }
     // O texto vai numa coluna só, para ficar ao lado da ilustração na tela larga (base.css).
     const blocos = raiz.querySelectorAll(':scope > .au-bloco');
     if (blocos.length) { const texto = document.createElement('div'); texto.className = 'au-texto'; blocos[0].before(texto); texto.append(...blocos); }
@@ -5170,6 +5280,7 @@ function salvarProgresso() {
 // Busca no servidor o que a conta ja respondeu, de qualquer aparelho.
 async function sincronizarProgresso() {
   if (!usuarioLogado) { carregarProgresso(); desenharTudo(); buscarNotasTri(); return; }
+  trazerPreferencias();
   try {
     const r = await fetch(`${API_URL}/api/meu-progresso`, { headers: cabecalhoAuth() });
     if (r.ok) progresso = (await r.json()).progresso || {};
@@ -11038,6 +11149,7 @@ function abrirQuadro(btn) {
   const r = btn.getBoundingClientRect(), c = z.querySelector('.zq-cartao');
   c.style.setProperty('--de-x', `${r.left + r.width / 2 - innerWidth / 2}px`);
   c.style.setProperty('--de-y', `${r.top + r.height / 2 - innerHeight / 2}px`);
+  quadroAbertoEm = Date.now(); mouseNoCartao = false;
   z.classList.remove('escondido');
   requestAnimationFrame(() => z.classList.add('aberto'));
   z.querySelector('.zq-entrar').focus({ preventScroll: true });
@@ -11063,6 +11175,12 @@ function entrarNoQuadro() {
 // e trocar de página com o mouse parado também não).
 // Depois de fechar, o mesmo quadrado só reabre com o mouse quando ele sair e voltar (senão reabriria na hora).
 let quadroFechadoAgora = null;
+// O cartão grande cresce do quadradinho até o meio da tela e, nesse caminho, sai de baixo do mouse.
+// Por isso ele só fecha sozinho depois que o mouse entrou nele com o cartão já parado e depois saiu.
+let quadroAbertoEm = 0, mouseNoCartao = false;
+const QUADRO_PARADO = 450;
+function quadroMouseDentro(e) { if (e.pointerType === 'mouse' && Date.now() - quadroAbertoEm > QUADRO_PARADO) mouseNoCartao = true; }
+function quadroMouseFora(e) { if (e.pointerType === 'mouse' && mouseNoCartao && Date.now() - quadroAbertoEm > QUADRO_PARADO) fecharQuadro(); }
 function quadroMouse(btn, e) { if (e.pointerType !== 'mouse' || btn === quadroFechadoAgora) return; clearTimeout(quadroRelogio); quadroRelogio = setTimeout(() => abrirQuadro(btn), 260); }
 function quadroSaiu(e) { if (e.pointerType !== 'mouse') return; clearTimeout(quadroRelogio); if (e.currentTarget === quadroFechadoAgora) quadroFechadoAgora = null; }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharQuadro(); });
@@ -13993,6 +14111,7 @@ function verificarAPI() {
 iniciarTema();
 aplicarImagemFundo();
 aplicarEstilo(estiloGuardado());
+ajustarMenuFixo();
 carregarProgresso();
 desenharTudo();
 // Prepara o formulário da tela de entrada (se ela estiver aparecendo, já fica pronta).

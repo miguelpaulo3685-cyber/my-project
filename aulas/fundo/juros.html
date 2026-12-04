@@ -1,0 +1,104 @@
+<section class="au-bloco au-fundo">
+  <span class="au-fundo-selo">📚 Nível cursinho</span>
+  <h2>Juros a fundo</h2>
+  <p>Juros simples, compostos, parcelamento e comparação de taxas: o que cai no ENEM e o que os cursinhos treinam.</p>
+
+  <details class="au-mais">
+    <summary>🧠 Teoria completa<small>Capital, taxa, tempo, montante e taxas equivalentes</small></summary>
+    <div class="au-mais-corpo">
+      <h3>1. Os nomes</h3>
+      <ul>
+        <li><b>Capital (C)</b>: o valor emprestado ou aplicado no início.</li>
+        <li><b>Taxa (i)</b>: quanto o dinheiro rende por período (ao mês, ao ano). Use em decimal: 2% = 0,02.</li>
+        <li><b>Tempo (t)</b>: número de períodos. Precisa estar na <b>mesma unidade da taxa</b>.</li>
+        <li><b>Juros (J)</b> e <b>Montante (M)</b>: M = C + J.</li>
+      </ul>
+      <h3>2. Juros simples: o juro é sempre sobre o capital inicial</h3>
+      <p class="au-formula">J = C · i · t &nbsp;&nbsp;|&nbsp;&nbsp; M = C · (1 + i · t)</p>
+      <p>O montante cresce em <b>linha reta</b> (progressão aritmética): o mesmo valor a cada mês.</p>
+      <h3>3. Juros compostos: juro sobre juro</h3>
+      <p class="au-formula">M = C · (1 + i)ᵗ</p>
+      <p>A cada período, o juro entra no saldo e passa a render também. O montante cresce como <b>exponencial</b> (progressão geométrica). É assim que funcionam cartão de crédito, cheque especial, financiamentos e a poupança.</p>
+      <h3>4. Simples × compostos</h3>
+      <div class="au-rolar"><table class="au-tabela">
+        <tr><th>R$ 1.000 a 10% ao mês</th><th>Simples</th><th>Compostos</th></tr>
+        <tr><td>1 mês</td><td>1.100</td><td>1.100</td></tr>
+        <tr><td>2 meses</td><td>1.200</td><td>1.210</td></tr>
+        <tr><td>3 meses</td><td>1.300</td><td>1.331</td></tr>
+        <tr><td>12 meses</td><td>2.200</td><td>≈ 3.138</td></tr>
+      </table></div>
+      <p>No 1º período são iguais. Depois, o composto sempre ganha, e a diferença dispara com o tempo.</p>
+      <h3>5. Taxas equivalentes (compostos)</h3>
+      <p>1% ao mês <b>não</b> é 12% ao ano em juros compostos: (1,01)¹² ≈ 1,1268 → cerca de <b>12,68% ao ano</b>. Para converter, eleve o fator: (1 + i<sub>mês</sub>)¹² = 1 + i<sub>ano</sub>.</p>
+      <h3>6. Quando o ENEM dá logaritmo</h3>
+      <p>Para descobrir o <b>tempo</b> em juros compostos, aparece (1 + i)ᵗ = M/C. A prova costuma dar valores como log 1,1 ≈ 0,04 e log 2 ≈ 0,3, e você resolve t = log(M/C) ÷ log(1 + i).</p>
+    </div>
+  </details>
+
+  <details class="au-mais">
+    <summary>🎯 Como o ENEM cobra<small>Os 5 tipos que mais aparecem</small></summary>
+    <div class="au-mais-corpo">
+      <ol>
+        <li><b>À vista com desconto × parcelado</b>: descobrir qual sai mais barato ou qual a taxa embutida.</li>
+        <li><b>Aplicação × dívida</b>: quanto rende ou quanto cresce em alguns meses (quase sempre compostos).</li>
+        <li><b>Gráfico de montante</b>: reta = juros simples; curva subindo cada vez mais = juros compostos.</li>
+        <li><b>Tempo para dobrar</b>, com logaritmo dado no enunciado.</li>
+        <li><b>Comparar duas propostas</b> de banco ou loja com taxas e prazos diferentes.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="au-mais">
+    <summary>✍️ Questões resolvidas passo a passo<small>Duas no estilo do ENEM</small></summary>
+    <div class="au-mais-corpo">
+      <div class="au-questao">
+        <p><b>Questão 1.</b> Uma geladeira custa R$ 2.000 à vista. A loja também oferece pagar R$ 1.000 no ato e R$ 1.100 um mês depois. Qual a taxa de juros mensal do parcelado?</p>
+        <ol><li>5%</li><li>10%</li><li>11%</li><li>20%</li><li>50%</li></ol>
+      </div>
+      <ol class="au-passos">
+        <li>Quem paga R$ 1.000 no ato fica devendo, na verdade, R$ 1.000 (2.000 − 1.000).</li>
+        <li>Essa dívida de R$ 1.000 vira R$ 1.100 em um mês: juro de R$ 100.</li>
+        <li>100 ÷ 1.000 = 0,10. <b>Resposta: B (10%).</b> Quem compara 100 com 2.000 marca A.</li>
+      </ol>
+      <div class="au-questao">
+        <p><b>Questão 2.</b> Uma pessoa aplicou R$ 5.000 a juros compostos de 2% ao mês. Quanto terá após 3 meses? (Use 1,02³ ≈ 1,0612.)</p>
+        <ol><li>R$ 5.100</li><li>R$ 5.300</li><li>R$ 5.306</li><li>R$ 5.600</li><li>R$ 6.000</li></ol>
+      </div>
+      <ol class="au-passos">
+        <li>M = C · (1 + i)ᵗ = 5.000 · 1,02³.</li>
+        <li>5.000 · 1,0612 = 5.306.</li>
+        <li><b>Resposta: C.</b> R$ 5.300 seria juros simples (5.000 · 0,02 · 3 = 300).</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="au-mais">
+    <summary>💪 Treine: 5 exercícios<small>Tente antes de abrir a resolução</small></summary>
+    <div class="au-mais-corpo">
+      <div class="au-ex"><p><b>1.</b> Quanto rende R$ 800 a juros simples de 3% ao mês durante 5 meses?</p>
+        <details><summary>Ver resolução</summary><p>J = 800 · 0,03 · 5 = <b>R$ 120</b>. Montante: R$ 920.</p></details></div>
+      <div class="au-ex"><p><b>2.</b> Uma dívida de R$ 1.000 no cartão cresce 10% ao mês (compostos). Quanto ela vale depois de 2 meses?</p>
+        <details><summary>Ver resolução</summary><p>1.000 · 1,1² = 1.000 · 1,21 = <b>R$ 1.210</b>.</p></details></div>
+      <div class="au-ex"><p><b>3.</b> Um capital aplicado a juros simples de 5% ao mês dobra em quantos meses?</p>
+        <details><summary>Ver resolução</summary><p>Dobrar = juros iguais ao capital: C · 0,05 · t = C → t = <b>20 meses</b>.</p></details></div>
+      <div class="au-ex"><p><b>4.</b> Em juros compostos de 10% ao mês, em quantos meses um capital dobra? Use log 2 ≈ 0,30 e log 1,1 ≈ 0,04.</p>
+        <details><summary>Ver resolução</summary><p>1,1ᵗ = 2 → t = log 2 ÷ log 1,1 ≈ 0,30 ÷ 0,04 = <b>7,5 meses</b> (na prática, no 8º mês).</p></details></div>
+      <div class="au-ex"><p><b>5.</b> O gráfico do montante de uma aplicação é uma reta. Que tipo de juros é?</p>
+        <details><summary>Ver resolução</summary><p><b>Juros simples</b>: cresce sempre o mesmo valor por período. Compostos fazem uma curva que sobe cada vez mais rápido.</p></details></div>
+    </div>
+  </details>
+
+  <details class="au-mais">
+    <summary>📝 Resumo para revisar<small>Cabe num cartão</small></summary>
+    <div class="au-mais-corpo">
+      <ul>
+        <li>Taxa e tempo na mesma unidade. Taxa em decimal.</li>
+        <li>Simples: J = C·i·t, cresce em reta (PA).</li>
+        <li>Compostos: M = C·(1 + i)ᵗ, cresce em curva (PG).</li>
+        <li>No parcelado, o juro é sobre o que ficou devendo, não sobre o preço todo.</li>
+        <li>Taxas compostas não se convertem dividindo: (1 + i)ⁿ.</li>
+        <li>Tempo em compostos: logaritmo (o ENEM dá os valores).</li>
+      </ul>
+    </div>
+  </details>
+</section>

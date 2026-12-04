@@ -602,6 +602,40 @@ app.post('/api/responder', freioRespostas, async (req, res) => {
   }
 });
 
+// Preferências da conta (aparência, nível do treino por área): o que antes ficava
+// só no navegador agora vale no celular e no PC. Lista fechada de chaves e tamanho curto.
+const CHAVES_PREFERENCIA = ['mm_tema', 'mm_cores', 'mm_estilo', 'mm_nivel_bloco', 'mm_embalo_bloco'];
+function limparPreferencias(corpo) {
+  if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) return null;
+  const limpas = {};
+  for (const chave of CHAVES_PREFERENCIA) {
+    const valor = corpo[chave];
+    if (typeof valor === 'string' && valor.length <= 600) limpas[chave] = valor;
+  }
+  return limpas;
+}
+const freioPreferencias = limitar(auth.criarFreio(120, 60 * 60 * 1000), 'Muitas alterações. Tente mais tarde.', req => 'u' + req.usuario.id);
+app.get('/api/preferencias', exigirLogin, async (req, res) => {
+  try {
+    const { rows } = await pool.query('SELECT preferencias FROM usuarios WHERE id = $1', [req.usuario.id]);
+    res.json({ preferencias: rows[0]?.preferencias || null });
+  } catch (erro) {
+    console.error('Erro ao ler preferências:', erro.message);
+    res.status(500).json({ error: 'Não consegui ler as preferências.' });
+  }
+});
+app.put('/api/preferencias', exigirLogin, freioPreferencias, async (req, res) => {
+  const limpas = limparPreferencias(req.body?.preferencias);
+  if (!limpas) return res.status(400).json({ error: 'Pedido inválido.' });
+  try {
+    await pool.query('UPDATE usuarios SET preferencias = COALESCE(preferencias, \'{}\'::jsonb) || $1::jsonb WHERE id = $2', [JSON.stringify(limpas), req.usuario.id]);
+    res.json({ ok: true });
+  } catch (erro) {
+    console.error('Erro ao guardar preferências:', erro.message);
+    res.status(500).json({ error: 'Não consegui guardar as preferências.' });
+  }
+});
+
 // Progresso da conta, somado das respostas gravadas. É o que faz o treino
 // continuar de onde parou em qualquer aparelho.
 app.get('/api/meu-progresso', exigirLogin, async (req, res) => {

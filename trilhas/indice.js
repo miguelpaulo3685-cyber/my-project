@@ -43,6 +43,9 @@ window.TRILHAS_MM = {
     'mito-filosofia', 'pre-socraticos', 'socrates-sofistas', 'platao', 'aristoteles', 'helenismo', 'agostinho', 'tomas-aquino', 'racionalismo', 'empirismo', 'kant', 'maquiavel', 'contratualistas', 'marx', 'etica-kant-utilitarismo', 'nietzsche', 'existencialismo', 'frankfurt', 'foucault', 'arendt', 'filosofia-ciencia',
     'durkheim', 'weber', 'marx-sociologia', 'cultura-etnocentrismo', 'identidade-diversidade', 'socializacao-instituicoes', 'trabalho-sociedade', 'precarizacao', 'trabalho-brasil', 'estratificacao', 'racismo-estrutural', 'genero', 'estado-poder', 'cidadania-direitos', 'movimentos-sociais', 'formacao-brasil', 'democracia-racial', 'violencia-urbana', 'globalizacao-cultura', 'meios-comunicacao', 'consumo',
     'funcoes-linguagem', 'variacao-linguistica', 'generos-textuais', 'interpretacao-texto', 'coesao-coerencia', 'figuras-de-linguagem', 'pronomes-referencia', 'conectivos', 'pontuacao', 'quinhentismo-barroco', 'arcadismo', 'romantismo', 'realismo-naturalismo', 'parnasianismo-simbolismo', 'pre-modernismo', 'semana-22', 'modernismo-30', 'poesia-contemporanea', 'vanguardas', 'arte-brasileira', 'corpo-movimento', 'ingles-espanhol'],
+  // Aulas com o bloco "Nível cursinho" (aulas/fundo/<id>.html): teoria completa, como o ENEM cobra,
+  // questões resolvidas, exercícios e resumo. Pedido do Miguel (04/12): profundidade de cursinho.
+  fundo: ['razao', 'proporcao', 'regra-de-tres', 'porcentagem', 'juros'],
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -63,7 +66,7 @@ window.TRILHAS_MM = {
         ['angulos-tales', 'Ângulos, paralelas e Tales', '📐'], ['triangulos', 'Semelhança e Pitágoras', '🔺'],
         ['poligonos', 'Polígonos e circunferência', '⭕'], ['areas', 'Áreas de figuras planas', '🟩']] },
       { id: 'mat6', nome: 'Geometria espacial e projeções', sobre: 'Embalagens, reservatórios e visão espacial.', teste: true, aulas: [
-        ['projecoes', 'Posição e projeções (sombras)', '🔦'], ['solidos', 'Áreas e volumes dos sólidos', '📦'], ['solidos-3d', 'Sólidos em 3D e na sua mesa', '🧊'], ['capacidade', 'Troncos, inscrição e capacidade', '🥤']] },
+        ['projecoes', 'Posição e projeções (sombras)', '🔦'], ['solidos', 'Áreas e volumes dos sólidos', '📦'], ['solidos-3d', 'Sólidos em 3D', '🧊'], ['capacidade', 'Troncos, inscrição e capacidade', '🥤']] },
       { id: 'mat7', nome: 'Sequências e trigonometria', sobre: 'Tópicos de nível médio a difícil.', teste: true, aulas: [
         ['pa-pg', 'Sequências, PA e PG', '🔢'], ['trigonometria', 'Seno, cosseno e tangente', '📐'], ['ciclo-trigonometrico', 'Leis dos senos e cossenos e ondas', '〰️']] }
     ] },

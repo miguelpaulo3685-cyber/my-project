@@ -47,10 +47,10 @@ aulasMM.aulas['solidos-3d'] = raiz => {
   function trocar(t) {
     tipo = t; medidas = Object.fromEntries(SOLIDOS[t].med.map(([k, , , , v]) => [k, v]));
     comparar = false; cheio = 0; abrir = 0; $('abrir').value = 0; $('o-abrir').textContent = '0%';
-    painel(); atualizar(); if (arAberto) abrirAR();
+    painel(); atualizar();
   }
   $('b-dentro').addEventListener('click', () => { dentro = !dentro; painel(); atualizar(); });
-  $('b-comparar').addEventListener('click', () => { comparar = !comparar; cheio = 0; painel(); atualizar(); if (arAberto) abrirAR(); });
+  $('b-comparar').addEventListener('click', () => { comparar = !comparar; cheio = 0; painel(); atualizar(); });
   $('b-despejar').addEventListener('click', () => { cheio = Math.min(3, cheio + 1); atualizar(); });
   $('abrir').addEventListener('input', e => { abrir = Number(e.target.value) / 100; $('o-abrir').textContent = Math.round(abrir * 100) + '%'; atualizar(); });
   medidas = Object.fromEntries(SOLIDOS[tipo].med.map(([k, , , , v]) => [k, v]));
@@ -139,26 +139,6 @@ aulasMM.aulas['solidos-3d'] = raiz => {
   }
   arquivoDaAula('aulas/vendor/three-r128.min.js').then(() => { if (vivo) ligar3D(); })
     .catch(() => { $('dica').textContent = 'Não consegui carregar o 3D agora. Confira a internet; os cálculos continuam funcionando.'; });
-
-  // ---------- realidade aumentada: <model-viewer>, baixado só quando o aluno pede ----------
-  let arAberto = false;
-  function abrirAR() {
-    arAberto = true;
-    const S = SOLIDOS[tipo], arquivo = tipo === 'cone' && comparar ? 'cone-cilindro' : tipo;
-    $('ar').innerHTML = `<model-viewer class="au-3d-ar" src="aulas/3d/${arquivo}.glb" alt="${S.nome} em 3D" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto"
-        camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1" exposure="1.1">
-        <button slot="ar-button" class="au-seguir au-3d-botao-ar">📱 Abrir a câmera e pôr na mesa</button>
-      </model-viewer>
-      <p class="au-legenda" id="au-ar-recado">${S.nome} em tamanho de maquete (cerca de 10 a 14 cm). Gire com o dedo aqui ou toque no botão para ver na sua mesa.</p>`;
-    const mv = $('ar').querySelector('model-viewer');
-    mv.addEventListener('ar-status', e => { if (e.detail.status === 'failed') $('ar-recado').textContent = 'A realidade aumentada não abriu neste aparelho. O modelo continua aqui para você girar.'; });
-    customElements.whenDefined('model-viewer').then(() => { if (!mv.canActivateAR) $('ar-recado').textContent = `${S.nome} em 3D. Este aparelho ou navegador não tem realidade aumentada: abra no celular (Chrome no Android ou Safari no iPhone) para pôr na mesa.`; });
-  }
-  $('b-ar').addEventListener('click', () => {
-    $('b-ar').disabled = true; $('b-ar').textContent = 'Abrindo…';
-    arquivoDaAula('aulas/vendor/model-viewer-4.1.0.min.js').then(() => { $('b-ar').hidden = true; abrirAR(); })
-      .catch(() => { $('b-ar').disabled = false; $('b-ar').textContent = '📱 Tentar de novo'; });
-  });
 
   return () => { vivo = false; giro = false; cancelAnimationFrame(pedido); if (ro) ro.disconnect(); if (renderer) { if (mesa) limpar(mesa); renderer.dispose(); } };
 };
