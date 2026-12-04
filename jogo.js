@@ -398,11 +398,18 @@
         if (/^[0-9]$/.test(e.key)) { e.preventDefault(); digitar(e.key); }
         else if (e.key === 'Backspace') { e.preventDefault(); apagar(); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); pular(); }
-      } else if (e.key === 'Enter' && (j.fase === 'inicio' || j.fase === 'fim') && !(e.target.closest && e.target.closest('a, button'))) {
+      } else if (e.key === 'Enter' && (j.fase === 'inicio' || j.fase === 'fim') && !$('ajuda').open && !(e.target.closest && e.target.closest('a, button'))) {
         e.preventDefault(); comecar();
       }
     });
     $('comecar').addEventListener('click', comecar);
+    const ajuda = $('ajuda');
+    $('abrir-ajuda').addEventListener('click', () => {
+      if (ajuda.showModal) ajuda.showModal(); else ajuda.setAttribute('open', '');
+      ajuda.scrollTop = 0; $('ajuda-titulo').focus({ preventScroll: true }); // abre no começo, não no botão do fim
+    });
+    $('fechar-ajuda').addEventListener('click', () => { if (ajuda.close) ajuda.close(); else ajuda.removeAttribute('open'); });
+    ajuda.addEventListener('click', e => { if (e.target === ajuda && ajuda.close) ajuda.close(); }); // toque fora fecha
     $('de-novo').addEventListener('click', comecar);
     $('copiar').addEventListener('click', copiarLink);
     $('sair').addEventListener('click', () => { if (['jogando', 'contagem', 'pausa'].includes(j.fase)) { j.fase = 'inicio'; cancelAnimationFrame(j.quadro); mostrar('tela-inicio'); desenharInicio(); } });

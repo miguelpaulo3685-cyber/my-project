@@ -23,6 +23,15 @@ header{display:flex;justify-content:space-between;align-items:center;padding-top
 header a{color:var(--texto);text-decoration:none;font-weight:800}
 .topo-cta{background:var(--destaque);color:#1d1a16!important;padding:7px 14px;border-radius:999px;font-size:.9rem}
 h1{font-size:1.7rem;line-height:1.2;margin:22px 0 4px}
+.titulo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ajuda{flex:none;width:44px;height:44px;margin-top:18px;border-radius:50%;border:2px solid var(--borda);background:var(--cartao);color:var(--texto);font:inherit;font-size:1.3rem;font-weight:800;cursor:pointer}
+.ajuda:hover,.ajuda:focus-visible{border-color:var(--destaque);color:var(--destaque)}
+#ajuda{max-width:min(480px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;background:var(--cartao);color:var(--texto);border:1px solid var(--borda);border-radius:18px;padding:18px}
+#ajuda::backdrop{background:rgba(0,0,0,.55)}
+#ajuda h2{margin:0 0 8px;font-size:1.25rem;outline:none}
+#ajuda ul{margin:0;padding:0;list-style:none}
+#ajuda li{padding:8px 0;border-bottom:1px solid var(--borda);font-size:.95rem;line-height:1.45}
+#ajuda li:last-child{border-bottom:0}
 .sub{color:var(--fraco);margin:0 0 14px}
 .cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:16px;margin:16px 0}
 .cartao h2{font-size:1.1rem;margin:0 0 6px}
@@ -83,13 +92,12 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <header><a href="/?origem=jogo">M&amp;M Estudos</a><a class="topo-cta" href="/?origem=jogo">Treinar grátis</a></header>
 <main>
 <section id="tela-inicio">
-<h1>⏱️ Conta Turbo</h1>
+<div class="titulo"><h1>⏱️ Conta Turbo</h1><button type="button" id="abrir-ajuda" class="ajuda" aria-label="Como funciona o jogo">?</button></div>
 <p class="sub">Quantas contas você acerta antes de o tempo acabar? A cada 5 certas, o nível sobe.</p>
 <p id="aviso-desafio" hidden></p>
 <div class="cartao">
 <p class="recorde" id="recorde-inicio">…</p>
 <button type="button" class="botao principal" id="comecar">Começar</button>
-<p class="pequeno">Cada conta tem o seu tempo, e ele volta cheio a cada acerto. Digite a resposta: quando ela estiver certa, a próxima aparece sozinha. Deixou o tempo acabar ou pulou, perde uma das 3 vidas ❤️❤️❤️. No computador, use o teclado.</p>
 </div>
 <div class="cartao">
 <h2>Os níveis</h2>
@@ -97,13 +105,27 @@ footer{color:var(--fraco);font-size:.8rem;padding-bottom:32px}footer a{color:var
 <li><b>1</b> Soma</li><li><b>2</b> Subtração</li><li><b>3</b> Soma maior</li><li><b>4</b> Tabuada</li><li><b>5</b> Divisão</li><li><b>6</b> Misturadas</li>
 <li><b>7</b> Dois dígitos</li><li><b>8</b> Multiplicação</li><li><b>9</b> Porcentagem</li><li><b>10</b> Frações e potências</li><li><b>11</b> Mestre</li>
 </ol>
-<p class="pequeno">Nas contas misturadas (+, −, × e ÷ juntos), faça primeiro o que está entre parênteses, depois × e ÷, e por último + e −. Ex.: 2 + 3 × 4 = 14.</p>
 </div>
 <div class="cartao">
 <h2>Seus emblemas</h2>
 <div class="emblemas" id="emblemas-inicio"></div>
 </div>
 </section>
+
+<dialog id="ajuda" aria-labelledby="ajuda-titulo">
+<h2 id="ajuda-titulo" tabindex="-1">Como funciona</h2>
+<ul>
+<li><b>⏱️ Cada conta tem o seu tempo.</b> Acertou, a próxima vem com o tempo cheio de novo.</li>
+<li><b>⌨️ Digite a resposta.</b> Quando estiver certa, a próxima conta aparece sozinha. Errou? Apague e tente de novo, mas o tempo continua correndo.</li>
+<li><b>❤️ Você tem 3 vidas.</b> Deixou o tempo acabar ou pulou a conta, perde uma. Acabaram as vidas, acaba o jogo.</li>
+<li><b>📈 A cada 5 certas, o nível sobe.</b> São 11 níveis, da soma ao Mestre. As contas difíceis dão mais tempo.</li>
+<li><b>🧮 Contas misturadas:</b> faça primeiro o que está entre parênteses, depois × e ÷, e por último + e −. Ex.: 2 + 3 × 4 = 14.</li>
+<li><b>🔥 Desafie os amigos.</b> No fim, o botão do WhatsApp manda um link com as mesmas contas que você jogou.</li>
+<li><b>🏅 Emblemas:</b> 10, 20, 30, 40 e 50 acertos numa partida, e 15 sem nenhum erro. Entre na conta para guardar no seu baú.</li>
+<li><b>💻 No computador</b>, use o teclado: números para responder, ⌫ para apagar e → para pular.</li>
+</ul>
+<button type="button" class="botao principal" id="fechar-ajuda">Entendi</button>
+</dialog>
 
 <section id="tela-jogo" hidden aria-label="Partida">
 <div class="topo-jogo"><button type="button" id="sair">← Sair</button><span id="nivel">Nível 1 · Soma</span><span>✅ <span id="placar">0</span></span></div>
