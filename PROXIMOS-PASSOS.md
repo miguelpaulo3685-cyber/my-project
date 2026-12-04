@@ -71,6 +71,11 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - Treinar: só título, "Bora treinar?" curto, Rumo/Conta Turbo/Desafio em quadrados, áreas 2 por linha no celular
   (só o nome; figura troca ao rolar). Trilha saiu do Treinar (aba própria); revanche só na Arena.
 - Prévia do site real com dados de exemplo: `montar-previa-site.py` (scratchpad).
+- Depois (04/12): "Encontrar pessoas" saiu do menu (a lupa busca); áreas do Treinar quadradas no celular (como a
+  Redação); quadrados que crescem com cenas ilustradas em SVG (sala à noite, conversa, turma, estrada até a faculdade,
+  foguete, pódio) e espaço para vídeo (`VIDEOS_QUADRO`); Rumo ao curso sempre à vista (fio no Treinar, Simulado e
+  Redação + frase "X pontos mais perto" no resultado do treino e do simulado); Trilhas com visual novo (cartão do
+  módulo atual com anel de progresso, caminho com ✓/atual/🔒, aulas só no módulo tocado).
 
 ## 04/12/2026 — CONTA TURBO PUBLICADO COM O VISUAL ESPAÇO
 - "Pode publicar" do Miguel/Matheus depois das prévias do Espaço 3D, e em seguida: "quero só o tema do espaço".

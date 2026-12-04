@@ -2820,46 +2820,42 @@
     .zq-cena { width: 100%; height: 210px; margin: 0 0 18px; display: grid; place-items: center; }
     .zq-cena video { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
     .zq-cena:empty { display: none; }
-    @keyframes cq-entra { from { opacity: 0; transform: translateY(10px) scale(.96); } }
-    @keyframes cq-pop { from { opacity: 0; transform: scale(.4); } }
-    .cq-sala { display: grid; place-items: center; position: relative; width: 100%; }
-    .cq-anel-caixa { position: relative; width: 120px; height: 120px; }
-    .cq-anel-caixa svg { width: 100%; height: 100%; }
-    .cq-trilho { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 8; }
-    .cq-anel { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 314; transform: rotate(-90deg); transform-origin: 60px 60px; animation: cq-anel 6s linear infinite; }
-    @keyframes cq-anel { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 314; } }
-    .cq-relogio { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
-    .cq-bolhas, .cq-grupo { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; flex-wrap: wrap; }
-    .cq-bolhas small { width: 100%; text-align: center; font-size: .78rem; opacity: .8; margin-top: 4px; }
-    .cq-bolha { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; color: #fff; border: 2px solid rgba(0,0,0,.35);
-      background: hsl(var(--h) 60% 45%); animation: cq-pop .4s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * .25s) both; }
-    .cq-grupo { position: relative; width: 190px; height: 150px; margin: 0; }
-    .cq-grupo .cq-bolha { position: absolute; left: 50%; top: 50%; margin: -17px; transform: rotate(calc(var(--i) * 60deg)) translateY(-60px) rotate(calc(var(--i) * -60deg)); }
-    .cq-centro { width: 62px; height: 62px; border-radius: 50%; background: #fff; color: #063; display: grid; place-items: center; font-weight: 800; animation: cq-pop .5s 1.4s both; }
-    .cq-chat { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-    .cq-msg { margin: 0; max-width: 88%; padding: 7px 11px; line-height: 1.3; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,.16); font-size: .88rem; animation: cq-entra .45s ease-out calc(var(--i) * .9s) both; }
-    .cq-msg.cq-resp { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: #fff; color: #063; font-weight: 600; }
-    .cq-rumo { width: 100%; display: flex; flex-direction: column; gap: 6px; }
-    .cq-rumo small { opacity: .85; font-size: .82rem; }
-    .cq-nota { font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
-    .cq-barra { position: relative; height: 12px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: visible; }
-    .cq-barra i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: #fff; width: 62%; animation: cq-barra 2.2s cubic-bezier(.23,1,.32,1) both; }
-    .cq-barra em { position: absolute; left: 96%; top: -6px; bottom: -6px; width: 3px; border-radius: 3px; background: #ffd666; }
-    @keyframes cq-barra { from { width: 20%; } to { width: 94%; } }
-    .cq-selo { align-self: flex-start; margin-top: 4px; font-size: .8rem; font-weight: 800; background: #ffd666; color: #3a2a00; padding: 4px 10px; border-radius: 99px; animation: cq-pop .4s 2.2s both; }
-    .cq-turbo { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-    .cq-conta { font-weight: 700; font-size: 1.05rem; background: rgba(0,0,0,.25); padding: 5px 12px; border-radius: 10px; animation: cq-entra .35s ease-out calc(var(--i) * .5s) both; }
-    .cq-vel { font-size: 2.2rem; line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .cq-turbo small { opacity: .8; font-size: .78rem; }
-    .cq-ranking { display: flex; gap: 8px; width: 100%; }
-    .cq-ranking ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-    .cq-pos li { height: 36px; display: grid; place-items: center; font-weight: 800; opacity: .75; }
-    .cq-nomes { flex: 1; }
-    .cq-nomes li { height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: rgba(255,255,255,.12); font-weight: 600; font-size: .9rem; }
-    .cq-voce { position: relative; z-index: 1; background: #fff !important; color: #063; animation: cq-sobe 2.4s cubic-bezier(.23,1,.32,1) .6s both; }
-    .cq-desce { animation: cq-desce 2.4s cubic-bezier(.23,1,.32,1) .6s both; }
-    @keyframes cq-sobe { to { transform: translateY(-84px); } }
-    @keyframes cq-desce { to { transform: translateY(42px); } }
+    /* Cenas ilustradas (pedido do Miguel, 04/12): cada quadrado tem a sua paleta e um desenho; uma animação com propósito. */
+    .zq-cena { border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+    .zq-cena svg { width: 100%; height: 100%; display: block; }
+    .zq-cartao[data-tema="sala"] { background: linear-gradient(180deg, #23276a, #0b0d26 70%); }
+    .zq-cartao[data-tema="pergunta"] { background: linear-gradient(180deg, #0f5a54, #041b1a 70%); }
+    .zq-cartao[data-tema="grupo"] { background: linear-gradient(180deg, #4a2378, #0e0619 70%); }
+    .zq-cartao[data-tema="alvo"] { background: linear-gradient(180deg, #b34a72, #22113a 70%); }
+    .zq-cartao[data-tema="raio"] { background: linear-gradient(180deg, #16215a, #050816 70%); }
+    .zq-cartao[data-tema="trofeu"] { background: linear-gradient(180deg, #14532d, #021a0c 70%); }
+    .zq-cena * { transform-box: fill-box; }
+    @keyframes cq-pop { from { opacity: 0; transform: scale(.3); } }
+    @keyframes cq-entra { from { opacity: 0; transform: translateY(12px); } }
+    .cq-pessoa { transform-origin: center; animation: cq-pop .45s cubic-bezier(.34,1.56,.64,1) calc(.15s + var(--i) * .18s) both; }
+    .cq-brilha { animation: cq-brilha 2.4s ease-in-out calc(var(--i, 0) * .4s) infinite alternate; }
+    @keyframes cq-brilha { to { opacity: .25; } }
+    .qs-anel { animation: qs-anel 10s linear infinite; }
+    @keyframes qs-anel { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+    .qp-b1 { animation: cq-entra .45s ease-out .2s both; } .qp-b2 { animation: cq-entra .45s ease-out 1.1s both; }
+    .qp-luz { transform-origin: center; animation: cq-pop .5s cubic-bezier(.34,1.56,.64,1) 1.9s both; }
+    .qg-centro { animation: cq-pop .45s ease-out 1.4s both; transform-origin: center; }
+    .qr-pino { offset-path: path("M40 236 C110 206 80 190 160 182 S 250 170 286 152"); offset-rotate: 0deg; animation: qr-anda 2.6s cubic-bezier(.45,0,.2,1) .3s both; }
+    @keyframes qr-anda { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    .qr-selo { transform-origin: center; animation: cq-pop .45s cubic-bezier(.34,1.56,.64,1) 2.8s both; }
+    .qr-bandeira { transform-origin: left center; animation: qr-acena 1.2s ease-in-out infinite alternate; }
+    @keyframes qr-acena { to { transform: skewY(-10deg) scaleX(.9); } }
+    .qt-foguete { animation: qt-voa 2.4s ease-in-out infinite alternate; }
+    @keyframes qt-voa { to { transform: translate(8px, -8px); } }
+    .qt-fogo { transform-origin: top center; animation: qt-fogo .15s ease-in-out infinite alternate; }
+    @keyframes qt-fogo { to { transform: scaleY(.75); } }
+    .qt-chip { animation: cq-entra .4s ease-out calc(.3s + var(--i) * .5s) both; }
+    .qd-raios { transform-origin: center; animation: qd-gira 30s linear infinite; }
+    @keyframes qd-gira { to { transform: rotate(360deg); } }
+    .qd-voce { transform-origin: center bottom; animation: cq-pop .55s cubic-bezier(.34,1.56,.64,1) .4s both; }
+    .qd-confete { transform: translate(var(--x), -20px); animation: qd-cai 3.2s linear calc(var(--i) * -.18s) infinite; }
+    @keyframes qd-cai { to { transform: translate(calc(var(--x) + 30px), 250px) rotate(540deg); } }
+    @media (prefers-reduced-motion: reduce) { .zq-cena *, .zq-cena { animation: none !important; } .qr-pino { offset-distance: 100%; } }
     .rumo-fio { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin: 0 0 14px; padding: 12px 14px; border-radius: 16px;
       background: var(--superficie); border: 1px solid var(--borda); color: var(--texto); font: inherit; cursor: pointer; }
     .rumo-fio:hover { border-color: var(--marca); }
@@ -2875,6 +2871,44 @@
     .rumo-resultado > span:first-child { font-size: 1.4rem; }
     .rumo-resultado.subiu { border-color: var(--marca); background: var(--marca-suave); }
     .rumo-resultado .rf-barra { margin-top: 8px; }
+
+    /* ===================== TRILHAS (visual novo, 04/12) ===================== */
+    .tr-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .tr-topo h1 { font-size: 1.5rem; margin: 0; }
+    .tr-conta { font-size: .8rem; font-weight: 700; color: var(--texto-fraco); white-space: nowrap; }
+    .tr-heroi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 16px; align-items: center; padding: 18px; margin: 4px 0 22px;
+      border-radius: 22px; border: 1px solid var(--borda); background: radial-gradient(120% 140% at 100% 0, var(--marca-suave), transparent 60%), var(--superficie); }
+    .tr-anel { position: relative; width: 64px; height: 64px; }
+    .tr-anel svg { width: 100%; height: 100%; }
+    .tr-anel-fundo { fill: none; stroke: var(--superficie-2); stroke-width: 6; }
+    .tr-anel-cheio { fill: none; stroke: var(--marca); stroke-width: 6; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 32px 32px; transition: stroke-dasharray .6s var(--ease, ease); }
+    .tr-anel b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.35rem; font-weight: 800; }
+    .tr-heroi-info small { display: block; color: var(--texto-fraco); font-size: .78rem; }
+    .tr-heroi-info b { display: block; font-size: 1.1rem; line-height: 1.25; margin: 2px 0; }
+    .tr-heroi-info span { display: block; color: var(--texto-fraco); font-size: .84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tr-continuar { grid-column: 1 / -1; width: 100%; margin: 0; }
+    @media (min-width: 701px) { .tr-heroi { grid-template-columns: auto minmax(0, 1fr) auto; } .tr-continuar { grid-column: auto; width: auto; padding-left: 26px; padding-right: 26px; } }
+    .tr-caminho { list-style: none; margin: 0; padding: 0; position: relative; }
+    .tr-caminho::before { content: ""; position: absolute; left: 21px; top: 26px; bottom: 26px; width: 2px; background: var(--borda); }
+    .tr-modulo { position: relative; }
+    .tr-linha { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 14px; align-items: center; width: 100%; text-align: left;
+      background: none; border: 0; padding: 9px 0; color: var(--texto); font: inherit; cursor: pointer; }
+    .tr-marca { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+      background: var(--fundo); border: 2px solid var(--borda); color: var(--texto-fraco); }
+    .tr-livre .tr-marca { color: var(--texto); }
+    .tr-feito .tr-marca { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+    .tr-atual .tr-marca { border-color: var(--marca); color: var(--marca-texto); box-shadow: 0 0 0 5px var(--marca-suave); }
+    .tr-fechado .tr-nome { opacity: .55; }
+    .tr-nome b { display: block; font-size: .98rem; line-height: 1.3; }
+    .tr-nome small { color: var(--texto-fraco); font-size: .8rem; }
+    .tr-barra { display: block; height: 4px; border-radius: 99px; background: var(--superficie-2); margin-top: 6px; overflow: hidden; max-width: 220px; }
+    .tr-barra i { display: block; height: 100%; border-radius: 99px; background: var(--marca); }
+    .tr-seta { color: var(--texto-fraco); transition: transform .2s; }
+    .tr-expandido .tr-seta { transform: rotate(90deg); }
+    .tr-corpo { margin: 2px 0 12px 58px; padding: 14px; border-radius: 16px; background: var(--superficie); border: 1px solid var(--borda); }
+    .tr-corpo > p:first-child { margin: 0 0 12px; color: var(--texto-fraco); font-size: .86rem; line-height: 1.45; }
+    .tr-corpo .tm-aulas { margin-top: 0; }
+    .tr-rodape { margin-top: 16px; }
 
     /* ===================== EXPLORAR (lupa) e + ===================== */
     .titulo-bloco.so-filtros { justify-content: flex-start; }
@@ -3743,8 +3777,8 @@
 
   <div class="gaveta-fundo" onclick="fecharGaveta()"></div>
   <nav class="gaveta" id="gaveta" aria-label="Menu" aria-hidden="true" inert></nav>
-  <div class="zoom-quadro escondido" id="zoom-quadro" role="dialog" aria-modal="true" aria-label="Abrir" onclick="if (event.target === this) fecharQuadro()" onpointerleave="if (event.pointerType === 'mouse') fecharQuadro()">
-    <div class="zq-cartao"><span class="zq-icone"></span><span class="zq-detalhe" hidden></span><div class="zq-cena" aria-hidden="true"></div>
+  <div class="zoom-quadro escondido" id="zoom-quadro" role="dialog" aria-modal="true" aria-label="Abrir" onclick="if (event.target === this) fecharQuadro()">
+    <div class="zq-cartao" onpointerleave="if (event.pointerType === 'mouse') fecharQuadro()"><span class="zq-icone"></span><span class="zq-detalhe" hidden></span><div class="zq-cena" aria-hidden="true"></div>
       <h2></h2><p>Você não está sozinho.</p><button class="zq-entrar" onclick="entrarNoQuadro()">Entrar</button></div>
   </div>
 
@@ -3758,7 +3792,7 @@
     <div id="aviso-topo"></div>
 
 
-    <div id="rumo-fio"></div>
+    <div class="lugar-rumo" id="rumo-fio"></div>
     <section class="guia" id="guia" aria-label="Começar a treinar">
       <b>Bora treinar?</b>
       <p>5 questões do ENEM · 10 min</p>
@@ -3876,11 +3910,13 @@
       <h1>Redação</h1>
       <p>Escreva, receba correção e acompanhe sua evolução.</p>
     </div>
+    <div class="lugar-rumo"></div>
     <div id="conteudo-redacao"></div>
   </main>
 
   <!-- ===================== SIMULADO ===================== -->
   <main class="pagina escondido" id="tela-simulado">
+    <div class="lugar-rumo"></div>
     <div id="conteudo-simulado"></div>
   </main>
 
@@ -4740,6 +4776,7 @@ function irPara(tela) {
   document.getElementById('aba-perfil').classList.toggle('ativa', tela === 'perfil');
   document.getElementById('aba-redacao').classList.toggle('ativa', tela === 'redacao');
   if (tela === 'redacao') desenharRedacoes();
+  if (['simulado', 'redacao'].includes(tela)) desenharRumoFio();
   if (tela !== 'arena') sairDaTelaArena();
   talvezAtualizarSino();
   if (tela !== 'mensagens') { pararConversa(); fecharFluxoMensagens(); }
@@ -4856,6 +4893,7 @@ function moduloAtual(t) {
 
 function trocarMateriaTrilha(id) {
   trilhaMateria = id;
+  moduloAbertoTrilha = null;
   guardar('mm_trilha_materia', id);
   testeTrilha = null;
   desenharCartaoTrilha();
@@ -4899,36 +4937,51 @@ function concluirAulaDaTrilha(id) {
   irPara('trilha');
 }
 
+// Trilha (pedido do Miguel, 04/12: visual mais bonito e com menos texto). No alto, o módulo da vez com um
+// anel de progresso e o botão Continuar. Embaixo, o caminho: concluído (✓), atual (destacado) e bloqueado (🔒).
+// As aulas aparecem só no módulo que a pessoa tocar.
+let moduloAbertoTrilha = null; // qual módulo está aberto (null = nenhum: a tela abre só com o caminho)
+function alternarModuloTrilha(k) { moduloAbertoTrilha = moduloAbertoTrilha === k ? null : k; desenharTrilha(); }
+const CADEADO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function desenharTrilha() {
   const alvo = document.getElementById('tela-trilha');
   if (!TRILHAS) { alvo.innerHTML = '<p class="pista">Abrindo a trilha…</p>'; indiceTrilhas().then(desenharTrilha); return; }
   if (testeTrilha) return desenharTesteTrilha();
-  const tr = TRILHAS[trilhaMateria], t = lerTrilha(), atual = moduloAtual(t).k;
-  alvo.innerHTML = `<div class="cabecalho-secao"><h1>${tr.icone} Trilha de ${tr.nome}</h1>
-      <p>Um módulo por vez.</p>
-      <div class="tc-materias tm-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, x]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${x.icone} ${x.nome}</button>`).join('')}</div></div>
-    <ol class="trilha-mapa">${tr.modulos.map((m, k) => {
-      const aberto = moduloAberto(t, tr.modulos, k), passou = passouModulo(t, m), feitas = m.aulas.filter(([id]) => t.aulas[id]).length;
-      const estado = passou ? 'feito' : aberto ? 'aberto' : 'fechado';
-      const nota = t.testes[m.id] ?? t.testes[TESTES_ANTIGOS[m.id]];
-      return `<li class="tm-modulo tm-${estado}${k === atual ? ' tm-atual' : ''}">
-        <span class="tm-marca" aria-hidden="true">${passou ? '✓' : aberto ? k + 1 : '🔒'}</span>
-        <div class="tm-cartao">
-          <small>Módulo ${k + 1}${passou ? ' · concluído' : aberto ? '' : ' · abre quando você passar no teste do módulo ' + k}${m.aulas.some(([id]) => aulaPronta(id)) ? '' : ' · aulas em produção'}</small>
-          <b>${escapar(m.nome)}</b><p>${escapar(m.sobre)}</p>
-          ${aberto ? `<div class="tm-aulas">${m.aulas.map(([id, nome, icone], j) => {
-              const pronta = aulaPronta(id), feita = t.aulas[id];
-              return `<button class="tm-aula${feita ? ' feita' : ''}${pronta ? '' : ' breve'}" onclick="abrirAulaDaTrilha('${id}')">
-                <span class="tm-icone">${feita ? '✓' : icone}</span><span><b>Aula ${j + 1} · ${escapar(nome)}</b>
-                <small>${feita ? 'Feita · rever' : pronta ? 'Pronta para começar' : 'Em produção'}</small></span>${pronta && !feita ? '<i>▶</i>' : ''}</button>`;
-            }).join('')}</div>
-            ${m.teste ? `<button class="tm-teste" onclick="comecarTesteTrilha('${m.id}')">📝 <span><b>Teste do módulo ${k + 1}</b>
-              <small>${QUESTOES_POR_TESTE} questões · passa com ${NOTA_PARA_PASSAR}${nota !== undefined ? ` · sua melhor nota: ${nota}/${QUESTOES_POR_TESTE}` : feitas < m.aulas.length ? ' · já sabe? faça e pule' : ''}</small></span></button>`
-              : '<p class="pista" style="margin:10px 0 0">O teste deste módulo entra junto com as aulas.</p>'}`
-          : `<div class="tm-previa">${m.aulas.map(([, nome, icone]) => `<span>${icone} ${escapar(nome)}</span>`).join('')}</div>`}
-        </div></li>`;
+  const tr = TRILHAS[trilhaMateria], t = lerTrilha(), mods = tr.modulos, { m: mAt, k: atual } = moduloAtual(t);
+  const aberto = moduloAbertoTrilha === null ? -1 : moduloAbertoTrilha;
+  const feitasAt = mAt.aulas.filter(([id]) => t.aulas[id]).length, pctAt = Math.round(100 * feitasAt / mAt.aulas.length);
+  const proxima = mAt.aulas.find(([id]) => aulaPronta(id) && !t.aulas[id]);
+  const testePendente = mAt.teste && !passouModulo(t, mAt);
+  const [acao, rotulo] = proxima ? [`abrirAulaDaTrilha('${proxima[0]}')`, 'Continuar'] : testePendente ? [`comecarTesteTrilha('${mAt.id}')`, 'Fazer o teste'] : [`moduloAbertoTrilha = ${atual}; desenharTrilha()`, 'Ver aulas'];
+  const passados = mods.filter(m => passouModulo(t, m)).length;
+  const aulasDe = (m, k) => `<div class="tm-aulas">${m.aulas.map(([id, nome, icone]) => {
+      const pronta = aulaPronta(id), feita = t.aulas[id];
+      return `<button class="tm-aula${feita ? ' feita' : ''}${pronta ? '' : ' breve'}" onclick="abrirAulaDaTrilha('${id}')">
+        <span class="tm-icone">${feita ? '✓' : icone}</span><span><b>${escapar(nome)}</b>${feita ? '<small>Feita</small>' : pronta ? '' : '<small>Em breve</small>'}</span>${pronta && !feita ? '<i>▶</i>' : ''}</button>`;
+    }).join('')}</div>
+    ${m.teste ? `<button class="tm-teste" onclick="comecarTesteTrilha('${m.id}')">📝 <span><b>Teste do módulo ${k + 1}</b>
+      <small>${QUESTOES_POR_TESTE} questões · passa com ${NOTA_PARA_PASSAR}${(t.testes[m.id] ?? t.testes[TESTES_ANTIGOS[m.id]]) !== undefined ? ` · melhor: ${t.testes[m.id] ?? t.testes[TESTES_ANTIGOS[m.id]]}/${QUESTOES_POR_TESTE}` : ''}</small></span></button>` : ''}`;
+  alvo.innerHTML = `<div class="tr-topo"><h1>${tr.icone} ${escapar(tr.nome)}</h1><span class="tr-conta">${passados}/${mods.length} módulos</span></div>
+    <div class="tc-materias tm-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, x]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${x.icone} ${escapar(x.nome)}</button>`).join('')}</div>
+    <section class="tr-heroi">
+      <div class="tr-anel"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="tr-anel-fundo"/><circle cx="32" cy="32" r="27" class="tr-anel-cheio" pathLength="100" stroke-dasharray="${Math.max(pctAt, 2)} 100"/></svg><b>${atual + 1}</b></div>
+      <div class="tr-heroi-info"><small>Módulo ${atual + 1} · ${feitasAt}/${mAt.aulas.length} aulas</small><b>${escapar(mAt.nome)}</b>${proxima ? `<span>Próxima: ${escapar(proxima[1])}</span>` : ''}</div>
+      <button class="acao tr-continuar" onclick="${acao}">${rotulo}</button>
+    </section>
+    <ol class="tr-caminho">${mods.map((m, k) => {
+      const livre = moduloAberto(t, mods, k), passou = passouModulo(t, m), feitas = m.aulas.filter(([id]) => t.aulas[id]).length, n = m.aulas.length;
+      const estado = passou ? 'feito' : livre ? 'livre' : 'fechado';
+      return `<li class="tr-modulo tr-${estado}${k === atual ? ' tr-atual' : ''}${k === aberto ? ' tr-expandido' : ''}">
+        <button class="tr-linha" onclick="alternarModuloTrilha(${k})" aria-expanded="${k === aberto}">
+          <span class="tr-marca">${passou ? '✓' : livre ? k + 1 : CADEADO}</span>
+          <span class="tr-nome"><b>${escapar(m.nome)}</b><small>${passou ? 'Concluído' : livre ? `${feitas} de ${n} aulas` : 'Bloqueado'}</small>
+            ${livre && !passou ? `<span class="tr-barra"><i style="width:${Math.round(100 * feitas / n)}%"></i></span>` : ''}</span>
+          <svg class="tr-seta" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        ${k === aberto ? `<div class="tr-corpo"><p>${escapar(m.sobre)}</p>${livre ? aulasDe(m, k)
+          : `<p class="pista" style="margin:0 0 8px">Passe no teste do módulo ${k} para abrir.</p><div class="tm-previa">${m.aulas.map(([, nome, icone]) => `<span>${icone} ${escapar(nome)}</span>`).join('')}</div>`}</div>` : ''}
+      </li>`;
     }).join('')}</ol>
-    <p class="pista" style="margin-top:18px">${usuarioLogado ? 'Seu progresso fica salvo na sua conta.' : 'Sem conta, o progresso fica só neste aparelho. Crie uma conta para guardar.'}</p>`;
+    <p class="pista tr-rodape">${usuarioLogado ? 'Seu progresso fica salvo na sua conta.' : 'Sem conta, o progresso fica só neste aparelho.'}</p>`;
 }
 
 async function comecarTesteTrilha(modId) {
@@ -8462,6 +8515,7 @@ async function entregarSimulado(acabouOTempo) {
 }
 
 function desenharResultadoSim() {
+  setTimeout(() => mostrarRumoNoResultado('res-rumo-sim'), 1200); // o servidor recalcula o rumo com o simulado novo
   const r = sim.resultado;
   const total = sim.questoes.length;
   const red = sim.redacao;
@@ -8477,6 +8531,7 @@ function desenharResultadoSim() {
         <p>Tempo usado: ${formatarTempo(sim.gastoMs)} de ${formatarTempo(sim.duracaoMs)}</p>
       </div>
       <div class="painel">
+        <div id="res-rumo-sim"></div>
         <div class="numeros-res">
           ${numero(r.acertos, 'acertos', `de ${total} questões`)}
           ${numero(total - r.acertos, 'erros', brancas ? `${brancas} em branco` : '')}
@@ -10773,7 +10828,7 @@ const ICONES_QUADRO = {
 const svgQuadro = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES_QUADRO[n] || ''}</svg>`;
 function htmlQuadro({ acao, icone, titulo, frase, link, detalhe }) {
   const dados = `data-acao="${escapar(acao || '')}" data-link="${escapar(link || '')}" data-icone="${escapar(icone)}" data-titulo="${escapar(titulo)}" data-frase="${escapar(frase || '')}" data-detalhe="${escapar(detalhe || '')}"`;
-  return `<button type="button" class="quadro" ${dados} onclick="abrirQuadro(this)" onpointerenter="quadroMouse(this, event)" onpointerleave="quadroSaiu(event)">
+  return `<button type="button" class="quadro" ${dados} onclick="abrirQuadro(this)" onpointermove="quadroMouse(this, event)" onpointerleave="quadroSaiu(event)">
     ${svgQuadro(icone)}<b>${escapar(titulo)}</b></button>`;
 }
 // O que o botão Entrar de cada quadrado faz (a página não roda código montado a partir de texto).
@@ -10791,19 +10846,20 @@ let quadroRelogio = 0, quadroDe = null;
 // cada treino termina dizendo se a pessoa chegou mais perto.
 let rumoVisto = null; // o último rumo mostrado, para comparar depois do treino
 async function desenharRumoFio() {
-  const alvo = document.getElementById('rumo-fio');
-  if (!alvo) return;
-  if (!usuarioLogado) { alvo.innerHTML = ''; return; }
-  let r; try { r = await api('/api/rumo'); } catch (e) { alvo.innerHTML = ''; return; }
-  if (!r.meta) { alvo.innerHTML = ''; return; }
+  const lugares = [...document.querySelectorAll('.lugar-rumo')];
+  const pinta = html => lugares.forEach(l => { l.innerHTML = html; });
+  if (!lugares.length) return;
+  if (!usuarioLogado) return pinta('');
+  let r; try { r = await api('/api/rumo'); } catch (e) { return pinta(''); }
+  if (!r.meta) return pinta('');
   rumoVisto = r;
   const texto = !r.valida ? `faça mais ${plural(r.faltam_notas, 'área', 'áreas')} para liberar a sua nota` : r.passou ? 'você passaria hoje! 🎓' : `faltam ${r.falta} pontos`;
-  alvo.innerHTML = `<button class="rumo-fio" onclick="abrirRumo()"><span class="rf-alvo" aria-hidden="true">🎯</span>
+  pinta(`<button class="rumo-fio" onclick="abrirRumo()"><span class="rf-alvo" aria-hidden="true">🎯</span>
     <span class="rf-info"><b>${escapar(r.meta.curso_nome)}</b><small>${escapar(texto)}</small>
-      <span class="rf-barra"><i style="width:${r.valida ? r.pct : 4}%"></i></span></span><span class="rf-ir" aria-hidden="true">›</span></button>`;
+      <span class="rf-barra"><i style="width:${r.valida ? r.pct : 4}%"></i></span></span><span class="rf-ir" aria-hidden="true">›</span></button>`);
 }
-async function mostrarRumoNoResultado() {
-  const alvo = document.getElementById('res-rumo');
+async function mostrarRumoNoResultado(idAlvo = 'res-rumo') {
+  const alvo = document.getElementById(idAlvo);
   if (!alvo) return;
   alvo.innerHTML = '';
   if (!usuarioLogado) return;
@@ -10827,15 +10883,78 @@ let cenaRelogios = [];
 function pararCena() { cenaRelogios.forEach(clearInterval); cenaRelogios = []; }
 function cenaDoQuadro(icone) {
   if (VIDEOS_QUADRO[icone]) return `<video src="${escapar(VIDEOS_QUADRO[icone])}" autoplay muted loop playsinline></video>`;
-  const bolhas = (nomes) => nomes.map((n, i) => `<span class="cq-bolha" style="--i:${i};--h:${(i * 67 + 120) % 360}">${n}</span>`).join('');
+  const svg = corpo => `<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${corpo}</svg>`;
+  const pessoa = (x, y, pele, cabelo, roupa, i, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="cq-pessoa" style="--i:${i}">
+    <ellipse cy="26" rx="24" ry="13" fill="${roupa}"/><circle r="15" fill="${pele}"/><path d="M-15-2a15 15 0 0 1 30 0c-5-6-11-8-15-8s-10 2-15 8z" fill="${cabelo}"/></g></g>`;
   return {
-    sala: `<div class="cq-sala"><div class="cq-anel-caixa"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="cq-trilho"/><circle cx="60" cy="60" r="50" class="cq-anel"/></svg>
-      <b class="cq-relogio" data-cena="relogio">25:00</b></div><div class="cq-bolhas">${bolhas(['A', 'R', 'J', 'P', 'L'])}<small>estudando junto</small></div></div>`,
-    pergunta: `<div class="cq-chat"><p class="cq-msg" style="--i:0">Alguém explica a questão 136?</p><p class="cq-msg cq-resp" style="--i:1">80 × 0,85 = 68. A resposta é a B ✓</p><p class="cq-msg" style="--i:2">Valeu!! Agora entendi 🙌</p></div>`,
-    grupo: `<div class="cq-grupo">${bolhas(['A', 'R', 'J', 'P', 'L', 'G'])}<span class="cq-centro">3º B</span></div>`,
-    alvo: `<div class="cq-rumo"><small>Medicina · nota de corte 780</small><b class="cq-nota" data-cena="nota">640</b><span class="cq-barra"><i></i><em></em></span><span class="cq-selo">faltam 12 pontos</span></div>`,
-    raio: `<div class="cq-turbo"><span class="cq-conta" style="--i:0">7 × 8 = 56 ✓</span><span class="cq-conta" style="--i:1">144 ÷ 12 = 12 ✓</span><span class="cq-conta" style="--i:2">25% de 80 = 20 ✓</span><b class="cq-vel" data-cena="vel">0</b><small>contas por minuto</small></div>`,
-    trofeu: `<div class="cq-ranking"><ol class="cq-pos"><li>1º</li><li>2º</li><li>3º</li><li>4º</li></ol><ol class="cq-nomes"><li class="cq-desce">Ana</li><li class="cq-desce">Rafael</li><li class="cq-voce">Você 🏆</li><li>Júlia</li></ol></div>`
+    // Sala de estudo à noite: janela com lua, luminária acesa, caderno aberto, o relógio de estudo correndo e os amigos online.
+    sala: svg(`<defs><linearGradient id="qs-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3278"/><stop offset="1" stop-color="#171a45"/></linearGradient>
+      <linearGradient id="qs-luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient></defs>
+      <rect width="400" height="230" fill="url(#qs-ceu)"/>
+      <rect x="28" y="20" width="136" height="106" rx="10" fill="#0e1138" stroke="#4a51a8" stroke-width="5"/><path d="M96 20v106M28 73h136" stroke="#4a51a8" stroke-width="4"/>
+      <circle cx="136" cy="44" r="13" fill="#f5f0c8"/><circle cx="142" cy="39" r="12" fill="#0e1138"/>
+      <g fill="#fff" class="cq-brilha"><circle cx="48" cy="38" r="1.7"/><circle cx="72" cy="58" r="1.2"/><circle cx="116" cy="98" r="1.5"/><circle cx="54" cy="104" r="1.2"/><circle cx="150" cy="108" r="1.6"/></g>
+      <g transform="translate(316 64)"><circle r="42" fill="#10133a"/><circle r="32" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7"/>
+        <circle r="32" fill="none" stroke="#7cf0b0" stroke-width="7" stroke-linecap="round" class="qs-anel" pathLength="100" stroke-dasharray="100" transform="rotate(-90)"/>
+        <text y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" data-cena="relogio">25:00</text></g>
+      <path d="M256 104 L192 186 L380 186 L320 104Z" fill="url(#qs-luz)"/>
+      <rect y="182" width="400" height="48" fill="#4a3426"/><rect y="176" width="400" height="10" fill="#6b4b36"/>
+      <path d="M306 176h38v-5a6 6 0 0 0-6-6h-26a6 6 0 0 0-6 6z" fill="#262a52"/><path d="M325 165 L300 112" stroke="#262a52" stroke-width="6" stroke-linecap="round"/><path d="M276 112h46l-11-19h-24z" fill="#ff9f43"/>
+      <path d="M146 182 L200 172 L254 182Z" fill="#000" opacity=".25"/><path d="M144 172 L200 160 V177 L144 184Z" fill="#f8f5ec"/><path d="M256 172 L200 160 V177 L256 184Z" fill="#e8e2d1"/>
+      <path d="M154 171l38-8M154 176l38-8M208 163l38 8M208 168l38 8" stroke="#9db5d8" stroke-width="1.4"/>
+      ${['#7cf0b0', '#ffd166', '#c4b5fd', '#7dd3fc'].map((c, i) => `<circle class="cq-pessoa" style="--i:${i}" cx="${48 + i * 28}" cy="150" r="12" fill="${c}" stroke="#171a45" stroke-width="3"/>`).join('')}`),
+    // Pergunta e resposta: duas pessoas, os balões chegando e a lâmpada acendendo.
+    pergunta: svg(`<defs><linearGradient id="qp-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11635d"/><stop offset="1" stop-color="#083331"/></linearGradient></defs>
+      <rect width="400" height="230" fill="url(#qp-f)"/><circle cx="350" cy="30" r="80" fill="#17807a" opacity=".45"/><circle cx="40" cy="210" r="60" fill="#0c4a46" opacity=".6"/>
+      <g transform="translate(70 238)"><path d="M-48 0c0-42 21-64 48-64s48 22 48 64z" fill="#ffb347"/><circle cy="-92" r="28" fill="#f2c39a"/><path d="M-28-98c0-22 14-32 28-32s30 10 30 30c-10-8-24-10-34-6-8 3-16 6-24 8z" fill="#3a2418"/></g>
+      <g transform="translate(334 238)"><path d="M-48 0c0-42 21-64 48-64s48 22 48 64z" fill="#7c5cff"/><circle cy="-92" r="28" fill="#8d5a3b"/><path d="M-30-102a30 30 0 0 1 60 0c-6-6-18-10-30-10s-24 4-30 10z" fill="#1b1b1b"/></g>
+      <g class="qp-b1"><rect x="106" y="30" width="178" height="44" rx="16" fill="#fff"/><path d="M116 70l-14 16 26-10z" fill="#fff"/><text x="120" y="57" font-size="14" font-weight="700" fill="#0f3d3a">Alguém explica a 136?</text></g>
+      <g class="qp-b2"><rect x="122" y="92" width="186" height="44" rx="16" fill="#7cf0b0"/><path d="M296 132l16 14-28-8z" fill="#7cf0b0"/><text x="136" y="119" font-size="14" font-weight="700" fill="#06322b">80 × 0,85 = 68 ✓</text></g>
+      <g transform="translate(70 70)"><g class="qp-luz"><circle r="22" fill="#ffe066" opacity=".25"/><circle r="13" fill="#ffe066"/><rect x="-6" y="11" width="12" height="8" rx="2" fill="#cfd8dc"/></g></g>`),
+    // Grupo: a turma em volta da mesa (vista de cima), cada um com o seu caderno.
+    grupo: svg(`<defs><radialGradient id="qg-f" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#5e2f96"/><stop offset="1" stop-color="#1c0c33"/></radialGradient></defs>
+      <rect width="400" height="230" fill="url(#qg-f)"/>
+      <ellipse cx="200" cy="130" rx="122" ry="62" fill="#14062a" opacity=".45"/><ellipse cx="200" cy="122" rx="112" ry="56" fill="#8a5a3c"/><ellipse cx="200" cy="117" rx="112" ry="54" fill="#b07a52"/>
+      <g transform="translate(150 104) rotate(-12)"><rect width="34" height="24" rx="3" fill="#f8f5ec"/><path d="M5 8h22M5 14h18" stroke="#9db5d8" stroke-width="2"/></g>
+      <g transform="translate(222 120) rotate(10)"><rect width="34" height="24" rx="3" fill="#ffe8a3"/><path d="M5 8h22M5 14h18" stroke="#d1a94a" stroke-width="2"/></g>
+      <rect class="qg-centro" x="176" y="84" width="48" height="24" rx="12" fill="#fff"/><text class="qg-centro" x="200" y="101" text-anchor="middle" font-size="13" font-weight="800" fill="#4a1d7a">3º B</text>
+      ${[[200, 40, '#f2c39a', '#3a2418', '#7cf0b0'], [312, 74, '#8d5a3b', '#1b1b1b', '#ffd166'], [318, 168, '#f6d2b0', '#b5651d', '#7dd3fc'], [200, 196, '#c68a5c', '#2b1b10', '#ff8fa3'], [82, 168, '#f2c39a', '#e8c547', '#c4b5fd'], [88, 74, '#6b4226', '#111', '#ffb347']]
+        .map(([x, y, pe, ca, ro], i) => pessoa(x, y, pe, ca, ro, i)).join('')}`),
+    // Rumo ao curso: o caminho até a faculdade ao entardecer; o marcador anda pela estrada e a bandeira acena.
+    alvo: svg(`<defs><linearGradient id="qr-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb26b"/><stop offset=".55" stop-color="#e2587a"/><stop offset="1" stop-color="#4a2a6e"/></linearGradient></defs>
+      <rect width="400" height="230" fill="url(#qr-ceu)"/><circle cx="110" cy="146" r="44" fill="#ffe6a8" opacity=".85"/>
+      <path d="M0 158 Q100 118 200 146 T400 126 V230 H0Z" fill="#8a3f84"/><path d="M0 192 Q120 150 240 174 T400 158 V230 H0Z" fill="#5a2a66"/>
+      <g transform="translate(330 150)"><rect x="-52" y="-4" width="104" height="9" fill="#f3e6d8"/>
+        ${[0, 1, 2, 3, 4].map(i => `<rect x="${-42 + i * 20}" y="-46" width="8" height="42" fill="#fff6ec"/>`).join('')}
+        <rect x="-50" y="-55" width="100" height="10" fill="#f3e6d8"/><path d="M-54-55 L0-84 L54-55Z" fill="#f3e6d8"/>
+        <path d="M0-84v-26" stroke="#fff6ec" stroke-width="3"/><path class="qr-bandeira" d="M1-110h24l-6 7 6 7H1z" fill="#22c55e"/></g>
+      <path id="qr-estrada" d="M40 236 C110 206 80 190 160 182 S 250 170 286 152" fill="none" stroke="#3b1e4f" stroke-width="20" stroke-linecap="round"/>
+      <path d="M40 236 C110 206 80 190 160 182 S 250 170 286 152" fill="none" stroke="#ffe6a8" stroke-width="2.5" stroke-dasharray="8 9" opacity=".8"/>
+      <g class="qr-pino"><path d="M0-24c-9 0-15 7-15 15 0 11 15 24 15 24s15-13 15-24c0-8-6-15-15-15z" fill="#fff"/><circle cy="-9" r="6" fill="#e2587a"/></g>
+      <g class="qr-selo"><rect x="166" y="92" width="132" height="28" rx="14" fill="#fff"/><text x="232" y="111" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4a2a6e">Medicina · faltam 12</text></g>`),
+    // Conta Turbo: o foguete do jogo no espaço, com as contas certas passando.
+    raio: svg(`<defs><radialGradient id="qt-f" cx=".7" cy=".3" r=".95"><stop offset="0" stop-color="#1d2c70"/><stop offset="1" stop-color="#070b1f"/></radialGradient></defs>
+      <rect width="400" height="230" fill="url(#qt-f)"/>
+      ${Array.from({ length: 26 }, (_, i) => `<circle class="cq-brilha" style="--i:${i % 5}" cx="${(i * 97) % 400}" cy="${(i * 53) % 230}" r="${i % 4 ? 1.2 : 2}" fill="#fff"/>`).join('')}
+      <g transform="translate(338 186)"><path d="M-66 8a66 14 0 0 1 132 0" fill="none" stroke="#f1dcae" stroke-width="6" opacity=".8" transform="rotate(-14)"/>
+        <circle r="34" fill="#e2b77c"/><path d="M-32-10h64M-34 4h68M-30 16h60" stroke="#c99a5c" stroke-width="5" opacity=".7"/>
+        <path d="M66 -8a66 14 0 0 1-132 0" fill="none" stroke="#f1dcae" stroke-width="6" transform="rotate(-14)"/></g>
+      <g class="qt-foguete"><g transform="translate(232 112) rotate(40)">
+        <path class="qt-fogo" d="M-9 34 L0 70 L9 34Z" fill="#ff8a3d"/><path d="M-5 34 L0 54 L5 34Z" fill="#ffe2a0"/>
+        <path d="M0-46 C18-28 18 10 12 34 H-12 C-18 10-18-28 0-46Z" fill="#eef2ff"/><circle cy="-10" r="8" fill="#5ee7ff" stroke="#1a2350" stroke-width="3"/>
+        <path d="M-12 14 L-26 36 L-12 32Z M12 14 L26 36 L12 32Z" fill="#ff8a3d"/></g></g>
+      ${['7 × 8 = 56 ✓', '144 ÷ 12 = 12 ✓', '25% de 80 = 20 ✓'].map((t, i) => `<g class="qt-chip" style="--i:${i}"><rect x="44" y="${24 + i * 38}" width="${t.length * 7.6 + 20}" height="28" rx="10" fill="rgba(255,255,255,.13)"/><text x="54" y="${43 + i * 38}" font-size="13" font-weight="700" fill="#fff">${t}</text></g>`).join('')}`),
+    // Desafio da semana: pódio com troféu, você em 1º e confete caindo.
+    trofeu: svg(`<defs><linearGradient id="qd-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#166534"/><stop offset="1" stop-color="#052e16"/></linearGradient>
+      <linearGradient id="qd-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#e0a81c"/></linearGradient></defs>
+      <rect width="400" height="230" fill="url(#qd-f)"/>
+      <g transform="translate(200 70)"><g class="qd-raios">${Array.from({ length: 12 }, (_, i) => `<path d="M0 0 L-9-150 L9-150Z" fill="#fff" opacity=".07" transform="rotate(${i * 30})"/>`).join('')}</g></g>
+      <rect x="84" y="150" width="78" height="80" rx="6" fill="#e5e7eb"/><text x="123" y="196" text-anchor="middle" font-size="26" font-weight="900" fill="#6b7280">2</text>
+      <rect x="161" y="120" width="78" height="110" rx="6" fill="url(#qd-ouro)"/><text x="200" y="176" text-anchor="middle" font-size="30" font-weight="900" fill="#8a5a00">1</text>
+      <rect x="238" y="166" width="78" height="64" rx="6" fill="#f0b07a"/><text x="277" y="206" text-anchor="middle" font-size="24" font-weight="900" fill="#8a4b1c">3</text>
+      ${pessoa(123, 128, '#8d5a3b', '#1b1b1b', '#7dd3fc', 0, .8)}${pessoa(277, 144, '#f6d2b0', '#b5651d', '#c4b5fd', 1, .8)}
+      <g class="qd-voce">${pessoa(200, 94, '#f2c39a', '#3a2418', '#22c55e', 2, .95)}<g transform="translate(200 52)"><path d="M-14-16h28v10a14 14 0 0 1-28 0z" fill="url(#qd-ouro)"/><rect x="-4" y="7" width="8" height="7" fill="#e0a81c"/><rect x="-10" y="13" width="20" height="5" rx="2" fill="#e0a81c"/></g></g>
+      ${Array.from({ length: 18 }, (_, i) => `<rect class="qd-confete" style="--i:${i};--x:${(i * 71) % 400}px" x="0" y="0" width="6" height="10" rx="1.5" fill="${['#ffd166', '#ff6b8a', '#7cf0b0', '#7dd3fc', '#c4b5fd'][i % 5]}"/>`).join('')}`)
   }[icone] || '';
 }
 function animarCena(raiz) {
@@ -10845,8 +10964,6 @@ function animarCena(raiz) {
   }, 40)); };
   const rel = raiz.querySelector('[data-cena="relogio"]');
   if (rel) { let s = 25 * 60; cenaRelogios.push(setInterval(() => { s = s > 0 ? s - 7 : 25 * 60; rel.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 120)); }
-  const nota = raiz.querySelector('[data-cena="nota"]'); if (nota) contar(nota, 640, 768, 2200);
-  const vel = raiz.querySelector('[data-cena="vel"]'); if (vel) contar(vel, 0, 42, 1800);
 }
 
 // ---------- + (postar) e Explorar (pedido do Miguel, 04/12) ----------
@@ -10915,7 +11032,8 @@ function abrirQuadro(btn) {
   z.querySelector('h2').textContent = btn.dataset.titulo;
   z.querySelector('p').textContent = btn.dataset.frase || 'Você não está sozinho.';
   const det = z.querySelector('.zq-detalhe'); det.textContent = btn.dataset.detalhe; det.hidden = !btn.dataset.detalhe;
-  const cena = z.querySelector('.zq-cena'); cena.innerHTML = matchMedia('(prefers-reduced-motion: reduce)').matches && !VIDEOS_QUADRO[btn.dataset.icone] ? '' : cenaDoQuadro(btn.dataset.icone); animarCena(cena);
+  const cena = z.querySelector('.zq-cena'); cena.innerHTML = cenaDoQuadro(btn.dataset.icone); animarCena(cena);
+  z.querySelector('.zq-cartao').dataset.tema = btn.dataset.icone;
   // O quadro grande nasce de onde está o pequeno.
   const r = btn.getBoundingClientRect(), c = z.querySelector('.zq-cartao');
   c.style.setProperty('--de-x', `${r.left + r.width / 2 - innerWidth / 2}px`);
@@ -10930,6 +11048,7 @@ function fecharQuadro() {
   if (!z || z.classList.contains('escondido')) return;
   z.classList.remove('aberto');
   pararCena();
+  quadroFechadoAgora = quadroDe;
   setTimeout(() => { if (!z.classList.contains('aberto')) { z.classList.add('escondido'); z.querySelector('.zq-cena').innerHTML = ''; } }, 220);
   if (quadroDe) quadroDe.focus({ preventScroll: true });
 }
@@ -10940,9 +11059,12 @@ function entrarNoQuadro() {
   if (b.dataset.link) location.href = b.dataset.link;
   else if (ACOES_QUADRO[b.dataset.acao]) ACOES_QUADRO[b.dataset.acao]();
 }
-// Mouse: abre depois de um instante parado em cima (passar por cima rapidinho não abre).
-function quadroMouse(btn, e) { if (e.pointerType !== 'mouse') return; clearTimeout(quadroRelogio); quadroRelogio = setTimeout(() => abrirQuadro(btn), 260); }
-function quadroSaiu(e) { if (e.pointerType === 'mouse') clearTimeout(quadroRelogio); }
+// Mouse: abre quando o mouse chega no quadrado e para um instante em cima (passar por cima rapidinho não abre,
+// e trocar de página com o mouse parado também não).
+// Depois de fechar, o mesmo quadrado só reabre com o mouse quando ele sair e voltar (senão reabriria na hora).
+let quadroFechadoAgora = null;
+function quadroMouse(btn, e) { if (e.pointerType !== 'mouse' || btn === quadroFechadoAgora) return; clearTimeout(quadroRelogio); quadroRelogio = setTimeout(() => abrirQuadro(btn), 260); }
+function quadroSaiu(e) { if (e.pointerType !== 'mouse') return; clearTimeout(quadroRelogio); if (e.currentTarget === quadroFechadoAgora) quadroFechadoAgora = null; }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharQuadro(); });
 
 const htmlConvite = texto => `<div class="painel vazio"><span class="cara">👋</span>${texto || 'Crie sua conta grátis para ver quem está estudando, contar sua meta do dia, entrar nas salas de estudo e tirar dúvidas com a comunidade.'}<br>
