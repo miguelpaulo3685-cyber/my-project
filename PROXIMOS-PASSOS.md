@@ -60,6 +60,18 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - Tela inicial em duas colunas a partir de 960 px (notebook e PC) em todos os visuais; partida centralizada.
 - Quando escolherem: deixar só o tema escolhido (apagar o CSS dos outros) e publicar.
 
+## 04/12/2026 — SITE REORGANIZADO (pedido do Miguel: "só organizar", minimalista)
+- Barra (todos os aparelhos): Comunidade (casinha), Trilhas, **+** (postar na comunidade), **Explorar** (lupa) e
+  Conversa. No celular embaixo (só ícones); no tablet/PC no meio do topo. Menu de 3 linhas: Treinar, Simulados,
+  Arena, Redação, SISU, Encontrar pessoas, Feedback, Configurações. Topo direito: sino, aparência, perfil.
+- Comunidade: sem título, sem "Metas de hoje" e sem "Da comunidade" (os cartões de caderno ficam no alto);
+  Salas/Perguntas/Grupos em quadrados que crescem (fundo embaçado, "Você não está sozinho"); feed logo abaixo.
+  Turma/dupla/"chegou agora" ficaram depois do feed até decidirem o lugar.
+- Explorar (no lugar dos Reels): busca de pessoas, reels e posts + grade como o Explorar do Instagram.
+- Treinar: só título, "Bora treinar?" curto, Rumo/Conta Turbo/Desafio em quadrados, áreas 2 por linha no celular
+  (só o nome; figura troca ao rolar). Trilha saiu do Treinar (aba própria); revanche só na Arena.
+- Prévia do site real com dados de exemplo: `montar-previa-site.py` (scratchpad).
+
 ## 04/12/2026 — CONTA TURBO PUBLICADO COM O VISUAL ESPAÇO
 - "Pode publicar" do Miguel/Matheus depois das prévias do Espaço 3D, e em seguida: "quero só o tema do espaço".
   Ficou só o `espaco`, com 3D ligado (só em aparelho que aguenta; `?3d=0` desliga). Os visuais A, B, C, Mistura e

@@ -2815,6 +2815,37 @@
     .zq-entrar { border: 0; border-radius: 999px; padding: 13px 26px; background: #fff; color: #000; font: inherit; font-weight: 800; cursor: pointer; }
     @media (prefers-reduced-motion: reduce) { .zq-cartao, .zoom-quadro { transition: none; } }
 
+    /* ===================== EXPLORAR (lupa) e + ===================== */
+    .titulo-bloco.so-filtros { justify-content: flex-start; }
+    .busca-explorar { display: flex; align-items: center; gap: 10px; background: var(--superficie-2); border: 1px solid var(--borda); border-radius: 999px; padding: 0 16px; margin: 0 0 14px; }
+    .busca-explorar svg { width: 20px; height: 20px; color: var(--texto-fraco); flex: none; }
+    .busca-explorar input { flex: 1; min-width: 0; border: 0; background: none; color: var(--texto); font: inherit; font-size: 1rem; padding: 12px 0; outline: none; }
+    .pessoas-explorar { display: flex; gap: 14px; overflow-x: auto; padding: 0 2px 14px; scrollbar-width: none; }
+    .pessoa-ex { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; color: var(--texto); font: inherit; font-size: .78rem; cursor: pointer; }
+    .pessoa-ex .bolha-autor { width: 58px; height: 58px; font-size: 1.2rem; }
+    .grade-explorar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin: 0 -16px; }
+    .ex-item { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 0; padding: 0; cursor: pointer; color: #fff; text-align: left; font: inherit;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--marca) 55%, #000), #0b0f0c); }
+    .ex-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ex-grande { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    .ex-texto { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; font-weight: 700; font-size: .82rem; line-height: 1.3;
+      background: linear-gradient(160deg, hsl(var(--h) 65% 48%), hsl(calc(var(--h) + 40) 60% 30%)); }
+    .ex-play { position: absolute; top: 8px; right: 10px; font-size: .8rem; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+    .ex-legenda { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; background: linear-gradient(transparent, rgba(0,0,0,.75)); font-size: .74rem; line-height: 1.25; }
+    .ex-legenda b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ex-grande .ex-legenda { padding: 40px 14px 12px; font-size: .95rem; }
+    .ex-grande .ex-legenda small { display: block; opacity: .85; font-size: .8rem; margin-top: 2px; }
+    @media (min-width: 701px) { #tela-explorar { max-width: 760px; } .grade-explorar { margin: 0; border-radius: 14px; overflow: hidden; } }
+    #aba-postar svg { stroke-width: 2.4; }
+    @media (max-width: 700px) {
+      #aba-postar svg { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--marca); color: var(--sobre-marca); box-shadow: 0 6px 16px var(--marca-sombra); }
+      #aba-postar.ativa::after { display: none; }
+    }
+    @media (min-width: 701px) {
+      #aba-postar { background: var(--marca) !important; color: var(--sobre-marca) !important; border-radius: 999px !important; padding: 8px 12px !important; }
+      #aba-postar .nome-aba { display: none; }
+    }
+
     /* ===================== NAVEGAÇÃO (pedido do Miguel, 04/12) =====================
        Em todos os aparelhos: menu de 3 linhas e o M no alto à esquerda; perfil, sino e aparência à direita.
        Barra com 4 abas: Comunidade (casinha), Trilhas, Reels e Conversa. No celular ela fica embaixo
@@ -2823,7 +2854,7 @@
     #btn-menu { display: flex; }
     #btn-menu.no-menu { border-color: var(--marca); color: var(--marca-texto); }
     .abas .aba-menu, .abas .aba-extra { display: none !important; }
-    #aba-feed { order: 1; } #aba-trilhas { order: 2; } #aba-reels { order: 3; } #aba-conversa { order: 4; }
+    #aba-feed { order: 1; } #aba-trilhas { order: 2; } #aba-postar { order: 3; } #aba-explorar { order: 4; } #aba-conversa { order: 5; }
     #aba-conversa { position: relative; }
     .selo-aba { position: absolute; top: 4px; left: 50%; margin-left: 6px; }
     #vivo-comunidade, #vivo-treinar { display: none !important; } /* Comunidade sem nada acima dos stories (pedido do Miguel, 04/12) */
@@ -2853,7 +2884,7 @@
       .nome-marca em { display: none; }
     }
     @media (max-width: 700px) {
-      .abas { grid-template-columns: repeat(4, 1fr) !important; }
+      .abas { grid-template-columns: repeat(5, 1fr) !important; }
       #aba-feed svg { width: 25px; height: 25px; padding: 0; border-radius: 0; background: none; color: inherit; box-shadow: none; }
       #aba-feed.ativa::after { display: block; }
       .selo-aba { top: 6px; }
@@ -3570,10 +3601,16 @@
             <circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.8"/>
           </svg><span class="nome-aba">Trilhas</span>
         </button>
-        <button class="aba" id="aba-reels" onclick="irPara('reels')">
+        <button class="aba aba-menu" id="aba-reels" onclick="irPara('reels')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M3.5 8.5h17M8.5 3.5l2.5 5M14 3.5l2.5 5"/><path d="M10.2 12v5l4.3-2.5z" fill="currentColor"/>
           </svg><span class="nome-aba">Reels</span>
+        </button>
+        <button class="aba aba-postar" id="aba-postar" onclick="postarNaComunidade()" aria-label="Postar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="nome-aba">Postar</span>
+        </button>
+        <button class="aba" id="aba-explorar" onclick="irPara('explorar')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="nome-aba">Explorar</span>
         </button>
         <button class="aba" id="aba-conversa" onclick="abrirMensagens()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -3760,6 +3797,14 @@
     <div id="cabecalho-grupo"></div>
     <div id="area-publicar"></div>
     <div id="lista-posts"></div>
+  </main>
+
+  <!-- ===================== EXPLORAR (lupa) ===================== -->
+  <main class="pagina escondido" id="tela-explorar">
+    <label class="busca-explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="busca-explorar" placeholder="Pesquisar pessoas, reels e posts" maxlength="40" autocomplete="off" oninput="buscarNoExplorar(this.value)" aria-label="Pesquisar"></label>
+    <div id="pessoas-explorar"></div>
+    <div class="grade-explorar" id="grade-explorar"></div>
   </main>
 
   <!-- ===================== REDAÇÃO ===================== -->
@@ -4617,7 +4662,7 @@ function iniciarTema() {
 
 // ===================== NAVEGAÇÃO =====================
 function irPara(tela) {
-  ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'simulado', 'prova', 'desafio', 'reels', 'comunidade', 'feed', 'perfil', 'config', 'mensagens', 'arena', 'redacao', 'rumo'].forEach(t => {
+  ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'simulado', 'prova', 'desafio', 'reels', 'explorar', 'comunidade', 'feed', 'perfil', 'config', 'mensagens', 'arena', 'redacao', 'rumo'].forEach(t => {
     document.getElementById('tela-' + t).classList.toggle('escondido', t !== tela);
   });
   const treinando = ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'desafio', 'rumo'].includes(tela);
@@ -4643,6 +4688,8 @@ function irPara(tela) {
   document.getElementById('aba-simulado').classList.toggle('ativa', tela === 'simulado' || tela === 'prova');
   document.getElementById('aba-trilhas').classList.toggle('ativa', ['trilha', 'aula'].includes(tela));
   document.getElementById('aba-conversa').classList.toggle('ativa', tela === 'mensagens');
+  document.getElementById('aba-explorar').classList.toggle('ativa', ['explorar', 'reels'].includes(tela));
+  if (tela === 'explorar') desenharExplorar();
   document.getElementById('btn-menu').classList.toggle('no-menu', treinando && !['trilha', 'aula'].includes(tela) || ['simulado', 'prova', 'arena', 'redacao', 'config'].includes(tela)); // a tela atual está no menu
   if (tela !== 'prova') pararRelogioProva();
   if (tela === 'simulado') abrirSimulado();
@@ -10676,6 +10723,57 @@ const ACOES_QUADRO = {
   desafio: () => usuarioLogado ? abrirDesafio() : abrirConta('criar')
 };
 let quadroRelogio = 0, quadroDe = null;
+
+// ---------- + (postar) e Explorar (pedido do Miguel, 04/12) ----------
+function postarNaComunidade() {
+  if (!usuarioLogado) return abrirConta('criar');
+  abrirEditorPublicacao(null, 'comunidade');
+}
+// Explorar: busca no alto e uma grade de reels e posts da comunidade, como o Explorar do Instagram.
+// O primeiro reel aparece grande; o resto em 3 colunas. Tocar abre o reel ou o post.
+const explorar = { itens: null, carregando: false };
+async function desenharExplorar() {
+  const grade = document.getElementById('grade-explorar');
+  if (!explorar.itens && !explorar.carregando) {
+    explorar.carregando = true;
+    grade.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando…</div>';
+    const [r, f] = await Promise.all([api('/api/reels').catch(() => null), api('/api/comunidade/fotos?filtro=todos').catch(() => null)]);
+    const reels = ((r && r.reels) || []).map(x => ({ tipo: 'reel', id: x.id, titulo: x.titulo || '', canal: x.canal || '',
+      capa: x.plataforma === 'tiktok' ? null : capaDoReel(x.youtube_id) }));
+    const posts = ((f && f.fotos) || []).map(x => ({ tipo: 'post', id: x.id, titulo: x.titulo || '', canal: x.autor ? x.autor.nome : '',
+      capa: x.capa ? urlImagem(x.capa) : null, texto: x.texto || x.titulo || '', cor: x.autor ? corDaPessoa(x.autor.id) : 140, foto: x }));
+    if (f && f.fotos && !fotos.lista) fotos.lista = f.fotos; // para o post abrir
+    const itens = [];
+    while (reels.length || posts.length) { if (reels.length) itens.push(reels.shift()); if (posts.length) itens.push(posts.shift()); if (posts.length) itens.push(posts.shift()); }
+    explorar.itens = itens; explorar.carregando = false;
+  }
+  if (explorar.itens) mostrarGradeExplorar(document.getElementById('busca-explorar').value);
+}
+function mostrarGradeExplorar(filtro) {
+  const grade = document.getElementById('grade-explorar');
+  const q = (filtro || '').trim().toLowerCase();
+  const itens = (explorar.itens || []).filter(x => !q || `${x.titulo} ${x.canal}`.toLowerCase().includes(q));
+  if (!itens.length) { grade.innerHTML = `<div class="vazio">${q ? 'Nada com esse nome por aqui.' : 'Ainda não tem reels nem posts para explorar.'}</div>`; return; }
+  const destaque = itens.findIndex(x => x.tipo === 'reel');
+  grade.innerHTML = itens.map((x, i) => {
+    const capa = x.capa ? `<img src="${escapar(x.capa)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="ex-texto" style="--h:${x.cor || 160}">${escapar((x.texto || x.titulo).slice(0, 90))}</span>`;
+    return `<button class="ex-item${i === destaque ? ' ex-grande' : ''} ex-${x.tipo}" onclick="${x.tipo === 'reel' ? `abrirReelNaLista(${x.id})` : `verFoto(${x.id})`}" aria-label="${escapar(x.titulo)}">
+      ${capa}${x.tipo === 'reel' ? '<span class="ex-play" aria-hidden="true">▶</span>' : ''}
+      ${i === destaque || x.tipo === 'reel' ? `<span class="ex-legenda"><b>${escapar(x.titulo)}</b>${i === destaque && x.canal ? `<small>${escapar(x.canal)}</small>` : ''}</span>` : ''}</button>`;
+  }).join('');
+}
+let relogioExplorar = null;
+function buscarNoExplorar(texto) {
+  mostrarGradeExplorar(texto);
+  clearTimeout(relogioExplorar);
+  const alvo = document.getElementById('pessoas-explorar');
+  const q = texto.trim();
+  if (!q || !usuarioLogado) { alvo.innerHTML = ''; return; }
+  relogioExplorar = setTimeout(async () => {
+    let d; try { d = await api(`/api/pessoas?q=${encodeURIComponent(q)}`); } catch (e) { alvo.innerHTML = ''; return; }
+    alvo.innerHTML = d.pessoas.length ? `<div class="pessoas-explorar">${d.pessoas.slice(0, 8).map(p => `<button class="pessoa-ex" onclick="abrirPerfil(${p.id})">${bolha(p)}<span>${escapar(p.nome.split(' ')[0])}</span></button>`).join('')}</div>` : '';
+  }, 300);
+}
 // Treinar: Rumo ao curso, Conta Turbo e Desafio da semana nos mesmos quadrados da Comunidade.
 function desenharQuadrosTreinar() {
   const alvo = document.getElementById('quadros-treinar');
@@ -11203,7 +11301,7 @@ function htmlFotos() {
     : 'Ninguém postou ainda. Seja a primeira pessoa: uma foto do caderno, um resumo ou uma conquista.'}</div>`;
   else corpo = fotos.lista.map(htmlFoto).join('')
     + (fotos.mais ? `<button class="acao discreta" style="margin:6px auto 0;display:block" onclick="carregarFotos(true)" ${fotos.carregando ? 'disabled' : ''}>Ver mais</button>` : '');
-  return `<div class="titulo-bloco"><b>📸 Da comunidade</b><div class="abas-feed">${abas}</div></div>
+  return `<div class="titulo-bloco so-filtros"><div class="abas-feed">${abas}</div></div>
     <button class="postar-foto" onclick="abrirEditorPublicacao(null, 'comunidade')">${bolha({ nome: usuarioLogado.username, foto: usuarioLogado.foto })}
       <span>Poste uma foto do caderno, um resumo ou uma conquista…</span><b aria-hidden="true">＋</b></button>
     ${corpo}`;
