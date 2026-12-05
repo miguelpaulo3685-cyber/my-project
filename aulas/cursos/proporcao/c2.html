@@ -1,0 +1,57 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 2</div>
+  <h1>Grandezas diretamente proporcionais</h1>
+  <p class="au-abre">Uma dobra, a outra dobra. Parece óbvio, mas o ENEM adora mostrar situações que parecem proporcionais e não são.</p>
+</header>
+
+<section class="cr-sim" aria-label="Gráfico de grandezas">
+  <h3>Escolha a relação e veja o gráfico</h3>
+  <div class="au-atalhos" role="group" id="p2-tipos">
+    <button type="button" data-modo="direta" aria-pressed="true">Direta: y = 3x</button>
+    <button type="button" data-modo="afim" aria-pressed="false">Com taxa fixa: y = 3x + 10</button>
+    <button type="button" data-modo="inversa" aria-pressed="false">Inversa: y = 60/x</button>
+  </div>
+  <svg id="p2-graf" viewBox="0 0 320 200" style="width:100%;max-width:420px" role="img" aria-label="Gráfico da relação escolhida"></svg>
+  <div class="au-rolar"><table class="au-tabela" id="p2-tab"></table></div>
+  <div class="au-recado" id="p2-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>O que define a proporcionalidade direta</h2>
+  <div class="au-filme" data-filme="reta" aria-label="Animação: pontos de uma grandeza direta alinhados numa reta que passa pela origem"></div>
+  <p>Duas grandezas são <b>diretamente proporcionais</b> quando a <b>razão</b> entre elas é sempre a mesma:</p>
+  <p class="au-formula">y ÷ x = k (constante) &nbsp;⟺&nbsp; y = k · x</p>
+  <p>Quantidade e preço (k = preço unitário), tempo e distância com velocidade constante (k = velocidade), número de pessoas e comida necessária (k = consumo por pessoa).</p>
+  <p>No gráfico, aparece como uma <b>reta que passa pela origem</b> (0, 0). Na tabela, dividindo y por x dá sempre o mesmo número.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>O teste dos três jeitos</h2>
+  <ol>
+    <li><b>Dobrou x, dobrou y?</b> Triplicou, triplicou? Então é direta.</li>
+    <li><b>y ÷ x é constante?</b> Faça para dois ou três pares da tabela.</li>
+    <li><b>Zero de x dá zero de y?</b> Se com x = 0 ainda tem algum valor, não é proporcional.</li>
+  </ol>
+</section>
+
+<section class="au-bloco">
+  <h2>A armadilha da taxa fixa</h2>
+  <div class="au-filme" data-filme="taxa" aria-label="Animação: conta de água com taxa fixa não dobra quando o consumo dobra"></div>
+  <p>Conta de água com <b>taxa fixa de R$ 20</b> mais R$ 5 por m³: 2 m³ custam R$ 30, 4 m³ custam R$ 40. O consumo dobrou e a conta não dobrou. As grandezas <b>crescem juntas</b>, mas <b>não são proporcionais</b>. O gráfico é uma reta que <b>não passa pela origem</b> (é uma função afim, assunto do módulo de funções).</p>
+  <p>Táxi com bandeirada, plano de celular com mensalidade, frete com taxa mínima: todos têm essa armadilha.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> "aumenta junto" não basta. Proporcional direta é razão constante e reta pela origem.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="Táxi: 5 km → 4,50 + 12,50 = 17; 10 km → 4,50 + 25 = 29,50. Não dobrou por causa da bandeirada.">
+    <p>Um táxi cobra R$ 4,50 de bandeirada e R$ 2,50 por km. O preço é proporcional à distância?</p>
+    <button type="button" class="au-alt">Sim, porque cresce junto</button><button type="button" class="au-alt">Não, por causa da bandeirada</button><button type="button" class="au-alt">Só acima de 10 km</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="6 000 folhas para 1 200 alunos = 5 por aluno. 1 150 × 5 = 5 750 (ENEM 2023).">
+    <p>Uma escola compra papel proporcional ao número de alunos: 6 000 folhas para 1 200 alunos. Quantas folhas para 1 150 alunos?</p>
+    <button type="button" class="au-alt">5 500</button><button type="button" class="au-alt">5 800</button><button type="button" class="au-alt">5 750</button><button type="button" class="au-alt">6 250</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
