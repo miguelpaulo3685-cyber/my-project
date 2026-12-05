@@ -90,7 +90,10 @@ window.cursoMM = {
     const tela = document.getElementById('tela-aula');
     tela.innerHTML = '<p class="pista">Abrindo…</p>';
     let html;
-    try { html = await fetch(`aulas/cursos/${id}/${e.id}.html`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+    const rev = e.tipo === 'revisao' && this.cursos[id].revisao;
+    if (rev) html = this.htmlRevisao(this.cursos[id], rev);
+    else if (this.cursos[id].paginas?.[e.id]) html = this.cursos[id].paginas[e.id];
+    else try { html = await fetch(`aulas/cursos/${id}/${e.id}.html`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }); }
     catch (erro) { tela.innerHTML = `<p class="pista">Não consegui abrir agora. Confira a internet.</p><button class="acao" onclick="cursoMM.etapa('${id}','${e.id}')">Tentar de novo</button>`; return; }
     tela.innerHTML = `<article class="aula cr-capitulo">${this.barra(id, e)}${html}${e.tipo === 'revisao' ? '<div id="cr-teste-final"></div>' : this.rodape(id, e)}</article>`;
     const raiz = tela.firstElementChild;
@@ -176,6 +179,46 @@ window.cursoMM = {
       if (final && pct >= this.NOTA_FINAL) mostrarXp('Assunto concluído! ✓');
     };
     desenhar();
+  },
+
+  // Revisão gerada a partir dos dados (mapa mental com 6 ideias, tabela-resumo e armadilhas), sem arquivo .html.
+  htmlRevisao(c, r) {
+    const pos = [[10, 30, 110], [430, 30, 530], [0, 160, 90], [460, 160, 550], [10, 290, 110], [430, 290, 530]];
+    const larg = (i) => (i === 2 || i === 3 ? 180 : 200);
+    const nos = r.mapa.slice(0, 6).map(([t, sub], i) => { const [x, y, cx] = pos[i]; return `<rect class="cx" x="${x}" y="${y}" width="${larg(i)}" height="60" rx="14"/><text x="${cx}" y="${y + 25}" text-anchor="middle">${t}</text><text x="${cx}" y="${y + 46}" text-anchor="middle" style="font-weight:500">${sub}</text>`; }).join('');
+    const w = Math.max(150, r.centro.length * 11 + 30);
+    return `<header><div class="au-trilha">Fechar · Revisão</div><h1>${c.titulo} em uma página</h1>
+      <p class="au-abre">Tudo o que você viu, organizado para revisar antes da prova. Depois, o teste final conclui o assunto.</p></header>
+      <section class="cr-sim" aria-label="Mapa mental"><h3>Mapa mental</h3>
+      <svg class="cr-mapa" viewBox="0 0 640 380" role="img" aria-label="${r.centro} no centro, ligado a: ${r.mapa.map(m => m[0]).join(', ')}">
+        <line x1="320" y1="190" x2="110" y2="60"/><line x1="320" y1="190" x2="530" y2="60"/><line x1="320" y1="190" x2="90" y2="190"/>
+        <line x1="320" y1="190" x2="550" y2="190"/><line x1="320" y1="190" x2="110" y2="320"/><line x1="320" y1="190" x2="530" y2="320"/>
+        <rect class="cx-centro" x="${320 - w / 2}" y="165" width="${w}" height="50" rx="25"/><text class="tx-centro" x="320" y="196" text-anchor="middle">${r.centro}</text>${nos}
+      </svg></section>
+      <section class="au-bloco"><h2>Resumo</h2><div class="au-rolar"><table class="au-tabela"><tr><th>Situação</th><th>O que fazer</th></tr>
+        ${r.resumo.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div></section>
+      <section class="au-bloco"><h2>As armadilhas que mais derrubam</h2><ul class="au-pegadinhas">${r.armadilhas.map(x => `<li>${x}</li>`).join('')}</ul></section>`;
+  },
+
+  // Monta um curso no formato padrão: Base (aula interativa) + capítulos + 3 níveis + ENEM real + revisão.
+  definir(id, d) {
+    const L = (q, nivel) => q.map(x => ({ ...x, nivel }));
+    this.cursos[id] = {
+      rotulo: d.rotulo, titulo: d.titulo, abre: d.abre, capitulos: d.sims || {}, filmes: d.filmes || {}, revisao: d.revisao, paginas: d.paginas,
+      etapas: [
+        { id: 'base', tipo: 'aula', grupo: 'Aprender', icone: d.icone || '▶️', nome: 'Base: a aula interativa', min: 12 },
+        ...d.caps.map(([cid, icone, nome, min]) => ({ id: cid, tipo: 'capitulo', grupo: 'Aprender', icone, nome, min: min || 15 })),
+        { id: 'n1', tipo: 'lista', grupo: 'Praticar', icone: '🟢', nome: 'Nível 1 · Básico', sobre: 'Para fixar o essencial.', min: 15, questoes: L(d.basico, 'Básico') },
+        { id: 'n2', tipo: 'lista', grupo: 'Praticar', icone: '🟡', nome: 'Nível 2 · ENEM', sobre: 'No estilo e na dificuldade média do ENEM.', min: 22, questoes: L(d.enem, 'Nível ENEM') },
+        { id: 'n3', tipo: 'lista', grupo: 'Praticar', icone: '🔴', nome: 'Nível 3 · ENEM difícil', sobre: 'As que separam as notas altas.', min: 25, questoes: L(d.dificil, 'ENEM difícil') },
+        ...(d.reais && d.reais.length ? [{ id: 'enem', tipo: 'lista', grupo: 'ENEM de verdade', icone: '📄', nome: 'Questões reais do ENEM', sobre: `${d.reais.length} ${d.reais.length === 1 ? 'questão' : 'questões'} das provas do INEP, com resolução passo a passo.`, min: Math.max(10, d.reais.length * 4), questoes: d.reais }] : []),
+        { id: 'final', tipo: 'revisao', grupo: 'Fechar', icone: '🏁', nome: 'Revisão e teste final', min: 20, questoes: d.final }
+      ]
+    };
+  },
+  // Questão real do ENEM: texto em parágrafos, alternativas na ordem da prova.
+  real(fonte, t, a, c, r, armadilha) {
+    return { fonte, fixa: true, t: t.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join(''), a, c, r, armadilha };
   },
 
   // Peças dos filminhos, iguais em todos os cursos (aulasMM.filme): barras, grades de 100, textos.
