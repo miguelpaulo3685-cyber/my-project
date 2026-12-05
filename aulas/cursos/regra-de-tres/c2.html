@@ -1,0 +1,56 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 2</div>
+  <h1>Regra de três simples inversa</h1>
+  <p class="au-abre">Quando uma grandeza sobe e a outra desce, a seta vira ao contrário e a fração se inverte antes da multiplicação cruzada.</p>
+</header>
+
+<section class="cr-sim" aria-label="Velocidade e tempo">
+  <h3>Uma viagem de 240 km</h3>
+  <div class="au-controle"><label for="t2-v">Velocidade</label><input id="t2-v" type="range" min="40" max="120" step="10" value="60"><output id="t2-ov">60 km/h</output></div>
+  <div class="au-partes" role="img"><i id="t2-barra"></i></div>
+  <div class="cr-trio">
+    <div><small>Velocidade</small><span class="cr-num" id="t2-vv">60</span></div>
+    <div><small>Tempo</small><span class="cr-num" id="t2-t">4 h</span></div>
+    <div><small>v × t</small><span class="cr-num" id="t2-k">240</span></div>
+  </div>
+  <div class="au-recado" id="t2-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>As setas ao contrário</h2>
+  <div class="au-filme" data-filme="inversa" aria-label="Animação: 8 torneiras enchem em 6 horas; 12 torneiras enchem em x"></div>
+  <p>8 torneiras enchem um tanque em 6 h. Em quanto tempo 12 torneiras enchem? Mais torneiras, <b>menos</b> tempo: a seta do tempo vai no <b>sentido contrário</b>.</p>
+  <ol class="au-passos">
+    <li>Tabela: torneiras (8 → 12) e horas (6 → x).</li>
+    <li>Inversa: <b>inverta</b> a fração das torneiras: 12/8.</li>
+    <li>12/8 = 6/x → 12x = 48 → <b>x = 4 h</b>.</li>
+  </ol>
+  <p>Atalho equivalente: em grandezas inversas, o <b>produto</b> é constante. 8 × 6 = 12 × x → x = 4.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Como reconhecer uma inversa</h2>
+  <ul class="au-pegadinhas">
+    <li>Mais pessoas/máquinas/torneiras → menos tempo.</li>
+    <li>Mais velocidade → menos tempo (mesma distância).</li>
+    <li>Mais pessoas dividindo → menos para cada uma.</li>
+    <li>Mais páginas lidas por dia → menos dias para terminar o livro.</li>
+  </ul>
+  <div class="au-filme" data-filme="confere" aria-label="Animação: conferir se a resposta faz sentido"></div>
+  <p><b>Teste do bom senso:</b> antes de marcar, pergunte se o resultado tem que ser maior ou menor que o valor de referência. Se mais torneiras deram mais tempo, você montou como direta.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> sobe e desce = inversa: inverta a fração ou use o produto constante.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="Inversa: 20 × 15 = 25 × x → x = 12 dias.">
+    <p>Lendo 20 páginas por dia, um livro termina em 15 dias. Lendo 25 por dia, termina em:</p>
+    <button type="button" class="au-alt">18,75 dias</button><button type="button" class="au-alt">12 dias</button><button type="button" class="au-alt">10 dias</button><button type="button" class="au-alt">20 dias</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="Inversa: 60 × 4 = 80 × t → t = 3 h.">
+    <p>A 60 km/h uma viagem leva 4 h. A 80 km/h, leva:</p>
+    <button type="button" class="au-alt">5,3 h</button><button type="button" class="au-alt">2,5 h</button><button type="button" class="au-alt">3 h</button><button type="button" class="au-alt">3,5 h</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
