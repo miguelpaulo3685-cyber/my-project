@@ -1,0 +1,58 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 4</div>
+  <h1>Remédios, gotas e conversões em cadeia</h1>
+  <p class="au-abre">Os temas favoritos do ENEM para regra de três: dosagem por quilo, soro em gotas por minuto e torneira pingando. Tudo se resolve encadeando unidades.</p>
+</header>
+
+<section class="cr-sim" aria-label="Torneira pingando">
+  <h3>Quanto uma torneira pingando desperdiça?</h3>
+  <div class="au-controle"><label for="t4-g">Gotas/min</label><input id="t4-g" type="range" min="5" max="120" step="5" value="20"><output id="t4-og">20</output></div>
+  <div class="au-controle"><label for="t4-h">Horas</label><input id="t4-h" type="range" min="1" max="24" step="1" value="6"><output id="t4-oh">6 h</output></div>
+  <p class="au-formula" id="t4-conta"></p>
+  <div class="cr-trio">
+    <div><small>Por dia</small><span class="cr-num" id="t4-d">—</span></div>
+    <div><small>Por mês</small><span class="cr-num" id="t4-m">—</span></div>
+    <div><small>Garrafas de 1,5 L/mês</small><span class="cr-num" id="t4-gf">—</span></div>
+  </div>
+  <div class="au-recado">Cada gota tem 0,05 mL, um valor comum em enunciados.</div>
+</section>
+
+<section class="au-bloco">
+  <h2>Dosagem por quilo</h2>
+  <div class="au-filme" data-filme="dose" aria-label="Animação: 500 mg por kg, criança de 20 kg, 5 dias"></div>
+  <p>A bula diz "<b>500 mg por kg por dia</b>". Para uma criança de 20 kg: 500 × 20 = 10 000 mg = <b>10 g por dia</b>. Em 5 dias, 50 g. Se 1 g ocupa 1 cm³ (1 mL), são <b>50 mL</b>.</p>
+  <p>Em toda dosagem: multiplique a dose pela massa, depois pelo número de dias, e converta a unidade no final (mg → g → mL).</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Soro em gotas por minuto</h2>
+  <p>5 frascos de 800 mL em 24 h, com 40% nas primeiras 4 h. Quantas gotas por minuto depois (1 mL = 12 gotas)?</p>
+  <ol class="au-passos">
+    <li>Total: 5 × 800 = 4 000 mL. Depois das 4 h restam 60%: 2 400 mL.</li>
+    <li>Tempo restante: 20 h = 1 200 min → 2 400 ÷ 1 200 = 2 mL por minuto.</li>
+    <li>2 mL × 12 = <b>24 gotas por minuto</b>.</li>
+  </ol>
+</section>
+
+<section class="au-bloco">
+  <h2>Conversão em cadeia (análise dimensional)</h2>
+  <div class="au-filme" data-filme="gotas" aria-label="Animação: gotas por segundo viram litros em seis horas"></div>
+  <p>Escreva cada informação como uma fração com unidades e multiplique, cortando as unidades que se repetem em cima e embaixo:</p>
+  <p class="au-formula">6 h × 3 600 s/h × 1 gota/3 s × 0,2 mL/gota = 1 440 mL ≈ 1,4 L</p>
+  <p>Se as unidades que sobram são as que a pergunta pede, a conta está montada certo.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> encadeie as razões (por kg, por dia, por gota, por segundo) e deixe as unidades guiarem a conta.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="500 mg × 20 kg × 5 dias = 50 000 mg = 50 g = 50 mL (ENEM 2019).">
+    <p>500 mg por kg por dia, criança de 20 kg, 5 dias, 1 g = 1 mL. Qual frasco comprar, sem sobrar?</p>
+    <button type="button" class="au-alt">10 mL</button><button type="button" class="au-alt">50 mL</button><button type="button" class="au-alt">100 mL</button><button type="button" class="au-alt">250 mL</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="6 h = 21 600 s; 1 gota a cada 3 s = 7 200 gotas × 0,2 mL = 1 440 mL ≈ 1,4 L (ENEM 2013).">
+    <p>Uma torneira pinga 1 gota a cada 3 segundos, de 0,2 mL cada, durante 6 horas. Quanto desperdiça?</p>
+    <button type="button" class="au-alt">0,2 L</button><button type="button" class="au-alt">12,9 L</button><button type="button" class="au-alt">1,4 L</button><button type="button" class="au-alt">64,8 L</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

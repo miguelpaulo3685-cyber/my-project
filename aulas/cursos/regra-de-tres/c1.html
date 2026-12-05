@@ -1,0 +1,63 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 1</div>
+  <h1>Regra de três simples direta</h1>
+  <p class="au-abre">Três números conhecidos, um desconhecido e duas grandezas diretamente proporcionais. O método das setas faz a montagem nunca dar errado.</p>
+</header>
+
+<section class="cr-sim" aria-label="Montador de regra de três">
+  <h3>Monte e resolva uma regra de três</h3>
+  <div class="au-atalhos" role="group" id="t1-tipos">
+    <button type="button" data-modo="direta" aria-pressed="true">Direta</button>
+    <button type="button" data-modo="inversa" aria-pressed="false">Inversa</button>
+  </div>
+  <div class="cr-campos">
+    <label>Grandeza A (linha 1)<input id="t1-a1" type="number" inputmode="decimal" value="3" step="any"></label>
+    <label>Grandeza B (linha 1)<input id="t1-b1" type="number" inputmode="decimal" value="108" step="any"></label>
+    <label>Grandeza A (linha 2)<input id="t1-a2" type="number" inputmode="decimal" value="5" step="any"></label>
+  </div>
+  <div class="au-rolar"><table class="au-tabela" id="t1-tab"></table></div>
+  <p class="au-formula" id="t1-conta"></p>
+  <div class="au-recado" id="t1-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>O método das setas</h2>
+  <div class="au-filme" data-filme="setas" aria-label="Animação: montar a regra de três de 3 kg custam 108 reais, 5 kg custam x"></div>
+  <ol class="au-passos">
+    <li>Monte uma tabela: cada <b>coluna</b> é uma grandeza (kg, reais), com a mesma unidade em cada coluna.</li>
+    <li>Ponha o <b>x</b> no lugar do que não se sabe e uma seta na coluna do x.</li>
+    <li>Pergunte: se uma grandeza aumenta, a outra aumenta? Se sim, a seta da outra vai no <b>mesmo sentido</b> (direta).</li>
+    <li>Com as setas no mesmo sentido, escreva a proporção como está e <b>multiplique cruzado</b>.</li>
+  </ol>
+  <p>3 kg custam R$ 108; 5 kg custam x. Mais quilos, mais reais: direta. 3/5 = 108/x → 3x = 540 → <b>x = R$ 180</b>.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>O atalho da unidade</h2>
+  <div class="au-filme" data-filme="unidade" aria-label="Animação: descobrir quanto custa 1 kg e multiplicar"></div>
+  <p>Toda regra de três direta pode ser feita em dois passos: descubra quanto vale <b>uma unidade</b> e multiplique. 108 ÷ 3 = R$ 36 por kg; 36 × 5 = R$ 180. É o mesmo cálculo, só que mais fácil de fazer de cabeça e de conferir.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Os cuidados que evitam erro</h2>
+  <ul class="au-pegadinhas">
+    <li><b>Unidades iguais na mesma coluna:</b> minutos com minutos, gramas com gramas. Misturar 30 min com 2 h estraga a conta.</li>
+    <li><b>Pense na situação, não nas palavras:</b> "mais máquinas" leva <b>menos</b> tempo. Isso é inversa, assunto do capítulo 2.</li>
+    <li><b>Confira se faz sentido:</b> se 3 kg custam 108, 5 kg têm que custar mais que 108.</li>
+  </ul>
+  <p class="cr-ideia"><b>Ideia-chave:</b> tabela com uma grandeza por coluna, setas para decidir direta ou inversa, multiplicação cruzada e conferência no fim.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="0" data-porque="5 gotas a cada 2 kg: 30 gotas = 6 × 5 → 6 × 2 kg = 12 kg (ENEM 2012).">
+    <p>Um remédio pede 5 gotas a cada 2 kg de massa. Se a criança tomou 30 gotas, quanto ela pesa?</p>
+    <button type="button" class="au-alt">12 kg</button><button type="button" class="au-alt">16 kg</button><button type="button" class="au-alt">24 kg</button><button type="button" class="au-alt">75 kg</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="Por minuto: 600 ÷ 4 = 150 palavras. Em 9 minutos: 1 350.">
+    <p>Uma pessoa digita 600 palavras em 4 minutos. No mesmo ritmo, quantas digita em 9 minutos?</p>
+    <button type="button" class="au-alt">1 200</button><button type="button" class="au-alt">266</button><button type="button" class="au-alt">1 350</button><button type="button" class="au-alt">2 400</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
