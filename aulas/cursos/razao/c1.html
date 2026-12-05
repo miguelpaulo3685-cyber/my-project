@@ -1,0 +1,62 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 1</div>
+  <h1>O que é uma razão</h1>
+  <p class="au-abre">Razão é o jeito matemático de comparar duas quantidades dividindo uma pela outra. Parece simples, e é: o perigo está na ordem e nas unidades.</p>
+</header>
+
+<section class="cr-sim" aria-label="Razão entre dois grupos">
+  <h3>Monte uma turma e veja a razão</h3>
+  <div class="au-controle"><label for="r1-a">Meninas</label><input id="r1-a" type="range" min="1" max="30" step="1" value="12"><output id="r1-oa">12</output></div>
+  <div class="au-controle"><label for="r1-b">Meninos</label><input id="r1-b" type="range" min="1" max="30" step="1" value="8"><output id="r1-ob">8</output></div>
+  <div class="au-partes" role="img" id="r1-barra"><i id="r1-pa"></i><i id="r1-pb"></i></div>
+  <div class="cr-trio">
+    <div><small>Meninas : meninos</small><span class="cr-num" id="r1-r">3 : 2</span></div>
+    <div><small>Como fração</small><span class="cr-num" id="r1-f">3/2</span></div>
+    <div><small>Meninas no total</small><span class="cr-num" id="r1-p">60%</span></div>
+  </div>
+  <div class="au-recado" id="r1-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Razão é uma divisão que compara</h2>
+  <div class="au-filme" data-filme="equivalentes" aria-label="Animação: 12 meninas e 8 meninos simplificados para 3 para 2"></div>
+  <p>A <b>razão de a para b</b> é a ÷ b, escrita como <b>a/b</b> ou <b>a : b</b> (lê-se "a está para b"). Numa turma com 12 meninas e 8 meninos, a razão de meninas para meninos é 12 : 8, que simplifica para <b>3 : 2</b>: para cada 3 meninas há 2 meninos.</p>
+  <p>Razões que simplificam para o mesmo número são <b>equivalentes</b>: 12 : 8 = 6 : 4 = 3 : 2 = 1,5. Simplificar é dividir os dois termos pelo mesmo número, como numa fração.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>A ordem importa</h2>
+  <div class="au-filme" data-filme="ordem" aria-label="Animação: a razão de meninas para meninos é diferente da de meninos para meninas"></div>
+  <p>"Razão entre meninas e meninos" é meninas ÷ meninos = 3/2. "Razão entre meninos e meninas" é 2/3. São números diferentes. O primeiro termo citado vai em cima (<b>antecedente</b>), o segundo embaixo (<b>consequente</b>).</p>
+  <p>Também é diferente comparar a <b>parte com a outra parte</b> (meninas : meninos = 3 : 2) e a <b>parte com o todo</b> (meninas : alunos = 3 : 5 = 60%). O ENEM adora trocar uma pela outra.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Razão, fração, decimal e porcentagem</h2>
+  <p>Uma razão é um número. 3 : 4 = 3/4 = 0,75 = 75%. Quando a pergunta é "qual a razão" e as alternativas estão em porcentagem ou decimal, é só converter.</p>
+  <ul class="au-pegadinhas">
+    <li><b>Mesma espécie</b> (cm com cm, pessoas com pessoas): a unidade some. Razão "pura", como 3 : 2 ou uma escala.</li>
+    <li><b>Espécies diferentes</b> (km com hora, kg com litro): a unidade fica e dá nome à razão, como km/h e g/cm³. É o capítulo 2.</li>
+  </ul>
+  <p>Antes de dividir grandezas da mesma espécie, coloque as duas na <b>mesma unidade</b>: a razão entre 50 cm e 2 m é 50 : 200 = 1 : 4, e não 50 : 2.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> leia a ordem ("de a para b"), confira se é parte com parte ou parte com todo, e iguale as unidades antes de dividir.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="Dos 30, 18 são do ensino médio e 12 do fundamental: 12 : 18 = 2 : 3.">
+    <p>Num grupo de 30 alunos, 18 são do ensino médio e o resto do fundamental. Qual a razão entre alunos do fundamental e do médio?</p>
+    <button type="button" class="au-alt">3 : 2</button><button type="button" class="au-alt">2 : 3</button><button type="button" class="au-alt">2 : 5</button><button type="button" class="au-alt">3 : 5</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="Mesma unidade primeiro: 2 m = 200 cm. 40 : 200 = 1 : 5.">
+    <p>Qual a razão entre 40 cm e 2 m?</p>
+    <button type="button" class="au-alt">20 : 1</button><button type="button" class="au-alt">1 : 20</button><button type="button" class="au-alt">1 : 5</button><button type="button" class="au-alt">5 : 1</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="0" data-porque="2,1 cm e 42 m = 4 200 cm. 2,1 : 4 200 = 1 : 2 000 (ENEM 2010).">
+    <p>O olho humano tem cerca de 2,1 cm de diâmetro e o espelho de um telescópio, 42 m. Qual a razão entre o olho e o espelho?</p>
+    <button type="button" class="au-alt">1 : 2 000</button><button type="button" class="au-alt">1 : 20</button><button type="button" class="au-alt">1 : 200</button><button type="button" class="au-alt">1 : 20 000</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

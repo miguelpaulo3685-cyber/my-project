@@ -178,6 +178,25 @@ window.cursoMM = {
     desenhar();
   },
 
+  // Peças dos filminhos, iguais em todos os cursos (aulasMM.filme): barras, grades de 100, textos.
+  kit() {
+    const { ator, por } = aulasMM;
+    const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
+    const COR = { azul: '#3f87c9', verde: '#2f9e6a', vermelho: '#c94b4b', amarelo: '#c9971d', roxo: '#8a55c9', cinza: '#7d7d84' };
+    const barra = (p, txt, x, y, larg, cor, alto = 26) => {
+      const b = ator(p, txt, x, y, 'au-barra-filme');
+      b.style.cssText += `;width:${larg}%;height:${alto}px;line-height:${alto}px;background:${cor};transform:translate(0,-50%)`;
+      return b;
+    };
+    const largura = (b, larg, txt, cor) => { b.style.width = larg + '%'; if (txt !== undefined) por(b, { html: txt }); if (cor) b.style.background = cor; };
+    const grade = (p, x, y, cel = 11, n = 10) => ator(p, `<div class="au-grade-filme" style="grid-template-columns:repeat(${n}, var(--au-cel));--au-cel:${cel}px;gap:2px">${'<b></b>'.repeat(n * n)}</div>`, x, y);
+    const pinta = (g, teste, cls = 'au-on', passo = 18) => [...g.querySelectorAll('b')].forEach((c, k) => { if (teste(k)) setTimeout(() => { c.className = cls; }, (aulasMM.calmo ? 0 : k * passo)); });
+    const texto = (p, t, x, y, cls = 'au-medio') => ator(p, N(t, cls), x, y);
+    const some = el => por(el, { o: 0 });
+    const br = (n, c = 2) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: c });
+    return { ator, por, N, COR, barra, largura, grade, pinta, texto, some, br };
+  },
+
   parar() {
     if (this.pararCap) { try { this.pararCap(); } catch (e) {} this.pararCap = null; }
   }

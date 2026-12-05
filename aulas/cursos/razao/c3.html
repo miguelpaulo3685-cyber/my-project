@@ -1,0 +1,68 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 3</div>
+  <h1>Escala de mapas, plantas e desenhos</h1>
+  <p class="au-abre">Escala é a razão entre o tamanho no papel e o tamanho de verdade. Cai todo ano no ENEM, quase sempre com uma conversão de unidades no meio.</p>
+</header>
+
+<section class="cr-sim" aria-label="Régua de mapa">
+  <h3>Meça no mapa e descubra a distância real</h3>
+  <div class="au-atalhos" id="r3-escalas">
+    <button type="button" data-k="200" aria-pressed="false">1 : 200 (planta)</button>
+    <button type="button" data-k="50000" aria-pressed="true">1 : 50 000 (cidade)</button>
+    <button type="button" data-k="1000000" aria-pressed="false">1 : 1 000 000 (estado)</button>
+  </div>
+  <div class="au-controle"><label for="r3-m">No mapa</label><input id="r3-m" type="range" min="0.5" max="15" step="0.5" value="6"><output id="r3-om">6 cm</output></div>
+  <div class="au-partes" role="img"><i id="r3-regua"></i></div>
+  <p class="au-formula" id="r3-conta"></p>
+  <div class="au-recado" id="r3-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>O que a escala diz</h2>
+  <p class="au-formula">escala = medida no desenho ÷ medida real</p>
+  <p>Escala <b>1 : 50 000</b> quer dizer que 1 cm no mapa vale 50 000 cm na realidade. É uma razão entre grandezas da mesma espécie: as duas medidas precisam estar <b>na mesma unidade</b>.</p>
+  <div class="au-filme" data-filme="mapa" aria-label="Animação: 6 cm num mapa de escala 1 para 250 mil viram 15 km"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>As conversões que você precisa ter na ponta da língua</h2>
+  <div class="au-rolar"><table class="au-tabela">
+    <tr><th>De</th><th>Para</th><th>Faça</th></tr>
+    <tr><td>m</td><td>cm</td><td>× 100</td></tr>
+    <tr><td>km</td><td>m</td><td>× 1 000</td></tr>
+    <tr><td>km</td><td>cm</td><td>× 100 000 (cinco zeros)</td></tr>
+    <tr><td>cm</td><td>km</td><td>÷ 100 000</td></tr>
+  </table></div>
+  <p>Truque: na escala 1 : 100 000, 1 cm = 1 km. Na escala 1 : 50 000, 2 cm = 1 km. Na escala 1 : 1 000 000, 1 cm = 10 km.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Os três tipos de pergunta</h2>
+  <ol>
+    <li><b>Do mapa para o real:</b> multiplique pelo denominador. 6 cm na escala 1 : 250 000 → 1 500 000 cm = 15 km.</li>
+    <li><b>Do real para o mapa:</b> divida pelo denominador. Quadra de 28 m na escala 1 : 250 → 2 800 cm ÷ 250 = 11,2 cm.</li>
+    <li><b>Descobrir a escala:</b> divida o real pelo desenho, na mesma unidade. 2 000 km viraram 8 cm: 200 000 000 cm ÷ 8 = 25 000 000 → 1 : 25 000 000.</li>
+  </ol>
+  <div class="au-filme" data-filme="caber" aria-label="Animação: escolher a escala para um desenho caber na folha"></div>
+  <p><b>Escolher a escala</b> para algo caber num espaço: o desenho fica menor quanto <b>maior</b> o denominador. Se a peça precisa ter no máximo 1 cm e mede 15 m, o denominador tem que ser pelo menos 1 500.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Escala grande ou pequena?</h2>
+  <p>Parece contraditório, mas <b>1 : 1 000 é uma escala maior que 1 : 1 000 000</b>. A escala é uma fração: 1/1 000 é maior que 1/1 000 000. Escala grande mostra pouca área com muito detalhe (planta de casa); escala pequena mostra muita área com pouco detalhe (mapa do Brasil).</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> iguale as unidades, decida a direção (mapa → real multiplica; real → mapa divide) e confira se o resultado faz sentido: uma cidade não fica a 15 cm de outra.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="2" data-porque="2 800 cm ÷ 250 = 11,2 cm e 1 200 cm ÷ 250 = 4,8 cm (ENEM 2011).">
+    <p>Uma quadra de 28 m por 12 m vai virar maquete na escala 1 : 250. Quais as medidas, em cm?</p>
+    <button type="button" class="au-alt">4,8 e 11,2</button><button type="button" class="au-alt">7 e 3</button><button type="button" class="au-alt">11,2 e 4,8</button><button type="button" class="au-alt">28 e 12</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="0" data-porque="1 : 1 000 = 0,001 é maior que 1 : 50 000 = 0,00002. Escala maior, mais detalhe.">
+    <p>Qual escala mostra mais detalhes?</p>
+    <button type="button" class="au-alt">1 : 1 000</button><button type="button" class="au-alt">1 : 50 000</button><button type="button" class="au-alt">1 : 1 000 000</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
