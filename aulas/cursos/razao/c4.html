@@ -1,0 +1,65 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 4</div>
+  <h1>Escala de área e de volume</h1>
+  <p class="au-abre">A questão de escala mais difícil do ENEM: maquetes, miniaturas e réplicas. Se o comprimento diminui k vezes, a área diminui k² e o volume, k³.</p>
+</header>
+
+<section class="cr-sim" aria-label="Escala de área e volume">
+  <h3>Mude a escala e conte os quadradinhos e cubinhos</h3>
+  <div class="au-controle"><label for="r4-k">Escala 1 : k</label><input id="r4-k" type="range" min="1" max="6" step="1" value="2"><output id="r4-ok">k = 2</output></div>
+  <div class="cr-grades">
+    <div id="r4-quad" class="cr-grade-k" aria-hidden="true"></div>
+  </div>
+  <div class="cr-trio">
+    <div><small>Comprimento</small><span class="cr-num" id="r4-c">× 2</span></div>
+    <div><small>Área</small><span class="cr-num" id="r4-a">× 4</span></div>
+    <div><small>Volume</small><span class="cr-num" id="r4-v">× 8</span></div>
+  </div>
+  <div class="au-recado" id="r4-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Por que a área vai ao quadrado</h2>
+  <div class="au-filme" data-filme="area" aria-label="Animação: dobrar o lado de um quadrado multiplica a área por 4"></div>
+  <p>Área é comprimento × largura. Se a escala é 1 : 50, o comprimento real é 50 vezes maior <b>e</b> a largura também. A área fica 50 × 50 = <b>2 500</b> vezes maior.</p>
+  <p class="au-formula">escala de área = 1 : k²</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Por que o volume vai ao cubo</h2>
+  <div class="au-filme" data-filme="volume" aria-label="Animação: dobrar a aresta de um cubo multiplica o volume por 8"></div>
+  <p>Volume tem três medidas: comprimento, largura e altura. Cada uma multiplica por k, então o volume multiplica por <b>k³</b>. Uma miniatura 1 : 400 com 25 cm³ representa um monumento de 25 × 400³ = 25 × 64 000 000 = 1 600 000 000 cm³ = <b>1 600 m³</b>.</p>
+  <p class="au-formula">escala de volume = 1 : k³</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Conversões de área e de volume</h2>
+  <div class="au-rolar"><table class="au-tabela">
+    <tr><th>Medida</th><th>Vale</th></tr>
+    <tr><td>1 m²</td><td>10 000 cm² (100 × 100)</td></tr>
+    <tr><td>1 km²</td><td>1 000 000 m²</td></tr>
+    <tr><td>1 m³</td><td>1 000 000 cm³ = 1 000 L</td></tr>
+    <tr><td>1 L</td><td>1 dm³ = 1 000 cm³</td></tr>
+  </table></div>
+  <p>As conversões também vão ao quadrado e ao cubo, pelo mesmo motivo. É aqui que mais gente erra a última etapa da conta.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>O caminho de volta: descobrir k</h2>
+  <p>Se o enunciado dá os volumes, tire a <b>raiz cúbica</b> da razão; se dá as áreas, a <b>raiz quadrada</b>. Uma caixa-d'água de 28 080 L (28 080 000 cm³) aparece na maquete com 28,08 cm³: razão 1 : 1 000 000 → k = ∛1 000 000 = 100 → escala <b>1 : 100</b>.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> comprimento × k, área × k², volume × k³. Antes de responder, pergunte: a grandeza pedida é linha, superfície ou espaço?</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="3" data-porque="Escala de área 1 : 200² = 1 : 40 000. 1 672 m² = 16 720 000 cm² ÷ 40 000 = 418 cm² (ENEM 2024).">
+    <p>Um vão de 1 672 m² aparece numa maquete de escala 1 : 200. Qual a área na maquete, em cm²?</p>
+    <button type="button" class="au-alt">8,36</button><button type="button" class="au-alt">41,8</button><button type="button" class="au-alt">83,6</button><button type="button" class="au-alt">418</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="1" data-porque="Volume no projeto: 3 × 1 × 2 = 6 cm³. Escala de volume 1 : 100³: 6 × 1 000 000 = 6 000 000 cm³ (ENEM 2014).">
+    <p>Num projeto de escala 1 : 100, um armário mede 3 cm × 1 cm × 2 cm. Qual o volume real, em cm³?</p>
+    <button type="button" class="au-alt">600</button><button type="button" class="au-alt">6 000 000</button><button type="button" class="au-alt">60 000</button><button type="button" class="au-alt">6 000</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
