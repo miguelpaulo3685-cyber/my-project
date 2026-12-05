@@ -1,0 +1,50 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 4</div>
+  <h1>Parcelas, financiamentos e o valor de hoje</h1>
+  <p class="au-abre">À vista ou parcelado? Qual a taxa escondida na loja? Quanto é a 10ª prestação do financiamento? A ferramenta é uma só: trazer cada valor para a data de hoje.</p>
+</header>
+
+<section class="cr-sim" aria-label="À vista ou parcelado">
+  <h3>Vale a pena parcelar?</h3>
+  <div class="au-controle"><label for="j4-v">À vista</label><input id="j4-v" type="range" min="500" max="3000" step="50" value="1500"><output id="j4-ov">R$ 1 500</output></div>
+  <div class="au-controle"><label for="j4-p">3 parcelas de</label><input id="j4-p" type="range" min="200" max="1200" step="10" value="600"><output id="j4-op">R$ 600</output></div>
+  <div class="au-controle"><label for="j4-r">Rende ao mês</label><input id="j4-r" type="range" min="0" max="5" step="0.5" value="1"><output id="j4-or">1%</output></div>
+  <div class="au-rolar"><table class="au-tabela" id="j4-tab"></table></div>
+  <div class="au-recado" id="j4-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Trazer para hoje (valor presente)</h2>
+  <div class="au-filme" data-filme="trazer" aria-label="Animação: 202 reais daqui a um mês valem 200 hoje a 1 por cento"></div>
+  <p>Dinheiro no futuro vale menos do que dinheiro hoje, porque o de hoje poderia render. Para comparar valores em datas diferentes, <b>divida pelo fator</b> de cada período:</p>
+  <p class="au-formula">valor hoje = valor futuro ÷ (1 + i)ⁿ</p>
+  <p>A 1% ao mês, R$ 202 daqui a 1 mês valem 202 ÷ 1,01 = R$ 200 hoje; R$ 204,02 daqui a 2 meses valem 204,02 ÷ 1,01² = R$ 200 hoje. Um produto pago assim vale <b>R$ 400 à vista</b>.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>A taxa escondida no parcelamento</h2>
+  <p>Produto de R$ 1 500 à vista, ou 3 × R$ 600 (entrada + 30 + 60 dias). Quem parcela paga 600 hoje e fica devendo <b>900</b>, que vira 600 em 1 mês e 600 em 2 meses:</p>
+  <p class="au-formula">900 = 600 ÷ (1 + i) + 600 ÷ (1 + i)²</p>
+  <p>Resolvendo (uma equação do 2º grau no fator), a taxa é de cerca de <b>21,5% ao mês</b>, e não os 20% que a loja "acrescentou". O truque da entrada: o juro é sobre o que você fica devendo, não sobre o preço todo.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Financiamento com amortização constante</h2>
+  <div class="au-filme" data-filme="sac" aria-label="Animação: em cada prestação o saldo cai 500 e os juros caem junto"></div>
+  <p>No sistema em que a dívida diminui sempre o mesmo valor (amortização constante), cada prestação é <b>a parte fixa + os juros sobre o saldo que ainda falta</b>. Financiamento de R$ 180 000, amortizando R$ 500 por mês, juros de 1%: antes da 10ª prestação o saldo é 180 000 − 9 × 500 = 175 500; a prestação é 500 + 1 755 = <b>R$ 2 255</b>. As prestações começam altas e vão caindo.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> para comparar dinheiro em datas diferentes, leve tudo para a mesma data dividindo (ou multiplicando) pelo fator (1 + i) de cada período.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="202 ÷ 1,01 + 204,02 ÷ 1,01² = 200 + 200 = 400 (ENEM 2019).">
+    <p>Duas parcelas, de R$ 202 (em 1 mês) e R$ 204,02 (em 2 meses), a 1% ao mês. O valor à vista é:</p>
+    <button type="button" class="au-alt">R$ 406,02</button><button type="button" class="au-alt">R$ 400,00</button><button type="button" class="au-alt">R$ 398,02</button><button type="button" class="au-alt">R$ 404,00</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="3" data-porque="Saldo antes da 10ª: 180 000 − 4 500 = 175 500. Prestação: 500 + 1% de 175 500 = 2 255 (ENEM 2015).">
+    <p>R$ 180 000 amortizados em R$ 500 por mês, mais 1% de juros sobre o saldo devedor. A 10ª prestação é:</p>
+    <button type="button" class="au-alt">R$ 2 300</button><button type="button" class="au-alt">R$ 2 075</button><button type="button" class="au-alt">R$ 2 138</button><button type="button" class="au-alt">R$ 2 255</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
