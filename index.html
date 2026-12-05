@@ -2959,7 +2959,7 @@
     #aba-conversa { position: relative; }
     .selo-aba { position: absolute; top: 4px; left: 50%; margin-left: 6px; }
     #vivo-comunidade, #vivo-treinar { display: none !important; } /* Comunidade sem nada acima dos stories (pedido do Miguel, 04/12) */
-    .indicador, #btn-mensagens { display: none !important; }
+    .indicador { display: none !important; }
     .gaveta-linha { border: 0; border-top: 1px solid var(--borda); margin: 8px 6px; }
     .gaveta a.aba { text-decoration: none; }
     .gaveta .aba-menu { display: flex; }
@@ -3021,6 +3021,17 @@
       body.menu-fixo .chip-sala, body.menu-fixo .toast-sim { bottom: 96px; }
     }
     @media (prefers-reduced-motion: reduce) { .gaveta, .gaveta-fundo { transition: none; } }
+
+    /* Prévia "igual ao Instagram": embaixo Início · Explorar · + · Trilhas · Perfil; no alto a marca à esquerda
+       e, à direita, notificações, mensagens e o menu. */
+    #aba-feed { order: 1; } #aba-explorar { order: 2; } #aba-postar { order: 3; } #aba-trilhas { order: 4; } #aba-perfil { order: 5; }
+    .abas #aba-perfil { display: flex !important; }
+    .abas #aba-conversa { display: none !important; }
+    #btn-aparencia, .topo #btn-perfil { display: none !important; }
+    .topo-interno #btn-menu { order: 99; margin-left: 2px; }
+    .topo-interno .marca { margin-right: auto; }
+    #aba-feed .nome-aba::before { content: ''; }
+    @media (min-width: 1024px) and (hover: hover) { body.menu-fixo .topo-interno #btn-menu { display: none !important; } }
 
     /* ===================== ESTILO SERRA ===================== */
     /* Escolha em Aparência: o site inteiro no visual da tela de entrada,
@@ -3725,7 +3736,7 @@
         <button class="aba" id="aba-feed" onclick="trocarAbaComunidade('agora')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3.5 10.5 12 3.5l8.5 7V19.5a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1z"/>
-          </svg><span class="nome-aba">Comunidade</span>
+          </svg><span class="nome-aba">Início</span>
         </button>
         <button class="aba" id="aba-trilhas" onclick="irPara('trilha')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -5182,6 +5193,7 @@ function preencherGaveta() {
   ['aba-treinar', 'aba-simulado', 'aba-arena', 'aba-redacao'].forEach(id => gaveta.append(copia(id)));
   gaveta.insertAdjacentHTML('beforeend', `<a class="aba" href="sisu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="nome-aba">Simulador do SISU</span></a>
     <hr class="gaveta-linha">`);
+  gaveta.insertAdjacentHTML('beforeend', `<button class="aba" onclick="abrirAparencia()"><span aria-hidden="true" style="font-size:19px;width:21px;text-align:center">🎨</span><span class="nome-aba">Aparência</span></button>`);
   ['aba-feedback', 'aba-config'].forEach(id => gaveta.append(copia(id)));
   gaveta.querySelectorAll('.aba').forEach(b => b.addEventListener('click', fecharGaveta));
   gaveta.removeAttribute('inert'); gaveta.setAttribute('aria-hidden', 'false');
