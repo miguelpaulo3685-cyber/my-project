@@ -1,0 +1,54 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 3</div>
+  <h1>Grandezas inversamente proporcionais</h1>
+  <p class="au-abre">Uma dobra, a outra cai pela metade. Mais trabalhadores, menos dias; mais velocidade, menos tempo. E o ENEM ainda mistura com "ao quadrado".</p>
+</header>
+
+<section class="cr-sim" aria-label="Trabalhadores e dias">
+  <h3>Uma obra que leva 120 dias com 1 pedreiro</h3>
+  <div class="au-controle"><label for="p3-n">Pedreiros</label><input id="p3-n" type="range" min="1" max="12" step="1" value="4"><output id="p3-on">4</output></div>
+  <div id="p3-gente" aria-hidden="true" style="font-size:24px;letter-spacing:2px;min-height:34px"></div>
+  <div class="cr-trio">
+    <div><small>Pedreiros</small><span class="cr-num" id="p3-p">4</span></div>
+    <div><small>Dias</small><span class="cr-num" id="p3-d">30</span></div>
+    <div><small>Pedreiros × dias</small><span class="cr-num" id="p3-k">120</span></div>
+  </div>
+  <div class="au-recado" id="p3-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>O que define a proporcionalidade inversa</h2>
+  <div class="au-filme" data-filme="hiperbole" aria-label="Animação: dobrar os pedreiros corta os dias pela metade"></div>
+  <p>Duas grandezas são <b>inversamente proporcionais</b> quando o <b>produto</b> entre elas é constante:</p>
+  <p class="au-formula">x · y = k &nbsp;⟺&nbsp; y = k ÷ x</p>
+  <p>No simulador, pedreiros × dias dá sempre 120: é a quantidade de trabalho da obra. Com 4 pedreiros, 30 dias; com 8, 15 dias. O gráfico é uma curva chamada <b>hipérbole</b>, que nunca toca os eixos.</p>
+  <p>Exemplos clássicos: velocidade e tempo (para a mesma distância), torneiras e tempo para encher, número de pessoas e porção de cada uma num bolo.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>"Inversamente proporcional ao quadrado"</h2>
+  <p>O ENEM traz fórmulas da física e da biologia: a intensidade da luz é inversamente proporcional ao <b>quadrado</b> da distância. Escreva: I = k ÷ d². Se a distância dobra, a intensidade fica <b>4 vezes</b> menor (2² = 4). Se triplica, 9 vezes menor.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Direta com uma, inversa com outra</h2>
+  <div class="au-filme" data-filme="combinada" aria-label="Animação: grandeza diretamente proporcional a uma e inversamente a outra"></div>
+  <p>Quando uma grandeza é diretamente proporcional a A e inversamente a B, escreva tudo numa fórmula só:</p>
+  <p class="au-formula">y = k · A ÷ B</p>
+  <p>O fluxo de água numa membrana é diretamente proporcional à vazão e inversamente à área: φ = k · vazão ÷ área. A unidade sai da própria fórmula: (mL/s) ÷ cm² = mL/(s · cm²).</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> direta é razão constante (y = kx); inversa é produto constante (xy = k). Monte a fórmula com o k e descubra o k com o dado que o enunciado dá.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="0" data-porque="O grupo com 2 pessoas leva 4 × 3 ÷ 2 = 6 s; os outros terminam em 4 s, mas a troca só acaba quando o último pneu fica pronto: 6 s (ENEM 2021).">
+    <p>Grupos de 3 pessoas trocam um pneu em 4 s (o tempo é inversamente proporcional ao número de pessoas). Se um grupo ficar com 2 pessoas, quanto tempo leva a troca dos 4 pneus?</p>
+    <button type="button" class="au-alt">6 s</button><button type="button" class="au-alt">5 s</button><button type="button" class="au-alt">4,4 s</button><button type="button" class="au-alt">2,7 s</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="I = k ÷ d²: distância × 3 → intensidade ÷ 9.">
+    <p>A intensidade de uma luz é inversamente proporcional ao quadrado da distância. Se a distância triplica, a intensidade:</p>
+    <button type="button" class="au-alt">cai para 1/3</button><button type="button" class="au-alt">cai para 1/6</button><button type="button" class="au-alt">cai para 1/9</button><button type="button" class="au-alt">fica 9 vezes maior</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
