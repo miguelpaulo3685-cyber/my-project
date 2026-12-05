@@ -47,7 +47,7 @@ window.TRILHAS_MM = {
   // questões resolvidas, exercícios e resumo. Pedido do Miguel (04/12): profundidade de cursinho.
   fundo: [],
   // Assuntos que viraram curso completo (aulas/curso.js + aulas/cursos/<id>/): número de etapas de cada um.
-  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8 },
+  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8 },
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
