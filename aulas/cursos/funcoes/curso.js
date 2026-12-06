@@ -47,7 +47,7 @@
         <div class="au-filme" data-filme="taxa" aria-label="Animação: taxa média de variação"></div>
         <p><b>Taxa = Δy/Δx = (y₂ − y₁)/(x₂ − x₁)</b>. Se a temperatura foi de 12 °C (3 h) a 24 °C (8 h), a taxa média é 12/5 = 2,4 °C por hora.</p></section>
       <section class="au-bloco"><h2>Os formatos que você precisa reconhecer</h2>
-        <ul class="au-pegadinhas"><li><b>Taxa constante → reta</b> (função afim): o y muda sempre o mesmo valor.</li><li><b>Taxa que cresce de forma constante → parábola</b> (quadrática).</li><li><b>Multiplica pelo mesmo fator → exponencial</b>: dobra, dobra, dobra.</li><li><b>Proporção inversa → hipérbole</b>: dobra o x, cai à metade o y.</li></ul>
+        <ul class="au-pegadinhas"><li><b>Taxa constante → reta</b> (função afim): o y muda sempre o mesmo valor.</li><li><b>Taxa que cresce de forma constante → parábola</b> (quadrática).</li><li><b>Multiplica pelo mesmo fator → exponencial</b>: dobra, dobra, dobra.</li><li><b>Proporção inversa → hipérbole</b>: dobra o x, cai à metade o y. Aparece sempre que um <b>produto é constante</b> (x · y = k).</li></ul>
         <p class="cr-ideia"><b>Ideia-chave:</b> olhe como o y muda: soma fixa = reta; multiplicação fixa = exponencial.</p></section>
       ${P(perg('Uma planta mede 10 cm e cresce 2 cm por semana. O gráfico altura × tempo é:', ['uma reta', 'uma parábola', 'uma exponencial', 'uma hipérbole'], 0, 'Taxa constante → reta.') + perg('Uma dívida cresce 10% ao mês. O gráfico é:', ['reta', 'exponencial', 'constante', 'decrescente'], 1, 'Multiplica por 1,1 a cada mês.'))}`
   };
@@ -131,11 +131,17 @@
     { t: 'O domínio de f(x) = √(x − 3) nos reais é:', a: ['x ≥ 3', 'x > 3', 'x ≤ 3', 'todos os reais', 'x ≠ 3'], c: 0, r: ['Raiz quadrada exige radicando ≥ 0.', 'x − 3 ≥ 0 → <b>x ≥ 3</b>.'] }
   ];
 
+  const reais = [
+    cursoMM.real('ENEM 2017 · Questão 162', 'O fisiologista inglês Archibald Vivian Hill propôs, em seus estudos, que a velocidade V de contração de um músculo ao ser submetido a um peso p é dada pela equação (p + a) (v + b) = K, com a, b e K constantes.\n\nUm fisioterapeuta, com o intuito de maximizar o efeito benéfico dos exercícios que recomendaria a um de seus pacientes, quis estudar essa equação e a classificou de acordo com o tipo de curva: semirreta oblíqua, semirreta horizontal, ramo de parábola, arco de circunferência ou ramo de hipérbole.\n\nO fisioterapeuta analisou a dependência entre v e p na equação de Hill e a classificou de acordo com sua representação geométrica no plano cartesiano, utilizando o par de coordenadas (p, V). Admita que K > 0.\n\nDisponível em: http://rspb.royalsocietypublishing.org. Acesso em: 14 jul. 2015 (adaptado).\n\nO gráfico da equação que o fisioterapeuta utilizou para maximizar o efeito dos exercícios é do tipo',
+      ['semirreta oblíqua.', 'semirreta horizontal.', 'ramo de parábola.', 'arco de circunferência.', 'ramo de hipérbole.'], 4,
+      ['Isolando: v + b = K/(p + a), ou seja, v = K/(p + a) − b.', 'É uma relação de proporção inversa (o produto de dois fatores é constante), deslocada nos eixos.', 'O gráfico de y = K/x é uma <b>hipérbole</b>; como p e v são positivos, aparece só um ramo. Resposta: E.'], 'Ver o produto e pensar em parábola (x²).')
+  ];
+
   cursoMM.definir('funcoes', {
     rotulo: 'Matemática · Módulo 3 · Curso completo', titulo: 'Funções e leitura de gráficos', icone: '📈',
     abre: 'A função como máquina, domínio e imagem, montar a lei, ler gráficos como o ENEM pede e reconhecer cada tipo de função pela taxa de variação.',
     caps: [['c1', '⚙️', 'O que é uma função', 12], ['c2', '👀', 'Ler gráficos', 15], ['c3', '📐', 'Taxa de variação e formatos', 14]],
-    paginas, sims, filmes, basico, enem, dificil, reais: [],
+    paginas, sims, filmes, basico, enem, dificil, reais,
     final: [basico[2], basico[4], enem[0], enem[3], enem[4], dificil[0], dificil[1], dificil[2]],
     revisao: { centro: 'FUNÇÕES', mapa: [['Função', '1 saída por entrada'], ['f(a)', 'troque x por a'], ['Domínio', 'x permitidos'], ['Gráfico', 'eixos primeiro'], ['Taxa', 'Δy/Δx'], ['Formatos', 'reta, parábola, exponencial']],
       resumo: [['Fixo + taxa × x', 'reta'], ['Zero da função', 'f(x) = 0'], ['Crescente', 'sobe para a direita'], ['Maior aumento', 'trecho mais inclinado'], ['Multiplica fixo', 'exponencial'], ['f(g(x))', 'calcula g primeiro'], ['Inversa', 'troca x e y e isola']],
