@@ -82,7 +82,7 @@
         const t = Math.max(4, Math.min(10, Math.floor(110 / Math.max(...pares.map(k => Nn / k)))));
         $(raiz, 'v1-ret').innerHTML = pares.map(k => `<div title="${k} × ${Nn / k}"><div style="display:grid;grid-template-columns:repeat(${Nn / k},${t}px);gap:1px">${Array(Nn).fill(`<i style="height:${t}px;background:${COR.azul};border-radius:1px"></i>`).join('')}</div><small>${k} × ${Nn / k}</small></div>`).join('');
         $(raiz, 'v1-conta').textContent = `Divisores de ${Nn}: ${d.join(', ')} (${d.length} divisores)`;
-        $(raiz, 'v1-recado').textContent = d.length === 2 ? `${Nn} é primo: só dá para arrumar em uma fila.` : `${pares.length} retângulos diferentes → divisores em ${pares.length} pares.` + (Number.isInteger(Math.sqrt(Nn)) ? ` Um deles é quadrado (${Math.sqrt(Nn)} × ${Math.sqrt(Nn)}): por isso o número de divisores é ímpar.` : '');
+        $(raiz, 'v1-recado').textContent = d.length === 2 ? `${Nn} é primo: só dá para arrumar em uma fila.` : (Number.isInteger(Math.sqrt(Nn)) ? `${pares.length} retângulos. Os divisores vêm em pares, menos o ${Math.sqrt(Nn)}, que forma par com ele mesmo (${Math.sqrt(Nn)} × ${Math.sqrt(Nn)}): por isso a quantidade de divisores é ímpar.` : `${pares.length} retângulos diferentes → divisores em ${pares.length} pares.`);
       };
       n.addEventListener('input', des); des();
     },

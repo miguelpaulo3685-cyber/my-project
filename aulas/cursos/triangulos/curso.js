@@ -73,6 +73,9 @@
         const e = 60 / Math.max(A + C, B + C, A + B), ax = A * e, by = B * e;
         const ux = by / (C * e), uy = -ax / (C * e); // normal externa da hipotenusa
         const h = C * e;
+        const xs = [-by, 0, ax, ux * h, ax + ux * h], ys = [ax, 0, -by, -by + uy * h, uy * h];
+        const x0 = Math.min(...xs) - 3, y0 = Math.min(...ys) - 3, w = Math.max(...xs) - x0 + 3, hh = Math.max(...ys) - y0 + 3;
+        $(raiz, 's2-svg').setAttribute('viewBox', `${x0} ${y0} ${w} ${hh}`);
         $(raiz, 's2-svg').innerHTML = `<rect x="0" y="0" width="${ax}" height="${ax}" fill="${COR.azul}" opacity=".45"/>` +
           `<rect x="${-by}" y="${-by}" width="${by}" height="${by}" fill="${COR.amarelo}" opacity=".45"/>` +
           `<polygon points="${ax},0 0,${-by} ${ux * h},${-by + uy * h} ${ax + ux * h},${uy * h}" fill="${COR.verde}" opacity=".45"/>` +

@@ -36,6 +36,7 @@
 .au-legenda { font-size: 13px; color: var(--texto-fraco); text-align: center; }
 .au-leitura .au-legenda { text-align: left; }
 .au-formula { font: 600 17px/1.5 var(--fonte); font-variant-numeric: tabular-nums; background: var(--marca-suave); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; overflow-x: auto; white-space: nowrap; }
+.cr-sim .au-formula { white-space: normal; overflow-wrap: anywhere; font-size: 16px; }
 
 .au-graficos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .au-graficos figure { margin: 0; }
