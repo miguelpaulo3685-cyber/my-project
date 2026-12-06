@@ -36,6 +36,7 @@
         <p><b>Expoente negativo</b> não deixa o número negativo: 2⁻³ = 1/2³ = 1/8. Sai de 2⁰ ÷ 2³ = 2⁰⁻³.</p>
         <p><b>Não existe regra para soma:</b> 2³ + 2² = 8 + 4 = 12, e não 2⁵. Mas dá para colocar em evidência: 2³ + 2³ = 2 · 2³ = 2⁴.</p>
         <p><b>Bases diferentes:</b> transforme numa só. 4³ · 8 = (2²)³ · 2³ = 2⁶ · 2³ = 2⁹.</p>
+        <h3>Expressões numéricas: a ordem</h3><p>1º parênteses (depois colchetes e chaves), 2º <b>potências e raízes</b>, 3º × e ÷ (da esquerda para a direita), 4º + e −. Exemplo: 2 + 3 · 2³ = 2 + 3 · 8 = 2 + 24 = <b>26</b> (e não 5³ = 125). Com (2 + 3) · 2³ = 5 · 8 = 40.</p>
         <p class="cr-ideia"><b>Ideia-chave:</b> mesma base: × soma, ÷ subtrai, potência de potência multiplica. Soma não tem atalho.</p></section>
       ${P(perg('5⁷ ÷ 5⁴ × 5 =', ['5²', '5⁴', '5¹²', '5³'], 1, '7 − 4 + 1 = 4.') + perg('2¹⁰ + 2¹⁰ =', ['2²⁰', '4¹⁰', '2¹¹', '4²⁰'], 2, '2 · 2¹⁰ = 2¹¹.'))}`,
     c3: `<header><div class="au-trilha">Aprender · Capítulo 3</div><h1>Potências de 10 e notação científica</h1>
@@ -120,7 +121,8 @@
     { t: '(2³)² =', a: ['2⁵', '2⁶', '2⁹', '4⁶'], c: 1, r: ['Potência de potência: multiplica.', '<b>2⁶</b> = 64.'] },
     { t: '10⁵ ÷ 10⁸ =', a: ['10³', '10⁻³', '10¹³', '10⁴⁰'], c: 1, r: ['5 − 8 = −3.', '<b>10⁻³</b> = 0,001.'] },
     { t: '3 400 000 em notação científica:', a: ['34 × 10⁵', '3,4 × 10⁶', '3,4 × 10⁵', '0,34 × 10⁷'], c: 1, r: ['A vírgula anda 6 casas para a esquerda.', '<b>3,4 × 10⁶</b>.'] },
-    { t: '(1/2)³ =', a: ['3/2', '1/6', '1/8', '3/8'], c: 2, r: ['1³/2³.', '<b>1/8</b>.'] }
+    { t: '(1/2)³ =', a: ['3/2', '1/6', '1/8', '3/8'], c: 2, r: ['1³/2³.', '<b>1/8</b>.'] },
+    { t: '10 − 2 · 3² + 4 =', a: ['76', '−4', '68', '−8'], c: 1, r: ['Potência primeiro: 3² = 9; depois 2 · 9 = 18.', '10 − 18 + 4 = <b>−4</b>.'] }
   ];
   const enem = [
     { t: 'Uma bactéria se divide em duas a cada 20 minutos. Partindo de uma, quantas haverá depois de 3 horas?', a: ['512', '18', '256', '1 024', '27'], c: 0, r: ['3 h = 9 períodos de 20 min.', '2⁹ = <b>512</b>.'], armadilha: 'Multiplicar 2 × 9 = 18 em vez de elevar.' },
@@ -148,7 +150,7 @@
 
   cursoMM.definir('potencia', {
     rotulo: 'Matemática · Módulo 1 · Curso completo', titulo: 'Potenciação e notação científica', icone: '🚀',
-    abre: 'Multiplicação repetida, as cinco propriedades, expoente zero e negativo, potências de 10 e a notação científica que o ENEM cobra todo ano.',
+    abre: 'Multiplicação repetida, as cinco propriedades, expressões numéricas, expoente zero e negativo, potências de 10 e a notação científica que o ENEM cobra todo ano.',
     caps: [['c1', '🚀', 'O que é potência', 13], ['c2', '🧩', 'As propriedades', 15], ['c3', '🔬', 'Notação científica', 15]],
     paginas, sims, filmes, basico, enem, dificil, reais,
     final: [basico[3], basico[6], enem[0], enem[2], enem[5], dificil[0], dificil[1], reais[0]],
