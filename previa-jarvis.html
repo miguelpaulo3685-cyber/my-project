@@ -2,72 +2,145 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prévia Jarvis</title>
 <style>
-:root{--c:#3fe0ff;--c2:#1aa6c9;--bg:#05080d;--txt:#d8f6ff}
-*{box-sizing:border-box}body{margin:0;background:#0d0f12;color:#eee;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
-.aula{max-width:640px;margin:0 auto;padding:24px 16px 120px}
-.aula small{color:#7fd8a0;letter-spacing:.1em;font-weight:700}.aula h1{font:700 30px Georgia,serif;margin:6px 0}
-.aula p{color:#bbb}.cx{background:#16191d;border:1px solid #262a30;border-radius:16px;padding:16px;margin:14px 0}
-.orb{position:fixed;right:18px;bottom:18px;width:74px;height:74px;border-radius:50%;border:none;cursor:pointer;
-background:radial-gradient(circle,#0b2a35 40%,#04121a 70%);box-shadow:0 0 0 2px var(--c),0 0 24px var(--c),inset 0 0 18px var(--c2);
-color:var(--c);font:700 10px/1 system-ui;letter-spacing:.12em;animation:pulso 2.4s infinite}
-.orb::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(63,224,255,.6);animation:gira 8s linear infinite}
-@keyframes pulso{50%{box-shadow:0 0 0 2px var(--c),0 0 40px var(--c),inset 0 0 26px var(--c2)}}@keyframes gira{to{transform:rotate(360deg)}}
-.dica{position:fixed;right:100px;bottom:36px;background:#0b2a35;color:var(--txt);border:1px solid var(--c2);padding:6px 10px;border-radius:10px;font-size:13px}
-.holo{position:fixed;inset:0;background:rgba(2,6,10,.92);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
-.holo.on{display:flex}.painel{width:100%;max-width:720px;max-height:96vh;overflow:auto;border:1px solid rgba(63,224,255,.5);border-radius:18px;
-background:linear-gradient(180deg,rgba(10,40,55,.55),rgba(3,10,16,.8));box-shadow:0 0 40px rgba(63,224,255,.25),inset 0 0 60px rgba(63,224,255,.06);color:var(--txt);padding:16px;position:relative;animation:entra .5s}
-@keyframes entra{from{opacity:0;transform:scale(.94);filter:blur(6px)}}
-.painel::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;background:repeating-linear-gradient(0deg,rgba(63,224,255,.05) 0 1px,transparent 1px 4px)}
-.topo{display:flex;justify-content:space-between;align-items:center;font:700 12px system-ui;letter-spacing:.18em;color:var(--c)}
-.topo button{background:none;border:1px solid var(--c2);color:var(--c);border-radius:8px;padding:4px 10px;cursor:pointer}
-h2{margin:8px 0 2px;font:700 22px system-ui;text-shadow:0 0 12px var(--c)}
-.fala{min-height:48px;color:#bdefff}
-svg{width:100%;height:auto;display:block;touch-action:none}
-.org{cursor:pointer;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .3s}.org:hover,.org.sel{filter:drop-shadow(0 0 6px #fff)}
-.rot{font:600 11px system-ui;fill:var(--txt);opacity:0;transition:opacity .6s}.aberto .rot{opacity:1}
-.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acoes button{flex:1;min-width:130px;background:rgba(63,224,255,.1);border:1px solid var(--c2);color:var(--c);border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
-.info{margin-top:10px;border-left:3px solid var(--c);padding:8px 12px;background:rgba(63,224,255,.06);border-radius:0 10px 10px 0;min-height:60px}
-.scan{position:absolute;left:0;right:0;height:3px;background:var(--c);box-shadow:0 0 16px var(--c);top:0;animation:scan 1.4s ease-out forwards;z-index:2}
-@keyframes scan{to{top:100%;opacity:0}}
+:root{--c:#45e6ff;--c2:#1590b8;--txt:#cff6ff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#020509;color:var(--txt);font:15px/1.45 system-ui,sans-serif;overflow:hidden}
+#cena{position:fixed;inset:0}
+.hud{position:fixed;inset:10px;pointer-events:none;border:1px solid rgba(69,230,255,.18);border-radius:14px}
+.hud::before,.hud::after{content:"";position:absolute;width:40px;height:40px;border:2px solid var(--c);filter:drop-shadow(0 0 6px var(--c))}
+.hud::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.hud::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.scanlines{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(69,230,255,.04) 0 1px,transparent 1px 3px)}
+.varre{position:fixed;left:0;right:0;height:2px;background:var(--c);box-shadow:0 0 18px 4px var(--c);opacity:.7;animation:v 4s linear infinite;pointer-events:none}
+@keyframes v{from{top:0}to{top:100%}}
+.topo{position:fixed;left:24px;top:22px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.titulo b{display:block;font:800 13px system-ui;letter-spacing:.3em;color:var(--c);text-shadow:0 0 10px var(--c)}
+.titulo h1{margin:2px 0 0;font:300 clamp(22px,5vw,40px) system-ui;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 0 18px rgba(69,230,255,.8)}
+.titulo small{color:#7fcfe6;letter-spacing:.15em;font-size:11px}
+.dados{font:11px ui-monospace,monospace;text-align:right;color:#7fcfe6;line-height:1.7}
+.orb{position:fixed;right:22px;bottom:22px;width:118px;height:118px;pointer-events:auto;cursor:pointer}
+.orb svg{width:100%;height:100%;overflow:visible}.orb .r1{animation:g 9s linear infinite;transform-origin:60px 60px}.orb .r2{animation:g 5s linear infinite reverse;transform-origin:60px 60px}
+@keyframes g{to{transform:rotate(360deg)}}
+.fala{position:fixed;left:24px;right:160px;bottom:26px;min-height:44px;font:500 clamp(14px,2.4vw,18px) system-ui;color:#e6fbff;text-shadow:0 0 8px rgba(69,230,255,.7)}
+.fala::before{content:"J.A.R.V.I.S. ›";display:block;font:800 11px system-ui;letter-spacing:.25em;color:var(--c)}
+.cartoes{position:fixed;inset:0;pointer-events:none}
+.cartao{position:absolute;width:178px;padding:10px 12px;border:1px solid rgba(69,230,255,.7);border-radius:10px;background:linear-gradient(160deg,rgba(15,70,95,.75),rgba(3,18,28,.85));
+box-shadow:0 0 18px rgba(69,230,255,.35),inset 0 0 18px rgba(69,230,255,.12);font-size:12.5px;opacity:0;transform:scale(.6);transition:opacity .5s,transform .5s;backdrop-filter:blur(3px)}
+.cartao.on{opacity:1;transform:scale(1)}.cartao b{display:block;color:var(--c);font-size:13px;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+.cartao .ic{float:right;font-size:22px;filter:drop-shadow(0 0 6px var(--c))}
+#linhas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.botoes{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:center}
+.botoes button{background:rgba(69,230,255,.08);color:var(--c);border:1px solid var(--c2);border-radius:999px;padding:9px 16px;font:700 12px system-ui;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 12px rgba(69,230,255,.2)}
+.botoes button:hover{background:rgba(69,230,255,.2)}
+.dica{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);font:11px system-ui;letter-spacing:.2em;color:#7fcfe6;opacity:.7;pointer-events:none;animation:some 4s 2s forwards}
+@keyframes some{to{opacity:0}}
+.inicio{position:fixed;inset:0;background:#020509;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:5;transition:opacity .8s}
+.inicio.fora{opacity:0;pointer-events:none}.inicio p{letter-spacing:.3em;color:var(--c);font:700 12px system-ui}
+@media(max-width:600px){.cartao{width:140px;font-size:11px}.dados{display:none}.botoes{bottom:110px}.fala{right:130px}.orb{width:96px;height:96px}}
 </style></head><body>
-<div class="aula"><small>BIOLOGIA · CITOLOGIA · CAPÍTULO 3</small><h1>Organelas</h1>
-<p>A célula funciona como uma fábrica: cada organela tem uma função. A mitocôndria produz energia (ATP) pela respiração celular, o retículo e o complexo golgiense fabricam e empacotam substâncias...</p>
-<div class="cx">📌 <b>Exemplo de trecho difícil:</b> "As proteínas produzidas no retículo endoplasmático rugoso seguem para o complexo golgiense, onde são modificadas e empacotadas em vesículas."</div>
-<p>Se o aluno se perder aqui, ele chama o Jarvis no canto da tela. →</p></div>
-<span class="dica">Se perdeu? Me chame</span>
-<button class="orb" id="orb" aria-label="Abrir J.A.R.V.I.S.">J.A.R.V.I.S.</button>
+<div id="cena"></div><svg id="linhas"></svg><div class="cartoes" id="cartoes"></div>
+<div class="scanlines"></div><div class="varre"></div><div class="hud"></div>
+<div class="topo"><div class="titulo"><b>CÉLULA ANIMAL · MODO APOIO</b><h1>Organelas</h1><small>BIOLOGIA › CITOLOGIA › CAPÍTULO 3</small></div>
+<div class="dados" id="dados">ROTAÇÃO 0°<br>ESCALA 10 µm<br>PEÇAS 6/6<br>STATUS ESTÁVEL</div></div>
+<div class="dica">ARRASTE PARA GIRAR · TOQUE NAS PEÇAS</div>
+<div class="botoes"><button id="bSep">⟐ Separar peças</button><button id="bCam">▶ Caminho da proteína</button></div>
+<div class="fala" id="fala"></div>
+<div class="orb" id="orb" title="J.A.R.V.I.S."><svg viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="56" fill="none" stroke="#45e6ff" stroke-opacity=".25"/>
+<g class="r1"><circle cx="60" cy="60" r="50" fill="none" stroke="#45e6ff" stroke-width="3" stroke-dasharray="40 14 8 14"/></g>
+<g class="r2"><circle cx="60" cy="60" r="40" fill="none" stroke="#45e6ff" stroke-width="1.5" stroke-dasharray="3 5"/></g>
+<circle cx="60" cy="60" r="30" fill="#04202b" stroke="#45e6ff" stroke-width="2"/>
+<text x="60" y="64" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1.5" fill="#45e6ff">J.A.R.V.I.S.</text></svg></div>
+<div class="inicio" id="inicio"><svg width="90" height="90" viewBox="0 0 120 120"><g class="r1" style="animation:g 1.2s linear infinite;transform-origin:60px 60px"><circle cx="60" cy="60" r="50" fill="none" stroke="#45e6ff" stroke-width="3" stroke-dasharray="60 30"/></g></svg><p>INICIALIZANDO J.A.R.V.I.S.</p></div>
 
-<div class="holo" id="holo"><div class="painel"><div class="scan"></div>
-<div class="topo"><span>J.A.R.V.I.S. · APOIO</span><button id="fechar">fechar ✕</button></div>
-<h2>Célula animal</h2><div class="fala" id="fala"></div>
-<svg id="cel" viewBox="0 0 400 300">
-<defs><radialGradient id="g" cx="50%" cy="45%"><stop offset="0" stop-color="#3fe0ff" stop-opacity=".18"/><stop offset="1" stop-color="#3fe0ff" stop-opacity=".02"/></radialGradient></defs>
-<g class="org" data-k="membrana"><ellipse cx="200" cy="150" rx="150" ry="110" fill="url(#g)" stroke="#3fe0ff" stroke-width="2.5"/></g>
-<g class="org" data-k="nucleo" data-dx="0" data-dy="-6"><circle cx="200" cy="150" r="38" fill="rgba(63,224,255,.18)" stroke="#3fe0ff" stroke-width="2"/><circle cx="208" cy="144" r="10" fill="#3fe0ff" opacity=".6"/><text class="rot" x="200" y="205" text-anchor="middle">Núcleo</text></g>
-<g class="org" data-k="mito" data-dx="-120" data-dy="-70"><ellipse cx="120" cy="120" rx="26" ry="12" fill="rgba(255,120,90,.25)" stroke="#ff8a6a" stroke-width="2"/><path d="M98 120q6-8 11 0t11 0 11 0 11 0" fill="none" stroke="#ff8a6a"/><text class="rot" x="120" y="146" text-anchor="middle">Mitocôndria</text></g>
-<g class="org" data-k="golgi" data-dx="110" data-dy="-80"><path d="M262 104q22-10 44 0M258 114q26-10 52 0M262 124q22-10 44 0" fill="none" stroke="#ffd36a" stroke-width="3"/><text class="rot" x="284" y="146" text-anchor="middle">Complexo golgiense</text></g>
-<g class="org" data-k="rer" data-dx="-110" data-dy="70"><path d="M110 185q20-14 40 0t40 0M110 198q20-14 40 0t40 0" fill="none" stroke="#9b8cff" stroke-width="3"/><g fill="#9b8cff"><circle cx="118" cy="181" r="2.5"/><circle cx="140" cy="176" r="2.5"/><circle cx="162" cy="188" r="2.5"/><circle cx="182" cy="192" r="2.5"/></g><text class="rot" x="150" y="220" text-anchor="middle">Retículo rugoso</text></g>
-<g class="org" data-k="lis" data-dx="120" data-dy="70"><circle cx="280" cy="190" r="13" fill="rgba(110,255,160,.2)" stroke="#6effa0" stroke-width="2"/><text class="rot" x="280" y="218" text-anchor="middle">Lisossomo</text></g>
-</svg>
-<div class="acoes"><button id="separar">🧩 Separar as peças</button><button id="caminho">▶ Ver o caminho da proteína</button></div>
-<div class="info" id="info">Toque em qualquer parte da célula.</div>
-</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const $=id=>document.getElementById(id), info={
-membrana:['Membrana plasmática','O "portão" da fábrica: controla o que entra e sai da célula.'],
-nucleo:['Núcleo','A "diretoria": guarda o DNA, com as instruções para fabricar cada proteína.'],
-mito:['Mitocôndria','A "usina": faz a respiração celular e produz ATP, a energia da célula.'],
-golgi:['Complexo golgiense','Os "Correios": recebe proteínas, modifica, empacota em vesículas e envia.'],
-rer:['Retículo endoplasmático rugoso','A "linha de montagem": os ribossomos grudados nele (pontinhos) fabricam proteínas.'],
-lis:['Lisossomo','A "reciclagem": enzimas que digerem restos e partes velhas da célula.']};
-function falar(t){const f=$('fala');f.textContent='';let i=0;clearInterval(falar.t);falar.t=setInterval(()=>{f.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(falar.t)},18)}
-$('orb').onclick=()=>{$('holo').classList.add('on');falar('Vi que você está em Organelas. Vou te mostrar a célula por dentro: toque nas peças ou separe tudo.')};
-$('fechar').onclick=()=>$('holo').classList.remove('on');
-let aberto=false;$('separar').onclick=()=>{aberto=!aberto;$('cel').classList.toggle('aberto',aberto);
-document.querySelectorAll('.org[data-dx]').forEach(g=>g.style.transform=aberto?`translate(${g.dataset.dx*0.35}px,${g.dataset.dy*0.35}px)`:'');
-$('separar').textContent=aberto?'🧲 Juntar de novo':'🧩 Separar as peças';falar(aberto?'Peças separadas. Toque em cada uma para saber o que faz.':'Tudo de volta no lugar.')};
-document.querySelectorAll('.org').forEach(g=>g.onclick=()=>{document.querySelectorAll('.org').forEach(x=>x.classList.remove('sel'));g.classList.add('sel');const[t,d]=info[g.dataset.k];$('info').innerHTML=`<b>${t}</b><br>${d}`;falar(t+'.')});
-$('caminho').onclick=async()=>{const passos=[['nucleo','1. O núcleo manda a receita (RNA) com a instrução da proteína.'],['rer','2. Os ribossomos do retículo rugoso montam a proteína.'],['golgi','3. O complexo golgiense modifica e empacota em vesículas.'],['membrana','4. A vesícula se funde à membrana e a proteína sai da célula.']];
-for(const[k,t]of passos){const g=document.querySelector(`.org[data-k="${k}"]`);document.querySelectorAll('.org').forEach(x=>x.classList.remove('sel'));g.classList.add('sel');$('info').innerHTML=t;falar(t);await new Promise(r=>setTimeout(r,3200))}
-falar('Esse é exatamente o trecho difícil da aula. Agora ficou mais fácil?')};
+const C=0x45e6ff, $=id=>document.getElementById(id);
+const W=()=>innerWidth,H=()=>innerHeight;
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W(),H());$('cena').appendChild(ren.domElement);
+const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,W()/H(),.1,100);cam.position.set(0,0.4,13);
+const raiz=new THREE.Group();cena.add(raiz);
+
+// material holográfico: casca translúcida + arestas brilhantes (somando luz)
+function holo(geo,cor=C,op=.12,lin=.45){const g=new THREE.Group();
+ g.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:cor,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide})));
+ g.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:cor,transparent:true,opacity:lin,blending:THREE.AdditiveBlending,depthWrite:false})));return g}
+
+// partículas de fundo
+const pg=new THREE.BufferGeometry(),pp=[];for(let i=0;i<700;i++)pp.push((Math.random()-.5)*30,(Math.random()-.5)*20,(Math.random()-.5)*20-6);
+pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));cena.add(new THREE.Points(pg,new THREE.PointsMaterial({color:C,size:.03,transparent:true,opacity:.6})));
+// plataforma (anéis no chão, como no vídeo)
+const base=new THREE.Group();base.position.y=-2.9;cena.add(base);
+[3.2,3.6,4.3].forEach((r,i)=>{const a=new THREE.Mesh(new THREE.RingGeometry(r,r+.03+i*.01,96),new THREE.MeshBasicMaterial({color:C,transparent:true,opacity:.5-i*.12,side:2,blending:THREE.AdditiveBlending}));a.rotation.x=-Math.PI/2;base.add(a)});
+const traco=new THREE.Mesh(new THREE.RingGeometry(3.85,3.95,64,1,0,Math.PI*.6),new THREE.MeshBasicMaterial({color:C,transparent:true,opacity:.8,side:2}));traco.rotation.x=-Math.PI/2;base.add(traco);
+
+// peças da célula
+const pecas={};
+function peca(id,obj,pos,sep,info){obj.position.copy(pos);obj.userData={id,pos:pos.clone(),sep:sep,info};raiz.add(obj);pecas[id]=obj;return obj}
+const membrana=holo(new THREE.SphereGeometry(2.6,28,16),C,.04,.16);membrana.scale.set(1.25,1,1);
+peca('membrana',membrana,new THREE.Vector3(),new THREE.Vector3(0,0,0),['Membrana plasmática','O portão da fábrica: escolhe o que entra e sai.','🛡️']);
+const nuc=new THREE.Group();nuc.add(holo(new THREE.SphereGeometry(.95,32,20),C,.16));const nuc2=holo(new THREE.SphereGeometry(.35,16,12),0xffffff,.35);nuc2.position.set(.25,.2,.2);nuc.add(nuc2);
+peca('nucleo',nuc,new THREE.Vector3(0,.1,0),new THREE.Vector3(0,1.4,0),['Núcleo','A diretoria: guarda o DNA com a receita de cada proteína.','🧬']);
+const mito=new THREE.Group();const mc=holo(new THREE.SphereGeometry(.5,24,14),0xff8a6a,.18);mc.scale.set(1.8,.75,.75);mito.add(mc);
+const crista=new THREE.Mesh(new THREE.TorusKnotGeometry(.35,.04,80,6,2,5),new THREE.MeshBasicMaterial({color:0xff8a6a,transparent:true,opacity:.7,blending:THREE.AdditiveBlending}));crista.scale.set(1.9,.6,.6);mito.add(crista);mito.rotation.z=.4;
+peca('mito',mito,new THREE.Vector3(-1.9,.9,.6),new THREE.Vector3(-3.6,1.6,.6),['Mitocôndria','A usina: respiração celular, produz ATP (energia).','⚡']);
+const golgi=new THREE.Group();for(let i=0;i<5;i++){const t=holo(new THREE.TorusGeometry(.75-i*.06,.07,8,40,Math.PI*.9),0xffd36a,.3);t.position.y=i*.17-.34;t.rotation.z=Math.PI*.05;golgi.add(t)}
+peca('golgi',golgi,new THREE.Vector3(1.8,.8,.3),new THREE.Vector3(3.6,1.7,.3),['Complexo golgiense','Os Correios: modifica e empacota em vesículas.','📦']);
+const rer=new THREE.Group();for(let i=0;i<3;i++){const t=holo(new THREE.TorusGeometry(1.25+i*.25,.06,6,60,Math.PI*.8),0x9b8cff,.3);t.rotation.z=Math.PI*1.1;rer.add(t)}
+for(let i=0;i<40;i++){const a=Math.PI*1.1+Math.random()*Math.PI*.8,r=1.25+Math.floor(Math.random()*3)*.25,s=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),new THREE.MeshBasicMaterial({color:0xc9c0ff}));s.position.set(Math.cos(a)*r,Math.sin(a)*r,(Math.random()-.5)*.1);rer.add(s)}
+peca('rer',rer,new THREE.Vector3(0,.1,0),new THREE.Vector3(-1.2,-1.9,0),['Retículo rugoso','A linha de montagem: os ribossomos (pontinhos) fabricam proteínas.','🏭']);
+const lis=new THREE.Group();[[0,0,0],[.6,.4,.2],[-.3,.5,-.3]].forEach(p=>{const s=holo(new THREE.SphereGeometry(.28,16,10),0x6effa0,.25);s.position.set(...p);lis.add(s)});
+peca('lis',lis,new THREE.Vector3(1.5,-1.3,.6),new THREE.Vector3(3.4,-1.9,.6),['Lisossomo','A reciclagem: enzimas que digerem restos da célula.','♻️']);
+// vesícula para a animação do caminho
+const ves=holo(new THREE.SphereGeometry(.16,12,8),0xffffff,.6);ves.visible=false;raiz.add(ves);
+
+// cartões flutuantes
+const cards={};Object.values(pecas).forEach(o=>{const[t,d,ic]=o.userData.info,el=document.createElement('div');el.className='cartao';el.innerHTML=`<span class="ic">${ic}</span><b>${t}</b>${d}`;$('cartoes').appendChild(el);cards[o.userData.id]=el});
+
+// interação: arrastar gira, toque seleciona
+let rx=.25,ry=0,vx=0,vy=.003,arr=false,lx,ly,mov=0;
+ren.domElement.addEventListener('pointerdown',e=>{arr=true;lx=e.clientX;ly=e.clientY;mov=0});
+addEventListener('pointerup',e=>{arr=false;if(mov<6)tocar(e)});
+addEventListener('pointermove',e=>{if(!arr)return;const dx=e.clientX-lx,dy=e.clientY-ly;mov+=Math.abs(dx)+Math.abs(dy);vy=dx*.0006;vx=dy*.0006;ry+=dx*.008;rx+=dy*.008;lx=e.clientX;ly=e.clientY});
+const ray=new THREE.Raycaster();
+function tocar(e){if(e.target!==ren.domElement)return;ray.setFromCamera({x:e.clientX/W()*2-1,y:-e.clientY/H()*2+1},cam);
+ const hits=ray.intersectObjects(raiz.children,true).filter(h=>h.object.type==='Mesh');let o=null;
+ for(const h of hits){let p=h.object;while(p&&!p.userData.id)p=p.parent;if(p&&p.userData.id!=='membrana'){o=p;break}if(p&&!o)o=p}
+ if(o)selecionar(o.userData.id)}
+let sel=null;function selecionar(id){sel=id;Object.entries(cards).forEach(([k,c])=>c.classList.toggle('on',k===id||(aberto&&k!=='membrana')));const[t,d]=pecas[id].userData.info;falar(t+'. '+d)}
+
+// separar
+let aberto=false,t0=0;
+$('bSep').onclick=()=>{aberto=!aberto;$('bSep').textContent=aberto?'⟐ Juntar peças':'⟐ Separar peças';
+ Object.entries(cards).forEach(([k,c])=>c.classList.toggle('on',aberto&&k!=='membrana'));
+ falar(aberto?'Peças separadas. Gire a célula e toque em cada uma para ver o que ela faz.':'Tudo de volta no lugar.')};
+
+// caminho da proteína
+$('bCam').onclick=async()=>{if(!aberto)$('bSep').click();await esp(900);
+ const rota=[['nucleo','O núcleo envia a receita da proteína, o RNA.'],['rer','No retículo rugoso, os ribossomos montam a proteína.'],['golgi','O complexo golgiense modifica e empacota em uma vesícula.'],['membrana','A vesícula se funde à membrana e a proteína sai da célula.']];
+ ves.visible=true;for(const[k,txt]of rota){selecionar(k);falar(txt);const alvo=k==='membrana'?new THREE.Vector3(5.5,0,1.2):pecas[k].position.clone();await voar(alvo);await esp(1900)}
+ ves.visible=false;falar('Esse é o trecho difícil da aula. Agora ficou claro?')};
+const esp=ms=>new Promise(r=>setTimeout(r,ms));
+function voar(alvo){return new Promise(r=>{const ini=ves.position.clone(),t=performance.now();(function f(){const k=Math.min(1,(performance.now()-t)/1100),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;ves.position.lerpVectors(ini,alvo,e);k<1?requestAnimationFrame(f):r()})()})}
+
+// fala letra por letra
+function falar(t){const f=$('fala');clearInterval(falar.i);let n=0;f.textContent='';falar.i=setInterval(()=>{f.textContent=t.slice(0,++n);if(n>=t.length)clearInterval(falar.i)},16)}
+
+// linhas dos cartões até as peças
+const v=new THREE.Vector3();
+function loop(){requestAnimationFrame(loop);const agora=performance.now()/1000;
+ if(!arr){ry+=vy;rx+=vx;vx*=.95;vy=vy*.98+.003*.02}rx=Math.max(-1,Math.min(1,rx));raiz.rotation.set(rx,ry,0);
+ base.rotation.y=agora*.2;traco.rotation.z=-agora*.6;
+ Object.values(pecas).forEach(o=>{const d=o.userData,alvo=aberto?d.sep:d.pos;o.position.lerp(alvo,.06);
+  o.scale.setScalar(o.userData.id==='membrana'?1:(sel===d.id?1.15+Math.sin(agora*5)*.04:1));if(o.userData.id==='membrana')o.scale.set(1.25,1,1);
+  if(d.id!=='membrana')o.rotation.y+=.004});
+ ren.render(cena,cam);
+ let svg='';Object.entries(cards).forEach(([k,c])=>{if(!c.classList.contains('on'))return;pecas[k].getWorldPosition(v);v.project(cam);
+  const x=(v.x+1)/2*W(),y=(1-v.y)/2*H(),cx=x+(x<W()/2?-200:40),cy=y-90;c.style.left=Math.max(14,Math.min(W()-190,cx))+'px';c.style.top=Math.max(90,Math.min(H()-220,cy))+'px';
+  const bx=parseFloat(c.style.left)+(x<W()/2?c.offsetWidth:0),by=parseFloat(c.style.top)+20;
+  svg+=`<polyline points="${x},${y} ${(x+bx)/2},${by} ${bx},${by}" fill="none" stroke="#45e6ff" stroke-width="1.2" opacity=".8"/><circle cx="${x}" cy="${y}" r="4" fill="#45e6ff"/>`});
+ $('linhas').innerHTML=svg;
+ $('dados').innerHTML=`ROTAÇÃO ${((ry*57.3)%360+360).toFixed(0)}°<br>ESCALA 10 µm<br>PEÇAS ${aberto?'SEPARADAS':'6/6'}<br>STATUS ESTÁVEL`}
+loop();
+addEventListener('resize',()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();ren.setSize(W(),H())});
+setTimeout(()=>{$('inicio').classList.add('fora');falar('Olá. Vi que você travou em Organelas. Esta é a célula por dentro: arraste para girar, toque nas peças ou separe tudo.')},1400);
+$('orb').onclick=()=>falar('Estou aqui. Quer ver o caminho da proteína? Toque no botão.');
 </script></body></html>
