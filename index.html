@@ -3021,6 +3021,26 @@
       body.menu-fixo .chip-sala, body.menu-fixo .toast-sim { bottom: 96px; }
     }
     @media (prefers-reduced-motion: reduce) { .gaveta, .gaveta-fundo { transition: none; } }
+    /* Reels como no Instagram (05/12): um por tela, deslizando para baixo; botões em coluna ao lado do vídeo;
+       setas ↑ ↓ na direita; nada fica embaixo da barra de navegação. */
+    .reels-lista { flex-direction: column; overflow-x: hidden; overflow-y: auto; scroll-snap-type: y mandatory; }
+    .reel { flex: 0 0 100%; justify-content: center; overflow: hidden; }
+    .reel-info .reel-lado { flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+    .reel-info .reel-lado small { margin: -6px 0 0; }
+    .seta-reel { left: auto !important; right: 10px; }
+    .seta-reel.ante { top: calc(50% - 30px); } .seta-reel.prox { top: calc(50% + 30px); }
+    @media (max-width: 700px) {
+      .reel-info { flex-direction: row !important; align-items: flex-start; }
+      .reel-info .reel-legenda { flex: 1; }
+      .reel-info .reel-lado button { width: 38px; height: 38px; }
+      .seta-reel { width: 36px !important; height: 36px !important; right: 6px !important; opacity: .85; }
+      .seta-reel.ante { top: 22%; } .seta-reel.prox { top: calc(22% + 44px); }
+    }
+    @media (min-width: 1024px) and (hover: hover) {
+      body.menu-fixo .reels-lista, body.menu-fixo .painel-comentarios { height: calc(100dvh - var(--altura-topo, 62px) - 74px - 86px); }
+      body.menu-fixo .reels-carrossel { padding-right: 60px; }
+      body.menu-fixo .seta-reel { right: 0; }
+    }
 
     /* ===================== ESTILO SERRA ===================== */
     /* Escolha em Aparência: o site inteiro no visual da tela de entrada,
@@ -3980,10 +4000,10 @@
     <div class="reels-corpo" id="reels-corpo">
       <div class="reels-carrossel">
         <button class="seta-reel ante" id="seta-reel-ante" onclick="passarReel(-1)" aria-label="Reel anterior" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg></button>
         <div class="reels-lista" id="reels-lista" tabindex="-1" onscroll="atualizarSetasReel()"></div>
         <button class="seta-reel prox" id="seta-reel-prox" onclick="passarReel(1)" aria-label="Próximo reel">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
       </div>
       <aside class="painel-comentarios" id="painel-comentarios" aria-label="Comentários">
         <div class="topo-comentarios">
@@ -8797,7 +8817,7 @@ async function carregarReels(doComeco) {
   if (carregandoReels) return;
   carregandoReels = true;
   const lista = document.getElementById('reels-lista');
-  if (doComeco) { reels = []; pararReels(); lista.scrollLeft = 0; lista.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando reels…</div>'; }
+  if (doComeco) { reels = []; pararReels(); lista.scrollTop = 0; lista.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando reels…</div>'; }
   const f = FILTROS_REELS.find(x => x.id === filtroReels) || {}; // "pendentes" não está na lista fixa
   const busca = new URLSearchParams();
   if (f.tipo) busca.set('tipo', f.tipo);
@@ -8832,7 +8852,7 @@ async function carregarReels(doComeco) {
     lista.insertAdjacentHTML('beforeend', novos.map(htmlDoReel).join(''));
     if (reelParaAbrir) {
       const i = reels.findIndex(x => x.id === reelParaAbrir);
-      if (i > 0) lista.scrollLeft = i * lista.clientWidth;
+      if (i > 0) lista.scrollTop = i * lista.clientHeight;
       reelParaAbrir = null;
     }
     observarReels();
@@ -9397,17 +9417,16 @@ async function acaoComentario(id, acao) {
 // tocando, o player do YouTube/TikTok fica com o toque.
 function passarReel(direcao) {
   const lista = document.getElementById('reels-lista');
-  lista.scrollBy({ left: direcao * lista.clientWidth, behavior: 'smooth' });
+  lista.scrollBy({ top: direcao * lista.clientHeight, behavior: 'smooth' });
 }
 
 function atualizarSetasReel() {
   const lista = document.getElementById('reels-lista');
   const temReel = Boolean(lista.querySelector('.reel'));
-  document.getElementById('seta-reel-ante').disabled = !temReel || lista.scrollLeft < 8;
-  document.getElementById('seta-reel-prox').disabled = !temReel || (lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 8 && !maisReels);
+  document.getElementById('seta-reel-ante').disabled = !temReel || lista.scrollTop < 8;
+  document.getElementById('seta-reel-prox').disabled = !temReel || (lista.scrollTop + lista.clientHeight >= lista.scrollHeight - 8 && !maisReels);
   // As setas ficam na altura do meio do vídeo (que agora é deitado, no alto).
   const quadro = lista.querySelector('.reel-quadro');
-  if (quadro) for (const id of ['seta-reel-ante', 'seta-reel-prox']) document.getElementById(id).style.top = `${quadro.offsetHeight / 2}px`;
 }
 addEventListener('resize', () => { if (!document.getElementById('tela-reels').classList.contains('escondido')) atualizarSetasReel(); });
 
