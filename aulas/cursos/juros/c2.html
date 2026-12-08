@@ -1,0 +1,51 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 2</div>
+  <h1>Juros compostos</h1>
+  <p class="au-abre">Juro sobre juro. É como funcionam cartão de crédito, cheque especial, financiamentos e investimentos de verdade, e é o tipo que mais cai no ENEM.</p>
+</header>
+
+<section class="cr-sim" aria-label="Simples contra compostos">
+  <h3>R$ 1 000 a juros simples e compostos, lado a lado</h3>
+  <div class="au-controle"><label for="j2-i">Taxa ao mês</label><input id="j2-i" type="range" min="1" max="15" step="1" value="10"><output id="j2-oi">10%</output></div>
+  <div class="au-controle"><label for="j2-t">Meses</label><input id="j2-t" type="range" min="1" max="24" step="1" value="12"><output id="j2-ot">12</output></div>
+  <svg id="j2-graf" viewBox="0 0 320 180" style="width:100%;max-width:440px" role="img" aria-label="Gráfico do montante nos dois tipos de juros"></svg>
+  <div class="cr-trio">
+    <div><small>Simples</small><span class="cr-num" id="j2-s">—</span></div>
+    <div><small>Compostos</small><span class="cr-num" id="j2-c">—</span></div>
+    <div><small>Diferença</small><span class="cr-num" id="j2-d">—</span></div>
+  </div>
+</section>
+
+<section class="au-bloco">
+  <h2>Juro sobre juro</h2>
+  <div class="au-filme" data-filme="composto" aria-label="Animação: R$ 1 000 a 10% ao mês em juros compostos"></div>
+  <p>No juro composto, o juro de cada mês entra no saldo e passa a render também. R$ 1 000 a 10% ao mês: 1 100, depois 10% de 1 100 = 110 → 1 210, depois 10% de 1 210 = 121 → 1 331. Cada mês é o anterior × 1,1.</p>
+  <p class="au-formula">M = C · (1 + i)ᵗ</p>
+  <p>É a mesma ideia dos <b>aumentos sucessivos</b> de porcentagem: cada período multiplica pelo fator (1 + i). O montante cresce como uma <b>progressão geométrica</b> e o gráfico é uma curva que sobe cada vez mais rápido.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Simples × compostos</h2>
+  <div class="au-filme" data-filme="bola" aria-label="Animação: a diferença entre simples e compostos cresce com o tempo"></div>
+  <ul class="au-pegadinhas">
+    <li>No <b>primeiro período</b>, dão o mesmo valor.</li>
+    <li>Depois, o composto sempre ganha, e a diferença <b>dispara</b> com o tempo (veja no simulador com 24 meses).</li>
+    <li>Gráfico em <b>reta</b> = simples. Gráfico em <b>curva</b> que se acentua = compostos.</li>
+  </ul>
+  <p>É por isso que uma dívida de cartão (cerca de 10% ao mês) vira uma bola de neve: em um ano, R$ 1 000 viram mais de R$ 3 100.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> composto = multiplicar pelo fator (1 + i) a cada período. Muitos períodos iguais = potência.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="2" data-porque="5 000 × 1,02³ = 5 000 × 1,061208 ≈ 5 306.">
+    <p>R$ 5 000 a 2% ao mês, juros compostos, por 3 meses (1,02³ ≈ 1,0612):</p>
+    <button type="button" class="au-alt">R$ 5 300</button><button type="button" class="au-alt">R$ 5 100</button><button type="button" class="au-alt">R$ 5 306</button><button type="button" class="au-alt">R$ 6 000</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="0" data-porque="Primeiro mês igual nos dois: 1 000 × 1,1 = 1 100.">
+    <p>No primeiro mês, R$ 1 000 a 10% rendem mais em juros simples ou compostos?</p>
+    <button type="button" class="au-alt">O mesmo nos dois</button><button type="button" class="au-alt">Mais nos compostos</button><button type="button" class="au-alt">Mais nos simples</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

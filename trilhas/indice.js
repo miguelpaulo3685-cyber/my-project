@@ -45,9 +45,9 @@ window.TRILHAS_MM = {
     'funcoes-linguagem', 'variacao-linguistica', 'generos-textuais', 'interpretacao-texto', 'coesao-coerencia', 'figuras-de-linguagem', 'pronomes-referencia', 'conectivos', 'pontuacao', 'quinhentismo-barroco', 'arcadismo', 'romantismo', 'realismo-naturalismo', 'parnasianismo-simbolismo', 'pre-modernismo', 'semana-22', 'modernismo-30', 'poesia-contemporanea', 'vanguardas', 'arte-brasileira', 'corpo-movimento', 'ingles-espanhol'],
   // Aulas com o bloco "Nível cursinho" (aulas/fundo/<id>.html): teoria completa, como o ENEM cobra,
   // questões resolvidas, exercícios e resumo. Pedido do Miguel (04/12): profundidade de cursinho.
-  fundo: ['razao', 'proporcao', 'regra-de-tres', 'juros'],
+  fundo: [],
   // Assuntos que viraram curso completo (aulas/curso.js + aulas/cursos/<id>/): número de etapas de cada um.
-  cursos: { porcentagem: 12 },
+  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 8, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8 },
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [

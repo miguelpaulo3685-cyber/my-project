@@ -1,0 +1,62 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 4</div>
+  <h1>Divisão proporcional</h1>
+  <p class="au-abre">Dividir lucro entre sócios, prêmio entre funcionários, verba entre escolas. O ENEM cobra a direta, a inversa e a mista, quase sempre com dinheiro.</p>
+</header>
+
+<section class="cr-sim" aria-label="Divisão proporcional">
+  <h3>Divida R$ 31 000 entre três</h3>
+  <div class="au-atalhos" role="group" id="p4-tipos">
+    <button type="button" data-modo="direta" aria-pressed="true">Diretamente</button>
+    <button type="button" data-modo="inversa" aria-pressed="false">Inversamente</button>
+  </div>
+  <div class="au-controle"><label for="p4-a">Número de A</label><input id="p4-a" type="range" min="1" max="10" step="1" value="2"><output id="p4-oa">2</output></div>
+  <div class="au-controle"><label for="p4-b">Número de B</label><input id="p4-b" type="range" min="1" max="10" step="1" value="3"><output id="p4-ob">3</output></div>
+  <div class="au-controle"><label for="p4-c">Número de C</label><input id="p4-c" type="range" min="1" max="10" step="1" value="5"><output id="p4-oc">5</output></div>
+  <div class="au-partes" role="img" id="p4-barra"><i id="p4-pa"></i><i id="p4-pb"></i><i id="p4-pc"></i></div>
+  <p class="au-formula" id="p4-conta"></p>
+  <div class="au-recado" id="p4-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Divisão diretamente proporcional</h2>
+  <div class="au-filme" data-filme="partes" aria-label="Animação: 420 dividido em partes proporcionais a 2, 5 e 7"></div>
+  <ol class="au-passos">
+    <li>Some os números: 2 + 5 + 7 = 14 partes.</li>
+    <li>Ache o valor de uma parte: 420 ÷ 14 = 30.</li>
+    <li>Multiplique: 2 × 30 = 60; 5 × 30 = 150; 7 × 30 = 210.</li>
+  </ol>
+  <p>Confira sempre: 60 + 150 + 210 = 420. Quem tem número maior recebe mais.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Divisão inversamente proporcional</h2>
+  <div class="au-filme" data-filme="inversos" aria-label="Animação: dividir inversamente a 2, 3 e 5 usando os inversos e o MMC"></div>
+  <p>Quem tem o número <b>maior recebe menos</b> (mais faltas, menos prêmio; máquina mais velha, menos dinheiro). Divida proporcionalmente aos <b>inversos</b>:</p>
+  <ol class="au-passos">
+    <li>Inversos de 2, 3 e 5: 1/2, 1/3 e 1/5.</li>
+    <li>Multiplique pelo MMC (30) para virar inteiros: 15, 10 e 6.</li>
+    <li>Divida diretamente a 15, 10 e 6 (31 partes). R$ 31 000 → cada parte R$ 1 000 → R$ 15 000, R$ 10 000 e R$ 6 000.</li>
+  </ol>
+</section>
+
+<section class="au-bloco">
+  <h2>Sociedades: capital × tempo</h2>
+  <p>Quando os sócios entram com valores e por tempos diferentes, o lucro é proporcional ao <b>produto capital × tempo</b>. A investiu R$ 10 mil por 12 meses (120) e B, R$ 20 mil por 3 meses (60): A recebe 2/3 do lucro, mesmo tendo investido menos.</p>
+  <p>Se o enunciado diz que cada um "contribuiu com um terço" de um investimento e depois "com um quarto" de outro, some o que cada um pôs no total antes de dividir.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> direta: some os números, ache uma parte, multiplique. Inversa: troque os números pelos inversos, multiplique pelo MMC e faça a direta.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="Inversos 1/2, 1/3, 1/5 × 30 = 15, 10, 6 → 31 partes de R$ 1 000. A máquina de 5 anos recebe 6 partes = R$ 6 000 (ENEM 2019).">
+    <p>R$ 31 000 divididos inversamente à idade de três máquinas: 2, 3 e 5 anos. Quanto recebe a mais velha?</p>
+    <button type="button" class="au-alt">R$ 3 100</button><button type="button" class="au-alt">R$ 6 000</button><button type="button" class="au-alt">R$ 15 500</button><button type="button" class="au-alt">R$ 15 000</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="0" data-porque="3 + 5 = 8 partes de 1 200 ÷ 8 = 150. A fica com 3 × 150 = 450.">
+    <p>R$ 1 200 divididos diretamente a 3 e 5. Quanto fica com quem tem o 3?</p>
+    <button type="button" class="au-alt">R$ 450</button><button type="button" class="au-alt">R$ 750</button><button type="button" class="au-alt">R$ 400</button><button type="button" class="au-alt">R$ 360</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

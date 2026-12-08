@@ -1,0 +1,51 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 3</div>
+  <h1>Regra de três composta</h1>
+  <p class="au-abre">Três ou mais grandezas ao mesmo tempo: operários, horas por dia, dias, metros de muro. Há dois métodos, e o segundo resolve quase tudo de cabeça.</p>
+</header>
+
+<section class="cr-sim" aria-label="Produção de uma fábrica">
+  <h3>Fábrica de tijolos: 3 funcionários, 6 h por dia, 720 tijolos</h3>
+  <div class="au-controle"><label for="t3-f">Funcionários</label><input id="t3-f" type="range" min="1" max="10" step="1" value="5"><output id="t3-of">5</output></div>
+  <div class="au-controle"><label for="t3-h">Horas/dia</label><input id="t3-h" type="range" min="2" max="12" step="1" value="9"><output id="t3-oh">9</output></div>
+  <div class="cr-trio">
+    <div><small>Ritmo</small><span class="cr-num">40</span><small>tijolos por pessoa-hora</small></div>
+    <div><small>Pessoas × horas</small><span class="cr-num" id="t3-ph">45</span></div>
+    <div><small>Tijolos por dia</small><span class="cr-num" id="t3-t">1 800</span></div>
+  </div>
+  <div class="au-recado" id="t3-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Método 1: as setas, uma grandeza de cada vez</h2>
+  <div class="au-filme" data-filme="composta" aria-label="Animação: regra de três composta com operários, dias e metros"></div>
+  <ol class="au-passos">
+    <li>Coloque a grandeza do x numa coluna e as outras ao lado.</li>
+    <li>Compare <b>cada</b> grandeza com a do x, <b>imaginando as outras paradas</b>: é direta ou inversa?</li>
+    <li>Inverta as frações das inversas.</li>
+    <li>A razão do x é igual ao <b>produto</b> das outras razões.</li>
+  </ol>
+  <p>6 pedreiros, 8 h/dia, fazem 48 m de muro em 5 dias. Quantos dias para 4 pedreiros, 10 h/dia, fazerem 60 m? Pedreiros e horas são inversos aos dias; metros é direto. 5/x = (4/6) · (10/8) · (48/60) → 5/x = 2/3 → <b>x = 7,5 dias</b>.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Método 2: o ritmo (pessoa-hora)</h2>
+  <div class="au-filme" data-filme="ritmo" aria-label="Animação: 3 funcionários vezes 6 horas fazem 720 tijolos, então 1 pessoa-hora faz 40"></div>
+  <p>Calcule quanto <b>uma pessoa faz em uma hora</b> e multiplique pela nova situação. Na fábrica: 3 × 6 = 18 pessoas-hora fazem 720 tijolos → 40 por pessoa-hora. Com 5 pessoas e 9 horas: 45 × 40 = <b>1 800 tijolos</b>.</p>
+  <p>No muro: 6 × 8 × 5 = 240 horas-pedreiro para 48 m → 5 horas-pedreiro por metro. 60 m precisam de 300; a nova equipe faz 4 × 10 = 40 por dia → 300 ÷ 40 = <b>7,5 dias</b>. Mesmo resultado, sem montar tabela.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> regra de três composta é uma conta de ritmo: descubra o que 1 pessoa faz em 1 hora (ou em 1 dia) e escale para a nova situação.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="3" data-porque="40 tijolos por pessoa-hora × 5 × 9 = 1 800 (ENEM 2025).">
+    <p>3 funcionários, 6 h por dia, fazem 720 tijolos. Com 5 funcionários, 9 h por dia, fazem:</p>
+    <button type="button" class="au-alt">800</button><button type="button" class="au-alt">1 080</button><button type="button" class="au-alt">1 200</button><button type="button" class="au-alt">1 800</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="0" data-porque="Por máquina-hora: 400 ÷ (5 × 4) = 20. 8 × 3 × 20 = 480.">
+    <p>5 máquinas fazem 400 peças em 4 h. Quantas peças 8 máquinas fazem em 3 h?</p>
+    <button type="button" class="au-alt">480</button><button type="button" class="au-alt">640</button><button type="button" class="au-alt">300</button><button type="button" class="au-alt">533</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

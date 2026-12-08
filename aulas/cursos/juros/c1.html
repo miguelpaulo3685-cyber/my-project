@@ -1,0 +1,60 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 1</div>
+  <h1>Juros simples</h1>
+  <p class="au-abre">O preço de usar o dinheiro dos outros (ou de emprestar o seu). No juro simples, o rendimento é sempre calculado sobre o valor inicial.</p>
+</header>
+
+<section class="cr-sim" aria-label="Simulador de juros simples">
+  <h3>Monte uma aplicação a juros simples</h3>
+  <div class="au-controle"><label for="j1-c">Capital</label><input id="j1-c" type="range" min="100" max="5000" step="100" value="1000"><output id="j1-oc">R$ 1 000</output></div>
+  <div class="au-controle"><label for="j1-i">Taxa ao mês</label><input id="j1-i" type="range" min="0.5" max="10" step="0.5" value="5"><output id="j1-oi">5%</output></div>
+  <div class="au-controle"><label for="j1-t">Meses</label><input id="j1-t" type="range" min="1" max="12" step="1" value="6"><output id="j1-ot">6</output></div>
+  <div id="j1-barras" aria-hidden="true" style="display:flex;align-items:flex-end;gap:4px;height:120px"></div>
+  <p class="au-formula" id="j1-conta"></p>
+  <div class="au-recado" id="j1-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Os nomes que a prova usa</h2>
+  <ul class="au-pegadinhas">
+    <li><b>Capital (C)</b>: o valor emprestado ou aplicado no começo.</li>
+    <li><b>Taxa (i)</b>: quanto rende por período, em decimal na conta (3% = 0,03).</li>
+    <li><b>Tempo (t)</b>: quantos períodos. <b>Na mesma unidade da taxa</b>.</li>
+    <li><b>Juros (J)</b>: o que foi ganho ou cobrado. <b>Montante (M)</b>: C + J.</li>
+  </ul>
+</section>
+
+<section class="au-bloco">
+  <h2>A fórmula e o porquê</h2>
+  <div class="au-filme" data-filme="simples" aria-label="Animação: R$ 1 000 a 10% ao mês, crescendo sempre R$ 100"></div>
+  <p class="au-formula">J = C · i · t &nbsp;&nbsp;|&nbsp;&nbsp; M = C · (1 + i · t)</p>
+  <p>Todo mês o juro é o mesmo: C · i. R$ 1 000 a 10% ao mês rendem R$ 100 por mês, sempre. Em 6 meses, R$ 600 de juros e montante de R$ 1 600. O montante cresce em <b>linha reta</b> (uma progressão aritmética).</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Taxa e tempo na mesma unidade</h2>
+  <div class="au-filme" data-filme="unidades" aria-label="Animação: taxa ao ano com tempo em meses"></div>
+  <p>Taxa ao mês com tempo em meses; taxa ao ano com tempo em anos. No juro simples, converter é fácil: <b>2% ao mês = 24% ao ano</b> (taxas proporcionais). 18% ao ano por 4 meses → 18% × 4/12 = 6%.</p>
+  <h3>As quatro perguntas possíveis</h3>
+  <ol>
+    <li><b>Quanto rende?</b> J = C · i · t.</li>
+    <li><b>Qual a taxa?</b> i = J ÷ (C · t).</li>
+    <li><b>Quanto tempo?</b> t = J ÷ (C · i). Dobrar o capital = juros iguais ao capital: t = 1 ÷ i.</li>
+    <li><b>Qual o capital?</b> C = M ÷ (1 + i · t).</li>
+  </ol>
+  <p class="cr-ideia"><b>Ideia-chave:</b> juro simples é sempre o mesmo valor por período, calculado sobre o capital inicial. Iguale as unidades antes de multiplicar.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="J = 2 000 × 0,03 × 8 = 480.">
+    <p>R$ 2 000 a juros simples de 3% ao mês por 8 meses rendem:</p>
+    <button type="button" class="au-alt">R$ 48</button><button type="button" class="au-alt">R$ 480</button><button type="button" class="au-alt">R$ 2 480</button><button type="button" class="au-alt">R$ 600</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="Dobrar: J = C → C · 0,04 · t = C → t = 25 meses.">
+    <p>A juros simples de 4% ao mês, um capital dobra em:</p>
+    <button type="button" class="au-alt">4 meses</button><button type="button" class="au-alt">12,5 meses</button><button type="button" class="au-alt">25 meses</button><button type="button" class="au-alt">50 meses</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

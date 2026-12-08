@@ -1,0 +1,48 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 3</div>
+  <h1>Taxas equivalentes e tempo</h1>
+  <p class="au-abre">1% ao mês não é 12% ao ano nos juros compostos. E quando o ENEM pergunta "em quanto tempo", aparece o logaritmo, que a prova sempre dá pronto.</p>
+</header>
+
+<section class="cr-sim" aria-label="Taxa mensal e anual">
+  <h3>Converta uma taxa mensal em anual</h3>
+  <div class="au-controle"><label for="j3-i">Ao mês</label><input id="j3-i" type="range" min="0.5" max="12" step="0.5" value="1"><output id="j3-oi">1%</output></div>
+  <div class="cr-trio">
+    <div><small>Simples (× 12)</small><span class="cr-num" id="j3-s">12%</span></div>
+    <div><small>Compostos ((1+i)¹²)</small><span class="cr-num" id="j3-c">12,68%</span></div>
+    <div><small>Dobra em</small><span class="cr-num" id="j3-d">≈ 70 meses</span></div>
+  </div>
+  <div class="au-recado" id="j3-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Taxas equivalentes</h2>
+  <div class="au-filme" data-filme="equivalente" aria-label="Animação: 1 por cento ao mês por 12 meses dá 12,68 por cento ao ano"></div>
+  <p>Duas taxas são <b>equivalentes</b> quando levam o mesmo capital ao mesmo montante no mesmo tempo. Nos juros compostos, converta elevando o fator:</p>
+  <p class="au-formula">(1 + i<sub>mês</sub>)¹² = 1 + i<sub>ano</sub></p>
+  <p>1% ao mês → 1,01¹² ≈ 1,1268 → <b>12,68% ao ano</b>. No sentido contrário, use raiz: 21% ao ano em 2 anos → (1 + i)² = 1,21 → i = 10% ao ano. Dividir por 12 (ou multiplicar por 12) só vale nos juros simples.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Em quanto tempo? Logaritmo</h2>
+  <div class="au-filme" data-filme="dobrar" aria-label="Animação: em quantos meses um capital dobra a 10 por cento ao mês"></div>
+  <p>Para achar o tempo em juros compostos, a incógnita fica no expoente: (1 + i)ᵗ = M ÷ C. Aplique logaritmo dos dois lados:</p>
+  <p class="au-formula">t = log(M ÷ C) ÷ log(1 + i)</p>
+  <p>O ENEM sempre dá os valores: "use log 2 ≈ 0,30 e log 1,1 ≈ 0,04". Dobrar a 10% ao mês: t = 0,30 ÷ 0,04 = 7,5 → no 8º mês.</p>
+  <p><b>Atalho para conferir (regra do 72):</b> o capital dobra em cerca de 72 ÷ (taxa em %) períodos. A 10%, uns 7 meses; a 6% ao ano, uns 12 anos.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> nos compostos, taxa se converte por potência e raiz; tempo se acha com logaritmo.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="(1 + i)² = 1,44 → 1 + i = 1,2 → 20% ao ano.">
+    <p>Um capital cresceu 44% em 2 anos a juros compostos. A taxa anual foi:</p>
+    <button type="button" class="au-alt">22%</button><button type="button" class="au-alt">20%</button><button type="button" class="au-alt">21%</button><button type="button" class="au-alt">12%</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="2" data-porque="t = log 2 ÷ log 1,1 = 0,30 ÷ 0,04 = 7,5 meses.">
+    <p>A 10% ao mês (compostos), em quanto tempo um capital dobra? (log 2 ≈ 0,30; log 1,1 ≈ 0,04)</p>
+    <button type="button" class="au-alt">10 meses</button><button type="button" class="au-alt">5 meses</button><button type="button" class="au-alt">7,5 meses</button><button type="button" class="au-alt">20 meses</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>

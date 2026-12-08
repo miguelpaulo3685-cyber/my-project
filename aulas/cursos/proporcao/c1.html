@@ -1,0 +1,62 @@
+<header>
+  <div class="au-trilha">Aprender · Capítulo 1</div>
+  <h1>Proporção e a multiplicação cruzada</h1>
+  <p class="au-abre">Proporção é uma igualdade entre duas razões. Uma única propriedade resolve quase todas as contas: o produto dos meios é igual ao produto dos extremos.</p>
+</header>
+
+<section class="cr-sim" aria-label="Receita proporcional">
+  <h3>Aumente ou diminua a receita sem perder o ponto</h3>
+  <div class="au-controle"><label for="p1-n">Porções</label><input id="p1-n" type="range" min="1" max="20" step="1" value="4"><output id="p1-on">4</output></div>
+  <div class="au-rolar"><table class="au-tabela" id="p1-tab"></table></div>
+  <div class="au-recado" id="p1-recado" aria-live="polite"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>O que é uma proporção</h2>
+  <p>Quatro números formam uma <b>proporção</b> quando a razão entre os dois primeiros é igual à razão entre os dois últimos:</p>
+  <p class="au-formula">a/b = c/d &nbsp;(lê-se "a está para b assim como c está para d")</p>
+  <p>Exemplo: 2/3 = 8/12, porque as duas razões valem 0,666… Em a/b = c/d, <b>a</b> e <b>d</b> são os <b>extremos</b>; <b>b</b> e <b>c</b> são os <b>meios</b>.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>A propriedade fundamental</h2>
+  <div class="au-filme" data-filme="cruzado" aria-label="Animação: multiplicação cruzada em x sobre 12 igual a 5 sobre 4"></div>
+  <p class="au-formula">a/b = c/d &nbsp;⟺&nbsp; a · d = b · c</p>
+  <p>É a famosa <b>multiplicação cruzada</b>. Ela transforma a proporção numa equação simples: em x/12 = 5/4, 4x = 60 e x = 15. Toda regra de três (próxima aula) é isso.</p>
+  <p>Funciona porque, multiplicando os dois lados de a/b = c/d por b · d, os denominadores somem.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Propriedades que economizam contas</h2>
+  <ul class="au-pegadinhas">
+    <li><b>Soma dos termos:</b> se a/b = c/d, então (a + b)/b = (c + d)/d. Útil quando o enunciado dá o total: "a razão entre meninas e meninos é 3/2 e a turma tem 40 alunos" → meninas/total = 3/5 → 24 meninas.</li>
+    <li><b>Soma dos antecedentes e consequentes:</b> a/b = c/d = (a + c)/(b + d). Em misturas, juntar dois copos com a mesma concentração mantém a concentração.</li>
+    <li><b>Constante de proporcionalidade:</b> se a/b = c/d = k, então a = k·b e c = k·d. Achar o k primeiro deixa tudo mais rápido.</li>
+  </ul>
+</section>
+
+<section class="au-bloco">
+  <h2>Misturas e receitas</h2>
+  <div class="au-filme" data-filme="receita" aria-label="Animação: concreto com 1 parte de cimento, 4 de areia e 2 de brita"></div>
+  <p>Concreto na proporção 1 : 4 : 2 (cimento, areia, brita) tem 1 + 4 + 2 = <b>7 partes</b>. Em 14 m³, cada parte vale 2 m³: 2 m³ de cimento, 8 de areia e 4 de brita. A receita de qualquer mistura funciona assim: some as partes, ache o valor de uma parte e multiplique.</p>
+  <p class="cr-ideia"><b>Ideia-chave:</b> proporção é igualdade de razões; multiplicação cruzada resolve; em misturas, some as partes e descubra quanto vale uma.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Confira se entendeu</h2>
+  <div class="au-pergunta" data-certa="2" data-porque="3 · x = 5 · 12 → x = 20.">
+    <p>Em 3/5 = 12/x, quanto vale x?</p>
+    <button type="button" class="au-alt">7,2</button><button type="button" class="au-alt">15</button><button type="button" class="au-alt">20</button><button type="button" class="au-alt">36</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="1" data-porque="1 + 4 + 2 = 7 partes; 14 ÷ 7 = 2 m³ por parte; cimento é 1 parte = 2 m³ (ENEM 2013).">
+    <p>Concreto na proporção 1 : 4 : 2 (cimento, areia, brita). Quanto cimento há em 14 m³?</p>
+    <button type="button" class="au-alt">1,75 m³</button><button type="button" class="au-alt">2 m³</button><button type="button" class="au-alt">2,33 m³</button><button type="button" class="au-alt">4 m³</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="0" data-porque="Meninas são 3 de cada 5 alunos: 3/5 × 40 = 24.">
+    <p>A razão entre meninas e meninos de uma turma é 3 : 2. A turma tem 40 alunos. Quantas são meninas?</p>
+    <button type="button" class="au-alt">24</button><button type="button" class="au-alt">16</button><button type="button" class="au-alt">60</button><button type="button" class="au-alt">26</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
