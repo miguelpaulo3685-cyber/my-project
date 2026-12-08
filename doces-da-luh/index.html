@@ -6,18 +6,18 @@
 
 <style>
 :root{
-  --sugar:#FDF3F5;
+  --sugar:#FDF5F8;
   --surface:#FFFFFF;
-  --surface-2:#F8E6EA;
-  --cocoa:#2B1418;
-  --cocoa-soft:#6B464D;
-  --raspberry:#A82352;
+  --surface-2:#F7E5EC;
+  --cocoa:#3A191A;
+  --cocoa-soft:#79505A;
+  --raspberry:#A53C64;
   --raspberry-ink:#FFFFFF;
-  --caramel:#A85D14;
-  --line:#E7CBD2;
-  --edge:#2B1418;
+  --caramel:#8A4A33;
+  --line:#E8CEDA;
+  --edge:#592829;
   --erro:#C01A2B;
-  --estrela:#D98A00;
+  --estrela:#C98A00;
   --hard:4px 4px 0 var(--edge);
   --hard-lg:7px 7px 0 var(--edge);
   --ring:#A82352;
@@ -28,17 +28,17 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --sugar:#140D0F; --surface:#1F1418; --surface-2:#2B1C21;
-    --cocoa:#FBEDEF; --cocoa-soft:#C9A6AD; --raspberry:#FF8EB2; --raspberry-ink:#2B1418;
-    --caramel:#F5B569; --line:#3C262C; --edge:#000000; --erro:#FF8A8A; --estrela:#FFC247;
+    --sugar:#1A1012; --surface:#241619; --surface-2:#312027;
+    --cocoa:#F7E5EC; --cocoa-soft:#C6A0AC; --raspberry:#F4A0BE; --raspberry-ink:#3A191A;
+    --caramel:#E8A678; --line:#412A31; --edge:#0D0708; --erro:#FF8A8A; --estrela:#FFC247;
     --hard:4px 4px 0 #000; --hard-lg:7px 7px 0 #000; --ring:#FF8EB2;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --sugar:#140D0F; --surface:#1F1418; --surface-2:#2B1C21;
-  --cocoa:#FBEDEF; --cocoa-soft:#C9A6AD; --raspberry:#FF8EB2; --raspberry-ink:#2B1418;
-  --caramel:#F5B569; --line:#3C262C; --edge:#000000; --erro:#FF8A8A; --estrela:#FFC247;
+  --sugar:#1A1012; --surface:#241619; --surface-2:#312027;
+  --cocoa:#F7E5EC; --cocoa-soft:#C6A0AC; --raspberry:#F4A0BE; --raspberry-ink:#3A191A;
+  --caramel:#E8A678; --line:#412A31; --edge:#0D0708; --erro:#FF8A8A; --estrela:#FFC247;
   --hard:4px 4px 0 #000; --hard-lg:7px 7px 0 #000; --ring:#FF8EB2;
   color-scheme:dark;
 }
@@ -62,7 +62,8 @@ button,label.pick,label.estrela{cursor:pointer}
 header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--sugar);border-bottom:2px solid var(--edge)}
 .bar-in{display:flex;align-items:center;gap:10px;padding-block:11px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto;min-width:0}
-.seal{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--raspberry);color:var(--raspberry-ink);border:2px solid var(--edge);font-family:var(--display);font-weight:900;font-size:1.15rem}
+.seal{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:2px solid var(--edge);overflow:hidden}
+.seal img{width:100%;height:100%;object-fit:contain}
 .brand b{font-family:var(--display);font-weight:900;font-size:1.1rem;white-space:nowrap}
 .brand span{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cocoa-soft);font-weight:700}
 nav.links{display:flex;gap:2px}
@@ -103,9 +104,8 @@ nav.links a:hover{background:var(--surface-2);color:var(--cocoa)}
 
 .ig-card{display:block;text-decoration:none;color:inherit;border:2px solid var(--edge);border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:var(--hard-lg);transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s}
 .ig-card:hover{transform:translate(-5px,-5px);box-shadow:10px 10px 0 var(--edge)}
-.ig-photo{aspect-ratio:4/5;position:relative;display:grid;place-items:center;border-bottom:2px solid var(--edge);background:radial-gradient(circle at 30% 26%,#FFD9E4,transparent 55%),radial-gradient(circle at 74% 74%,#FFE2BE,transparent 52%),linear-gradient(150deg,#8E1E42,#3A0F1F)}
-.ig-photo svg{width:58%;height:auto}
-.ig-photo .nota{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--display);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#fff;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:999px}
+.ig-photo{aspect-ratio:4/5;position:relative;display:grid;place-items:center;padding:22px;border-bottom:2px solid var(--edge);background:radial-gradient(circle at 32% 26%,#FFFFFF,transparent 58%),linear-gradient(155deg,#F7E5EC,#DBA3B8)}
+.ig-photo img{width:86%;height:auto;filter:drop-shadow(0 10px 20px rgba(89,40,41,.26))}
 .ig-foot{display:flex;align-items:center;gap:11px;padding:14px 16px}
 .ig-mark{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;color:#fff;background:#C32B6B;border:2px solid var(--edge)}
 .ig-mark svg{width:20px;height:20px}
@@ -304,7 +304,7 @@ footer{border-top:2px solid var(--edge);padding-block:26px 40px;color:var(--coco
 <header class="bar">
   <div class="wrap bar-in">
     <a class="brand" href="#topo">
-      <span class="seal" aria-hidden="true">L</span>
+      <span class="seal"><img src="fotos/logo.png" alt="Logo da Doces da Luh: um biscoito rosa com a espátula de chocolate" width="46" height="46"></span>
       <span><b>Doces da Luh</b><span>Confeitaria artesanal</span></span>
     </a>
     <nav class="links" aria-label="Seções do site">
@@ -350,16 +350,7 @@ footer{border-top:2px solid var(--edge);padding-block:26px 40px;color:var(--coco
 
       <a class="ig-card fade" id="ig-card" href="#" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Instagram @docesdaluh90 em uma nova aba">
         <div class="ig-photo">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <ellipse cx="60" cy="104" rx="34" ry="7" fill="rgba(0,0,0,.28)"/>
-            <path d="M28 62h64l-5 32a8 8 0 0 1-8 7H41a8 8 0 0 1-8-7z" fill="#F6E4CF"/>
-            <path d="M26 52h68a4 4 0 0 1 4 6l-3 6H25l-3-6a4 4 0 0 1 4-6z" fill="#FFF4E5"/>
-            <path d="M30 52c4-14 15-22 30-22s26 8 30 22z" fill="#D9738F"/>
-            <circle cx="60" cy="24" r="7" fill="#C62B4F"/>
-            <path d="M60 17c1-4 4-6 7-6-2 3-3 5-3 7z" fill="#2F7B4B"/>
-            <g fill="#fff" opacity=".85"><circle cx="44" cy="44" r="2.2"/><circle cx="72" cy="41" r="2"/><circle cx="58" cy="38" r="1.8"/></g>
-          </svg>
-          <span class="nota">Entra a foto do perfil</span>
+          <img src="fotos/logo.png" alt="Logo da Doces da Luh" width="512" height="512">
         </div>
         <div class="ig-foot">
           <span class="ig-mark" aria-hidden="true">
