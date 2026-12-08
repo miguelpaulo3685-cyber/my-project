@@ -59,6 +59,13 @@ test('questão incompleta: só a pergunta, ou cita figura que não veio', () => 
   assert.ok(!questaoIncompleta(`${longo} O texto descreve o fenômeno da tabelação de preços.`));
   assert.ok(!questaoIncompleta(`${longo} para que se dê a percepção da imagem.`, 2009, 37));
   assert.ok(questaoIncompleta(`${longo} para que se dê a percepção da imagem.`, 2009, 38));
+  // figura sem o texto que vinha antes dela (a fonte perdeu) e figura quebrada
+  assert.ok(questaoIncompleta('![](https://enem.dev/2016/questions/148/a.png)\n\nNessa disposição, o número representado na figura é', 2016, 148));
+  assert.ok(questaoIncompleta('![](https://enem.dev/broken-image.svg)\n\nEssa campanha publicitária visa', 2023, 44));
+  assert.ok(!questaoIncompleta('![](https://enem.dev/2016/questions/147/a.png)\n\nQual é a área?', 2016, 147));
+  const sql = require('../provas').questaoCompletaSql('q.contexto');
+  assert.match(sql, /NOT LIKE '%broken-image%'/);
+  assert.match(sql, /NOT IN \(\(2009,27\)/);
 });
 
 test('2024 e 2025: anuladas, em revisão fora do sorteio e todas com 5 alternativas e gabarito', () => {
