@@ -3052,6 +3052,9 @@
     }
     .reel-quadro > img { object-fit: cover; opacity: 1; }
     .reel-quadro iframe { pointer-events: none; }
+    /* O YouTube ainda mostra o título no topo e a marca embaixo nos primeiros segundos:
+       o player fica um pouco maior que o quadro e essas faixas saem da tela. */
+    .reel-quadro iframe.yt { top: -70px; bottom: auto; height: calc(100% + 140px); }
     .reel-toque { position: absolute; inset: 0; z-index: 2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .reel-pausa {
       position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 3; pointer-events: none;
@@ -9002,7 +9005,7 @@ function tocarReel(id) {
   }, 8000);
   el.querySelector('.reel-play').remove();
   const quadro = el.querySelector('.reel-quadro');
-  quadro.insertAdjacentHTML('afterbegin', `<iframe src="${escapar(playerDoReel(r))}" title="${escapar(r.titulo)}"
+  quadro.insertAdjacentHTML('afterbegin', `<iframe ${r.plataforma === 'tiktok' ? '' : 'class="yt" '}src="${escapar(playerDoReel(r))}" title="${escapar(r.titulo)}"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
   // Sem os controles do YouTube, quem cuida do toque é esta camada por cima do vídeo (como no Instagram).
   if (r.plataforma !== 'tiktok') quadro.insertAdjacentHTML('beforeend', `<div class="reel-toque" onclick="toqueNoReel(${id})" aria-hidden="true"></div>`);
