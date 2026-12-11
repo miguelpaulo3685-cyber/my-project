@@ -154,6 +154,7 @@ function registrarReels(app, { pool, auth, limitar, exigirLogin, exigirModerador
     const area = AREAS.includes(req.query.area) ? req.query.area : null;
     const antesDe = idValido(req.query.antes); // paginação: reels mais antigos que este id
     const serie = idValido(req.query.serie);  // uma série inteira, na ordem dos episódios
+    const autor = eu ? idValido(req.query.autor) : null; // os reels que uma pessoa enviou (aberto pelo perfil dela, que exige conta)
     try {
       const { rows } = await pool.query(
         `SELECT r.id, r.youtube_id, COALESCE(r.plataforma, 'youtube') AS plataforma, r.link, r.titulo, r.descricao, r.tipo, r.area, r.canal, r.created_at,
@@ -163,15 +164,17 @@ function registrarReels(app, { pool, auth, limitar, exigirLogin, exigirModerador
                 (SELECT COUNT(*)::int FROM reels_comentarios m WHERE m.reel_id = r.id AND NOT m.oculto) AS comentarios,
                 r.status, a.username AS enviado_por,
                 r.serie_id, r.episodio, se.titulo AS serie_titulo, COALESCE(se.original, FALSE) AS original,
-                EXISTS (SELECT 1 FROM reels_assistidos v WHERE v.reel_id = r.id AND v.usuario_id = $1) AS assistido
+                EXISTS (SELECT 1 FROM reels_assistidos v WHERE v.reel_id = r.id AND v.usuario_id = $1) AS assistido,
+                COALESCE(r.autor_id = $1, FALSE) AS meu
            FROM reels r LEFT JOIN usuarios a ON a.id = r.autor_id LEFT JOIN reels_series se ON se.id = r.serie_id
-          WHERE r.status = $6 AND ($2::text IS NULL OR r.tipo = $2) AND ($3::text IS NULL OR r.area = $3)
+          WHERE (r.status = $6 OR ($8::int IS NOT NULL AND r.autor_id = $1 AND r.status = 'pendente'))
+            AND ($8::int IS NULL OR r.autor_id = $8) AND ($2::text IS NULL OR r.tipo = $2) AND ($3::text IS NULL OR r.area = $3)
             AND ($4::int IS NULL OR r.id < $4)
             AND (NOT $5 OR EXISTS (SELECT 1 FROM reels_salvos s WHERE s.reel_id = r.id AND s.usuario_id = $1))
             AND ($7::int IS NULL OR r.serie_id = $7)
           ORDER BY ${serie ? 'r.episodio, r.id' : 'r.id DESC'}
           LIMIT ${serie ? 200 : POR_PAGINA}`,
-        [eu ? eu.id : null, tipo, area, serie ? null : antesDe, salvos, pendentes ? 'pendente' : 'aprovado', serie]
+        [eu ? eu.id : null, tipo, area, serie ? null : antesDe, salvos, pendentes ? 'pendente' : 'aprovado', serie, autor]
       );
       const admin = Boolean(eu && eu.admin);
       const naFila = admin ? (await pool.query(`SELECT COUNT(*)::int AS n FROM reels WHERE status = 'pendente'`)).rows[0].n : 0;
@@ -245,14 +248,23 @@ function registrarReels(app, { pool, auth, limitar, exigirLogin, exigirModerador
     }
   });
 
-  app.delete('/api/reels/:id', exigirModerador, async (req, res) => {
+  // Só quem enviou o reel apaga (sai do site e do perfil dele). Administradores
+  // também podem, para tirar do ar vídeo impróprio: o site tem muitos alunos menores.
+  app.delete('/api/reels/:id', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Reel não encontrado.' });
+    const admin = Boolean(req.usuario.admin);
     try {
-      const r = await pool.query('DELETE FROM reels WHERE id = $1 RETURNING youtube_id', [id]);
-      if (r.rowCount === 0) return res.status(404).json({ error: 'Reel não encontrado.' });
-      // Não volta pela lista de reels iniciais na próxima vez que o servidor subir.
-      await pool.query('INSERT INTO reels_ignorados (youtube_id) VALUES ($1) ON CONFLICT DO NOTHING', [r.rows[0].youtube_id]);
+      const r = await pool.query('DELETE FROM reels WHERE id = $1 AND (autor_id = $2 OR $3) RETURNING youtube_id',
+        [id, req.usuario.id, admin]);
+      if (r.rowCount === 0) {
+        const existe = await pool.query('SELECT 1 FROM reels WHERE id = $1', [id]);
+        return existe.rowCount
+          ? res.status(403).json({ error: 'Só quem enviou este reel pode apagá-lo.' })
+          : res.status(404).json({ error: 'Reel não encontrado.' });
+      }
+      // Apagado pela equipe não volta pela lista de reels iniciais na próxima vez que o servidor subir.
+      if (admin) await pool.query('INSERT INTO reels_ignorados (youtube_id) VALUES ($1) ON CONFLICT DO NOTHING', [r.rows[0].youtube_id]);
       res.json({ message: 'Reel apagado.' });
     } catch (erro) {
       console.error('Erro ao apagar reel:', erro.message);

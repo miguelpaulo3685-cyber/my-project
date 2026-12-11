@@ -88,6 +88,13 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
         [id, eu ? eu.id : null, dono || admin]
       );
 
+      // Reels que a pessoa enviou: os aprovados para todos; os que esperam aprovação, só para ela.
+      const seusReels = await pool.query(
+        `SELECT id, youtube_id, COALESCE(plataforma, 'youtube') AS plataforma, titulo, status
+           FROM reels WHERE autor_id = $1 AND (status = 'aprovado' OR $2) ORDER BY id DESC LIMIT 60`,
+        [id, dono]
+      );
+
       res.json({
         perfil: {
           id: u.id, nome: u.username, bio: u.bio, escola: u.escola, cidade: u.cidade, uf: u.uf, foto: urlDaImagem(u.foto_id), desde: u.created_at,
@@ -104,6 +111,7 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
           if (dono || admin) Object.assign(pub, { oculto: p.oculto, denuncias: p.denuncias });
           return pub;
         }),
+        reels: seusReels.rows,
         moderador: admin
       });
     } catch (erro) {
