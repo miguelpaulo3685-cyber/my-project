@@ -3090,6 +3090,13 @@
     .reel-info .reel-lado small { color: #fff; margin: -4px 0 8px; font-size: .78rem; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
     .reel.tocando .reel-info .reel-legenda { padding-bottom: 0; }
     .reel-som { z-index: 5; }
+    @media (min-width: 1001px) {
+      /* no computador, vídeo, setas e comentários ficam juntos no centro, como no Instagram */
+      .reels-corpo { grid-template-columns: calc((100dvh - var(--altura-topo, 62px) - 74px) * 9 / 16 + 120px) 360px; justify-content: center; }
+      body.menu-fixo .reels-corpo { grid-template-columns: calc((100dvh - var(--altura-topo, 62px) - 74px - 86px) * 9 / 16 + 120px) 360px; }
+      body.menu-fixo .reels-carrossel { padding-right: 0; }
+      .seta-reel, body.menu-fixo .seta-reel { right: 4px !important; }
+    }
     @media (max-width: 700px) {
       /* no celular: de ponta a ponta, sem moldura; os filtros flutuam por cima do vídeo */
       #tela-reels { position: relative; padding: 0 !important; }
