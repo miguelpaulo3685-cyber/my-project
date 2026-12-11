@@ -3041,6 +3041,63 @@
       body.menu-fixo .reels-carrossel { padding-right: 60px; }
       body.menu-fixo .seta-reel { right: 0; }
     }
+    /* Reels em tela cheia como no Instagram (pedido do Miguel, 11/12): o vídeo em pé ocupa o reel
+       inteiro, sem os controles do YouTube; título, selos e botões ficam por cima do vídeo, com
+       uma sombra embaixo. Tocar no vídeo liga o som e, depois, pausa ou continua. */
+    .reel { position: relative; gap: 0; container-type: size; }
+    .reel .reel-quadro {
+      position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: min(100cqw, 100cqh * 9 / 16); height: 100%; max-width: 100%; aspect-ratio: auto;
+      border-radius: 18px; box-shadow: none;
+    }
+    .reel-quadro > img { object-fit: cover; opacity: 1; }
+    .reel-quadro iframe { pointer-events: none; }
+    .reel-toque { position: absolute; inset: 0; z-index: 2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .reel-pausa {
+      position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 3; pointer-events: none;
+      width: 74px; height: 74px; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; display: flex; align-items: center; justify-content: center;
+    }
+    .reel-pausa svg { width: 32px; height: 32px; }
+    .reel-info {
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 4;
+      width: min(100cqw, 100cqh * 9 / 16) !important; max-width: 100%;
+      flex-direction: row !important; align-items: flex-end; gap: 10px; pointer-events: none;
+      padding: 90px 8px 16px 16px; border-radius: 0 0 18px 18px;
+      background: linear-gradient(transparent, rgba(0,0,0,.35) 30%, rgba(0,0,0,.8));
+    }
+    .reel-info .reel-legenda { flex: 1; color: #fff; pointer-events: auto; }
+    .reel-info .reel-legenda b {
+      font-size: 1rem; line-height: 1.3; text-shadow: 0 1px 3px rgba(0,0,0,.7);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .reel-info .reel-legenda p { color: rgba(255,255,255,.9); }
+    .reel-info .selo-reel { background: rgba(255,255,255,.18); color: #fff; }
+    .reel-info .canal-reel { color: rgba(255,255,255,.85); }
+    .reel-info .reel-lado { pointer-events: auto; flex-direction: column !important; gap: 2px; align-items: center; flex-shrink: 0; }
+    .reel-info .reel-lado button {
+      background: none !important; border: none !important; color: #fff; width: 46px !important; height: 46px !important;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,.6));
+    }
+    .reel-info .reel-lado button svg { width: 29px; height: 29px; }
+    .reel-info .reel-lado button.aprovar, .reel-info .reel-lado button.recusar { border-radius: 50%; }
+    .reel-info .reel-lado button.aprovar { background: rgba(34,197,94,.85) !important; }
+    .reel-info .reel-lado button.recusar { background: rgba(239,68,68,.85) !important; }
+    .reel-info .reel-lado button.ligado { color: #ff4d6d; }
+    .reel-info .reel-lado button.ligado.salvo { color: #ffd166; }
+    .reel-info .reel-lado small { color: #fff; margin: -4px 0 8px; font-size: .78rem; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+    .reel.tocando .reel-info .reel-legenda { padding-bottom: 0; }
+    .reel-som { z-index: 5; }
+    @media (max-width: 700px) {
+      /* no celular: de ponta a ponta, sem moldura; os filtros flutuam por cima do vídeo */
+      #tela-reels { position: relative; padding: 0 !important; }
+      .reels-topo { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 6; margin: 0; }
+      .reels-topo .voltar-comunidade, .filtros-reels button { background: rgba(0,0,0,.4); border-color: rgba(255,255,255,.2); color: #fff; }
+      .filtros-reels button[aria-pressed="true"] { background: #fff; color: #111; border-color: #fff; }
+      .reels-lista { height: calc(100dvh - var(--altura-topo, 110px) - var(--altura-nav, 0px)) !important; border-radius: 0 !important; }
+      .reel .reel-quadro, .reel-info { width: 100% !important; border-radius: 0; }
+      .reel-som { top: 62px; }
+      .seta-reel { display: none !important; }
+    }
 
     /* ===================== ESTILO SERRA ===================== */
     /* Escolha em Aparência: o site inteiro no visual da tela de entrada,
@@ -8776,11 +8833,13 @@ let serieAberta = null; // { id, titulo } da série que está tocando
 let seriesCarregadas = [];
 
 const capaDoReel = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+// Capa em pé dos Shorts (9:16); se não houver, cai na deitada e depois na comum.
+const capaEmPe = id => `https://i.ytimg.com/vi/${id}/oar2.jpg`;
 // O player do TikTok tem o próprio botão de volume; o do YouTube começa mudo
 // até a pessoa ligar o som (os navegadores só deixam tocar sozinho assim).
 const playerDoReel = r => r.plataforma === 'tiktok'
   ? `https://www.tiktok.com/player/v1/${r.youtube_id}?autoplay=1&loop=1&music_info=0&description=0&rel=0&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=0&timestamp=0&closed_caption=0`
-  : `https://www.youtube-nocookie.com/embed/${r.youtube_id}?autoplay=1&mute=${somReels ? 0 : 1}&playsinline=1&loop=1&playlist=${r.youtube_id}&rel=0&modestbranding=1`;
+  : `https://www.youtube-nocookie.com/embed/${r.youtube_id}?autoplay=1&mute=${somReels ? 0 : 1}&playsinline=1&loop=1&playlist=${r.youtube_id}&rel=0&modestbranding=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
 const nomeDaPlataforma = r => (r.plataforma === 'tiktok' ? 'TikTok' : 'YouTube');
 
 function medirTopo() {
@@ -8878,7 +8937,7 @@ function htmlDoReel(r) {
   const preenchido = (ligado, d) => icone(d).replace('fill="none"', `fill="${ligado ? 'currentColor' : 'none'}"`);
   return `<section class="reel" data-id="${r.id}" aria-label="${escapar(r.titulo)}">
     <div class="reel-quadro">
-      ${r.plataforma === 'tiktok' ? '<div class="capa-tiktok" aria-hidden="true">TikTok</div>' : `<img src="${escapar(capaDeitada(r.youtube_id))}" alt="" ${reels.indexOf(r) < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.onerror=null; this.src='${escapar(capaDoReel(r.youtube_id))}'">`}
+      ${r.plataforma === 'tiktok' ? '<div class="capa-tiktok" aria-hidden="true">TikTok</div>' : `<img src="${escapar(capaEmPe(r.youtube_id))}" alt="" ${reels.indexOf(r) < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="if (this.src.includes('oar2')) this.src = '${escapar(capaDeitada(r.youtube_id))}'; else { this.onerror = null; this.src = '${escapar(capaDoReel(r.youtube_id))}'; }">`}
       <button class="reel-play" onclick="tocarReel(${r.id})" aria-label="Assistir">${icone('<path d="m8 5 11 7-11 7z" fill="currentColor"/>')}</button>
     </div>
     <div class="reel-info">
@@ -8945,7 +9004,25 @@ function tocarReel(id) {
   const quadro = el.querySelector('.reel-quadro');
   quadro.insertAdjacentHTML('afterbegin', `<iframe src="${escapar(playerDoReel(r))}" title="${escapar(r.titulo)}"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
+  // Sem os controles do YouTube, quem cuida do toque é esta camada por cima do vídeo (como no Instagram).
+  if (r.plataforma !== 'tiktok') quadro.insertAdjacentHTML('beforeend', `<div class="reel-toque" onclick="toqueNoReel(${id})" aria-hidden="true"></div>`);
+  else quadro.querySelector('iframe').style.pointerEvents = 'auto';
+  reelPausado = false;
   if (!somReels && r.plataforma !== 'tiktok') quadro.insertAdjacentHTML('beforeend', '<button class="reel-som" onclick="ligarSomReels()">🔇 Ativar som</button>');
+}
+
+// Toque no vídeo: o primeiro liga o som; depois, pausa e continua.
+let reelPausado = false;
+function toqueNoReel(id) {
+  if (reelAtivo !== id) return;
+  if (!somReels) return ligarSomReels();
+  const quadro = document.querySelector(`.reel[data-id="${id}"] .reel-quadro`);
+  const player = quadro?.querySelector('iframe');
+  if (!player) return;
+  reelPausado = !reelPausado;
+  player.contentWindow.postMessage(JSON.stringify({ event: 'command', func: reelPausado ? 'pauseVideo' : 'playVideo', args: [] }), '*');
+  quadro.querySelector('.reel-pausa')?.remove();
+  if (reelPausado) quadro.insertAdjacentHTML('beforeend', `<div class="reel-pausa">${icone('<path d="M8 5v14M16 5v14" stroke-width="3"/>')}</div>`);
 }
 
 // Tira o player do reel que saiu da tela: o vídeo para e a capa volta.
@@ -8956,6 +9033,8 @@ function pararReels() {
     const r = reels.find(x => x.id === reelAtivo);
     el.querySelector('iframe')?.remove();
     el.querySelector('.reel-som')?.remove();
+    el.querySelector('.reel-toque')?.remove();
+    el.querySelector('.reel-pausa')?.remove();
     el.classList.remove('tocando');
     if (r && !el.querySelector('.reel-play')) {
       el.querySelector('.reel-quadro > img, .capa-tiktok').insertAdjacentHTML('afterend',
