@@ -26,6 +26,20 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
+## IDEIAS GUARDADAS (não fazer sem pedido)
+
+### Selo de professor por e-mail institucional (Matheus, 11/12: "deixa essa opção guardada")
+- Hoje: a coluna `usuarios.professor` já existe; só administradores ligam (painel de Redação, por e-mail, rota
+  `POST /api/admin/professores`). Vale só na Redação (fila da escola, correção com selo que fecha a nota).
+- Ideia: botão "Sou professor" → a pessoa informa o e-mail institucional → o site manda um código → selo na hora.
+  Só aceitar domínios **exclusivos de professor**, conferindo rede por rede antes de ligar. Ex.: rede estadual de SP,
+  professor `@professor.educacao.sp.gov.br` e aluno `@al.educacao.sp.gov.br` (aluno nunca pode ganhar o selo).
+- Escola particular ou cursinho: o domínio costuma ser o mesmo para aluno e professor, então não dá para ser automático.
+- Outras ideias da mesma conversa (ainda não decididas): professor verificado confirma colega da mesma escola
+  (se confirmar errado, os dois perdem o selo); fila rápida de um toque para o resto; selo suspenso automaticamente
+  com denúncias; selo no perfil, comentários, Comunidade e Reels. Motivo da cautela: muitos alunos são menores e o
+  selo passa confiança.
+
 ## 04/12/2026 — CONTA TURBO: 4 VISUAIS PARA ESCOLHER (no ramo, falta escolher e o "pode publicar")
 - O mesmo jogo com 4 visuais, por `data-tema` no `<html>` (`?tema=a|b|c|mistura` na URL; padrão `a`, ou `window.TEMA_PADRAO`):
   **A** rodovia à noite (placa suspensa, estrada animada que acelera com a velocidade escolhida), **B** kart arcade
