@@ -1910,7 +1910,11 @@
     .tm-materias { margin: 12px 0 0; padding: 5px; gap: 4px; background: var(--superficie); border: 1px solid var(--borda);
       border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.18); position: sticky; top: calc(var(--altura-topo, 60px) + 6px); z-index: 5; }
     .tm-materias button { border-color: transparent; background: transparent; padding: 8px 14px; font-size: .82rem; color: var(--texto-fraco); }
-    .tm-materias button:hover { background: var(--superficie-2); color: var(--texto); }
+    @media (hover: hover) { .tm-materias button:hover { background: var(--superficie-2); color: var(--texto); } }
+    .tc-materias { scroll-behavior: auto; }
+    .tc-materias.mais-direita { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+    .tc-materias.mais-esquerda { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
+    .tc-materias.mais-esquerda.mais-direita { -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); }
     .tm-materias button.ativa { box-shadow: 0 2px 8px var(--marca-sombra); }
     .tc-materias i { font-style: normal; font-weight: 500; opacity: .75; }
     .tc-atual {
@@ -5103,6 +5107,7 @@ function desenharCartaoTrilha() {
         <small>${feitas} de ${m.aulas.length} aulas${passouModulo(t, m) ? ' · teste feito ✓' : ''}</small></span>
       <span class="tc-ir">${proxima ? `Continuar:<b>${escapar(proxima[1])}</b>` : m.aulas.some(([id]) => aulaPronta(id)) ? 'Ver a trilha' : 'Ver o que vem por aí'} →</span>
     </button>`;
+  ajustarBarraMaterias(alvo);
 }
 
 function abrirAulaDaTrilha(id) {
@@ -5163,6 +5168,22 @@ function desenharTrilha() {
       </li>`;
     }).join('')}</ol>
     <p class="pista tr-rodape">${usuarioLogado ? 'Seu progresso fica salvo na sua conta.' : 'Sem conta, o progresso fica só neste aparelho.'}</p>`;
+  ajustarBarraMaterias(alvo);
+}
+
+// No celular só cabem 3 das 9 matérias na barra: a escolhida vai para o meio da
+// barra e as pontas esmaecem quando há mais matérias para o lado (pedido de 11/12).
+function ajustarBarraMaterias(alvo) {
+  const barra = alvo && alvo.querySelector('.tc-materias');
+  if (!barra) return;
+  const pontas = () => {
+    barra.classList.toggle('mais-esquerda', barra.scrollLeft > 4);
+    barra.classList.toggle('mais-direita', barra.scrollLeft + barra.clientWidth < barra.scrollWidth - 4);
+  };
+  const ativa = barra.querySelector('.ativa');
+  if (ativa) barra.scrollLeft = ativa.offsetLeft - (barra.clientWidth - ativa.offsetWidth) / 2;
+  pontas();
+  barra.addEventListener('scroll', pontas, { passive: true });
 }
 
 async function comecarTesteTrilha(modId) {
