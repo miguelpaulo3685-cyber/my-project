@@ -3060,7 +3060,18 @@
       position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 3; pointer-events: none;
       width: 74px; height: 74px; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; display: flex; align-items: center; justify-content: center;
     }
-    .reel-pausa svg { width: 32px; height: 32px; }
+    .reel-pausa svg { width: 30px; height: 30px; margin-left: 4px; }
+    .reel-quadro.pausado > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; background: #000; }
+    .reel-quadro.travado .reel-toque { display: none; }
+    .reel-quadro.travado iframe { pointer-events: auto; }
+    /* Os reels que a pessoa enviou, no perfil dela. */
+    .galeria-reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-bottom: 26px; }
+    .galeria-reels button { position: relative; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #111; cursor: pointer; color: #fff; text-align: left; }
+    .galeria-reels img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .galeria-reels .capa-tiktok { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .galeria-reels span { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 8px 8px; font-size: 12px; font-weight: 600; line-height: 1.25;
+      background: linear-gradient(transparent, rgba(0,0,0,.8)); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .galeria-reels em { position: absolute; top: 6px; left: 6px; font-style: normal; font-size: 11px; background: rgba(0,0,0,.6); padding: 2px 7px; border-radius: 99px; }
     .reel-info {
       position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 4;
       width: min(100cqw, 100cqh * 9 / 16) !important; max-width: 100%;
@@ -8840,6 +8851,7 @@ let moderadorReels = false;
 let pendentesReels = 0;
 let relogioAssistido = null;
 let serieAberta = null; // { id, titulo } da série que está tocando
+let autorAberto = null; // { id, nome } quando os reels vêm do perfil de alguém
 let seriesCarregadas = [];
 
 const capaDoReel = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -8869,7 +8881,8 @@ function desenharFiltrosReels() {
   const naSerie = serieAberta && filtroReels === `serie:${serieAberta.id}`;
   document.getElementById('filtros-reels').innerHTML = filtros.map(f =>
     `<button aria-pressed="${f.id === filtroReels || (naSerie && f.id === 'series')}" onclick="filtrarReels('${f.id}')">${f.nome}</button>`).join('')
-    + (naSerie ? `<button aria-pressed="true" onclick="filtrarReels('series')">📺 ${escapar(serieAberta.titulo)} ✕</button>` : '');
+    + (naSerie ? `<button aria-pressed="true" onclick="filtrarReels('series')">📺 ${escapar(serieAberta.titulo)} ✕</button>` : '')
+    + (autorAberto && filtroReels === `autor:${autorAberto.id}` ? `<button aria-pressed="true" onclick="filtrarReels('todos')">👤 ${escapar(autorAberto.nome)} ✕</button>` : '');
 }
 
 function filtrarReels(id) {
@@ -8893,6 +8906,7 @@ async function carregarReels(doComeco) {
   if (f.area) busca.set('area', f.area);
   if (!doComeco && reels.length) busca.set('antes', reels[reels.length - 1].id);
   if (filtroReels.startsWith('serie:')) busca.set('serie', filtroReels.slice(6));
+  if (filtroReels.startsWith('autor:')) busca.set('autor', filtroReels.slice(6));
   try {
     const rota = { salvos: '/salvos', pendentes: '/pendentes' }[filtroReels] || '';
     const r = await fetch(`${API_URL}/api/reels${rota}?${busca}`, { headers: cabecalhoAuth() });
@@ -8957,7 +8971,8 @@ function htmlDoReel(r) {
         <b>${escapar(r.titulo)}</b>
         ${r.descricao ? `<p>${escapar(r.descricao)}</p>` : ''}
         ${r.canal ? `<small class="canal-reel">▶ ${escapar(r.canal)} · ${nomeDaPlataforma(r)}</small>` : ''}
-        ${r.status === 'pendente' && r.enviado_por ? `<small class="canal-reel">⏳ Enviado por ${escapar(r.enviado_por)} · esperando aprovação</small>` : ''}
+        ${r.status === 'pendente' && r.enviado_por ? `<small class="canal-reel">⏳ Enviado por ${escapar(r.enviado_por)} · esperando aprovação</small>`
+          : r.status === 'pendente' && r.meu ? '<small class="canal-reel">⏳ Seu reel · esperando aprovação</small>' : ''}
       </div>
       <div class="reel-lado">
         <button class="${r.curti ? 'ligado' : ''}" onclick="alternarReel(${r.id}, 'curtir', this)" aria-pressed="${r.curti}" aria-label="Curtir">${preenchido(r.curti, ICONES_REEL.curtir)}</button>
@@ -8969,8 +8984,8 @@ function htmlDoReel(r) {
         ${r.status === 'pendente' && moderadorReels ? `
           <button class="aprovar" onclick="decidirReel(${r.id}, 'aprovar')" aria-label="Aprovar">${icone('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</button>
           <button class="recusar" onclick="decidirReel(${r.id}, 'recusar')" aria-label="Recusar">${icone('<path d="M6 6l12 12M18 6 6 18"/>')}</button>`
-          : moderadorReels ? `<button onclick="abrirSerieDoReel(${r.id})" aria-label="Pôr numa série" title="Pôr numa série">📺</button>
-            <button onclick="apagarReel(${r.id})" aria-label="Apagar reel">${icone(ICONES_REEL.apagar)}</button>` : ''}
+          : `${moderadorReels ? `<button onclick="abrirSerieDoReel(${r.id})" aria-label="Pôr numa série" title="Pôr numa série">📺</button>` : ''}
+            ${r.meu || moderadorReels ? `<button onclick="apagarReel(${r.id})" aria-label="Apagar reel">${icone(ICONES_REEL.apagar)}</button>` : ''}`}
       </div>
     </div>
   </section>`;
@@ -9015,14 +9030,20 @@ function tocarReel(id) {
   quadro.insertAdjacentHTML('afterbegin', `<iframe ${r.plataforma === 'tiktok' ? '' : 'class="yt" '}src="${escapar(playerDoReel(r))}" title="${escapar(r.titulo)}"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
   // Sem os controles do YouTube, quem cuida do toque é esta camada por cima do vídeo (como no Instagram).
-  if (r.plataforma !== 'tiktok') quadro.insertAdjacentHTML('beforeend', `<div class="reel-toque" onclick="toqueNoReel(${id})" aria-hidden="true"></div>`);
-  else quadro.querySelector('iframe').style.pointerEvents = 'auto';
+  if (r.plataforma !== 'tiktok') {
+    quadro.insertAdjacentHTML('beforeend', `<div class="reel-toque" onclick="toqueNoReel(${id})" aria-hidden="true"></div>`);
+    escutarPlayer(quadro.querySelector('iframe'));
+  } else quadro.querySelector('iframe').style.pointerEvents = 'auto';
   reelPausado = false;
+  estadoReel = null;
   if (!somReels && r.plataforma !== 'tiktok') quadro.insertAdjacentHTML('beforeend', '<button class="reel-som" onclick="ligarSomReels()">🔇 Ativar som</button>');
 }
 
 // Toque no vídeo: o primeiro liga o som; depois, pausa e continua.
+// Pausado, a capa cobre o vídeo (no iPhone o YouTube põe os próprios botões
+// por cima do vídeo parado) e fica só o ▶ no meio.
 let reelPausado = false;
+let estadoReel = null; // estado do player do YouTube: 1 tocando, 3 carregando, 2 pausado, -1/5 parado
 function toqueNoReel(id) {
   if (reelAtivo !== id) return;
   if (!somReels) return ligarSomReels();
@@ -9031,8 +9052,35 @@ function toqueNoReel(id) {
   if (!player) return;
   reelPausado = !reelPausado;
   player.contentWindow.postMessage(JSON.stringify({ event: 'command', func: reelPausado ? 'pauseVideo' : 'playVideo', args: [] }), '*');
+  quadro.classList.toggle('pausado', reelPausado);
   quadro.querySelector('.reel-pausa')?.remove();
-  if (reelPausado) quadro.insertAdjacentHTML('beforeend', `<div class="reel-pausa">${icone('<path d="M8 5v14M16 5v14" stroke-width="3"/>')}</div>`);
+  if (reelPausado) quadro.insertAdjacentHTML('beforeend', `<div class="reel-pausa">${icone('<path d="m8 5 11 7-11 7z" fill="currentColor"/>')}</div>`);
+  else setTimeout(() => reelAtivo === id && avaliarPlayer(), 1200); // se não voltou a tocar, o toque passa para o player
+}
+
+// O player do YouTube avisa quando toca ou para. Se ele parou sem a pessoa ter
+// pausado (o iPhone não deixa começar com som sozinho), a camada de toque sai
+// da frente e o toque vai direto para o ▶ do próprio YouTube.
+function escutarPlayer(iframe) {
+  const pedir = () => { try { iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: reelAtivo, channel: 'widget' }), '*'); } catch (e) {} };
+  iframe.addEventListener('load', () => { pedir(); setTimeout(pedir, 600); setTimeout(pedir, 2000); });
+}
+addEventListener('message', e => {
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || !reelAtivo) return;
+  const player = document.querySelector(`.reel[data-id="${reelAtivo}"] iframe.yt`);
+  if (!player || e.source !== player.contentWindow) return;
+  let d;
+  try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (erro) { return; }
+  const estado = d && (d.event === 'onStateChange' ? d.info : d.info && d.info.playerState);
+  if (typeof estado !== 'number') return;
+  estadoReel = estado;
+  avaliarPlayer();
+});
+function avaliarPlayer() {
+  const quadro = reelAtivo && document.querySelector(`.reel[data-id="${reelAtivo}"] .reel-quadro`);
+  if (!quadro || estadoReel === null) return;
+  const tocando = estadoReel === 1 || estadoReel === 3;
+  quadro.classList.toggle('travado', !tocando && !reelPausado);
 }
 
 // Tira o player do reel que saiu da tela: o vídeo para e a capa volta.
@@ -9045,6 +9093,7 @@ function pararReels() {
     el.querySelector('.reel-som')?.remove();
     el.querySelector('.reel-toque')?.remove();
     el.querySelector('.reel-pausa')?.remove();
+    el.querySelector('.reel-quadro').classList.remove('pausado', 'travado');
     el.classList.remove('tocando');
     if (r && !el.querySelector('.reel-play')) {
       el.querySelector('.reel-quadro > img, .capa-tiktok').insertAdjacentHTML('afterend',
@@ -9090,7 +9139,9 @@ async function compartilharReel(id) {
 }
 
 async function apagarReel(id) {
-  if (!await confirmar('Apagar este reel do site? O vídeo continua no YouTube.', { sim: 'Apagar', perigo: true })) return;
+  const r0 = reels.find(x => x.id === id);
+  const aviso = r0 && r0.meu ? 'Apagar este reel? Ele sai dos Reels e do seu perfil.' : 'Apagar este reel do site?';
+  if (!await confirmar(`${aviso} O vídeo continua no ${r0 ? nomeDaPlataforma(r0) : 'YouTube'}.`, { sim: 'Apagar', perigo: true })) return;
   try {
     const r = await fetch(`${API_URL}/api/reels/${id}`, { method: 'DELETE', headers: cabecalhoAuth() });
     const dados = await r.json();
@@ -9161,6 +9212,14 @@ async function desenharSeries() {
     ${d.series.length ? `<div class="grade-series">${d.series.map(s => cartao(s, false)).join('')}</div>`
       : '<div class="vazio"><span class="cara">📺</span>As primeiras séries estão chegando: aulas em episódios curtos, na ordem certa.</div>'}
     ${usuarioLogado ? '' : '<p class="pista">Entre na sua conta para o site lembrar em que episódio você parou.</p>'}`;
+}
+
+// Do perfil para os Reels: só os vídeos dessa pessoa, começando pelo que foi tocado.
+function abrirReelsDoPerfil(usuarioId, reelId) {
+  autorAberto = { id: usuarioId, nome: perfilAberto?.perfil?.nome || 'Perfil' };
+  reelParaAbrir = reelId;
+  filtroReels = `autor:${usuarioId}`;
+  irPara('reels'); // a tela de Reels já carrega a lista ao abrir
 }
 
 function abrirSerie(id, reelId) {
@@ -9581,7 +9640,7 @@ async function abrirPerfil(id) {
 }
 
 function desenharPaginaPerfil() {
-  const { perfil: u, publicacoes } = perfilAberto;
+  const { perfil: u, publicacoes, reels: seusReels = [] } = perfilAberto;
   const foto = u.foto ? `<img src="${escapar(urlImagem(u.foto))}" alt="Foto de ${escapar(u.nome)}">` : inicial(u.nome);
   const cartoes = publicacoes.map(p => `
     <button class="cartao-pub${p.oculto ? ' oculta' : ''}" onclick="verPublicacao(${p.id})">
@@ -9618,6 +9677,10 @@ function desenharPaginaPerfil() {
         <button class="acao discreta config-no-perfil" onclick="abrirConta('logado')">⚙️ Configurações</button>
         <button class="acao discreta config-no-perfil" onclick="abrirFeedback()">💬 Feedback</button>
       </div>` : ''}
+    ${seusReels.length ? `<div class="rotulo-galeria">Reels</div>
+    <div class="galeria-reels">${seusReels.map(r => `<button onclick="abrirReelsDoPerfil(${u.id}, ${r.id})" aria-label="${escapar(r.titulo)}">
+      ${r.plataforma === 'tiktok' ? '<div class="capa-tiktok">TikTok</div>' : `<img src="${escapar(capaEmPe(r.youtube_id))}" alt="" loading="lazy" onerror="this.onerror = null; this.src = '${escapar(capaDoReel(r.youtube_id))}'">`}
+      ${r.status === 'pendente' ? '<em>⏳ esperando aprovação</em>' : ''}<span>${escapar(r.titulo)}</span></button>`).join('')}</div>` : ''}
     <div class="rotulo-galeria">Publicações</div>
     <div class="galeria">${cartoes || `<div class="vazio galeria-vazia"><span class="cara">🖼️</span>
       ${u.meu ? 'Sua galeria está vazia. Publique um resumo, uma foto do caderno ou uma conquista!' : 'Nenhuma publicação ainda.'}</div>`}</div>`;

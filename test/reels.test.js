@@ -52,3 +52,52 @@ test('reels: link curto do TikTok vira o vídeo de verdade pelo oEmbed', async (
   assert.strictEqual((await infoDoVideo('https://youtu.be/dQw4w9WgXcQ', async () => { throw new Error('rede'); })).plataforma, 'youtube');
   assert.strictEqual(await infoDoVideo('https://www.instagram.com/reel/abc/'), null);
 });
+
+// Rotas com um app e um banco de mentira: guarda os handlers e as consultas.
+function montarReels(responder) {
+  const rotas = {};
+  const app = {};
+  for (const m of ['get', 'post', 'put', 'delete']) app[m] = (rota, ...h) => { rotas[`${m} ${rota}`] = h; };
+  const feitas = [];
+  const pool = { async query(sql, valores) { feitas.push({ sql, valores }); return responder(sql, valores); } };
+  const passa = (req, res, next) => next();
+  require('../reels')(app, { pool, auth: { criarFreio: () => ({}) }, limitar: () => passa,
+    exigirLogin: (req, res, next) => (req.usuario ? next() : res.status(401).json({})), exigirModerador: passa });
+  const chamar = async (chave, req) => {
+    const res = { codigo: 200, status(c) { this.codigo = c; return this; }, json(d) { this.dados = d; return this; } };
+    for (const h of rotas[chave]) { let seguiu = false; await h(req, res, () => { seguiu = true; }); if (!seguiu) break; }
+    return res;
+  };
+  return { chamar, feitas };
+}
+
+test('reels: quem enviou apaga o próprio reel; outro aluno não', async () => {
+  // O banco só apaga se autor_id = quem pediu (ou se é administrador).
+  const dono = 7;
+  const { chamar, feitas } = montarReels((sql, v) => {
+    if (sql.startsWith('DELETE FROM reels')) return v[1] === dono || v[2] ? { rowCount: 1, rows: [{ youtube_id: 'dQw4w9WgXcQ' }] } : { rowCount: 0, rows: [] };
+    if (sql.startsWith('SELECT 1 FROM reels')) return { rowCount: 1, rows: [] };
+    return { rowCount: 1, rows: [] };
+  });
+  const outro = await chamar('delete /api/reels/:id', { params: { id: '5' }, usuario: { id: 8, admin: false } });
+  assert.strictEqual(outro.codigo, 403);
+  const meu = await chamar('delete /api/reels/:id', { params: { id: '5' }, usuario: { id: dono, admin: false } });
+  assert.strictEqual(meu.codigo, 200);
+  assert.ok(!feitas.some(f => f.sql.includes('reels_ignorados')), 'apagado pelo aluno não entra na lista de ignorados');
+  const semConta = await chamar('delete /api/reels/:id', { params: { id: '5' } });
+  assert.strictEqual(semConta.codigo, 401);
+  const admin = await chamar('delete /api/reels/:id', { params: { id: '5' }, usuario: { id: 1, admin: true } });
+  assert.strictEqual(admin.codigo, 200);
+  assert.ok(feitas.some(f => f.sql.includes('reels_ignorados')));
+});
+
+test('reels: a lista diz quais são meus e filtra por autor só com conta', async () => {
+  const { chamar, feitas } = montarReels(() => ({ rowCount: 0, rows: [] }));
+  await chamar('get /api/reels', { query: { autor: '7' }, usuario: { id: 7, admin: false } });
+  const lista = feitas.find(f => f.sql.includes('FROM reels r'));
+  assert.ok(lista.sql.includes('AS meu'));
+  assert.strictEqual(lista.valores[7], 7);
+  feitas.length = 0;
+  await chamar('get /api/reels', { query: { autor: '7' } });
+  assert.strictEqual(feitas.find(f => f.sql.includes('FROM reels r')).valores[7], null);
+});
