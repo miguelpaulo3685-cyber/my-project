@@ -124,7 +124,7 @@ MODULOS = [{
         ['O termo "escrevivência", criado por Conceição Evaristo, refere-se a:', ['uma escrita que nasce da experiência de vida, especialmente de mulheres negras', 'um tipo de soneto', 'uma regra gramatical'], 0, 'Une escrita, vivência e memória coletiva.'],
     ],
 }, {
-    'id': 'lin7', 'numero': 7, 'nome': 'Artes, corpo e línguas estrangeiras', 'sobre': 'Vanguardas europeias, arte brasileira, cultura corporal e inglês/espanhol no ENEM.',
+    'id': 'lin7', 'numero': 7, 'nome': 'Artes, corpo e línguas estrangeiras', 'sobre': 'Vanguardas europeias, arte brasileira, cultura corporal, inglês e espanhol no ENEM.',
     'aulas': [
         {
             'id': 'vanguardas', 'icone': '🖌️',
@@ -230,39 +230,74 @@ MODULOS = [{
                 ['O ENEM costuma criticar os padrões de beleza da mídia porque:', ['podem levar a transtornos alimentares e ao uso de anabolizantes', 'incentivam a diversidade de corpos', 'não têm influência sobre as pessoas'], 0, 'O corpo ideal da mídia é muitas vezes inalcançável.']],
         },
         {
-            'id': 'ingles-espanhol', 'icone': '🌐',
-            'titulo': 'Inglês e espanhol no ENEM',
-            'abre': 'São só 5 questões de língua estrangeira, e você não precisa saber tudo: precisa ler com estratégia. Toque em cada dica.',
-            'cena': {'tipo': 'partes', 'titulo': 'Estratégias de leitura', 'itens': [
-                ['enunciado', '🇧🇷', 'Enunciado em português', 'As perguntas e as alternativas vêm em <b>português</b>. Leia primeiro o enunciado para saber o que procurar no texto.'],
-                ['cognatos', '🔤', 'Cognatos', 'Palavras parecidas com o português e de mesmo sentido: <i>information</i>, <i>important</i>, <i>problema</i>. Ajudam muito na compreensão.'],
-                ['falsos', '⚠️', 'Falsos cognatos', 'Parecem, mas não são! Inglês: <i>pretend</i> = fingir; <i>actually</i> = na verdade. Espanhol: <i>exquisito</i> = delicioso; <i>embarazada</i> = grávida; <i>oficina</i> = escritório.'],
-                ['skimming', '👀', 'Skimming', 'Leitura rápida para pegar a <b>ideia geral</b>: título, imagem, fonte, primeiras linhas.'],
-                ['scanning', '🔍', 'Scanning', 'Procurar uma <b>informação específica</b> no texto: um nome, uma data, um número.'],
-                ['generos', '📰', 'Gêneros variados', 'Aparecem tirinhas, letras de música, anúncios, poemas, notícias e posts. Identifique o gênero e a intenção.'],
-                ['escolha', '✅', 'Escolha da língua', 'Na inscrição você escolhe inglês ou espanhol. O espanhol parece mais fácil, mas tem armadilhas de falsos cognatos.']]},
+            'id': 'ingles', 'icone': '🇬🇧',
+            'titulo': 'Inglês no ENEM',
+            'abre': 'São 5 questões, com enunciado e alternativas em português. Você não precisa ser fluente: precisa ler com estratégia e não cair nos falsos cognatos. Responda: mito ou verdade?',
+            'cena': {'tipo': 'mito', 'titulo': 'Mito ou verdade: armadilhas do inglês', 'itens': [
+                ['"Pretend" significa pretender.', False, 'Mito. <i>Pretend</i> é <b>fingir</b>. "Pretender" em inglês é <i>intend</i>.'],
+                ['"Actually" significa na verdade.', True, 'Verdade. É um falso cognato famoso: "atualmente" é <i>nowadays</i> ou <i>currently</i>.'],
+                ['"Library" é livraria.', False, 'Mito. <i>Library</i> é <b>biblioteca</b>. Livraria é <i>bookstore</i>.'],
+                ['O sufixo "-less", como em "homeless", indica falta de algo.', True, 'Verdade. <i>Homeless</i> = sem casa; <i>careless</i> = descuidado. Já "-ful" indica cheio de: <i>careful</i> = cuidadoso.'],
+                ['"However" indica uma ideia de oposição, como "porém".', True, 'Verdade. Conectivos mudam o sentido do texto: <i>however</i> e <i>although</i> (oposição), <i>therefore</i> (conclusão), <i>because</i> (causa).'],
+                ['Precisa traduzir o texto palavra por palavra para acertar.', False, 'Mito. O ENEM avalia a <b>compreensão</b>: ideia geral, intenção do autor e informações específicas.']]},
             'blocos': [
-                ['Não é prova de gramática', [
-                    'As questões de língua estrangeira do ENEM avaliam a <b>leitura</b>: entender a ideia principal, a intenção do texto e informações específicas. Não é preciso traduzir palavra por palavra. O contexto, as imagens e os cognatos ajudam muito.']],
-                ['Cuidado com as armadilhas', [
-                    'Os <b>falsos cognatos</b> enganam. Em inglês: <i>push</i> é empurrar, <i>library</i> é biblioteca, <i>college</i> é faculdade. Em espanhol: <i>polvo</i> é poeira, <i>rato</i> é momento, <i>borrar</i> é apagar. Outra armadilha é a alternativa que traz uma palavra do texto, mas com sentido diferente.']],
-                ['Temas comuns', [
-                    'Os textos costumam tratar de temas sociais: tecnologia, meio ambiente, diversidade, identidade, desigualdade, preconceito. Muitas vezes são tirinhas e letras de música com crítica social. Ler com atenção à <b>intenção</b> do autor é o mais importante.']],
+                ['Como ler', [
+                    'Leia primeiro o <b>enunciado</b> (em português): ele diz o que procurar. Depois faça o <b>skimming</b> (passar os olhos no título, na imagem, na fonte e nas primeiras linhas para pegar a ideia geral) e o <b>scanning</b> (procurar a parte do texto que responde à pergunta).',
+                    'Aproveite os <b>cognatos</b> (<i>important</i>, <i>information</i>, <i>community</i>), que são a maior parte das palavras difíceis, e as pistas da imagem e da fonte.']],
+                ['Palavras que mudam o sentido', [
+                    'Fique de olho nos <b>conectivos</b> (<i>but</i>, <i>however</i>, <i>although</i>, <i>so</i>, <i>therefore</i>) e nos verbos que mostram certeza ou possibilidade: <i>must</i> (obrigação ou certeza), <i>should</i> (conselho), <i>may</i> e <i>might</i> (possibilidade), <i>can</i> (capacidade). Eles mostram a <b>intenção</b> de quem escreve.']],
+                ['O que costuma cair', [
+                    'Tirinhas, letras de música, poemas, anúncios, notícias e posts, quase sempre com <b>tema social</b>: tecnologia, meio ambiente, diversidade, racismo, desigualdade. Muitas questões perguntam a <b>finalidade</b> do texto ou o efeito de humor de uma tirinha.']],
             ],
-            'filme': {'no_bloco': 0, 'rotulo': 'Animação: lendo com estratégia', 'passos': [
-                [2600, 'Leia o enunciado em português primeiro.', '🇧🇷', 'enunciado'],
-                [2600, 'Passe os olhos no texto: título, imagem, fonte.', '👀', 'skimming'],
-                [2800, 'Procure no texto a parte que responde à pergunta.', '🔍', 'scanning'],
-                [2800, 'Confira se a alternativa não usa um falso cognato.', '⚠️', 'armadilha']],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: lendo uma questão de inglês', 'passos': [
+                [2600, 'Leia o enunciado em português.', '🇧🇷', 'enunciado'],
+                [2600, 'Passe os olhos no título, na imagem e na fonte.', '👀', 'skimming'],
+                [2800, 'Ache o trecho que responde à pergunta.', '🔍', 'scanning'],
+                [2800, 'Elimine a alternativa com falso cognato.', '⚠️', 'armadilha']],
                 'fecho': 'leitura estratégica'},
             'enem': [
-                'São <b>5 questões</b>; enunciado e alternativas em português.',
-                '<b>Cognatos</b> ajudam; <b>falsos cognatos</b> enganam.',
-                '<b>Skimming</b> (ideia geral) e <b>scanning</b> (informação específica).',
-                'Textos com temas sociais: tirinhas, músicas, anúncios.'],
+                'Falsos cognatos campeões: <i>pretend</i> (fingir), <i>actually</i> (na verdade), <i>library</i> (biblioteca), <i>push</i> (empurrar), <i>college</i> (faculdade), <i>parents</i> (pais).',
+                'Desconfie da alternativa que repete uma palavra do texto, mas com outro sentido.',
+                'Nas tirinhas, o humor costuma estar no <b>último quadrinho</b>.',
+                'Perguntas sobre a <b>finalidade</b> do texto: informar, criticar, convencer, divertir?'],
             'perguntas': [
-                ['Em espanhol, a palavra "exquisito" significa:', ['delicioso', 'estranho', 'esquisito'], 0, 'É um falso cognato.'],
-                ['A estratégia de procurar no texto uma informação específica, como uma data, chama-se:', ['scanning', 'skimming', 'tradução literal'], 0, 'Skimming é a leitura rápida da ideia geral.']],
+                ['Em inglês, a palavra "pretend" significa:', ['pretender', 'fingir', 'prender'], 1, 'Pretender, em inglês, é "intend".'],
+                ['Em "The plan is good. However, it is expensive.", a palavra "however" indica:', ['oposição', 'causa', 'adição'], 0, 'Equivale a "porém, no entanto".']],
+        },
+        {
+            'id': 'espanhol', 'icone': '🇪🇸',
+            'titulo': 'Espanhol no ENEM',
+            'abre': 'O espanhol parece fácil para quem fala português, e é aí que mora o perigo: muitas palavras parecem iguais, mas querem dizer outra coisa. Responda: mito ou verdade?',
+            'cena': {'tipo': 'mito', 'titulo': 'Mito ou verdade: os falsos amigos', 'itens': [
+                ['"Exquisito" quer dizer esquisito.', False, 'Mito. <i>Exquisito</i> é <b>delicioso, refinado</b>. Esquisito, em espanhol, é <i>raro</i>.'],
+                ['"Embarazada" quer dizer grávida.', True, 'Verdade. Envergonhada, em espanhol, é <i>avergonzada</i>.'],
+                ['"Oficina" é o lugar onde se conserta carro.', False, 'Mito. <i>Oficina</i> é <b>escritório</b>. A oficina mecânica é <i>taller</i>.'],
+                ['"Todavía" quer dizer ainda.', True, 'Verdade. "Todavía no llegó" = ainda não chegou. Para "todavia" (porém), o espanhol usa <i>sin embargo</i>.'],
+                ['"Apellido" é apelido.', False, 'Mito. <i>Apellido</i> é <b>sobrenome</b>. Apelido é <i>apodo</i>.'],
+                ['"Largo" quer dizer comprido.', True, 'Verdade. Largo, em português, é <i>ancho</i> em espanhol.']]},
+            'blocos': [
+                ['Os falsos amigos', [
+                    'Os <b>heterossemânticos</b> (ou falsos amigos) são palavras parecidas com o português, mas de sentido diferente: <i>polvo</i> (poeira), <i>rato</i> (momento), <i>borrar</i> (apagar), <i>cena</i> (jantar), <i>salsa</i> (molho), <i>propina</i> (gorjeta), <i>vaso</i> (copo), <i>zurdo</i> (canhoto), <i>presunto</i> (suposto), <i>luego</i> (depois).',
+                    'O ENEM costuma montar uma alternativa errada justamente com o sentido do português.']],
+                ['Gênero e acento que mudam', [
+                    'Algumas palavras trocam de gênero: <i>el puente</i> (a ponte), <i>la leche</i> (o leite), <i>la sal</i> (o sal), <i>el viaje</i> (a viagem), <i>la nariz</i> (o nariz). Outras mudam a sílaba forte: <i>teléfono</i>, <i>democracia</i> (de-mo-CRA-cia), <i>nivel</i> (ni-VEL).']],
+                ['Como ler', [
+                    'A estratégia é a mesma do inglês: enunciado primeiro, ideia geral do texto, depois o trecho que responde. Os textos tratam de temas sociais da América Latina e da Espanha: identidade, migração, desigualdade, meio ambiente, cultura popular.']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: caindo na armadilha', 'passos': [
+                [2600, 'O texto diz: "La comida estaba exquisita".', '🍲', 'texto'],
+                [2600, 'Uma alternativa diz que a comida era esquisita.', '🤢', 'armadilha'],
+                [2800, 'Mas "exquisita" quer dizer deliciosa.', '😋', 'sentido'],
+                [2800, 'A alternativa certa fala de uma comida saborosa.', '✅', 'resposta']],
+                'fecho': 'cuidado com os falsos amigos'},
+            'enem': [
+                'Os <b>falsos amigos</b> são a armadilha principal.',
+                '<i>Exquisito</i> = delicioso; <i>embarazada</i> = grávida; <i>oficina</i> = escritório; <i>apellido</i> = sobrenome; <i>todavía</i> = ainda.',
+                'Textos com tema social e cultura latino-americana.',
+                'Escolher espanhol não garante facilidade: a semelhança engana.'],
+            'perguntas': [
+                ['Em espanhol, "oficina" significa:', ['oficina mecânica', 'escritório', 'cozinha'], 1, 'Oficina mecânica é "taller".'],
+                ['Na frase "Todavía no terminé el trabajo", "todavía" significa:', ['porém', 'ainda', 'sempre'], 1, '"Ainda não terminei o trabalho."']],
         },
     ],
     'teste': [
@@ -273,7 +308,7 @@ MODULOS = [{
         ['A bossa nova surgiu no final dos anos 1950 com:', ['João Gilberto, Tom Jobim e Vinicius de Moraes', 'Caetano Veloso e Gilberto Gil', 'Racionais MC\'s'], 0, '"Chega de Saudade" é o marco inicial.'],
         ['O rap e o funk, surgidos nas periferias, são importantes porque:', ['expressam a voz e as denúncias de jovens das periferias', 'não têm valor cultural', 'foram criados pela elite'], 0, 'São formas de identidade e crítica social.'],
         ['O futebol feminino no Brasil:', ['foi proibido por lei entre 1941 e 1979', 'sempre teve o mesmo apoio que o masculino', 'nunca existiu'], 0, 'Mostra a desigualdade de gênero no esporte.'],
-        ['O sedentarismo é um problema de saúde porque:', ['aumenta o risco de doenças como diabetes, obesidade e hipertensão', 'melhora o condicionamento físico', 'não tem relação com a saúde'], 0, 'A atividade física regular ajuda na prevenção.'],
+        ['Em espanhol, "embarazada" significa:', ['grávida', 'envergonhada', 'embaraçada'], 0, 'Envergonhada é "avergonzada". É um falso amigo clássico.'],
         ['Em inglês, "actually" significa:', ['na verdade', 'atualmente', 'atividade'], 0, 'É um falso cognato; "atualmente" é "nowadays" ou "currently".'],
         ['Nas questões de língua estrangeira do ENEM, a principal habilidade avaliada é:', ['a leitura e a compreensão de textos', 'a gramática decorada', 'a tradução palavra por palavra'], 0, 'O foco é entender o texto e sua intenção.'],
     ],

@@ -3,7 +3,7 @@ window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['bio2'] = [
   ['Qual é a principal função dos carboidratos, como o amido do arroz?', ['Fornecer energia rápida', 'Formar anticorpos', 'Guardar a informação genética'], 0, 'Carboidratos são a principal fonte de energia rápida para as células.'],
   ['Febre muito alta pode ser perigosa porque:', ['as enzimas podem perder a forma (desnaturar) e parar de funcionar', 'o corpo produz mais glicose', 'as células ganham mais mitocôndrias'], 0, 'Enzimas são proteínas; calor demais muda o formato delas e impede o encaixe com o substrato.'],
-  ['A falta de ferro na alimentação pode causar:', ['anemia', 'bócio', 'cárie'], 0, 'O ferro faz parte da hemoglobina, que transporta oxigênio no sangue.'],
+  ['Uma célula humana com 46 cromossomos faz meiose. Cada célula formada terá:', ['23 cromossomos', '46 cromossomos', '92 cromossomos'], 0, 'A meiose reduz o número pela metade e forma os gametas.'],
   ['Uma hemácia colocada em água pura tende a:', ['inchar e estourar, pois a água entra por osmose', 'murchar, pois a água sai', 'não mudar'], 0, 'A água pura é hipotônica em relação à hemácia: a água entra até ela estourar.'],
   ['Charque e doces com muito açúcar duram mais porque:', ['as bactérias perdem água por osmose no meio muito concentrado', 'o sal e o açúcar matam as bactérias por transporte ativo', 'o sal produz oxigênio'], 0, 'O meio hipertônico tira água dos microrganismos por osmose, e eles não conseguem se multiplicar.'],
   ['A bomba de sódio e potássio é um transporte:', ['ativo, que gasta ATP e vai contra a concentração', 'passivo, a favor da concentração', 'de água por osmose'], 0, 'Ela leva Na⁺ e K⁺ contra o gradiente, gastando energia.'],

@@ -43,6 +43,43 @@ MODULOS = [{
                 ['O antropocentrismo renascentista significava:', ['colocar o ser humano no centro das preocupações, sem abandonar a religião', 'negar a existência de Deus', 'voltar ao modo de pensar medieval'], 0, 'Os renascentistas valorizavam o ser humano e a razão, mas a maioria continuava cristã.']],
         },
         {
+            'id': 'grandes-navegacoes', 'icone': '🧭',
+            'titulo': 'Grandes Navegações',
+            'abre': 'No século XV, Portugal e Espanha se lançaram no Atlântico em busca de especiarias e ouro, e o mundo nunca mais foi o mesmo. Arraste para avançar no tempo.',
+            'cena': {'tipo': 'tempo', 'titulo': 'A expansão marítima', 'itens': [
+                ['1415', 'Conquista de Ceuta', '🏰', 'Portugal toma Ceuta, no norte da África. É o começo da expansão portuguesa, que vai descendo a costa africana.'],
+                ['1453', 'Queda de Constantinopla', '🕌', 'Os turcos otomanos tomam Constantinopla. As especiarias do Oriente, que chegavam pelo Mediterrâneo, ficam mais caras: vale a pena procurar outro caminho.'],
+                ['1488', 'Cabo da Boa Esperança', '🌊', '<b>Bartolomeu Dias</b> contorna o sul da África e mostra que é possível chegar ao oceano Índico pelo Atlântico.'],
+                ['1492', 'Colombo chega à América', '⛵', 'Navegando pela Espanha para chegar às Índias pelo oeste, <b>Cristóvão Colombo</b> chega às Antilhas, sem saber que era um novo continente.'],
+                ['1494', 'Tratado de Tordesilhas', '📜', 'Portugal e Espanha dividem as terras "descobertas e por descobrir" por uma linha imaginária a 370 léguas de Cabo Verde.'],
+                ['1498', 'Vasco da Gama na Índia', '🌶️', '<b>Vasco da Gama</b> chega a Calicute. Portugal passa a comprar especiarias direto na fonte e lucra muito.'],
+                ['1500', 'Cabral no Brasil', '🇧🇷', 'A frota de <b>Pedro Álvares Cabral</b>, a caminho da Índia, chega ao litoral do atual Brasil, terra já habitada por milhões de indígenas.'],
+                ['1522', 'Volta ao mundo', '🌍', 'A expedição iniciada por <b>Fernão de Magalhães</b> (morto no caminho) completa a primeira viagem ao redor da Terra, comandada por Elcano.']]},
+            'blocos': [
+                ['Por que Portugal saiu na frente', [
+                    'Portugal tinha um Estado <b>centralizado</b> desde a Revolução de Avis (1383–1385), uma burguesia mercantil interessada no comércio, boa posição geográfica voltada para o Atlântico e experiência com a pesca. A Coroa investiu em conhecimento náutico, e o infante <b>D. Henrique</b> reuniu navegadores e cartógrafos.',
+                    'A <b>caravela</b>, a <b>bússola</b> e o <b>astrolábio</b> permitiram navegar longe da costa. Muitas dessas técnicas vieram de árabes e chineses.']],
+                ['O que eles buscavam', [
+                    'Os navegadores queriam <b>especiarias</b> (pimenta, cravo, canela, valiosas para conservar e temperar alimentos), <b>metais preciosos</b> e novas terras. Havia também a vontade de espalhar o cristianismo. A Espanha entrou na disputa depois de expulsar os muçulmanos da Península Ibérica, em 1492.']],
+                ['O mundo ficou conectado', [
+                    'O centro da economia europeia passou do Mediterrâneo para o <b>Atlântico</b>. Começou a colonização da América e o <b>tráfico de africanos escravizados</b>. Plantas, animais e doenças passaram de um continente a outro: milho, batata e cacau foram para a Europa; cavalos, cana e a varíola vieram para a América.']],
+            ],
+            'filme': {'no_bloco': 1, 'rotulo': 'Animação: por que procurar um novo caminho para as Índias', 'passos': [
+                [2600, 'As especiarias do Oriente valem muito na Europa.', '🌶️', 'especiarias'],
+                [2600, 'Os turcos controlam o caminho pelo Mediterrâneo, e os preços sobem.', '🕌', '1453'],
+                [2800, 'Portugal contorna a África com caravelas.', '⛵', 'caravelas'],
+                [2800, 'Em 1498, Vasco da Gama chega à Índia pelo mar.', '🧭', 'Índia']],
+                'fecho': 'o Atlântico vira o centro do comércio'},
+            'enem': [
+                'Pioneirismo português: <b>Estado centralizado</b>, burguesia mercantil, posição geográfica e técnica náutica.',
+                'Fale em <b>chegada</b> ou <b>conquista</b>: o Brasil e a América já eram habitados.',
+                '<b>Tordesilhas</b> (1494) dividiu o mundo entre Portugal e Espanha.',
+                'Consequências: eixo econômico no Atlântico, colonização, tráfico de escravizados e trocas de plantas, animais e doenças.'],
+            'perguntas': [
+                ['Um fator que explica o pioneirismo português nas navegações é:', ['a centralização política precoce do reino', 'o domínio português sobre Constantinopla', 'a falta de interesse em comércio'], 0, 'Desde a Revolução de Avis, a Coroa e a burguesia mercantil atuaram juntas.'],
+                ['O Tratado de Tordesilhas (1494):', ['unificou Portugal e Espanha', 'dividiu entre Portugal e Espanha as terras descobertas e por descobrir', 'proibiu o tráfico de escravizados'], 1, 'A linha imaginária ficava a 370 léguas de Cabo Verde.']],
+        },
+        {
             'id': 'absolutismo-iluminismo',
             'titulo': 'Absolutismo e Iluminismo',
             'abre': 'No século XVII, reis como Luís XIV concentravam todo o poder. No século XVIII, pensadores iluministas usaram a razão para atacar esse poder e propor direitos, divisão de poderes e liberdade. Toque em cada pensador e descubra o que ele defendia.',
@@ -159,7 +196,7 @@ MODULOS = [{
     ],
     'teste': [
         ['A invenção da imprensa de tipos móveis, por Gutenberg, contribuiu para:', ['a rápida difusão das ideias renascentistas e da Reforma', 'o fim da leitura na Europa', 'o fortalecimento do monopólio da Igreja sobre os livros'], 0, 'Livros mais baratos permitiram que as ideias de humanistas e reformadores circulassem muito mais rápido.'],
-        ['A doutrina da predestinação, que via no trabalho e no sucesso sinais de salvação, é associada a:', ['João Calvino', 'Henrique VIII', 'Inácio de Loyola'], 0, 'O calvinismo valorizava o trabalho e a prosperidade, o que agradou à burguesia.'],
+        ['Portugal foi pioneiro nas Grandes Navegações principalmente porque:', ['tinha um Estado centralizado, burguesia mercantil e posição voltada para o Atlântico', 'controlava o comércio do Mediterrâneo', 'tinha colônias na América desde o século XIV'], 0, 'A Revolução de Avis aproximou a Coroa da burguesia mercantil.'],
         ['O Concílio de Trento (1545–1563) fez parte:', ['da Contrarreforma católica', 'da Reforma luterana', 'da Revolução Francesa'], 0, 'Em Trento, a Igreja Católica reafirmou seus dogmas e reorganizou sua estrutura.'],
         ['O pensador que defendia o absolutismo como forma de evitar a "guerra de todos contra todos" foi:', ['Thomas Hobbes', 'Jean-Jacques Rousseau', 'Voltaire'], 0, 'Em Leviatã, Hobbes argumentou que os homens aceitariam um poder absoluto em troca de segurança.'],
         ['A ideia de que o poder vem do povo e de que as leis devem expressar a vontade geral é de:', ['Rousseau', 'Bossuet', 'Luís XIV'], 0, 'Rousseau, no Contrato Social, defendeu a soberania popular.'],
@@ -167,6 +204,6 @@ MODULOS = [{
         ['A tomada da Bastilha, em 14 de julho de 1789, é um símbolo:', ['do início da Revolução Francesa', 'da coroação de Napoleão', 'da Revolução Industrial'], 0, 'A Bastilha representava o absolutismo, e sua queda virou o marco da revolução.'],
         ['No período do Terror (1793–1794), a França foi governada:', ['pelos jacobinos, liderados por Robespierre', 'pelo rei Luís XVI', 'pelos girondinos e pela nobreza'], 0, 'Os jacobinos executaram milhares de opositores, mas também tomaram medidas populares, como o tabelamento de preços.'],
         ['A Inglaterra foi pioneira na Revolução Industrial porque, entre outros fatores:', ['tinha capital acumulado, carvão, ferro e mão de obra disponível', 'não tinha colônias nem comércio exterior', 'era governada por um rei absolutista contrário à burguesia'], 0, 'Capital do comércio, recursos minerais e trabalhadores vindos do campo foram decisivos.'],
-        ['O cartismo, na Inglaterra do século XIX, foi um movimento que:', ['reivindicava direitos políticos, como o voto para todos os homens', 'destruía as máquinas das fábricas', 'defendia o trabalho infantil'], 0, 'A Carta do Povo pedia sufrágio universal masculino e outras reformas políticas.'],
+        ['Uma consequência das Grandes Navegações foi:', ['o deslocamento do centro do comércio europeu do Mediterrâneo para o Atlântico', 'o fim do comércio de especiarias', 'o isolamento da América'], 0, 'Lisboa, Sevilha e depois Amsterdã e Londres ganharam importância.'],
     ],
 }]

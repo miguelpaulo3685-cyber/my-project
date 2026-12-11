@@ -2,8 +2,44 @@
 MATERIA = 'História'
 
 MODULOS = [{
-    'id': 'his7', 'numero': 7, 'nome': 'Século XX',
+    'id': 'his7', 'numero': 7, 'nome': 'Imperialismo e século XX',
     'aulas': [
+        {
+            'id': 'imperialismo', 'icone': '🗺️',
+            'titulo': 'Imperialismo e a partilha da África',
+            'abre': 'No fim do século XIX, as potências industriais dividiram a África e boa parte da Ásia entre si. A disputa por colônias ajudou a levar à Primeira Guerra. Toque em cada peça.',
+            'cena': {'tipo': 'partes', 'titulo': 'Como funcionou o imperialismo', 'itens': [
+                ['industria', '🏭', 'Indústria faminta', 'A <b>Segunda Revolução Industrial</b> precisava de matérias-primas (borracha, petróleo, minérios), de mercados para vender e de lugares para investir capital.'],
+                ['berlim', '✂️', 'Conferência de Berlim', 'Em 1884–1885, as potências europeias definiram regras para dividir a África. <b>Nenhum africano</b> participou. As fronteiras foram traçadas com régua, sem respeitar povos e culturas.'],
+                ['racismo', '🧪', 'Racismo "científico"', 'Teorias como o <b>darwinismo social</b> diziam que havia raças superiores e inferiores. Eram falsas, mas serviam para justificar a dominação.'],
+                ['fardo', '🎒', '"Fardo do homem branco"', 'Poema de Kipling (1899) que apresentava a colonização como uma "missão civilizadora", um dever dos europeus. Escondia a exploração.'],
+                ['congo', '✋🏿', 'Congo de Leopoldo II', 'O rei da Bélgica tratou o Congo como propriedade pessoal. Quem não entregava a cota de borracha podia ter as mãos cortadas. Milhões morreram.'],
+                ['opio', '🌺', 'Guerras do Ópio', 'A Inglaterra fez guerra contra a China (1839–1842) para continuar vendendo ópio. A China perdeu e teve de abrir portos e entregar Hong Kong.'],
+                ['india', '🐘', 'Índia britânica', 'A "joia da coroa" do Império Britânico. A Revolta dos Cipaios (1857) foi esmagada, e a Índia passou ao governo direto da rainha.'],
+                ['adwa', '🛡️', 'Resistência: Adwa', 'Em 1896, a <b>Etiópia</b> derrotou o exército italiano na Batalha de Adwa e manteve sua independência. Houve resistências em toda a África e na Ásia, como a Revolta dos Boxers na China.']]},
+            'blocos': [
+                ['Um novo colonialismo', [
+                    'O <b>imperialismo</b> (ou neocolonialismo) do século XIX foi diferente da colonização dos séculos XVI a XVIII. O motor agora era a <b>indústria</b>: as potências queriam matérias-primas, mercados consumidores e lugares para aplicar o capital acumulado. Inglaterra e França ficaram com as maiores fatias, mas Alemanha, Bélgica, Itália e Portugal também disputaram territórios.']],
+                ['As justificativas', [
+                    'A dominação foi apresentada como "civilização" e "progresso". O <b>racismo científico</b> e o <b>darwinismo social</b> davam uma aparência de ciência à ideia de superioridade europeia. Hoje se sabe que essas teorias não têm nenhuma base científica.']],
+                ['As consequências', [
+                    'A disputa por colônias aumentou a rivalidade entre as potências e ajudou a provocar a <b>Primeira Guerra Mundial</b>. Na África, as fronteiras artificiais, a exploração econômica e as divisões étnicas reforçadas pelos colonizadores deixaram marcas que aparecem até hoje.']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: da fábrica à colônia', 'passos': [
+                [2600, 'As fábricas europeias precisam de borracha, minérios e algodão.', '🏭', 'indústria'],
+                [2600, 'As potências dividem a África na Conferência de Berlim.', '✂️', '1884'],
+                [2800, 'Os africanos são forçados a trabalhar e a pagar impostos.', '⛓️', 'exploração'],
+                [2800, 'A disputa entre as potências esquenta e leva à guerra.', '💥', '1914']],
+                'fecho': 'colônias e rivalidades'},
+            'enem': [
+                'Imperialismo do século XIX = <b>Segunda Revolução Industrial</b> (matéria-prima, mercado e capital).',
+                '<b>Conferência de Berlim</b> (1884–1885): partilha da África sem nenhum africano.',
+                'Justificativas: <b>darwinismo social</b>, racismo científico e "missão civilizadora".',
+                'Rivalidades imperialistas estão entre as causas da <b>Primeira Guerra</b>.'],
+            'perguntas': [
+                ['A Conferência de Berlim (1884–1885) tratou:', ['da partilha da África entre as potências europeias', 'da independência dos países africanos', 'do fim da Primeira Guerra'], 0, 'Nenhum representante africano participou.'],
+                ['O darwinismo social foi usado no século XIX para:', ['combater o racismo', 'justificar a dominação europeia com a falsa ideia de raças superiores', 'explicar a evolução das plantas'], 1, 'Era uma distorção das ideias de Darwin, sem base científica.']],
+        },
         {
             'id': 'primeira-guerra',
             'titulo': 'Primeira Guerra e Revolução Russa',
@@ -159,12 +195,12 @@ MODULOS = [{
         ['O assassinato do arquiduque Francisco Ferdinando, em 1914, é considerado:', ['o estopim da Primeira Guerra Mundial', 'a principal causa da Segunda Guerra', 'o início da Guerra Fria'], 0, 'As causas eram o imperialismo, os nacionalismos e as alianças; o atentado foi o estopim.'],
         ['A Revolução Russa de outubro de 1917:', ['levou os bolcheviques ao poder e criou o primeiro Estado socialista', 'restaurou o poder absoluto do czar', 'colocou a Rússia ao lado da Alemanha na guerra até 1918'], 0, 'Os bolcheviques, liderados por Lênin, tomaram o poder com o lema "paz, terra e pão".'],
         ['A crise de 1929 contribuiu para a ascensão do nazismo porque:', ['espalhou desemprego e insatisfação, que o nazismo explorou', 'enriqueceu a Alemanha rapidamente', 'fortaleceu os partidos democráticos'], 0, 'O desemprego em massa e o ressentimento com Versalhes favoreceram discursos autoritários.'],
-        ['O ministro Goebbels, na Alemanha nazista, era responsável:', ['pela propaganda do regime', 'pela economia de guerra', 'pela Liga das Nações'], 0, 'Goebbels controlava a imprensa, o rádio e o cinema para espalhar a ideologia nazista.'],
+        ['O imperialismo europeu do século XIX estava ligado à Segunda Revolução Industrial porque as potências buscavam:', ['matérias-primas, mercados consumidores e lugares para investir capital', 'apenas espalhar o cristianismo', 'mão de obra para as fábricas europeias'], 0, 'A indústria era o motor da expansão colonial.'],
         ['O regime de Stálin na URSS também é considerado totalitário porque tinha:', ['partido único, culto ao líder, repressão e campos de trabalho forçado', 'eleições livres com vários partidos', 'liberdade de imprensa total'], 0, 'O stalinismo usou expurgos, censura e gulags, como os regimes fascistas, mas com ideologia de esquerda.'],
         ['A política de apaziguamento, adotada por Inglaterra e França em 1938, consistiu em:', ['aceitar exigências de Hitler para tentar evitar a guerra', 'invadir a Alemanha imediatamente', 'aliar-se ao Japão'], 0, 'Em Munique, as potências aceitaram a anexação dos Sudetos, mas isso não impediu a guerra.'],
         ['O Brasil participou da Segunda Guerra Mundial:', ['enviando a Força Expedicionária Brasileira para lutar na Itália', 'ao lado da Alemanha e do Japão', 'sem enviar nenhum soldado'], 0, 'A FEB lutou ao lado dos Aliados, com vitórias como a de Monte Castelo.'],
         ['A Declaração Universal dos Direitos Humanos foi aprovada pela ONU em:', ['1948', '1789', '1919'], 0, 'Depois dos horrores da guerra e do Holocausto, a ONU aprovou a Declaração em 1948.'],
         ['O Plano Marshall tinha como objetivo:', ['reconstruir a Europa ocidental e afastá-la do comunismo', 'financiar a expansão soviética', 'criar o Muro de Berlim'], 0, 'Os EUA deram ajuda econômica à Europa ocidental para fortalecer o bloco capitalista.'],
-        ['A Conferência de Bandung (1955) reuniu países da Ásia e da África que defendiam:', ['não se alinhar a nenhum dos blocos da Guerra Fria', 'a volta das colônias europeias', 'a entrada imediata na OTAN'], 0, 'Os países recém-independentes buscavam um caminho próprio, sem aderir aos EUA ou à URSS.'],
+        ['A Conferência de Berlim (1884–1885) é lembrada porque:', ['as potências europeias dividiram a África sem a participação de africanos', 'criou a ONU', 'pôs fim à escravidão no mundo'], 0, 'As fronteiras artificiais traçadas ali geraram conflitos duradouros.'],
     ],
 }]

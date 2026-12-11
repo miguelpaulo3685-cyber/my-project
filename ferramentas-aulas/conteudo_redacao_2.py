@@ -1,0 +1,266 @@
+# Redação, Módulos 3 a 5: as competências uma a uma e a revisão final. Ver gerar-aulas.py.
+MATERIA = 'Redação'
+CHAVE = 'redacao'
+ICONE = '✍️'
+TREINAR = ('redacao', 'Redação')
+TREINAR_TEXTO = 'Escrever uma redação →'
+
+MODULOS = [{
+    'id': 'red3', 'numero': 3, 'nome': 'Norma culta e repertório',
+    'sobre': 'Competências 1 e 2: os erros de português que mais tiram ponto e como usar repertório do jeito certo.',
+    'aulas': [
+        {
+            'id': 'norma-culta', 'icone': '✒️',
+            'titulo': 'Competência 1: os erros que mais tiram ponto',
+            'abre': 'Para os 200 pontos da Competência 1, o texto pode ter no máximo um ou dois desvios leves. Os erros que mais aparecem são sempre os mesmos. Responda: mito ou verdade?',
+            'cena': {'tipo': 'mito', 'titulo': 'Mito ou verdade: norma culta', 'itens': [
+                ['"Os jovens, que usam redes sociais, estão expostos." e "Os jovens que usam redes sociais estão expostos." dizem a mesma coisa.', False, 'Mito. Com vírgulas, a frase diz que <b>todos</b> os jovens usam redes sociais. Sem vírgulas, fala só <b>dos</b> que usam. A pontuação muda o sentido.'],
+                ['Nunca se coloca vírgula entre o sujeito e o verbo.', True, 'Verdade. "A falta de investimentos<b>,</b> prejudica a educação" está errado. Só pode haver vírgulas se houver um trecho intercalado, com vírgula antes e depois.'],
+                ['"Onde" pode ser usado para qualquer coisa, como em "uma situação onde...".', False, 'Mito. "Onde" é só para <b>lugar</b>. Para situações, use "em que" ou "na qual".'],
+                ['"Há" indica tempo passado e "a", tempo futuro ou distância.', True, 'Verdade. "Isso ocorre <b>há</b> décadas" (passado). "Daqui <b>a</b> dez anos" (futuro).'],
+                ['Na frase "Fazem dez anos que a lei foi criada", o verbo está certo.', False, 'Mito. O verbo "fazer" indicando tempo não vai para o plural: "<b>Faz</b> dez anos".'],
+                ['Crase ocorre antes de palavra feminina que pede o artigo "a", como em "acesso à educação".', True, 'Verdade. "Acesso a + a educação" = "acesso à educação". Antes de palavra masculina ou de verbo, não há crase.']]},
+            'blocos': [
+                ['O que a Competência 1 avalia', [
+                    'Ortografia, acentuação, concordância, regência, crase, pontuação e a <b>construção das frases</b>. Frases longas demais, truncadas ou sem verbo principal também são desvios. O corretor considera o texto inteiro: uns poucos deslizes não impedem uma nota alta.']],
+                ['Frases claras', [
+                    'Prefira frases de tamanho médio, na ordem direta (sujeito, verbo, complemento). Um período de cinco linhas sem ponto quase sempre tem algum problema de estrutura. Se a frase está confusa, divida em duas.']],
+                ['Registro formal', [
+                    'Evite gírias, abreviações ("pq", "vc"), marcas de oralidade ("tipo assim", "né") e a primeira pessoa em excesso. Use a terceira pessoa ou a primeira do plural ("percebemos que") com moderação.']],
+            ],
+            'filme': {'no_bloco': 1, 'rotulo': 'Animação: arrumando uma frase', 'passos': [
+                [2600, 'Frase confusa: cinco linhas sem nenhum ponto.', '🌀', 'confusa'],
+                [2600, 'Divida em duas frases.', '✂️', 'dividir'],
+                [2800, 'Tire a vírgula entre o sujeito e o verbo.', '🧹', 'vírgula'],
+                [2800, 'Confira a concordância do verbo com o sujeito.', '✅', 'concordância']],
+                'fecho': 'frase clara'},
+            'enem': [
+                '<b>Nunca</b> vírgula entre sujeito e verbo.',
+                '"Onde" só para lugar; para o resto, "em que" ou "na qual".',
+                '"Há" (passado) × "a" (futuro); "faz dez anos" no singular.',
+                'Frases longas demais são o desvio de estrutura mais comum.'],
+            'perguntas': [
+                ['Qual destas frases está de acordo com a norma-padrão?', ['"A falta de saneamento, prejudica a saúde."', '"Existem situações em que o Estado falha."', '"Fazem anos que o problema existe."'], 1, 'As outras têm vírgula entre sujeito e verbo e "fazer" no plural.'],
+                ['Na frase "O acesso ___ cultura é um direito", a lacuna é preenchida por:', ['à', 'a', 'há'], 0, 'Acesso a + a cultura = à cultura.']],
+        },
+        {
+            'id': 'repertorio', 'icone': '📚',
+            'titulo': 'Competência 2: repertório sociocultural',
+            'abre': 'Repertório é o conhecimento de outras áreas que você traz para o texto: uma lei, um dado, um livro, um fato histórico. Ele precisa ser legitimado, pertinente e produtivo. Toque em cada tipo.',
+            'cena': {'tipo': 'partes', 'titulo': 'Tipos de repertório', 'itens': [
+                ['lei', '⚖️', 'Leis e Constituição', 'A <b>Constituição de 1988</b> serve para quase todo tema: direitos à saúde, à educação, à cultura, à igualdade. Também o ECA, o Estatuto da Pessoa Idosa, a Lei Maria da Penha.'],
+                ['dados', '📊', 'Dados', 'Números do IBGE, da OMS ou de pesquisas reconhecidas. Não invente dados: se não souber o número exato, fale de forma geral ("milhões de brasileiros").'],
+                ['historia', '🏛️', 'Fatos históricos', 'A abolição sem integração dos ex-escravizados, a Era Vargas, a ditadura, a Constituição de 1988. Ótimos para explicar as raízes de um problema.'],
+                ['pensador', '🧠', 'Pensadores', 'Um filósofo ou sociólogo cuja ideia ilumine o tema. Só use se souber explicar a ideia e ligá-la ao problema.'],
+                ['obra', '📖', 'Livros, filmes e músicas', 'Uma obra que mostre o problema: um romance, um filme, uma canção. Funciona bem se você explicar como ela retrata o tema.'],
+                ['legitimado', '✅', 'Legitimado', 'Vem de uma fonte confiável e é verdadeiro. Inventar citações ou atribuir frases falsas a autores derruba a nota.'],
+                ['pertinente', '🎯', 'Pertinente', 'Tem relação com o tema. Um dado sobre economia não ajuda num texto sobre cinema, a menos que você mostre a ligação.'],
+                ['produtivo', '⚙️', 'Produtivo', 'Está a serviço da argumentação: você explica o que ele mostra sobre o problema. Repertório só citado é pouco produtivo.']]},
+            'blocos': [
+                ['O que vale mais', [
+                    'Um repertório comum, como a Constituição, bem explicado, vale mais que um filósofo famoso jogado no texto. O corretor avalia se o repertório é <b>legitimado</b>, <b>pertinente</b> ao tema e usado de forma <b>produtiva</b>.']],
+                ['Monte o seu banco', [
+                    'Separe um caderno com repertórios "coringa": artigos da Constituição (o 5º fala de igualdade e direitos individuais; o 6º, dos direitos sociais), dois ou três fatos da história do Brasil, dois pensadores que você entende bem e uma ou duas obras. Para cada um, escreva em uma frase o que ele mostra.']],
+                ['As outras partes da Competência 2', [
+                    'A Competência 2 também avalia se você <b>abordou o tema completo</b> e se escreveu um texto <b>dissertativo-argumentativo</b>, com introdução, desenvolvimento e conclusão. Por isso ela pesa tanto: fugir do tema zera; tangenciar derruba.']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: repertório produtivo', 'passos': [
+                [2600, 'Escolha um repertório confiável.', '✅', 'legitimado'],
+                [2600, 'Confira se ele tem a ver com o tema.', '🎯', 'pertinente'],
+                [2800, 'Explique o que ele mostra sobre o problema.', '🧠', 'explicação'],
+                [2800, 'Ligue a explicação à sua tese.', '⚙️', 'produtivo']],
+                'fecho': 'repertório que dá nota'},
+            'enem': [
+                'Repertório: <b>legitimado</b>, <b>pertinente</b> e <b>produtivo</b>.',
+                '<b>Nunca invente</b> dados ou citações.',
+                'A Constituição de 1988 é o repertório coringa mais seguro.',
+                'Repertório citado e não explicado vale pouco.'],
+            'perguntas': [
+                ['Um repertório "produtivo" é aquele que:', ['é muito famoso', 'é explicado e ligado à argumentação', 'aparece no título'], 1, 'Ele precisa servir para defender a tese.'],
+                ['Inventar um dado estatístico para impressionar o corretor:', ['é uma boa estratégia', 'prejudica o texto, porque o repertório não é legitimado', 'é obrigatório'], 1, 'Prefira afirmações gerais e verdadeiras.']],
+        },
+    ],
+    'teste': [
+        ['Qual frase está correta segundo a norma-padrão?', ['"Há muitos anos o problema persiste."', '"A muitos anos o problema persiste."', '"Fazem muitos anos que o problema persiste."'], 0, '"Há" indica tempo passado; "fazer" de tempo fica no singular.'],
+        ['A vírgula entre sujeito e verbo, como em "Os governantes, devem agir":', ['é um desvio da norma-padrão', 'é obrigatória', 'indica ênfase correta'], 0, 'Sujeito e verbo não se separam por uma vírgula só.'],
+        ['A palavra "onde" deve ser usada para:', ['indicar lugar', 'qualquer situação', 'indicar tempo'], 0, 'Para situações, use "em que" ou "na qual".'],
+        ['Em "O direito ___ moradia", o correto é:', ['à', 'a', 'há'], 0, 'Direito a + a moradia = à moradia.'],
+        ['A Competência 1 avalia, entre outras coisas:', ['a construção das frases e a pontuação', 'a proposta de intervenção', 'o repertório'], 0, 'Frases truncadas ou longas demais são desvios.'],
+        ['Um repertório legitimado é aquele que:', ['vem de fonte confiável e é verdadeiro', 'é inventado para o tema', 'é uma opinião pessoal sem base'], 0, 'Citações falsas prejudicam a nota.'],
+        ['Um repertório pertinente é aquele que:', ['tem relação com o tema', 'é o mais longo possível', 'é em língua estrangeira'], 0, 'Fora do tema, ele não ajuda.'],
+        ['Qual repertório serve para muitos temas de direitos sociais?', ['a Constituição Federal de 1988', 'a tabela periódica', 'o placar de um jogo'], 0, 'O artigo 6º trata dos direitos sociais.'],
+        ['Citar um filósofo sem explicar a ideia dele:', ['torna o repertório pouco produtivo', 'garante 200 pontos', 'zera a redação'], 0, 'É preciso relacionar a ideia ao problema.'],
+        ['Além do repertório, a Competência 2 avalia:', ['a abordagem completa do tema e o tipo de texto', 'a letra', 'a quantidade de parágrafos de conclusão'], 0, 'Por isso fugir do tema zera.'],
+    ],
+}, {
+    'id': 'red4', 'numero': 4, 'nome': 'Argumentação e coesão',
+    'sobre': 'Competências 3 e 4: como organizar os argumentos e ligar as ideias com os conectivos certos.',
+    'aulas': [
+        {
+            'id': 'argumentacao-redacao', 'icone': '🧩',
+            'titulo': 'Competência 3: argumentar com projeto',
+            'abre': 'A Competência 3 avalia se seus argumentos são bons e bem organizados, do começo ao fim. Conheça os tipos de argumento que mais funcionam na redação. Toque em cada um.',
+            'cena': {'tipo': 'partes', 'titulo': 'Tipos de argumento', 'itens': [
+                ['causa', '🔍', 'Causa e consequência', 'Mostra <b>por que</b> o problema existe e <b>o que</b> ele provoca. É o mais usado: "A falta de fiscalização favorece... o que resulta em...".'],
+                ['historico', '🏛️', 'Histórico', 'Explica as raízes do problema no passado. Ex.: a abolição sem políticas de integração ajuda a entender a desigualdade racial atual.'],
+                ['autoridade', '🎓', 'Autoridade', 'Usa a ideia de um especialista ou instituição para reforçar o ponto de vista.'],
+                ['dados', '📊', 'Comprovação', 'Dados e fatos que mostram que o problema é real e grande.'],
+                ['comparacao', '⚖️', 'Comparação', 'Compara com outro país, outra época ou outra situação para mostrar o que poderia ser diferente.'],
+                ['exemplo', '🧍', 'Exemplificação', 'Um caso concreto que ilustra o problema. Use exemplos verdadeiros e conhecidos, não histórias inventadas.']]},
+            'blocos': [
+                ['Projeto de texto', [
+                    'O corretor procura um <b>projeto de texto</b>: a introdução anuncia, o desenvolvimento cumpre e a conclusão retoma. Quando cada parte conversa com as outras, a nota sobe. Planeje antes de escrever: anote a tese, os dois argumentos e a proposta no rascunho.']],
+                ['Profundidade', [
+                    'Argumentos superficiais repetem o óbvio ("isso é muito ruim para a sociedade"). Para aprofundar, pergunte: <b>por quê?</b> e <b>e daí?</b> Por que o problema acontece? Que efeito ele tem na vida das pessoas? Quem é mais afetado?']],
+                ['Coerência', [
+                    'Evite contradições (defender uma ideia e depois o contrário) e informações soltas, que não ajudam a tese. Tudo no texto precisa estar a serviço do seu ponto de vista.']],
+            ],
+            'filme': {'no_bloco': 1, 'rotulo': 'Animação: aprofundando um argumento', 'passos': [
+                [2600, 'Afirmação: o problema existe.', '📌', 'afirmação'],
+                [2600, 'Por quê? Aponte a causa.', '🔍', 'causa'],
+                [2800, 'E daí? Mostre a consequência.', '➡️', 'consequência'],
+                [2800, 'Quem sofre mais? Mostre o grupo afetado.', '👥', 'afetados']],
+                'fecho': 'argumento aprofundado'},
+            'enem': [
+                'Competência 3 = argumentos <b>selecionados</b>, <b>organizados</b> e <b>aprofundados</b>.',
+                'Planeje: tese, dois argumentos e proposta antes de escrever.',
+                'Pergunte "<b>por quê?</b>" e "<b>e daí?</b>" para aprofundar.',
+                'Nada de contradições ou informações soltas.'],
+            'perguntas': [
+                ['O argumento que explica as raízes de um problema no passado é o:', ['histórico', 'de comparação', 'de exemplificação'], 0, 'Ele mostra de onde o problema vem.'],
+                ['Um "projeto de texto" claro aparece quando:', ['cada parágrafo trata de um assunto diferente, sem ligação', 'a introdução anuncia, o desenvolvimento cumpre e a conclusão retoma', 'o texto tem mais de 30 linhas'], 1, 'É o que a Competência 3 procura.']],
+        },
+        {
+            'id': 'coesao-redacao', 'icone': '🔗',
+            'titulo': 'Competência 4: conectivos e coesão',
+            'abre': 'Conectivos são as "pontes" do texto. Usados com variedade e no sentido certo, eles valem até 200 pontos. Toque em cada função.',
+            'cena': {'tipo': 'partes', 'titulo': 'Conectivos por função', 'itens': [
+                ['adicao', '➕', 'Adição', '<b>Além disso</b>, ademais, também, não só... mas também. Para somar uma ideia.'],
+                ['oposicao', '↔️', 'Oposição', '<b>Contudo</b>, no entanto, entretanto, todavia, embora (este pede o verbo no subjuntivo: "embora <b>exista</b>").'],
+                ['causa', '🔍', 'Causa', '<b>Porque</b>, visto que, uma vez que, já que, em virtude de.'],
+                ['consequencia', '➡️', 'Consequência e conclusão', '<b>Portanto</b>, logo, dessa forma, assim, por isso, consequentemente.'],
+                ['ordem', '🔢', 'Ordem', '<b>Em primeiro lugar</b>, em segundo lugar, por fim. Ótimos para começar os parágrafos.'],
+                ['exemplo', '💡', 'Exemplo e explicação', '<b>Por exemplo</b>, isto é, ou seja, a saber.'],
+                ['retomada', '👆', 'Retomada', 'Pronomes e sinônimos que evitam repetir palavras: "o Estado... <b>ele</b>...", "a lei... <b>essa norma</b>...".']]},
+            'blocos': [
+                ['Entre os parágrafos e dentro deles', [
+                    'O corretor olha a coesão em dois níveis: <b>entre os parágrafos</b> (cada parágrafo começa com um conectivo que o liga ao anterior: "Em primeiro lugar", "Além disso", "Portanto") e <b>dentro dos parágrafos</b> (as frases ligadas entre si).']],
+                ['Variedade e sentido certo', [
+                    'Repetir o mesmo conectivo ("além disso... além disso...") ou usar um com o sentido errado (um "portanto" onde deveria haver oposição) tira pontos. Tenha dois ou três conectivos de cada função na manga.']],
+                ['Evite repetir palavras', [
+                    'Use pronomes, sinônimos e expressões como "esse cenário", "tal problema", "essa população" para retomar o que já foi dito. Mas cuidado: o pronome precisa deixar claro a que se refere.']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: ligando os parágrafos', 'passos': [
+                [2600, 'Introdução apresenta a tese.', '🚪', 'introdução'],
+                [2600, '"Em primeiro lugar" abre o primeiro argumento.', '1️⃣', 'D1'],
+                [2800, '"Além disso" abre o segundo argumento.', '➕', 'D2'],
+                [2800, '"Portanto" abre a conclusão.', '🏁', 'conclusão']],
+                'fecho': 'texto bem amarrado'},
+            'enem': [
+                'Conectivo no <b>começo de cada parágrafo</b>.',
+                '<b>Varie</b> os conectivos e use cada um no sentido certo.',
+                '"Embora" pede subjuntivo; "contudo" e "no entanto" vêm depois de ponto ou ponto e vírgula.',
+                'Retome com pronomes e sinônimos para não repetir palavras.'],
+            'perguntas': [
+                ['Qual conectivo indica oposição?', ['portanto', 'no entanto', 'além disso'], 1, 'Também: contudo, entretanto, todavia.'],
+                ['Em "Existem leis contra o racismo. ___, ele persiste no Brasil.", o conectivo adequado é:', ['Portanto', 'No entanto', 'Por exemplo'], 1, 'A segunda frase se opõe à primeira: é uma relação de oposição.']],
+        },
+    ],
+    'teste': [
+        ['A Competência 3 avalia:', ['a seleção e a organização dos argumentos', 'a ortografia', 'a quantidade de linhas'], 0, 'É a qualidade da argumentação.'],
+        ['O argumento de causa e consequência:', ['mostra por que o problema existe e o que ele provoca', 'compara dois países', 'cita um especialista'], 0, 'É o tipo mais usado na redação.'],
+        ['Para aprofundar um argumento, é útil perguntar:', ['"por quê?" e "e daí?"', '"qual é o título?"', '"quantas linhas faltam?"'], 0, 'Causa e consequência aprofundam a discussão.'],
+        ['Informações soltas, que não ajudam a defender a tese:', ['prejudicam a Competência 3', 'aumentam a nota', 'são obrigatórias'], 0, 'Tudo deve servir ao ponto de vista.'],
+        ['Qual conectivo indica conclusão?', ['portanto', 'embora', 'por exemplo'], 0, 'Também: logo, dessa forma, assim.'],
+        ['Qual conectivo indica adição?', ['além disso', 'contudo', 'visto que'], 0, 'Também: ademais, não só... mas também.'],
+        ['A Competência 4 avalia:', ['os mecanismos linguísticos que ligam as partes do texto', 'a proposta de intervenção', 'o repertório'], 0, 'Conectivos e retomadas.'],
+        ['Repetir sempre o mesmo conectivo:', ['prejudica a nota de coesão', 'é recomendado', 'não faz diferença'], 0, 'A variedade é valorizada.'],
+        ['"Embora" exige o verbo no:', ['subjuntivo', 'imperativo', 'infinitivo sempre'], 0, '"Embora existam leis..."'],
+        ['Usar "esse cenário" para retomar algo já dito é um recurso de:', ['coesão referencial', 'fuga do tema', 'proposta de intervenção'], 0, 'Evita repetir palavras.'],
+    ],
+}, {
+    'id': 'red5', 'numero': 5, 'nome': 'Proposta de intervenção e revisão',
+    'sobre': 'Competência 5: os cinco elementos da proposta. E o checklist final antes de passar a limpo.',
+    'aulas': [
+        {
+            'id': 'proposta-intervencao', 'icone': '🛠️',
+            'titulo': 'Competência 5: proposta de intervenção',
+            'abre': 'A proposta completa tem cinco elementos. Quem coloca os cinco, bem ligados ao problema, pode chegar aos 200 pontos. Toque em cada elemento.',
+            'cena': {'tipo': 'partes', 'titulo': 'Os 5 elementos da proposta', 'itens': [
+                ['agente', '👤', 'Agente', '<b>Quem</b> vai fazer. Seja específico: em vez de "o governo", diga "o Ministério da Educação", "as prefeituras", "as escolas", "a mídia", "as ONGs".'],
+                ['acao', '🛠️', 'Ação', '<b>O que</b> será feito: "criar campanhas", "ampliar o acesso", "capacitar professores".'],
+                ['meio', '🔧', 'Modo ou meio', '<b>Como</b> será feito: "por meio de parcerias com...", "mediante verbas do...", "com o uso das redes sociais".'],
+                ['finalidade', '🎯', 'Finalidade', '<b>Para quê</b>: "a fim de reduzir...", "para que a população...". Liga a proposta ao problema.'],
+                ['detalhamento', '🔬', 'Detalhamento', 'Uma informação a mais sobre qualquer elemento: um exemplo, o público, a frequência. "Campanhas <b>com depoimentos de pessoas surdas</b>".'],
+                ['direitos', '🤝', 'Direitos humanos', 'A proposta precisa respeitar os direitos humanos. Propor violência, pena de morte ou exclusão de grupos não é aceito e derruba a nota da Competência 5.']]},
+            'blocos': [
+                ['Um exemplo completo', [
+                    'Tema de 2020 (estigma das doenças mentais): "<b>O Ministério da Saúde</b> (agente) deve <b>promover campanhas de informação sobre saúde mental</b> (ação), <b>por meio das redes sociais e da televisão</b> (meio), <b>com depoimentos de pessoas que fazem tratamento</b> (detalhamento), <b>a fim de reduzir o preconceito</b> (finalidade)."']],
+                ['Ligue a proposta ao problema', [
+                    'A proposta precisa responder às causas que você discutiu. Se o desenvolvimento falou da falta de informação e da falta de profissionais, as soluções devem tratar de informação e de profissionais. Proposta solta, sem relação com o texto, perde pontos.']],
+                ['Uma ou duas propostas?', [
+                    'Uma proposta com os cinco elementos já pode chegar à nota máxima. Escrever duas é uma forma de garantir: se faltar um elemento numa, a outra pode completar. O importante é que estejam completas e articuladas ao texto.']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: montando a proposta', 'passos': [
+                [2600, 'Quem? O agente.', '👤', 'agente'],
+                [2600, 'O quê? A ação.', '🛠️', 'ação'],
+                [2800, 'Como? O meio, com um detalhe.', '🔧', 'meio'],
+                [2800, 'Para quê? A finalidade.', '🎯', 'finalidade']],
+                'fecho': 'proposta completa'},
+            'enem': [
+                'Cinco elementos: <b>agente, ação, meio, finalidade e detalhamento</b>.',
+                'Agente <b>específico</b> (Ministério, prefeituras, escolas, mídia), não só "o governo".',
+                'A proposta deve atacar as causas discutidas no texto.',
+                'Respeite os <b>direitos humanos</b>.'],
+            'perguntas': [
+                ['Em "Para que o preconceito diminua", qual elemento da proposta aparece?', ['agente', 'finalidade', 'meio'], 1, 'É o "para quê".'],
+                ['Qual destes é um agente mais adequado para uma proposta?', ['"alguém"', '"o Ministério da Educação"', '"todo mundo"'], 1, 'Agentes específicos valem mais.']],
+        },
+        {
+            'id': 'revisao-redacao', 'icone': '✅',
+            'titulo': 'Revisão final e mitos da redação',
+            'abre': 'Antes de passar a limpo, uma revisão de cinco minutos pode salvar dezenas de pontos. E muita "regra" que circula por aí é mito. Responda: mito ou verdade?',
+            'cena': {'tipo': 'mito', 'titulo': 'Mito ou verdade: redação do ENEM', 'itens': [
+                ['O título é obrigatório.', False, 'Mito. O título é <b>opcional</b>. Se usar, ele conta como linha escrita.'],
+                ['É preciso escrever as 30 linhas para tirar nota alta.', False, 'Mito. Não há número mínimo para nota alta, só o limite de 30. Mas textos muito curtos costumam ter argumentos rasos.'],
+                ['Citar um filósofo garante nota máxima na Competência 2.', False, 'Mito. O repertório precisa ser pertinente e <b>produtivo</b>, ou seja, explicado e ligado ao tema.'],
+                ['Perguntas retóricas devem ser evitadas ou respondidas logo depois.', True, 'Verdade. Pergunta sem resposta deixa o argumento no ar. Prefira afirmar.'],
+                ['A redação pode ser escrita a lápis na folha definitiva.', False, 'Mito. Na folha definitiva, use <b>caneta esferográfica preta</b> de tubo transparente. O lápis serve para o rascunho.'],
+                ['Uma proposta de intervenção completa pode valer 200 pontos sozinha.', True, 'Verdade. A Competência 5 vale até 200 pontos.']]},
+            'blocos': [
+                ['Gerencie o tempo', [
+                    'No dia de Linguagens e Humanas, a redação divide o tempo com 90 questões. Uma divisão comum: cerca de <b>1 hora</b> para a redação (planejar, escrever o rascunho e passar a limpo). Comece pela redação ou deixe um tempo garantido para ela: redação incompleta é a pior perda.']],
+                ['Checklist antes de passar a limpo', [
+                    '1) Discuti <b>todas</b> as palavras do tema? 2) A tese está clara na introdução? 3) Cada desenvolvimento tem tópico, repertório explicado e fechamento? 4) Os parágrafos começam com conectivos variados? 5) A proposta tem os cinco elementos? 6) Há vírgula entre sujeito e verbo, "onde" sem ser lugar ou frase longa demais?']],
+                ['Treino que funciona', [
+                    'Escreva <b>uma redação por semana</b> sobre um tema diferente, peça correção (no site, pela comunidade) e reescreva a parte com a nota mais baixa. Reescrever ensina mais do que escrever textos novos sem olhar os erros.']],
+            ],
+            'filme': {'no_bloco': 1, 'rotulo': 'Animação: a revisão em quatro passos', 'passos': [
+                [2600, 'Releia o tema e confira cada palavra.', '🔎', 'tema'],
+                [2600, 'Confira a tese e os dois argumentos.', '🎯', 'argumentos'],
+                [2800, 'Confira os conectivos e os cinco elementos da proposta.', '🔗', 'proposta'],
+                [2800, 'Cace os erros de português mais comuns.', '✒️', 'norma']],
+                'fecho': 'pronto para passar a limpo'},
+            'enem': [
+                'Título é <b>opcional</b>; o limite é de <b>30 linhas</b>.',
+                'Caneta preta na folha definitiva.',
+                'Reserve cerca de <b>1 hora</b> para a redação.',
+                'Escreva, peça correção e <b>reescreva</b>: é o treino que mais dá resultado.'],
+            'perguntas': [
+                ['Sobre o título na redação do ENEM, é correto afirmar que ele:', ['é obrigatório', 'é opcional', 'zera a redação'], 1, 'Se usar, ele conta como linha.'],
+                ['Qual é o treino mais eficiente para a redação?', ['ler redações nota 1000 e decorar', 'escrever, receber correção e reescrever', 'escrever só no dia da prova'], 1, 'Reescrever fixa o que você errou.']],
+        },
+    ],
+    'teste': [
+        ['Os cinco elementos da proposta de intervenção são:', ['agente, ação, meio, finalidade e detalhamento', 'introdução, tese, argumento, conectivo e título', 'causa, consequência, dado, autor e obra'], 0, 'É o que a Competência 5 avalia.'],
+        ['Em "por meio de campanhas nas redes sociais", qual elemento aparece?', ['meio', 'agente', 'finalidade'], 0, 'É o "como".'],
+        ['Qual agente é mais específico?', ['as secretarias municipais de saúde', 'a sociedade', 'alguém'], 0, 'Agentes específicos valem mais.'],
+        ['A proposta de intervenção precisa:', ['respeitar os direitos humanos', 'propor punições violentas', 'tratar de outro tema'], 0, 'Propostas que desrespeitam direitos humanos não são aceitas.'],
+        ['A proposta deve ter relação com:', ['as causas discutidas no desenvolvimento', 'assuntos que não foram mencionados', 'o título'], 0, 'Problema e solução precisam conversar.'],
+        ['"A fim de garantir o acesso à cultura" é um exemplo de:', ['finalidade', 'agente', 'detalhamento'], 0, 'É o "para quê".'],
+        ['O título na redação do ENEM:', ['é opcional', 'é obrigatório', 'vale 200 pontos'], 0, 'Se usado, conta como linha.'],
+        ['Na folha definitiva da redação, deve-se usar:', ['caneta esferográfica preta', 'lápis', 'caneta vermelha'], 0, 'O lápis é só para o rascunho.'],
+        ['Perguntas retóricas na redação:', ['devem ser evitadas ou respondidas', 'são obrigatórias na introdução', 'valem pontos extras'], 0, 'Afirmar é mais forte que perguntar.'],
+        ['Qual é a melhor forma de usar uma correção recebida?', ['reescrever a parte com a nota mais baixa', 'ignorar e escrever outro texto', 'decorar o texto corrigido'], 0, 'A reescrita fixa o aprendizado.'],
+    ],
+}]

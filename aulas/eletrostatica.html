@@ -1,0 +1,69 @@
+<header>
+  <div class="au-trilha">Física · Módulo 7 · Aula 4</div>
+  <h1>Eletrostática</h1>
+  <p class="au-abre">O cabelo que arrepia, o choque na maçaneta, o raio numa tempestade: tudo é carga elétrica parada que de repente se move. Mexa nas cargas e na distância.</p>
+</header>
+
+<section class="au-cena" aria-label="Força entre duas cargas">
+  <div class="au-loja">Força entre duas cargas <small>troque os sinais e afaste as cargas</small></div>
+  <div class="au-painel">
+    <svg viewBox="0 0 320 110" id="au-graf" role="img"></svg>
+    <div class="au-atalhos" id="au-sinais" role="group" aria-label="Sinais das cargas"></div>
+    <div class="au-controle"><label for="au-dist">Distância</label><input id="au-dist" type="range" min="1" max="4" step="1" value="1"><output id="au-o-dist"></output></div>
+    <div class="au-leituras" id="au-leituras"></div>
+    <div class="au-recado" id="au-recado" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="au-bloco">
+  <h2>Cargas e eletrização</h2>
+  <p>A matéria tem prótons (positivos) e elétrons (negativos). Um corpo fica <b>eletrizado</b> quando ganha elétrons (fica negativo) ou perde elétrons (fica positivo). Cargas de <b>sinais iguais se repelem</b>; de <b>sinais opostos se atraem</b>.</p>
+  <p>Três processos: <b>atrito</b> (dois materiais esfregados trocam elétrons e ficam com sinais opostos, como o pente no cabelo), <b>contato</b> (os corpos ficam com cargas de mesmo sinal) e <b>indução</b> (um corpo carregado separa as cargas de outro sem encostar).</p>
+</section>
+
+<section class="au-bloco">
+  <h2>A lei de Coulomb</h2>
+  <p>A força entre duas cargas é <b>F = k · |q₁ · q₂| / d²</b>. Ela depende do <b>quadrado</b> da distância: dobrando a distância, a força cai para um quarto; triplicando, para um nono.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Raios, para-raios e gaiola de Faraday</h2>
+  <p>Nas nuvens de tempestade, o atrito entre gotas e cristais de gelo separa cargas. Quando a diferença fica grande demais, o ar deixa passar a corrente: é o <b>raio</b>. O <b>para-raios</b> usa o <b>poder das pontas</b> (as cargas se concentram nas pontas) para oferecer um caminho seguro até o chão.</p>
+  <p>Num condutor fechado, como a lataria de um carro ou de um avião, as cargas ficam na superfície externa, e o interior fica protegido: é a <b>gaiola de Faraday</b>. Por isso o celular perde o sinal dentro de um elevador.</p>
+  <div class="au-filme" data-filme="raio" aria-label="Animação: como nasce um raio"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Onde o ENEM pega</h2>
+  <ul class="au-pegadinhas">
+    <li>Iguais se repelem; opostos se atraem.</li>
+    <li>Atrito: sinais <b>opostos</b>; contato: <b>mesmo</b> sinal; indução: sem encostar.</li>
+    <li><b>F ∝ 1/d²</b>: dobrou a distância, a força cai para ¼.</li>
+    <li><b>Poder das pontas</b> (para-raios) e <b>gaiola de Faraday</b> (carro, avião, elevador).</li>
+  </ul>
+</section>
+
+<section class="au-bloco">
+  <h2>Teste rápido</h2>
+  <div class="au-pergunta" data-certa="2" data-porque="A força é inversamente proporcional ao quadrado da distância.">
+    <p>Se a distância entre duas cargas dobra, a força entre elas:</p>
+    <button type="button" class="au-alt">dobra</button>
+    <button type="button" class="au-alt">cai pela metade</button>
+    <button type="button" class="au-alt">cai para um quarto</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="1" data-porque="As cargas ficam na superfície externa do metal.">
+    <p>Dentro de um carro durante uma tempestade, as pessoas ficam protegidas de raios porque:</p>
+    <button type="button" class="au-alt">os pneus de borracha isolam o carro</button>
+    <button type="button" class="au-alt">a lataria funciona como uma gaiola de Faraday</button>
+    <button type="button" class="au-alt">o carro atrai os raios para longe</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="au-bloco">
+  <p class="au-fim">
+    <button type="button" class="au-seguir" data-concluir="eletrostatica">✓ Terminei a aula</button>
+    <button type="button" class="au-seguir au-seguir-leve" data-treinar="natureza">Treinar questões de Ciências da Natureza →</button>
+  </p>
+</section>

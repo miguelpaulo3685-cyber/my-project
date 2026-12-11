@@ -34,7 +34,7 @@ test('aulas: cada aula da lista tem os dois arquivos e se registra com o mesmo n
     const js = fs.readFileSync(path.join(raiz, 'aulas', `${id}.js`), 'utf8');
     assert.ok(js.includes(`aulasMM.aulas['${id}'] = raiz =>`), `${id}.js não registra a aula`);
     assert.match(html, /<h1>/);
-    assert.match(html, /data-treinar="(linguagens|humanas|natureza|matematica)"/, `${id}: falta o botão de treinar`);
+    assert.match(html, /data-treinar="(linguagens|humanas|natureza|matematica|redacao)"/, `${id}: falta o botão de treinar`);
   }
 });
 

@@ -3,7 +3,7 @@ window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['qui2'] = [
   ['A massa molar do ácido sulfúrico, H₂SO₄ (H = 1, S = 32, O = 16), é:', ['49 g/mol', '98 g/mol', '96 g/mol'], 1, 'H₂SO₄ = 2 × 1 + 32 + 4 × 16 = 98 g/mol.'],
   ['Um comprimido tem 500 mg de ácido acetilsalicílico (180 g/mol). Isso corresponde a cerca de:', ['0,0028 mol', '2,8 mol', '90 mol'], 0, '500 mg = 0,5 g; n = 0,5 ÷ 180 ≈ 0,0028 mol.'],
-  ['Em 4 mol de moléculas de água existem cerca de:', ['4 moléculas', '6,0 × 10²³ moléculas', '2,4 × 10²⁴ moléculas'], 2, '4 × 6,0 × 10²³ = 24 × 10²³ = 2,4 × 10²⁴ moléculas.'],
+  ['Jogar sal no gelo das ruas, em países frios, faz a água:', ['congelar só em temperaturas mais baixas', 'congelar mais rápido', 'ferver a 0 °C'], 0, 'É a crioscopia: as partículas dissolvidas baixam o ponto de congelamento.'],
   ['Na reação N₂ + 3 H₂ → 2 NH₃, quantos mols de amônia se formam com 6 mol de H₂ (e N₂ suficiente)?', ['4 mol', '2 mol', '6 mol'], 0, 'A proporção H₂ : NH₃ é 3 : 2. Com 6 mol de H₂ (o dobro de 3), formam-se 4 mol de NH₃.'],
   ['Na queima do metano, CH₄ + 2 O₂ → CO₂ + 2 H₂O (C = 12, H = 1, O = 16), 16 g de metano produzem:', ['16 g de CO₂', '44 g de CO₂', '88 g de CO₂'], 1, '16 g de CH₄ é 1 mol, que forma 1 mol de CO₂ = 44 g.'],
   ['Numa reação, um aluno usou 10 mol de A e 2 mol de B. A equação é A + B → C. O reagente limitante e o excesso são:', ['B é o limitante; sobram 8 mol de A', 'A é o limitante; sobram 8 mol de B', 'não há limitante'], 0, 'A proporção é 1 : 1. B acaba com 2 mol; de A, sobram 10 − 2 = 8 mol.'],

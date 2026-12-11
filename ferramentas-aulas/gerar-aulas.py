@@ -87,7 +87,7 @@ def aula_html(a, materia, modulo):
 <section class="au-bloco">
   <p class="au-fim">
     <button type="button" class="au-seguir" data-concluir="{a['id']}">✓ Terminei a aula</button>
-    <button type="button" class="au-seguir au-seguir-leve" data-treinar="{a.get('treinar', 'humanas')}">Treinar questões de {a.get('treinar_nome', 'Ciências Humanas')} →</button>
+    <button type="button" class="au-seguir au-seguir-leve" data-treinar="{a.get('treinar', 'humanas')}">{a.get('treinar_texto') or f"Treinar questões de {a.get('treinar_nome', 'Ciências Humanas')} →"}</button>
   </p>{nota}
 </section>
 '''
@@ -144,10 +144,13 @@ def main(qual):
         materia = parte.MATERIA
         chave, icone = getattr(parte, 'CHAVE', None), getattr(parte, 'ICONE', None)
         treinar = getattr(parte, 'TREINAR', None)  # (área do treino, nome) para a matéria toda
+        treinar_texto = getattr(parte, 'TREINAR_TEXTO', None)  # texto do botão, quando não é "Treinar questões de ..."
         for mod in parte.MODULOS:
             for aula in mod['aulas']:
                 if treinar:
                     aula.setdefault('treinar', treinar[0]); aula.setdefault('treinar_nome', treinar[1])
+                if treinar_texto:
+                    aula.setdefault('treinar_texto', treinar_texto)
         modulos += parte.MODULOS
     m = type('Conteudo', (), {'MATERIA': materia, 'MODULOS': sorted(modulos, key=lambda x: x['numero'])})
     feitas = []

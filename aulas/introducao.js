@@ -1,0 +1,6 @@
+// Gerado por ferramentas-aulas/gerar-aulas.py a partir de ferramentas-aulas/conteudo_*.py. Edite lá.
+aulasMM.aulas['introducao'] = raiz => {
+  aulasMM.partes(raiz, [["contexto", "🧭", "Contextualização", "Uma frase que situa o tema: um fato histórico, uma lei, um dado, uma obra ou uma citação. Ela chama a atenção e já é repertório."], ["ligacao", "🔗", "Ligação com o tema", "Mostre que o contexto tem a ver com o problema do tema. Por exemplo: \"Contudo, essa garantia não se concretiza para...\"."], ["tese", "🎯", "Tese", "O seu <b>ponto de vista</b> sobre o problema, numa frase clara. Sem tese, o texto vira só uma exposição de informações."], ["anuncio", "🗺️", "Anúncio dos argumentos", "Diga rapidamente quais serão as duas causas ou os dois aspectos que você vai discutir. Isso mostra ao corretor que há um <b>projeto de texto</b>."]]);
+  const paradas = [...raiz.querySelectorAll('[data-filme]')].map(el => aulasMM.filmeCadeia(el, [[2600, "Comece com um repertório que contextualiza.", "📚", "contexto"], [2600, "Ligue esse repertório ao problema do tema.", "🔗", "ligação"], [2800, "Afirme seu ponto de vista: a tese.", "🎯", "tese"], [2800, "Anuncie os dois argumentos que virão.", "🗺️", "anúncio"]], "projeto de texto"));
+  return () => paradas.forEach(p => p());
+};

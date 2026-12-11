@@ -109,6 +109,29 @@ window.aulasMM = {
     }
     mostrar();
   },
+  // Classificar: o aluno escolhe um item e toca na categoria certa (aulas de Química, pedido de 11/12).
+  // categorias = [[id, nome], ...]; itens = [[ícone, nome, detalhe, id da categoria certa, explicação], ...].
+  // Usa #au-itens, #au-opcoes, #au-leituras e #au-recado.
+  classificar(raiz, categorias, itens, rotulos = ['Item', 'Detalhe']) {
+    const $ = id => raiz.querySelector('#au-' + id);
+    const respostas = itens.map(() => null);
+    let k = 0;
+    function mostrar() {
+      const [ic, nome, detalhe, certa, explica] = itens[k], r = respostas[k];
+      $('itens').innerHTML = itens.map(([ic2, n2], i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${respostas[i] === null ? '' : respostas[i] === itens[i][3] ? '✓ ' : '✗ '}${ic2} ${n2}</button>`).join('');
+      $('leituras').innerHTML = `<div class="au-leitura"><small>${rotulos[0]}</small><strong>${ic} ${nome}</strong></div><div class="au-leitura"><small>${rotulos[1]}</small><strong>${detalhe}</strong></div>`;
+      $('opcoes').innerHTML = categorias.map(([id, n]) => `<button type="button" data-c="${id}" aria-pressed="${r === id}">${n}</button>`).join('');
+      const feitas = respostas.filter(x => x !== null).length, certas = respostas.filter((x, i) => x === itens[i][3]).length;
+      const proxima = respostas.findIndex((x, i) => x === null && i !== k);
+      $('recado').innerHTML = r === null ? `Qual é a resposta? Feitas: <b>${feitas} de ${itens.length}</b>.`
+        : `${r === certa ? '✓ Isso!' : `✗ A resposta é <b>${categorias.find(c => c[0] === certa)[1]}</b>.`} ${explica}`
+          + (feitas === itens.length ? ` <b>Você acertou ${certas} de ${itens.length}.</b>` : proxima >= 0 ? ` <button type="button" class="au-alt" data-prox="${proxima}" style="margin-top:6px">Próxima →</button>` : '');
+      $('itens').querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { k = Number(b.dataset.i); mostrar(); }));
+      $('opcoes').querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { if (respostas[k] === null) respostas[k] = b.dataset.c; mostrar(); }));
+      $('recado').querySelector('[data-prox]')?.addEventListener('click', e => { k = Number(e.currentTarget.dataset.prox); mostrar(); });
+    }
+    mostrar();
+  },
   // Filminho em cadeia (causa → consequência): passos = [[ms, legenda, ícone, rótulo], ...], até 4.
   // Cada passo acende um cartão, da esquerda para a direita. Devolve a função que para o filme.
   filmeCadeia(el, passos, fecho) {

@@ -5376,7 +5376,7 @@ async function abrirAula(id) {
     const blocos = raiz.querySelectorAll(':scope > .au-bloco');
     if (blocos.length) { const texto = document.createElement('div'); texto.className = 'au-texto'; blocos[0].before(texto); texto.append(...blocos); }
     aulasMM.teste(raiz);
-    raiz.querySelectorAll('[data-treinar]').forEach(b => b.addEventListener('click', () => abrirMateria(b.dataset.treinar)));
+    raiz.querySelectorAll('[data-treinar]').forEach(b => b.addEventListener('click', () => b.dataset.treinar === 'redacao' ? irPara('redacao') : abrirMateria(b.dataset.treinar)));
     raiz.querySelectorAll('[data-concluir]').forEach(b => {
       if (noCurso) { b.textContent = '✓ Concluir a base e seguir →'; b.addEventListener('click', () => cursoMM.concluirEtapa(id, 'base')); }
       else b.addEventListener('click', () => concluirAulaDaTrilha(b.dataset.concluir));

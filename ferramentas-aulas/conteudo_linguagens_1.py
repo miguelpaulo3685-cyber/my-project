@@ -125,7 +125,7 @@ MODULOS = [{
         ['Um manual de instruções é um gênero em que predomina o tipo:', ['injuntivo', 'descritivo', 'narrativo'], 0, 'Orienta o leitor a realizar uma tarefa.'],
     ],
 }, {
-    'id': 'lin2', 'numero': 2, 'nome': 'Leitura e sentido', 'sobre': 'Interpretação de texto, coesão e coerência e figuras de linguagem.',
+    'id': 'lin2', 'numero': 2, 'nome': 'Leitura e sentido', 'sobre': 'Interpretação de texto, coesão e coerência, figuras de linguagem e textos que tentam convencer.',
     'aulas': [
         {
             'id': 'interpretacao-texto', 'icone': '🔍',
@@ -197,16 +197,54 @@ MODULOS = [{
                 ['A frase "Estava muito frio, por isso fui à praia de biquíni tomar sol." apresenta problema de:', ['coerência', 'ortografia', 'acentuação'], 0, 'A relação de causa não faz sentido.']],
         },
         {'id': 'figuras-de-linguagem', 'titulo': 'Figuras de linguagem', 'icone': '💬', 'existente': True},
+        {
+            'id': 'propaganda-argumentacao', 'icone': '📣',
+            'titulo': 'Propaganda e argumentação',
+            'abre': 'Anúncios, campanhas, charges e posts tentam convencer você de alguma coisa. O ENEM quer que você perceba como eles fazem isso. Toque em cada estratégia.',
+            'cena': {'tipo': 'partes', 'titulo': 'Estratégias para convencer', 'itens': [
+                ['imperativo', '👉', 'Fala direto com você', '"<b>Compre</b> já!", "<b>Doe</b> sangue". O verbo no imperativo e o "você" marcam a <b>função apelativa</b> (conativa) da linguagem.'],
+                ['imagem', '🖼️', 'Imagem e texto juntos', 'Num anúncio, a imagem e as palavras se completam. Muitas questões só têm resposta se você ler os dois juntos.'],
+                ['trocadilho', '🎭', 'Duplo sentido', 'Anúncios adoram a <b>ambiguidade</b> proposital: uma palavra com dois sentidos chama a atenção e faz o leitor pensar.'],
+                ['autoridade', '🩺', 'Argumento de autoridade', 'Citar um especialista, uma pesquisa ou uma instituição respeitada para dar credibilidade: "Segundo a OMS...".'],
+                ['dados', '📊', 'Dados e números', 'Estatísticas convencem porque parecem objetivas. Mas confira a fonte e o que o número realmente mostra.'],
+                ['exemplo', '🧍', 'Exemplo e depoimento', 'Uma história real ou um caso concreto aproxima o leitor e torna a ideia mais fácil de aceitar.'],
+                ['emocao', '💓', 'Apelo à emoção', 'Medo, culpa, afeto, orgulho. Campanhas de trânsito e de doação usam muito esse recurso.'],
+                ['falacia', '🚩', 'Falácias', 'Argumentos que parecem bons, mas são falhos: <b>generalizar</b> a partir de um caso, <b>atacar a pessoa</b> em vez da ideia, ou dizer que algo é certo "porque todo mundo faz".']]},
+            'blocos': [
+                ['Publicidade e propaganda', [
+                    'Na prática, muita gente usa as duas palavras como sinônimos. Mas há uma diferença útil: a <b>publicidade</b> quer vender um produto ou serviço; a <b>propaganda</b> quer divulgar uma ideia ou mudar um comportamento, como uma campanha de vacinação ou contra o racismo.',
+                    'Nos dois casos, o texto é feito para <b>persuadir</b>: fala diretamente com o leitor, usa frases curtas e criativas e combina linguagem verbal e não verbal.']],
+                ['Convencer e persuadir', [
+                    '<b>Convencer</b> é ganhar a adesão pela razão, com argumentos e provas. <b>Persuadir</b> é levar alguém a agir, mexendo também com a emoção. Um bom texto argumentativo faz as duas coisas.',
+                    'Em textos de opinião, encontre primeiro a <b>tese</b> (o ponto de vista defendido) e depois os <b>argumentos</b> que a sustentam. É isso que a maioria das questões pede.']],
+                ['Leitor crítico', [
+                    'Charges, memes e notícias falsas também argumentam. Pergunte sempre: quem está falando, para quem, com que intenção e com que provas? Desconfie de títulos alarmantes, de dados sem fonte e de textos que só despertam raiva.']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: como um anúncio é montado', 'passos': [
+                [2600, 'Uma imagem forte chama a atenção.', '🖼️', 'imagem'],
+                [2600, 'Uma frase curta, com duplo sentido, faz o leitor pensar.', '🎭', 'texto'],
+                [2800, 'O verbo no imperativo fala direto com o leitor.', '👉', 'apelo'],
+                [2800, 'A marca ou a instituição aparece no fim, assinando a mensagem.', '🏷️', 'assinatura']],
+                'fecho': 'função apelativa'},
+            'enem': [
+                'Anúncio e campanha = <b>função apelativa</b>: imperativo, "você", vocativo.',
+                'Leia <b>imagem e texto juntos</b>: a resposta costuma estar na relação entre os dois.',
+                'Saiba nomear os argumentos: <b>autoridade</b>, dados, exemplo, causa e consequência, comparação.',
+                'Ambiguidade em anúncio quase sempre é <b>intencional</b>.'],
+            'perguntas': [
+                ['Em uma campanha com a frase "Doe sangue. Salve vidas.", predomina a função:', ['referencial', 'apelativa', 'metalinguística'], 1, 'O verbo no imperativo busca convencer o leitor a agir.'],
+                ['"Segundo pesquisa da Fiocruz, 8 em cada 10..." é um exemplo de argumento:', ['de autoridade, apoiado em dados', 'de ataque pessoal', 'por generalização apressada'], 0, 'Cita uma instituição respeitada e números.']],
+        },
     ],
     'teste': [
         ['Informações implícitas em um texto são aquelas que:', ['não estão escritas, mas podem ser deduzidas por pistas do texto', 'estão escritas com todas as letras', 'não têm relação com o texto'], 0, 'Elas exigem inferência.'],
-        ['Em uma questão de interpretação, a alternativa que fala apenas de um detalhe do texto, ignorando a ideia principal, geralmente:', ['reduz o sentido do texto e deve ser evitada', 'é a correta', 'extrapola o texto'], 0, 'Ela não dá conta da ideia central.'],
+        ['Em um anúncio, o uso do verbo no imperativo ("Experimente!", "Venha!") indica o predomínio da função:', ['apelativa (conativa)', 'referencial', 'poética'], 0, 'O texto se dirige ao leitor para levá-lo a agir.'],
         ['A ironia consiste em:', ['dizer o contrário do que se pretende, com o contexto revelando a intenção', 'exagerar uma ideia', 'comparar dois elementos com "como"'], 0, 'O sentido real é oposto ao literal.'],
         ['Em muitas tirinhas, o humor surge:', ['da quebra de expectativa no último quadrinho', 'da ausência de imagens', 'de dados estatísticos'], 0, 'O desfecho inesperado provoca o riso.'],
         ['A coesão textual diz respeito:', ['à ligação entre as partes do texto por meio de recursos linguísticos', 'apenas à ortografia', 'ao tamanho do texto'], 0, 'É a "costura" do texto.'],
         ['Os conectivos "porém", "portanto" e "além disso" são recursos de:', ['coesão sequencial', 'coesão referencial', 'metalinguagem'], 0, 'Eles ligam ideias e mostram a relação entre elas.'],
         ['Em "Quero apenas isto: que você seja feliz.", o pronome "isto" antecipa uma informação. Esse recurso se chama:', ['catáfora', 'anáfora', 'elipse'], 0, 'A catáfora aponta para algo que vem depois.'],
-        ['Em "Pedro estudou muito. Passou no vestibular.", o sujeito da segunda frase foi omitido. Trata-se de:', ['elipse', 'catáfora', 'ironia'], 0, 'O termo fica subentendido.'],
+        ['Um texto que defende uma ideia citando a opinião de um especialista usa o argumento:', ['de autoridade', 'por generalização', 'de ataque pessoal'], 0, 'A credibilidade vem de quem é citado.'],
         ['A metáfora é uma figura de linguagem que:', ['faz uma comparação implícita, sem o "como"', 'repete o mesmo som de consoantes', 'atenua uma ideia desagradável'], 0, 'Ex.: "Meu coração é um balde despejado."'],
         ['A frase "Já disse um milhão de vezes!" apresenta:', ['hipérbole', 'eufemismo', 'antítese'], 0, 'É um exagero intencional.'],
     ],

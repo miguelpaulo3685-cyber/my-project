@@ -38,11 +38,15 @@ window.TRILHAS_MM = {
     'republica-velha', 'era-vargas', 'republica-1945-1964', 'golpe-64', 'ditadura-repressao', 'redemocratizacao',
     'grecia', 'roma', 'feudalismo', 'igreja-medieval', 'renascimento-reforma', 'absolutismo-iluminismo',
     'revolucao-francesa', 'revolucao-industrial', 'primeira-guerra', 'totalitarismos', 'segunda-guerra', 'guerra-fria',
+    'separacao-misturas', 'funcoes-inorganicas', 'propriedades-coligativas', 'divisao-celular', 'reproducao-embriologia', 'alavancas-torque', 'eletrostatica',
+    'grandes-navegacoes', 'imperialismo', 'america-pre-colombiana', 'colonizacao-america', 'independencias-america', 'africa-reinos', 'descolonizacao',
     'escala-mapas', 'coordenadas-fusos', 'projecoes-cartograficas', 'sensoriamento', 'estrutura-terra', 'relevo-brasileiro', 'solos-erosao', 'recursos-minerais',
     'clima-fatores', 'climas-brasil', 'fenomenos-climaticos', 'hidrografia', 'biomas-brasil', 'desmatamento', 'aquecimento-global', 'sustentabilidade', 'populacao-brasil', 'migracoes', 'urbanizacao', 'problemas-urbanos', 'espaco-agrario', 'industria-brasil', 'energia', 'transportes', 'globalizacao', 'blocos-economicos', 'geopolitica', 'desigualdade-mundial',
     'mito-filosofia', 'pre-socraticos', 'socrates-sofistas', 'platao', 'aristoteles', 'helenismo', 'agostinho', 'tomas-aquino', 'racionalismo', 'empirismo', 'kant', 'maquiavel', 'contratualistas', 'marx', 'etica-kant-utilitarismo', 'nietzsche', 'existencialismo', 'frankfurt', 'foucault', 'arendt', 'filosofia-ciencia',
     'durkheim', 'weber', 'marx-sociologia', 'cultura-etnocentrismo', 'identidade-diversidade', 'socializacao-instituicoes', 'trabalho-sociedade', 'precarizacao', 'trabalho-brasil', 'estratificacao', 'racismo-estrutural', 'genero', 'estado-poder', 'cidadania-direitos', 'movimentos-sociais', 'formacao-brasil', 'democracia-racial', 'violencia-urbana', 'globalizacao-cultura', 'meios-comunicacao', 'consumo',
-    'funcoes-linguagem', 'variacao-linguistica', 'generos-textuais', 'interpretacao-texto', 'coesao-coerencia', 'figuras-de-linguagem', 'pronomes-referencia', 'conectivos', 'pontuacao', 'quinhentismo-barroco', 'arcadismo', 'romantismo', 'realismo-naturalismo', 'parnasianismo-simbolismo', 'pre-modernismo', 'semana-22', 'modernismo-30', 'poesia-contemporanea', 'vanguardas', 'arte-brasileira', 'corpo-movimento', 'ingles-espanhol'],
+    'funcoes-linguagem', 'variacao-linguistica', 'generos-textuais', 'interpretacao-texto', 'coesao-coerencia', 'figuras-de-linguagem', 'pronomes-referencia', 'conectivos', 'pontuacao', 'quinhentismo-barroco', 'arcadismo', 'romantismo', 'realismo-naturalismo', 'parnasianismo-simbolismo', 'pre-modernismo', 'semana-22', 'modernismo-30', 'poesia-contemporanea', 'vanguardas', 'arte-brasileira', 'corpo-movimento',
+    'propaganda-argumentacao', 'ingles', 'espanhol',
+    'redacao-enem', 'ler-tema', 'temas-anteriores', 'introducao', 'desenvolvimento', 'conclusao', 'norma-culta', 'repertorio', 'argumentacao-redacao', 'coesao-redacao', 'proposta-intervencao', 'revisao-redacao'],
   // Aulas com o bloco "Nível cursinho" (aulas/fundo/<id>.html): teoria completa, como o ENEM cobra,
   // questões resolvidas, exercícios e resumo. Pedido do Miguel (04/12): profundidade de cursinho.
   fundo: [],
@@ -78,7 +82,7 @@ window.TRILHAS_MM = {
         ['ciclos-biogeoquimicos', 'Ciclos da água, carbono e nitrogênio', '♻️'], ['impactos-ambientais', 'Impactos ambientais', '🌡️']] },
       { id: 'bio2', nome: 'Citologia e bioquímica celular', sobre: 'A base estrutural e energética dos seres vivos.', teste: true, aulas: [
         ['bioquimica', 'Água, sais e moléculas da vida', '🧪'], ['membrana', 'Membrana e transportes', '🫧'], ['organelas', 'Organelas', '🏭'],
-        ['metabolismo-energetico', 'Respiração e fermentação', '⚡'], ['fotossintese', 'Fotossíntese', '🌿']] },
+        ['metabolismo-energetico', 'Respiração e fermentação', '⚡'], ['fotossintese', 'Fotossíntese', '🌿'], ['divisao-celular', 'Mitose e meiose', '🧫']] },
       { id: 'bio3', nome: 'Genética e biologia molecular', sobre: 'Raciocínio lógico, heredogramas e código genético.', teste: true, aulas: [
         ['sintese-proteica', 'DNA, RNA e síntese de proteínas', '🧬'], ['mendel', 'Leis de Mendel', '🫛'],
         ['sangue-heranca', 'Sangue (ABO e Rh) e herança ligada ao sexo', '🩸'], ['biotecnologia', 'Biotecnologia', '🔬']] },
@@ -87,7 +91,7 @@ window.TRILHAS_MM = {
         ['especiacao', 'Especiação e órgãos homólogos', '🐦'], ['filogenia', 'Cladogramas', '🌳']] },
       { id: 'bio5', nome: 'Fisiologia humana', sobre: 'Como o corpo mantém o equilíbrio interno.', teste: true, aulas: [
         ['digestorio', 'Digestão e nutrição', '🍎'], ['respiratorio-circulatorio', 'Respiração e circulação', '🫀'],
-        ['excretor-endocrino', 'Rins e hormônios', '🧫'], ['nervoso', 'Sistema nervoso e sentidos', '🧠']] },
+        ['excretor-endocrino', 'Rins e hormônios', '🧫'], ['nervoso', 'Sistema nervoso e sentidos', '🧠'], ['reproducao-embriologia', 'Reprodução e embriologia', '👶']] },
       { id: 'bio6', nome: 'Saúde, imunologia e microbiologia', sobre: 'Doenças, prevenção e defesa do organismo.', teste: true, aulas: [
         ['microbiologia', 'Vírus, bactérias, protozoários e fungos', '🦠'], ['imunologia', 'Sistema imune', '🛡️'],
         ['vacinas-soros', 'Vacina ou soro?', '💉'], ['ists', 'ISTs', '🩺']] },
@@ -97,10 +101,11 @@ window.TRILHAS_MM = {
     quimica: { nome: 'Química', icone: '⚗️', modulos: [
       { id: 'qui1', nome: 'Química geral e estrutura da matéria', sobre: 'A base para entender propriedades e interações das substâncias.', teste: true, aulas: [
         ['atomo', 'Átomo, íons e isótopos', '⚛️'], ['tabela-periodica', 'Tabela periódica', '🗂️'],
-        ['ligacoes', 'Ligações químicas', '🔗'], ['forcas-intermoleculares', 'Polaridade e forças intermoleculares', '💧']] },
+        ['ligacoes', 'Ligações químicas', '🔗'], ['forcas-intermoleculares', 'Polaridade e forças intermoleculares', '💧'],
+        ['separacao-misturas', 'Misturas e separação', '🧪'], ['funcoes-inorganicas', 'Ácidos, bases, sais e óxidos', '🧂']] },
       { id: 'qui2', nome: 'Estequiometria e soluções', sobre: 'Os cálculos que aparecem em toda a Química do ENEM.', teste: true, aulas: [
         ['mol', 'Mol e massa molar', '⚖️'], ['estequiometria', 'Cálculo estequiométrico', '🧮'],
-        ['concentracao', 'Concentração das soluções', '🥤'], ['diluicao', 'Diluição e mistura', '🫗']] },
+        ['concentracao', 'Concentração das soluções', '🥤'], ['diluicao', 'Diluição e mistura', '🫗'], ['propriedades-coligativas', 'Propriedades coligativas', '🧊']] },
       { id: 'qui3', nome: 'Físico-química', sobre: 'Calor, velocidade das reações e equilíbrio.', teste: true, aulas: [
         ['termoquimica', 'Termoquímica', '🔥'], ['cinetica', 'Cinética química', '⏱️'],
         ['equilibrio', 'Equilíbrio químico', '⚖️'], ['ph', 'pH e equilíbrio iônico', '🍋']] },
@@ -120,8 +125,8 @@ window.TRILHAS_MM = {
       { id: 'fis1', nome: 'Movimento (cinemática)', sobre: 'Velocidade, aceleração, queda e giros: a base de toda a Física do ENEM.', teste: true, aulas: [
         ['velocidade-media', 'Velocidade média e unidades', '🚗'], ['cinematica', 'MRU e MRUV: os gráficos do movimento', '📈'],
         ['queda-livre', 'Queda livre e lançamentos', '🍎'], ['movimento-circular', 'Movimento circular e engrenagens', '🚲']] },
-      { id: 'fis2', nome: 'Leis de Newton', sobre: 'Força, massa e aceleração no dia a dia: freio, cinto de segurança, elevador.', teste: true, aulas: [
-        ['leis-newton', 'As três leis de Newton', '🚀'], ['atrito', 'Atrito e plano inclinado', '🛷'], ['gravitacao', 'Gravitação e satélites', '🛰️']] },
+      { id: 'fis2', nome: 'Leis de Newton', sobre: 'Força, massa e aceleração no dia a dia: freio, cinto de segurança, elevador, alavancas.', teste: true, aulas: [
+        ['leis-newton', 'As três leis de Newton', '🚀'], ['atrito', 'Atrito e plano inclinado', '🛷'], ['gravitacao', 'Gravitação e satélites', '🛰️'], ['alavancas-torque', 'Alavancas e torque', '⚖️']] },
       { id: 'fis3', nome: 'Energia e quantidade de movimento', sobre: 'Transformações de energia, potência e colisões.', teste: true, aulas: [
         ['trabalho-energia', 'Trabalho, energia cinética e potencial', '🎢'], ['conservacao-energia', 'Conservação e usinas de energia', '⚡'],
         ['potencia-rendimento', 'Potência e rendimento', '🏋️'], ['impulso', 'Impulso e colisões', '🎱']] },
@@ -134,7 +139,7 @@ window.TRILHAS_MM = {
         ['ondas-som', 'Ondas e som', '🔊'], ['luz-espelhos', 'Luz, reflexão e espelhos', '🪞'], ['lentes-visao', 'Refração, lentes e visão', '👓']] },
       { id: 'fis7', nome: 'Eletricidade e magnetismo', sobre: 'O tema de Física que mais cai: circuitos, consumo e geradores.', teste: true, aulas: [
         ['circuitos', 'Corrente, resistência e circuitos', '🔌'], ['consumo-energia', 'Potência elétrica e conta de luz', '🧾'],
-        ['magnetismo', 'Magnetismo e geradores', '🧲']] }
+        ['magnetismo', 'Magnetismo e geradores', '🧲'], ['eletrostatica', 'Eletrostática, raios e para-raios', '⚡']] }
     ] },
     // História (pedido do Miguel em 01/12): Brasil primeiro, que é o que mais cai; depois geral.
     historia: { nome: 'História', icone: '🏛️', modulos: [
@@ -154,11 +159,14 @@ window.TRILHAS_MM = {
         ['grecia', 'Grécia: a democracia ateniense', '🏺'], ['roma', 'Roma: república, império e cidadania', '🏟️'],
         ['feudalismo', 'Feudalismo', '🏰'], ['igreja-medieval', 'Igreja, cruzadas e cidades medievais', '⛪']] },
       { id: 'his6', nome: 'Idade Moderna e revoluções', sobre: 'Do Renascimento à Revolução Industrial.', teste: true, aulas: [
-        ['renascimento-reforma', 'Renascimento e Reformas religiosas', '🎨'], ['absolutismo-iluminismo', 'Absolutismo e Iluminismo', '💡'],
+        ['renascimento-reforma', 'Renascimento e Reformas religiosas', '🎨'], ['grandes-navegacoes', 'Grandes Navegações', '🧭'], ['absolutismo-iluminismo', 'Absolutismo e Iluminismo', '💡'],
         ['revolucao-francesa', 'Revolução Francesa', '🇫🇷'], ['revolucao-industrial', 'Revolução Industrial', '🏭']] },
-      { id: 'his7', nome: 'Século XX', sobre: 'Guerras mundiais, totalitarismos e Guerra Fria.', teste: true, aulas: [
-        ['primeira-guerra', 'Primeira Guerra e Revolução Russa', '🪖'], ['totalitarismos', 'Nazismo e fascismo', '🚫'],
-        ['segunda-guerra', 'Segunda Guerra Mundial', '✈️'], ['guerra-fria', 'Guerra Fria e descolonização', '🧱']] }
+      { id: 'his7', nome: 'Imperialismo e século XX', sobre: 'Partilha da África, guerras mundiais, totalitarismos e Guerra Fria.', teste: true, aulas: [
+        ['imperialismo', 'Imperialismo e a partilha da África', '🗺️'], ['primeira-guerra', 'Primeira Guerra e Revolução Russa', '🪖'], ['totalitarismos', 'Nazismo e fascismo', '🚫'],
+        ['segunda-guerra', 'Segunda Guerra Mundial', '✈️'], ['guerra-fria', 'Guerra Fria e descolonização', '🧱']] },
+      { id: 'his8', nome: 'América e África', sobre: 'Povos pré-colombianos, colonização e independências na América, os reinos africanos e a descolonização.', teste: true, aulas: [
+        ['america-pre-colombiana', 'Maias, astecas e incas', '🛕'], ['colonizacao-america', 'Colonização espanhola e inglesa', '⛏️'],
+        ['independencias-america', 'Independências na América', '🗽'], ['africa-reinos', 'Reinos e impérios africanos', '🌍'], ['descolonizacao', 'Descolonização da África e da Ásia', '🕊️']] }
     ] },
     // <gerado:geografia> (ferramentas-aulas/gerar-aulas.py: não edite à mão)
     geografia: { nome: 'Geografia', icone: '🌎', modulos: [
@@ -196,13 +204,22 @@ window.TRILHAS_MM = {
     // <gerado:linguagens> (ferramentas-aulas/gerar-aulas.py: não edite à mão)
     linguagens: { nome: 'Linguagens', icone: '📖', modulos: [
       { id: 'lin1', nome: 'Língua e comunicação', sobre: 'Funções da linguagem, variação linguística e gêneros textuais.', teste: true, aulas: [['funcoes-linguagem', 'Funções da linguagem', '📡'], ['variacao-linguistica', 'Variação linguística', '🗣️'], ['generos-textuais', 'Gêneros e tipos textuais', '📝']] },
-      { id: 'lin2', nome: 'Leitura e sentido', sobre: 'Interpretação de texto, coesão e coerência e figuras de linguagem.', teste: true, aulas: [['interpretacao-texto', 'Interpretação de texto', '🔍'], ['coesao-coerencia', 'Coesão e coerência', '🧩'], ['figuras-de-linguagem', 'Figuras de linguagem', '💬']] },
+      { id: 'lin2', nome: 'Leitura e sentido', sobre: 'Interpretação de texto, coesão e coerência, figuras de linguagem e textos que tentam convencer.', teste: true, aulas: [['interpretacao-texto', 'Interpretação de texto', '🔍'], ['coesao-coerencia', 'Coesão e coerência', '🧩'], ['figuras-de-linguagem', 'Figuras de linguagem', '💬'], ['propaganda-argumentacao', 'Propaganda e argumentação', '📣']] },
       { id: 'lin3', nome: 'Gramática no texto', sobre: 'Pronomes e referência, conectivos e pontuação: a gramática que o ENEM cobra.', teste: true, aulas: [['pronomes-referencia', 'Pronomes e referência', '👆'], ['conectivos', 'Conectivos e relações de sentido', '🔀'], ['pontuacao', 'Pontuação e sentido', '❗']] },
       { id: 'lin4', nome: 'Literatura: das origens ao Romantismo', sobre: 'Quinhentismo, Barroco, Arcadismo e Romantismo.', teste: true, aulas: [['quinhentismo-barroco', 'Quinhentismo e Barroco', '⛪'], ['arcadismo', 'Arcadismo', '🐑'], ['romantismo', 'Romantismo', '🌹']] },
       { id: 'lin5', nome: 'Do Realismo ao Pré-Modernismo', sobre: 'Realismo e Naturalismo, Parnasianismo e Simbolismo e o Pré-Modernismo.', teste: true, aulas: [['realismo-naturalismo', 'Realismo e Naturalismo', '🔎'], ['parnasianismo-simbolismo', 'Parnasianismo e Simbolismo', '🏺'], ['pre-modernismo', 'Pré-Modernismo', '🌵']] },
       { id: 'lin6', nome: 'Modernismo e literatura contemporânea', sobre: 'A Semana de 22, o romance de 30 e a poesia e a prosa depois de 1945.', teste: true, aulas: [['semana-22', 'Semana de 22 e 1ª fase modernista', '🎨'], ['modernismo-30', 'Romance de 30 e 2ª fase modernista', '🌾'], ['poesia-contemporanea', 'Depois de 45: Clarice, Rosa e a literatura contemporânea', '✒️']] },
-      { id: 'lin7', nome: 'Artes, corpo e línguas estrangeiras', sobre: 'Vanguardas europeias, arte brasileira, cultura corporal e inglês/espanhol no ENEM.', teste: true, aulas: [['vanguardas', 'Vanguardas europeias', '🖌️'], ['arte-brasileira', 'Arte e cultura brasileira', '🎶'], ['corpo-movimento', 'Cultura corporal: esporte, dança e saúde', '🤸'], ['ingles-espanhol', 'Inglês e espanhol no ENEM', '🌐']] }
+      { id: 'lin7', nome: 'Artes, corpo e línguas estrangeiras', sobre: 'Vanguardas europeias, arte brasileira, cultura corporal, inglês e espanhol no ENEM.', teste: true, aulas: [['vanguardas', 'Vanguardas europeias', '🖌️'], ['arte-brasileira', 'Arte e cultura brasileira', '🎶'], ['corpo-movimento', 'Cultura corporal: esporte, dança e saúde', '🤸'], ['ingles', 'Inglês no ENEM', '🇬🇧'], ['espanhol', 'Espanhol no ENEM', '🇪🇸']] }
     ] },
-    // </gerado:linguagens>
+    // </gerado:linguagens>,
+    // <gerado:redacao> (ferramentas-aulas/gerar-aulas.py: não edite à mão)
+    redacao: { nome: 'Redação', icone: '✍️', modulos: [
+      { id: 'red1', nome: 'A prova de redação', sobre: 'Como a redação do ENEM é corrigida, o que dá nota zero e como ler a proposta sem fugir do tema.', teste: true, aulas: [['redacao-enem', 'Como a redação do ENEM funciona', '📝'], ['ler-tema', 'Como ler a proposta sem fugir do tema', '🔎'], ['temas-anteriores', 'Os temas que já caíram', '🗂️']] },
+      { id: 'red2', nome: 'A estrutura do texto', sobre: 'Introdução, desenvolvimento e conclusão: o que vai em cada parte e como ligar uma na outra.', teste: true, aulas: [['introducao', 'A introdução', '🚪'], ['desenvolvimento', 'O desenvolvimento', '🧱'], ['conclusao', 'A conclusão', '🏁']] },
+      { id: 'red3', nome: 'Norma culta e repertório', sobre: 'Competências 1 e 2: os erros de português que mais tiram ponto e como usar repertório do jeito certo.', teste: true, aulas: [['norma-culta', 'Competência 1: os erros que mais tiram ponto', '✒️'], ['repertorio', 'Competência 2: repertório sociocultural', '📚']] },
+      { id: 'red4', nome: 'Argumentação e coesão', sobre: 'Competências 3 e 4: como organizar os argumentos e ligar as ideias com os conectivos certos.', teste: true, aulas: [['argumentacao-redacao', 'Competência 3: argumentar com projeto', '🧩'], ['coesao-redacao', 'Competência 4: conectivos e coesão', '🔗']] },
+      { id: 'red5', nome: 'Proposta de intervenção e revisão', sobre: 'Competência 5: os cinco elementos da proposta. E o checklist final antes de passar a limpo.', teste: true, aulas: [['proposta-intervencao', 'Competência 5: proposta de intervenção', '🛠️'], ['revisao-redacao', 'Revisão final e mitos da redação', '✅']] }
+    ] },
+    // </gerado:redacao>
   }
 };
