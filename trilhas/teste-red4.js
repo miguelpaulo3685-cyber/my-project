@@ -43,24 +43,24 @@ window.TESTES_MM['red4'] = [
   "Tudo deve servir ao ponto de vista."
  ],
  [
-  "Qual conectivo indica conclusão?",
-  [
-   "portanto",
-   "embora",
-   "por exemplo"
-  ],
-  0,
-  "Também: logo, dessa forma, assim."
- ],
- [
-  "Qual conectivo indica adição?",
+  "\"Ademais\" e \"outrossim\" têm o mesmo sentido de:",
   [
    "além disso",
-   "contudo",
-   "visto que"
+   "no entanto",
+   "portanto"
   ],
   0,
-  "Também: ademais, não só... mas também."
+  "São conectivos de adição, bons para abrir o segundo desenvolvimento."
+ ],
+ [
+  "Para não repetir \"o Brasil\" no mesmo parágrafo, uma boa retomada é:",
+  [
+   "\"o país\"",
+   "\"o mundo\"",
+   "\"a cidade\""
+  ],
+  0,
+  "Uma palavra mais geral (hiperônimo) que se refere ao mesmo lugar."
  ],
  [
   "A Competência 4 avalia:",

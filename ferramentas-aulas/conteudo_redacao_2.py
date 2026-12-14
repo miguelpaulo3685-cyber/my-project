@@ -94,7 +94,7 @@ MODULOS = [{
     ],
 }, {
     'id': 'red4', 'numero': 4, 'nome': 'Argumentação e coesão',
-    'sobre': 'Competências 3 e 4: como organizar os argumentos e ligar as ideias com os conectivos certos.',
+    'sobre': 'Competências 3 e 4: argumentos bem organizados, como não repetir palavras e o banco completo de conectivos.',
     'aulas': [
         {
             'id': 'argumentacao-redacao', 'icone': '🧩',
@@ -148,7 +148,7 @@ MODULOS = [{
                 ['Variedade e sentido certo', [
                     'Repetir o mesmo conectivo ("além disso... além disso...") ou usar um com o sentido errado (um "portanto" onde deveria haver oposição) tira pontos. Tenha dois ou três conectivos de cada função na manga.']],
                 ['Evite repetir palavras', [
-                    'Use pronomes, sinônimos e expressões como "esse cenário", "tal problema", "essa população" para retomar o que já foi dito. Mas cuidado: o pronome precisa deixar claro a que se refere.']],
+                    'Use pronomes, sinônimos e expressões como "esse cenário", "tal problema", "essa população" para retomar o que já foi dito. Mas cuidado: o pronome precisa deixar claro a que se refere. A próxima aula mostra seis jeitos de fazer isso, e a seguinte traz o banco completo de conectivos.']],
             ],
             'filme': {'no_bloco': 0, 'rotulo': 'Animação: ligando os parágrafos', 'passos': [
                 [2600, 'Introdução apresenta a tese.', '🚪', 'introdução'],
@@ -165,14 +165,98 @@ MODULOS = [{
                 ['Qual conectivo indica oposição?', ['portanto', 'no entanto', 'além disso'], 1, 'Também: contudo, entretanto, todavia.'],
                 ['Em "Existem leis contra o racismo. ___, ele persiste no Brasil.", o conectivo adequado é:', ['Portanto', 'No entanto', 'Por exemplo'], 1, 'A segunda frase se opõe à primeira: é uma relação de oposição.']],
         },
+        {
+            'id': 'repeticao-palavras', 'icone': '🔁',
+            'titulo': 'Como não repetir palavras',
+            'abre': 'Escrever "o Brasil" cinco vezes no mesmo parágrafo cansa o leitor e tira ponto na Competência 4. Há pelo menos seis jeitos de retomar uma palavra sem repetir. Toque em cada um.',
+            'cena': {'tipo': 'partes', 'titulo': 'Seis jeitos de retomar', 'itens': [
+                ['pronome', '👆', 'Pronome', '"O Estatuto da Pessoa com Deficiência... <b>Ele</b> garante..." Também: <b>este, esse, aquele, o qual, cujo, seu</b>. Cuidado: precisa ficar claro a quem o pronome se refere.'],
+                ['sinonimo', '🔤', 'Sinônimo', '"a escola" → "a <b>instituição de ensino</b>"; "o problema" → "o <b>impasse</b>", "o <b>entrave</b>", "o <b>desafio</b>"; "os jovens" → "os <b>adolescentes</b>", "a <b>juventude</b>".'],
+                ['hiperonimo', '🗂️', 'Palavra mais geral', '"o Brasil" → "o <b>país</b>", "a <b>nação</b>"; "o WhatsApp" → "o <b>aplicativo</b>"; "a dengue" → "a <b>doença</b>". É o hiperônimo: uma palavra que inclui a outra.'],
+                ['resumo', '🧺', 'Expressão que resume', 'Retoma uma ideia inteira: "<b>esse cenário</b>", "<b>tal panorama</b>", "<b>essa conjuntura</b>", "<b>essa problemática</b>", "<b>tal quadro</b>", "<b>esse impasse</b>", "<b>essa realidade</b>".'],
+                ['papel', '🏛️', 'Nome pelo papel', '"o governo" → "o <b>poder público</b>", "o <b>Estado</b>", "as <b>autoridades</b>"; "os pais" → "os <b>responsáveis</b>", "a <b>família</b>".'],
+                ['elipse', '✂️', 'Omitir (elipse)', '"Os estudantes chegaram cedo. <b>Estavam</b> ansiosos." O sujeito fica subentendido pelo verbo, sem repetir "os estudantes".']]},
+            'blocos': [
+                ['Antes e depois', [
+                    'Repetido: "O Brasil tem muitos idosos. O Brasil não preparou as cidades para os idosos, e os idosos sofrem com isso."',
+                    'Reescrito: "O <b>Brasil</b> tem muitos idosos. <b>O país</b>, no entanto, não preparou as cidades para <b>essa população</b>, que sofre com <b>tal descaso</b>." Quatro retomadas, nenhuma repetição.']],
+                ['O que pode repetir', [
+                    'As <b>palavras-chave do tema</b> podem e devem aparecer na introdução e na conclusão: elas mostram que você não fugiu do tema. O problema é a mesma palavra várias vezes no mesmo parágrafo, quando havia outra forma de dizer.']],
+                ['Monte sua lista', [
+                    'Antes de escrever, anote no rascunho três ou quatro formas de dizer as palavras principais do tema. Para "pessoas com deficiência": esse grupo, essa parcela da população, esses cidadãos, tais indivíduos.']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: uma palavra, quatro formas', 'passos': [
+                [2600, 'Primeira vez: o Brasil.', '🇧🇷', 'nome'],
+                [2600, 'Depois: o país.', '🗺️', 'geral'],
+                [2800, 'Depois: essa nação.', '🏛️', 'sinônimo'],
+                [2800, 'Depois: esse cenário, para a ideia toda.', '🧺', 'resumo']],
+                'fecho': 'coesão sem repetição'},
+            'enem': [
+                'Repetir a mesma palavra no parágrafo <b>tira ponto</b> na Competência 4.',
+                'Retome com <b>pronome</b>, <b>sinônimo</b>, <b>palavra mais geral</b>, <b>expressão que resume</b> ou <b>elipse</b>.',
+                'As palavras-chave do tema podem aparecer na introdução e na conclusão.',
+                'Todo pronome precisa deixar claro a que se refere.'],
+            'perguntas': [
+                ['Em "O Brasil tem leis avançadas. Contudo, o país não as cumpre.", a palavra "país":', ['retoma "Brasil" com uma palavra mais geral', 'é um erro de repetição', 'muda o tema'], 0, 'É um hiperônimo: evita repetir "Brasil".'],
+                ['Qual expressão retoma uma ideia inteira já apresentada?', ['"além disso"', '"esse cenário"', '"por exemplo"'], 1, '"Além disso" e "por exemplo" são conectivos; "esse cenário" resume o que foi dito.']],
+        },
+        {
+            'id': 'banco-conectivos', 'icone': '🧰',
+            'titulo': 'Banco de conectivos',
+            'abre': 'Os conectivos que aparecem nas redações nota máxima não são mágicos: são variados e usados no sentido certo. Aqui estão todos, separados por função e por parágrafo. Toque em cada grupo e monte sua lista.',
+            'cena': {'tipo': 'partes', 'titulo': 'Todos os conectivos', 'itens': [
+                ['intro', '🚪', 'Para abrir a introdução', '"<b>De acordo com</b> a Constituição...", "<b>Segundo</b> o filósofo...", "<b>Na obra</b>...", "<b>Historicamente</b>,", "<b>Sob essa ótica</b>,", "<b>Nesse contexto</b>,".'],
+                ['d1', '1️⃣', 'Para abrir o 1º desenvolvimento', '<b>Em primeiro lugar</b>, <b>em primeira análise</b>, <b>a princípio</b>, <b>primeiramente</b>, <b>inicialmente</b>, <b>de início</b>, <b>sob esse viés</b>.'],
+                ['d2', '2️⃣', 'Para abrir o 2º desenvolvimento', '<b>Além disso</b>, <b>ademais</b>, <b>outrossim</b>, <b>em segundo lugar</b>, <b>somado a isso</b>, <b>paralelamente</b>, <b>convém ressaltar ainda</b>, <b>por outro lado</b>.'],
+                ['conclusao', '🏁', 'Para abrir a conclusão', '<b>Portanto</b>, <b>diante do exposto</b>, <b>dessa forma</b>, <b>em suma</b>, <b>logo</b>, <b>assim</b>, <b>por conseguinte</b>, <b>em vista disso</b>, <b>urge, portanto,</b>.'],
+                ['adicao', '➕', 'Adição', 'e, também, além disso, ademais, outrossim, não só... mas também, inclusive, somado a isso, bem como, além de.'],
+                ['oposicao', '↔️', 'Oposição', 'mas, porém, contudo, todavia, entretanto, no entanto, não obstante, em contrapartida, por outro lado, ao passo que.'],
+                ['concessao', '🤝', 'Concessão', '<b>embora, ainda que, mesmo que, conquanto, se bem que</b> (pedem o verbo no subjuntivo: "embora <b>haja</b>"), <b>apesar de, a despeito de, não obstante</b> (pedem substantivo ou infinitivo).'],
+                ['causa', '🔍', 'Causa', 'porque, pois (antes do verbo), visto que, uma vez que, já que, haja vista, dado que, em virtude de, devido a, em razão de, por causa de.'],
+                ['consequencia', '➡️', 'Consequência', 'de modo que, de forma que, de maneira que, tanto que, consequentemente, por isso, à vista disso, por conseguinte, o que resulta em, o que acarreta.'],
+                ['conclusiva', '✅', 'Conclusão', 'portanto, logo, assim, dessa forma, dessa maneira, desse modo, por conseguinte, pois (depois do verbo), em suma, enfim.'],
+                ['finalidade', '🎯', 'Finalidade (ótimo na proposta)', 'para, para que, a fim de, a fim de que, com o intuito de, com o objetivo de, com a finalidade de, visando a, de modo a.'],
+                ['meio', '🔧', 'Modo e meio (proposta)', 'por meio de, mediante, através de, por intermédio de, com o auxílio de, a partir de, via.'],
+                ['condicao', '❓', 'Condição', 'se, caso, desde que, contanto que, a menos que, a não ser que (pedem subjuntivo: "caso o Estado <b>invista</b>").'],
+                ['comparacao', '⚖️', 'Comparação', 'assim como, tal como, da mesma forma que, do mesmo modo, semelhantemente, analogamente, como, mais do que, menos do que.'],
+                ['conformidade', '📜', 'Conformidade', 'conforme, segundo, consoante, de acordo com, em consonância com, à luz de, sob a ótica de. Ótimos para apresentar repertório.'],
+                ['tempo', '⏳', 'Tempo', 'quando, enquanto, à medida que, desde que (tempo), logo que, assim que, atualmente, hodiernamente, na contemporaneidade, historicamente.'],
+                ['explicacao', '💡', 'Explicação e exemplo', 'isto é, ou seja, quer dizer, por exemplo, a exemplo de, como é o caso de, tal como ocorre em, a saber.'],
+                ['enfase', '❗', 'Ênfase', 'sobretudo, principalmente, especialmente, inclusive, até mesmo, convém destacar, vale ressaltar, é imperioso notar.']]},
+            'blocos': [
+                ['O segredo não é a palavra difícil', [
+                    'Redações nota máxima costumam usar conectivos variados e no <b>sentido certo</b>, em todos os parágrafos e dentro deles. "Outrossim" e "hodiernamente" não dão ponto extra por serem difíceis: se você não tem segurança, um "além disso" bem usado vale o mesmo. Errar o sentido (um "portanto" onde cabia oposição) tira ponto.']],
+                ['Um esqueleto com conectivos', [
+                    'Introdução: "<b>De acordo com</b> [repertório]... <b>Entretanto</b>, [problema]... <b>seja</b> por [causa 1], <b>seja</b> por [causa 2]."',
+                    'D1: "<b>Em primeira análise</b>, [causa 1]... <b>Isso ocorre porque</b>... <b>Dessa forma</b>, ..."',
+                    'D2: "<b>Além disso</b>, [causa 2]... <b>Segundo</b> [repertório]... <b>Por conseguinte</b>, ..."',
+                    'Conclusão: "<b>Portanto</b>, [agente] deve [ação], <b>por meio de</b> [meio], <b>a fim de</b> [finalidade]."']],
+                ['Como treinar', [
+                    'Escolha dois conectivos de cada função e use-os nas próximas três redações até ficarem naturais. Depois, troque por outros dois. Releia o texto procurando conectivos repetidos.']],
+            ],
+            'filme': {'no_bloco': 1, 'rotulo': 'Animação: o caminho dos conectivos', 'passos': [
+                [2600, '"De acordo com..." apresenta o repertório.', '📜', 'introdução'],
+                [2600, '"Em primeira análise" abre o primeiro argumento.', '1️⃣', 'D1'],
+                [2800, '"Ademais" abre o segundo argumento.', '➕', 'D2'],
+                [2800, '"Portanto... a fim de..." fecha com a proposta.', '🏁', 'conclusão']],
+                'fecho': 'variedade e sentido certo'},
+            'enem': [
+                'Conectivos <b>variados</b>, no <b>sentido certo</b>, entre os parágrafos e dentro deles.',
+                '<b>Embora, ainda que, caso</b> pedem verbo no subjuntivo.',
+                '<b>A fim de</b> e <b>por meio de</b> ajudam a montar a proposta de intervenção.',
+                'Palavra difícil usada errado vale menos que palavra simples usada certo.'],
+            'perguntas': [
+                ['"Ademais" e "outrossim" indicam:', ['oposição', 'adição', 'conclusão'], 1, 'Valem como "além disso".'],
+                ['Qual frase usa o conectivo de forma correta?', ['"Embora existe a lei, o problema continua."', '"Embora exista a lei, o problema continua."', '"Embora a lei, o problema continua."'], 1, '"Embora" pede subjuntivo: "exista".']],
+        },
     ],
     'teste': [
         ['A Competência 3 avalia:', ['a seleção e a organização dos argumentos', 'a ortografia', 'a quantidade de linhas'], 0, 'É a qualidade da argumentação.'],
         ['O argumento de causa e consequência:', ['mostra por que o problema existe e o que ele provoca', 'compara dois países', 'cita um especialista'], 0, 'É o tipo mais usado na redação.'],
         ['Para aprofundar um argumento, é útil perguntar:', ['"por quê?" e "e daí?"', '"qual é o título?"', '"quantas linhas faltam?"'], 0, 'Causa e consequência aprofundam a discussão.'],
         ['Informações soltas, que não ajudam a defender a tese:', ['prejudicam a Competência 3', 'aumentam a nota', 'são obrigatórias'], 0, 'Tudo deve servir ao ponto de vista.'],
-        ['Qual conectivo indica conclusão?', ['portanto', 'embora', 'por exemplo'], 0, 'Também: logo, dessa forma, assim.'],
-        ['Qual conectivo indica adição?', ['além disso', 'contudo', 'visto que'], 0, 'Também: ademais, não só... mas também.'],
+        ['"Ademais" e "outrossim" têm o mesmo sentido de:', ['além disso', 'no entanto', 'portanto'], 0, 'São conectivos de adição, bons para abrir o segundo desenvolvimento.'],
+        ['Para não repetir "o Brasil" no mesmo parágrafo, uma boa retomada é:', ['"o país"', '"o mundo"', '"a cidade"'], 0, 'Uma palavra mais geral (hiperônimo) que se refere ao mesmo lugar.'],
         ['A Competência 4 avalia:', ['os mecanismos linguísticos que ligam as partes do texto', 'a proposta de intervenção', 'o repertório'], 0, 'Conectivos e retomadas.'],
         ['Repetir sempre o mesmo conectivo:', ['prejudica a nota de coesão', 'é recomendado', 'não faz diferença'], 0, 'A variedade é valorizada.'],
         ['"Embora" exige o verbo no:', ['subjuntivo', 'imperativo', 'infinitivo sempre'], 0, '"Embora existam leis..."'],

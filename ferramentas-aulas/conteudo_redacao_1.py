@@ -208,14 +208,15 @@ MODULOS = [{
                 ['retomada', '🔁', 'Retomada', 'Comece retomando a tese ou o problema com outras palavras: "Portanto, é necessário combater...".'],
                 ['proposta', '🛠️', 'Proposta de intervenção', 'O que deve ser feito, por quem, como e para quê. É a Competência 5 inteira.'],
                 ['segunda', '➕', 'Segunda proposta', 'Não é obrigatória. Uma proposta completa, com os cinco elementos, já pode valer a nota máxima. Uma segunda ajuda se a primeira estiver incompleta.'],
-                ['fecho', '🎬', 'Frase final', 'Se sobrar espaço, feche voltando ao repertório da introdução. Isso dá unidade ao texto.']]},
+                ['fecho', '🎬', 'Volta ao repertório (opcional)', 'Se quiser e sobrar espaço, feche retomando o repertório da introdução. Não é obrigatório, mas dá unidade ao texto e mostra que ele foi planejado.']]},
             'blocos': [
                 ['O que vai na conclusão', [
                     'A conclusão tem duas funções: <b>fechar a discussão</b> e <b>propor uma solução</b>. A proposta precisa ter relação com os problemas que você discutiu no desenvolvimento. Se você falou de falta de informação, proponha algo que leve informação.']],
                 ['O que evitar', [
                     'Não traga argumento novo na conclusão. Evite propostas vagas ("o governo deve fazer algo", "a sociedade precisa se conscientizar") e frases de efeito sem conteúdo ("Só assim teremos um mundo melhor").']],
-                ['Feche o círculo', [
-                    'Retomar na última frase o repertório usado na introdução (a lei, o autor, o fato) mostra ao corretor que o texto foi planejado do começo ao fim. É um detalhe que ajuda na Competência 3.']],
+                ['Feche o círculo (se quiser)', [
+                    'Retomar na última frase o repertório usado na introdução (a lei, o autor, o fato) mostra ao corretor que o texto foi planejado do começo ao fim. Não é obrigatório: a proposta completa é o que garante a Competência 5. Mas, se sobrar espaço, é um detalhe que ajuda na Competência 3.',
+                    'Exemplo: se a introdução começou com "A Constituição de 1988 garante a todos o direito à saúde", a última frase pode ser: "Assim, o direito à saúde previsto na Constituição deixará de ser apenas uma promessa no papel."']],
             ],
             'filme': {'no_bloco': 0, 'rotulo': 'Animação: fechando o texto', 'passos': [
                 [2600, 'Retome o problema com outras palavras.', '🔁', 'retomada'],
