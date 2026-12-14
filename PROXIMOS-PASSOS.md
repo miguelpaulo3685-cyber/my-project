@@ -26,6 +26,29 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
 
+## 14/12/2026 — PENDENTE: TRILHAS NOVAS (no ramo claude/trilhas-novas-aulas, falta o "pode publicar")
+- Pronto e testado (177 testes, todas as aulas abertas no navegador), **ainda não publicado**:
+  - Barra de matérias das Trilhas: a escolhida vai para o meio e as pontas esmaecem (só 3 de 9 apareciam no celular).
+  - **Redação** (matéria nova, 5 módulos, 16 aulas): prova e correção, ler o tema/tangenciamento, temas 2015–2024,
+    introdução, desenvolvimento, conclusão (volta ao repertório opcional), norma culta, **todas as regras da vírgula**,
+    outros sinais de pontuação, repertório (coringa), argumentação, coesão, **repetição de palavras**,
+    **banco de conectivos**, proposta de intervenção, revisão. Botão final "Escrever uma redação" abre a tela de Redação.
+    Conferir com a Cartilha do Participante: dois corretores, terceiro corretor, o que zera.
+  - História: Grandes Navegações (his6), Imperialismo (his7), módulo novo his8 "América e África" (5 aulas).
+  - Química: separação de misturas, funções inorgânicas, coligativas. Biologia: mitose/meiose, reprodução e embriologia.
+    Física: alavancas e torque, eletrostática. Linguagens: Inglês e Espanhol separados, Propaganda e argumentação.
+  - Gerador (ferramentas-aulas/gerar-aulas.py) aceita TREINAR_TEXTO; base.js ganhou "classificar" e a rolagem até a explicação.
+- Total: 264 aulas em 10 matérias. Publicar com: merge de claude/trilhas-novas-aulas no master (pedir nome + "pode publicar").
+
+### Combinado para depois (conversa de 14/12, ainda não decidido)
+1. Duas aulas que faltam: **ondas eletromagnéticas e radiações** (Física) e **tecnologias da informação** (Linguagens).
+2. Consultar no banco quais aulas os alunos mais usam e em que assuntos mais erram, **antes** de aprofundar.
+3. Aprofundar só ~25 assuntos de cálculo em curso completo (Física: circuitos, cinemática, Newton, energia, calorimetria,
+   ondas; Química: estequiometria, mol, concentração, pH, termoquímica; Biologia: genética e ecologia).
+4. Humanas e Linguagens: em vez de curso, um bloco "5 questões do ENEM sobre isso" no fim de cada aula.
+5. Plano de estudos automático (proposta de 11/12) e a entrada do site mais curta (animação + login + boas-vindas).
+6. Emojis no site (363 no index.html): proposta de trocar só os da interface por ícones desenhados, aos poucos.
+
 ## IDEIAS GUARDADAS (não fazer sem pedido)
 
 ### Selo de professor por e-mail institucional (Matheus, 11/12: "deixa essa opção guardada")
