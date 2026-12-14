@@ -7,7 +7,7 @@ TREINAR_TEXTO = 'Escrever uma redação →'
 
 MODULOS = [{
     'id': 'red3', 'numero': 3, 'nome': 'Norma culta e repertório',
-    'sobre': 'Competências 1 e 2: os erros de português que mais tiram ponto e como usar repertório do jeito certo.',
+    'sobre': 'Competências 1 e 2: os erros de português que mais tiram ponto, todas as regras de pontuação e como usar repertório do jeito certo.',
     'aulas': [
         {
             'id': 'norma-culta', 'icone': '✒️',
@@ -42,6 +42,94 @@ MODULOS = [{
             'perguntas': [
                 ['Qual destas frases está de acordo com a norma-padrão?', ['"A falta de saneamento, prejudica a saúde."', '"Existem situações em que o Estado falha."', '"Fazem anos que o problema existe."'], 1, 'As outras têm vírgula entre sujeito e verbo e "fazer" no plural.'],
                 ['Na frase "O acesso ___ cultura é um direito", a lacuna é preenchida por:', ['à', 'a', 'há'], 0, 'Acesso a + a cultura = à cultura.']],
+        },
+        {
+            'id': 'virgula', 'icone': '❟',
+            'titulo': 'Todas as regras da vírgula',
+            'abre': 'A vírgula é o sinal que mais tira ponto na Competência 1. A boa notícia: ela segue regras, não a respiração. São 4 lugares onde é proibida, 13 onde é obrigatória e alguns onde é opcional. Toque em cada regra.',
+            'cena': {'tipo': 'partes', 'titulo': 'As regras da vírgula', 'itens': [
+                ['p1', '🚫', 'Proibido: sujeito e verbo', '"A falta de investimentos<b>,</b> prejudica a educação." ✗ Sujeito e verbo nunca se separam por uma vírgula só, mesmo quando o sujeito é longo.'],
+                ['p2', '🚫', 'Proibido: verbo e complemento', '"O governo deve garantir<b>,</b> o acesso à saúde." ✗ O verbo não se separa do seu objeto.'],
+                ['p3', '🚫', 'Proibido: nome e complemento', '"O acesso<b>,</b> à cultura" ✗; "A valorização<b>,</b> da herança africana" ✗. A palavra e o que a completa ficam juntas.'],
+                ['p4', '🚫', 'Proibido: antes do "que" que completa', '"É necessário<b>,</b> que o Estado aja." ✗ "Sabe-se<b>,</b> que..." ✗ A oração que funciona como sujeito ou complemento não leva vírgula.'],
+                ['o1', '✅', 'Aposto', '"<b>Kant, filósofo alemão,</b> defendia..." A explicação sobre um nome fica entre vírgulas (uma antes e outra depois).'],
+                ['o2', '✅', 'Vocativo', '"<b>Jovens,</b> votem com consciência." Quem é chamado fica separado. É raro na redação, mas cai em Linguagens.'],
+                ['o3', '✅', 'Enumeração', '"Saúde, educação, moradia e lazer." Separa os itens de uma lista. Antes do "e" final, não vai vírgula.'],
+                ['o4', '✅', 'Expressão deslocada no começo', '"<b>No Brasil contemporâneo,</b> a desigualdade persiste." Expressão de tempo, lugar ou modo antes do sujeito leva vírgula, principalmente se for longa.'],
+                ['o5', '✅', 'Expressão intercalada no meio', '"A desigualdade<b>, no Brasil contemporâneo,</b> persiste." No meio da frase, vai entre duas vírgulas.'],
+                ['o6', '✅', 'Conectivo no começo da frase', '"<b>Além disso,</b> ...", "<b>Portanto,</b> ...", "<b>Nesse sentido,</b> ...". O conectivo que abre a frase ou o parágrafo leva vírgula depois.'],
+                ['o7', '✅', 'Conectivo no meio da frase', '"O Estado<b>, porém,</b> não age." Conectivo deslocado vai entre vírgulas. Também: "isto é", "ou seja", "por exemplo".'],
+                ['o8', '✅', 'Antes de mas, porém, pois', '"A lei existe<b>, mas</b> não é cumprida." "Investir é urgente<b>, pois</b> o problema cresce." Orações de oposição, explicação e conclusão se separam com vírgula.'],
+                ['o9', '✅', 'Oração no começo', '"<b>Embora existam leis,</b> o racismo persiste." "<b>Se o Estado investir,</b> ..." Quando a oração de causa, condição, concessão ou tempo vem antes da principal, leva vírgula.'],
+                ['o10', '✅', 'Gerúndio e particípio no começo', '"<b>Diante desse cenário,</b> ...", "<b>Sendo assim,</b> ...", "<b>Considerando os dados,</b> ...". Separam-se da oração principal.'],
+                ['o11', '✅', '"Que" explicativo', '"Os idosos<b>, que</b> são mais vulneráveis<b>,</b> ..." = <b>todos</b> os idosos. Sem vírgulas ("Os idosos que moram sozinhos...") = <b>só alguns</b>. A vírgula muda o sentido.'],
+                ['o12', '✅', 'Verbo omitido', '"Uns defendem campanhas; outros<b>,</b> leis mais duras." A vírgula marca o lugar do verbo que não foi repetido ("defendem").'],
+                ['o13', '✅', 'Local e data', '"São Paulo<b>,</b> 14 de dezembro de 2026." Aparece em cartas e documentos.'],
+                ['f1', '🤷', 'Opcional: expressão curta no começo', '"<b>Hoje</b> o Brasil..." ou "<b>Hoje,</b> o Brasil...": as duas estão certas quando a expressão é curta. Na dúvida, use a vírgula.'],
+                ['f2', '🤷', 'Opcional: "e" com sujeitos diferentes', '"O governo criou a lei<b>,</b> e a população aprovou." Com sujeitos diferentes, a vírgula antes do "e" é aceita e deixa a frase mais clara. Com o mesmo sujeito, não use.'],
+                ['f3', '🤷', '"E" repetido de propósito', '"E grita<b>,</b> e chora<b>,</b> e pede ajuda." Quando o "e" se repete para dar ênfase (polissíndeto), a vírgula separa as partes. É recurso de estilo, mais comum em literatura.']]},
+            'blocos': [
+                ['O teste do sujeito e do verbo', [
+                    'Antes de pôr uma vírgula, encontre o <b>sujeito</b> e o <b>verbo</b> da frase. Entre eles, e entre o verbo e o complemento, não pode haver vírgula, a menos que exista um trecho intercalado com <b>duas</b> vírgulas, uma de cada lado: "A educação<b>, segundo a Constituição,</b> é direito de todos."',
+                    'Na ordem direta (sujeito, verbo, complemento), quase não há vírgulas. Elas aparecem quando algo foi <b>deslocado</b> ou <b>intercalado</b>.']],
+                ['Os cinco lugares em que mais se erra na redação', [
+                    '1) Vírgula entre o sujeito longo e o verbo. 2) Falta de vírgula depois do conectivo que abre o parágrafo ("Além disso o Estado..."). 3) Só uma vírgula num trecho intercalado ("O Estado, porém não age"). 4) Falta de vírgula antes de "mas" e "pois". 5) Vírgula antes de "que" em "é necessário que" e "sabe-se que".']],
+                ['Vírgula, ponto e vírgula e ponto', [
+                    'Se a frase ficou longa e cheia de vírgulas, talvez seja hora de um <b>ponto</b>. O <b>ponto e vírgula</b> separa partes maiores que já têm vírgulas por dentro, como os itens de uma proposta de intervenção: "O Ministério deve criar campanhas, com depoimentos reais; as escolas, por sua vez, devem..."']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: corrigindo as vírgulas de uma frase', 'passos': [
+                [2600, '"A falta de saneamento, prejudica a saúde."', '❌', 'erro'],
+                [2600, 'Ache o sujeito: "A falta de saneamento".', '🔍', 'sujeito'],
+                [2800, 'Ache o verbo: "prejudica". Entre os dois, sem vírgula.', '🧹', 'verbo'],
+                [2800, '"A falta de saneamento prejudica a saúde."', '✅', 'certo']],
+                'fecho': 'vírgula segue a estrutura'},
+            'enem': [
+                '<b>Nunca</b> entre sujeito e verbo, nem entre verbo e complemento.',
+                'Conectivo no começo leva vírgula depois; no meio, vai entre <b>duas</b> vírgulas.',
+                'Expressão ou oração deslocada para o começo leva vírgula.',
+                'Com vírgula, o "que" explica (todos); sem vírgula, restringe (só alguns). Em Linguagens, o ENEM cobra essa diferença de sentido.'],
+            'perguntas': [
+                ['Qual frase está pontuada corretamente?', ['"O acesso à cultura, é um direito de todos."', '"Além disso, o acesso à cultura é um direito de todos."', '"Além disso o acesso, à cultura é um direito."'], 1, 'Vírgula depois do conectivo; nunca entre sujeito e verbo.'],
+                ['Em "Os estudantes que trabalham estudam menos", a ausência de vírgulas indica que:', ['todos os estudantes trabalham', 'só alguns estudantes, os que trabalham, estudam menos', 'a frase está errada'], 1, 'Sem vírgulas, o "que" restringe: fala só de uma parte dos estudantes.']],
+        },
+        {
+            'id': 'pontuacao-redacao', 'icone': '❗',
+            'titulo': 'Os outros sinais de pontuação',
+            'abre': 'Além da vírgula, há mais nove sinais. Alguns ajudam muito na redação (ponto, ponto e vírgula, dois-pontos, aspas), outros quase nunca devem aparecer nela (exclamação, reticências). Toque em cada sinal.',
+            'cena': {'tipo': 'partes', 'titulo': 'Os sinais e as regras', 'itens': [
+                ['ponto', '⏺️', 'Ponto final (.)', 'Fecha uma frase completa. Use bastante: frases curtas e médias são mais claras. Também aparece em abreviações ("Sr.", "etc."). Se a abreviação fecha a frase, um ponto só basta.'],
+                ['pv', '⁏', 'Ponto e vírgula (;)', 'Pausa maior que a vírgula. Usos: 1) separar partes que já têm vírgulas por dentro; 2) separar itens de uma lista longa; 3) ligar duas orações de sentido próximo; 4) antes de conectivo deslocado: "O Estado criou a lei; os resultados, contudo, demoram."'],
+                ['dp', '⁚', 'Dois-pontos (:)', 'Anunciam algo: 1) uma <b>citação</b> ("Segundo Kant: ..."); 2) uma <b>enumeração</b> ("três fatores: ..."); 3) uma <b>explicação</b> ou consequência ("O motivo é claro: falta investimento."). Depois deles, minúscula, a não ser em citação ou nome próprio.'],
+                ['aspas', '❝', 'Aspas (" ")', '1) <b>Citação</b> literal de alguém; 2) <b>título</b> de obra; 3) palavra estrangeira ou gíria; 4) <b>ironia</b> ou sentido especial ("a \'solução\' do governo"). Citação longa e inventada é risco: cite só o que tem certeza.'],
+                ['travessao', '—', 'Travessão (—)', '1) Destaca uma explicação no meio da frase, como as vírgulas, com mais ênfase: "A educação — direito de todos — ainda é desigual."; 2) marca a fala do personagem em diálogos (narrativa, não redação). Não confunda com o hífen (-), que liga palavras.'],
+                ['parenteses', '( )', 'Parênteses', 'Isolam uma informação extra, menos importante: uma sigla "(IBGE)", uma data, uma explicação curta. Na redação, use pouco; para explicar algo importante, prefira vírgulas.'],
+                ['interrogacao', '❓', 'Interrogação (?)', 'Marca pergunta direta. Na redação, evite perguntas retóricas sem resposta: elas deixam o argumento no ar. Pergunta indireta não leva "?": "Pergunta-se por que o problema persiste."'],
+                ['exclamacao', '❕', 'Exclamação (!)', 'Marca emoção, espanto, ordem. Na redação dissertativa, que é impessoal e argumentativa, <b>evite</b>. Em anúncios e poemas (Linguagens), ela indica a função apelativa ou emotiva.'],
+                ['reticencias', '…', 'Reticências (...)', 'Indicam pensamento interrompido, hesitação ou suspense. Na redação, evite. Entre colchetes, [...], marcam um corte num trecho citado.'],
+                ['maiuscula', '🔠', 'Maiúscula depois do sinal', 'Depois de ponto, interrogação e exclamação que fecham a frase: maiúscula. Depois de vírgula, ponto e vírgula e dois-pontos: minúscula (salvo nomes próprios e citações).']]},
+            'blocos': [
+                ['O que mais serve na redação', [
+                    '<b>Ponto final</b> para frases claras; <b>ponto e vírgula</b> para organizar a proposta de intervenção e listas longas; <b>dois-pontos</b> para apresentar uma citação ou uma explicação; <b>aspas</b> para citações e títulos de obras.',
+                    'Exemplo com vários sinais: "Segundo a Constituição, a saúde é \'direito de todos e dever do Estado\'. Na prática, porém, o acesso é desigual: faltam médicos no interior; faltam leitos nas capitais."']],
+                ['O que evitar na redação', [
+                    'Exclamação, reticências e perguntas sem resposta deixam o texto emocional ou vago. Parênteses demais quebram a leitura. E o travessão não substitui a vírgula em todo lugar: use-o só para destacar.']],
+                ['Pontuação em Linguagens', [
+                    'Na prova objetiva, o ENEM pergunta o <b>efeito de sentido</b>: por que o autor usou reticências (suspense, hesitação), aspas (ironia, citação) ou exclamação (emoção, apelo). Pense no que o sinal faz no texto, não só na regra.']],
+            ],
+            'filme': {'no_bloco': 0, 'rotulo': 'Animação: um parágrafo bem pontuado', 'passos': [
+                [2600, 'Aspas para a citação da Constituição.', '❝', 'aspas'],
+                [2600, 'Vírgulas para o conectivo intercalado.', '❟', 'vírgulas'],
+                [2800, 'Dois-pontos para explicar o problema.', '⁚', 'dois-pontos'],
+                [2800, 'Ponto e vírgula para separar os exemplos.', '⁏', 'ponto e vírgula']],
+                'fecho': 'cada sinal com sua função'},
+            'enem': [
+                '<b>Ponto e vírgula</b>: separa partes que já têm vírgulas, como os itens da proposta.',
+                '<b>Dois-pontos</b>: anunciam citação, lista ou explicação.',
+                '<b>Aspas</b>: citação, título, estrangeirismo e ironia.',
+                'Na redação, <b>evite</b> exclamação, reticências e perguntas retóricas sem resposta.'],
+            'perguntas': [
+                ['Em "Há três causas para o problema: a falta de verba, a burocracia e o descaso", os dois-pontos:', ['anunciam uma enumeração', 'indicam uma pergunta', 'são proibidos'], 0, 'Eles apresentam a lista das causas.'],
+                ['Na redação do ENEM, o uso de exclamações e reticências deve ser:', ['frequente, para emocionar o corretor', 'evitado, porque o texto é dissertativo e impessoal', 'obrigatório na conclusão'], 1, 'Esses sinais deixam o texto emocional ou vago.']],
         },
         {
             'id': 'repertorio', 'icone': '📚',
@@ -84,10 +172,10 @@ MODULOS = [{
         ['Qual frase está correta segundo a norma-padrão?', ['"Há muitos anos o problema persiste."', '"A muitos anos o problema persiste."', '"Fazem muitos anos que o problema persiste."'], 0, '"Há" indica tempo passado; "fazer" de tempo fica no singular.'],
         ['A vírgula entre sujeito e verbo, como em "Os governantes, devem agir":', ['é um desvio da norma-padrão', 'é obrigatória', 'indica ênfase correta'], 0, 'Sujeito e verbo não se separam por uma vírgula só.'],
         ['A palavra "onde" deve ser usada para:', ['indicar lugar', 'qualquer situação', 'indicar tempo'], 0, 'Para situações, use "em que" ou "na qual".'],
-        ['Em "O direito ___ moradia", o correto é:', ['à', 'a', 'há'], 0, 'Direito a + a moradia = à moradia.'],
-        ['A Competência 1 avalia, entre outras coisas:', ['a construção das frases e a pontuação', 'a proposta de intervenção', 'o repertório'], 0, 'Frases truncadas ou longas demais são desvios.'],
+        ['Para separar partes que já têm vírgulas por dentro, como os itens de uma proposta de intervenção, usa-se:', ['ponto e vírgula', 'reticências', 'ponto de exclamação'], 0, 'O ponto e vírgula marca uma pausa maior que a vírgula.'],
+        ['Qual frase está pontuada corretamente?', ['"O Estado, porém, não garante esse direito."', '"O Estado, porém não garante esse direito."', '"O Estado porém, não garante, esse direito."'], 0, 'Conectivo no meio da frase vai entre duas vírgulas.'],
         ['Um repertório legitimado é aquele que:', ['vem de fonte confiável e é verdadeiro', 'é inventado para o tema', 'é uma opinião pessoal sem base'], 0, 'Citações falsas prejudicam a nota.'],
-        ['Um repertório pertinente é aquele que:', ['tem relação com o tema', 'é o mais longo possível', 'é em língua estrangeira'], 0, 'Fora do tema, ele não ajuda.'],
+        ['Em "Kant, filósofo alemão, defendia a dignidade humana", as vírgulas isolam:', ['um aposto', 'o sujeito do verbo', 'um vocativo'], 0, 'O aposto explica o nome e fica entre vírgulas.'],
         ['Qual repertório serve para muitos temas de direitos sociais?', ['a Constituição Federal de 1988', 'a tabela periódica', 'o placar de um jogo'], 0, 'O artigo 6º trata dos direitos sociais.'],
         ['Citar um filósofo sem explicar a ideia dele:', ['torna o repertório pouco produtivo', 'garante 200 pontos', 'zera a redação'], 0, 'É preciso relacionar a ideia ao problema.'],
         ['Além do repertório, a Competência 2 avalia:', ['a abordagem completa do tema e o tipo de texto', 'a letra', 'a quantidade de parágrafos de conclusão'], 0, 'Por isso fugir do tema zera.'],

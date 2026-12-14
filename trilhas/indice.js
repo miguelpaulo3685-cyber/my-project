@@ -47,7 +47,9 @@ window.TRILHAS_MM = {
     'funcoes-linguagem', 'variacao-linguistica', 'generos-textuais', 'interpretacao-texto', 'coesao-coerencia', 'figuras-de-linguagem', 'pronomes-referencia', 'conectivos', 'pontuacao', 'quinhentismo-barroco', 'arcadismo', 'romantismo', 'realismo-naturalismo', 'parnasianismo-simbolismo', 'pre-modernismo', 'semana-22', 'modernismo-30', 'poesia-contemporanea', 'vanguardas', 'arte-brasileira', 'corpo-movimento',
     'propaganda-argumentacao', 'ingles', 'espanhol',
     'redacao-enem', 'ler-tema', 'temas-anteriores', 'introducao', 'desenvolvimento', 'conclusao', 'norma-culta', 'repertorio', 'argumentacao-redacao', 'coesao-redacao', 'proposta-intervencao', 'revisao-redacao',
-    'repeticao-palavras', 'banco-conectivos'],
+    'repeticao-palavras', 'banco-conectivos',
+    'virgula',
+    'pontuacao-redacao'],
   // Aulas com o bloco "Nível cursinho" (aulas/fundo/<id>.html): teoria completa, como o ENEM cobra,
   // questões resolvidas, exercícios e resumo. Pedido do Miguel (04/12): profundidade de cursinho.
   fundo: [],
@@ -217,7 +219,7 @@ window.TRILHAS_MM = {
     redacao: { nome: 'Redação', icone: '✍️', modulos: [
       { id: 'red1', nome: 'A prova de redação', sobre: 'Como a redação do ENEM é corrigida, o que dá nota zero e como ler a proposta sem fugir do tema.', teste: true, aulas: [['redacao-enem', 'Como a redação do ENEM funciona', '📝'], ['ler-tema', 'Como ler a proposta sem fugir do tema', '🔎'], ['temas-anteriores', 'Os temas que já caíram', '🗂️']] },
       { id: 'red2', nome: 'A estrutura do texto', sobre: 'Introdução, desenvolvimento e conclusão: o que vai em cada parte e como ligar uma na outra.', teste: true, aulas: [['introducao', 'A introdução', '🚪'], ['desenvolvimento', 'O desenvolvimento', '🧱'], ['conclusao', 'A conclusão', '🏁']] },
-      { id: 'red3', nome: 'Norma culta e repertório', sobre: 'Competências 1 e 2: os erros de português que mais tiram ponto e como usar repertório do jeito certo.', teste: true, aulas: [['norma-culta', 'Competência 1: os erros que mais tiram ponto', '✒️'], ['repertorio', 'Competência 2: repertório sociocultural', '📚']] },
+      { id: 'red3', nome: 'Norma culta e repertório', sobre: 'Competências 1 e 2: os erros de português que mais tiram ponto, todas as regras de pontuação e como usar repertório do jeito certo.', teste: true, aulas: [['norma-culta', 'Competência 1: os erros que mais tiram ponto', '✒️'], ['virgula', 'Todas as regras da vírgula', '❟'], ['pontuacao-redacao', 'Os outros sinais de pontuação', '❗'], ['repertorio', 'Competência 2: repertório sociocultural', '📚']] },
       { id: 'red4', nome: 'Argumentação e coesão', sobre: 'Competências 3 e 4: argumentos bem organizados, como não repetir palavras e o banco completo de conectivos.', teste: true, aulas: [['argumentacao-redacao', 'Competência 3: argumentar com projeto', '🧩'], ['coesao-redacao', 'Competência 4: conectivos e coesão', '🔗'], ['repeticao-palavras', 'Como não repetir palavras', '🔁'], ['banco-conectivos', 'Banco de conectivos', '🧰']] },
       { id: 'red5', nome: 'Proposta de intervenção e revisão', sobre: 'Competência 5: os cinco elementos da proposta. E o checklist final antes de passar a limpo.', teste: true, aulas: [['proposta-intervencao', 'Competência 5: proposta de intervenção', '🛠️'], ['revisao-redacao', 'Revisão final e mitos da redação', '✅']] }
     ] },

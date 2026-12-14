@@ -33,24 +33,24 @@ window.TESTES_MM['red3'] = [
   "Para situações, use \"em que\" ou \"na qual\"."
  ],
  [
-  "Em \"O direito ___ moradia\", o correto é:",
+  "Para separar partes que já têm vírgulas por dentro, como os itens de uma proposta de intervenção, usa-se:",
   [
-   "à",
-   "a",
-   "há"
+   "ponto e vírgula",
+   "reticências",
+   "ponto de exclamação"
   ],
   0,
-  "Direito a + a moradia = à moradia."
+  "O ponto e vírgula marca uma pausa maior que a vírgula."
  ],
  [
-  "A Competência 1 avalia, entre outras coisas:",
+  "Qual frase está pontuada corretamente?",
   [
-   "a construção das frases e a pontuação",
-   "a proposta de intervenção",
-   "o repertório"
+   "\"O Estado, porém, não garante esse direito.\"",
+   "\"O Estado, porém não garante esse direito.\"",
+   "\"O Estado porém, não garante, esse direito.\""
   ],
   0,
-  "Frases truncadas ou longas demais são desvios."
+  "Conectivo no meio da frase vai entre duas vírgulas."
  ],
  [
   "Um repertório legitimado é aquele que:",
@@ -63,14 +63,14 @@ window.TESTES_MM['red3'] = [
   "Citações falsas prejudicam a nota."
  ],
  [
-  "Um repertório pertinente é aquele que:",
+  "Em \"Kant, filósofo alemão, defendia a dignidade humana\", as vírgulas isolam:",
   [
-   "tem relação com o tema",
-   "é o mais longo possível",
-   "é em língua estrangeira"
+   "um aposto",
+   "o sujeito do verbo",
+   "um vocativo"
   ],
   0,
-  "Fora do tema, ele não ajuda."
+  "O aposto explica o nome e fica entre vírgulas."
  ],
  [
   "Qual repertório serve para muitos temas de direitos sociais?",

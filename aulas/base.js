@@ -87,7 +87,8 @@ window.aulasMM = {
       $('partes').innerHTML = partes.map(([id, ic, nome]) => `<button type="button" data-parte="${id}" aria-pressed="${id === atual}"><b>${ic}</b>${nome}</button>`).join('');
       const [, ic, nome, texto] = partes.find(p => p[0] === atual);
       $('recado').innerHTML = `<b>${ic} ${nome}.</b> ${texto}`;
-      $('partes').querySelectorAll('[data-parte]').forEach(b => b.addEventListener('click', () => { atual = b.dataset.parte; mostrar(); }));
+      // Com muitas partes (ex.: as 20 regras da vírgula), a explicação fica abaixo da tela: rola até ela.
+      $('partes').querySelectorAll('[data-parte]').forEach(b => b.addEventListener('click', () => { atual = b.dataset.parte; mostrar(); $('recado').scrollIntoView({ block: 'nearest', behavior: aulasMM.calmo ? 'auto' : 'smooth' }); }));
     }
     mostrar();
   },
