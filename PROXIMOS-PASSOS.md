@@ -47,7 +47,9 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
    ondas; Química: estequiometria, mol, concentração, pH, termoquímica; Biologia: genética e ecologia).
 4. Humanas e Linguagens: em vez de curso, um bloco "5 questões do ENEM sobre isso" no fim de cada aula.
 5. Plano de estudos automático (proposta de 11/12) e a entrada do site mais curta (animação + login + boas-vindas).
-6. Emojis no site (363 no index.html): proposta de trocar só os da interface por ícones desenhados, aos poucos.
+6. **Emojis (decisão de 14/12):** passam ar infantil/desleixado. Trocar por ícones desenhados (SVG, um estilo só):
+   primeiro a interface (botões, menus, filtros, títulos, avisos; 363 no index.html), depois os ícones das aulas e da trilha.
+   Emoji só onde for conteúdo (ex.: reações que o próprio aluno escolhe).
 
 ## IDEIAS GUARDADAS (não fazer sem pedido)
 
