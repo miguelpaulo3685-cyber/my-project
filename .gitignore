@@ -30,3 +30,5 @@ build/
 # Cache
 .cache/
 .eslintcache
+test-results/
+playwright-report/
