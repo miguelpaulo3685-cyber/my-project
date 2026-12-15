@@ -1,9 +1,7 @@
-// Feita à mão (pedido de 11/12): os hormônios do ciclo menstrual dia a dia (ciclo típico de 28 dias).
 aulasMM.aulas['reproducao-embriologia'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   const g = (d, c, l) => Math.exp(-((d - c) ** 2) / (2 * l * l));
-  // Curvas aproximadas (de 0 a 1), só para mostrar quem sobe e quem desce em cada fase.
   const H = [
     ['FSH', '#62a8ea', d => .22 + .28 * g(d, 3, 3) + .3 * g(d, 14, 1.2)],
     ['LH', '#e9b949', d => .14 + .86 * g(d, 14, 1)],

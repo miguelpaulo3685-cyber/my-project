@@ -1,4 +1,3 @@
-// Teste do módulo mat4 (estatística, contagem e probabilidade): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['mat4'] = [
   ["Qual é a média de 5, 7, 9 e 3?",["6","5","7"],0,"Soma 24, dividida por 4 valores: 6."],

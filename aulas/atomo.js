@@ -6,13 +6,10 @@ aulasMM.aulas['atomo'] = raiz => {
   const sobre = n => String(n).split('').map(d => SOBRE[d]).join('');
   let p = 6, n = 6, e = 6;
 
-  // ---------- monte o átomo ----------
   function desenhar() {
     $('np').textContent = p; $('nn').textContent = n; $('ne').textContent = e;
-    // Núcleo: prótons e nêutrons misturados num aglomerado.
     const part = []; for (let i = 0; i < Math.max(p, n); i++) { if (i < p) part.push('#e05252'); if (i < n) part.push('#9aa6b2'); }
     const nucleo = part.map((c, i) => { const ang = i * 2.4, r = 3.2 * Math.sqrt(i); return `<circle cx="${110 + r * Math.cos(ang)}" cy="${110 + r * Math.sin(ang)}" r="5" fill="${c}" stroke="rgba(0,0,0,.3)"/>`; }).join('');
-    // Elétrons em camadas de 2, 8, 8, 2.
     const caps = [2, 8, 8, 8], raios = [36, 58, 80, 100];
     let resto = e, camadas = '';
     caps.forEach((cap, k) => {
@@ -40,7 +37,6 @@ aulasMM.aulas['atomo'] = raiz => {
   });
   desenhar();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

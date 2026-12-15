@@ -53,7 +53,6 @@ test('reels: link curto do TikTok vira o vídeo de verdade pelo oEmbed', async (
   assert.strictEqual(await infoDoVideo('https://www.instagram.com/reel/abc/'), null);
 });
 
-// Rotas com um app e um banco de mentira: guarda os handlers e as consultas.
 function montarReels(responder) {
   const rotas = {};
   const app = {};
@@ -72,7 +71,6 @@ function montarReels(responder) {
 }
 
 test('reels: quem enviou apaga o próprio reel; outro aluno não', async () => {
-  // O banco só apaga se autor_id = quem pediu (ou se é administrador).
   const dono = 7;
   const { chamar, feitas } = montarReels((sql, v) => {
     if (sql.startsWith('DELETE FROM reels')) return v[1] === dono || v[2] ? { rowCount: 1, rows: [{ youtube_id: 'dQw4w9WgXcQ' }] } : { rowCount: 0, rows: [] };

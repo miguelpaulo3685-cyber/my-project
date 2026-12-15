@@ -1,8 +1,8 @@
 aulasMM.aulas['biotecnologia'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   // Posição de cada banda no gel (0 = perto do poço, 100 = mais longe; pedaços menores andam mais).
-  const MAE = [12, 38, 61, 84], FILHO = [12, 27, 61, 73]; // 12 e 61 vieram da mãe; 27 e 73 vêm do pai
-  const SUPOSTOS = [[20, 46, 73, 90], [27, 52, 73, 79], [8, 27, 55, 66]]; // só o 2º tem 27 e 73
+  const MAE = [12, 38, 61, 84], FILHO = [12, 27, 61, 73];
+  const SUPOSTOS = [[20, 46, 73, 90], [27, 52, 73, 79], [8, 27, 55, 66]];
   let escolhido = null;
   const faixas = (lista, cls = () => '') => lista.map(y => `<i class="au-gen-faixa ${cls(y)}" style="top:${8 + y * 0.82}%"></i>`).join('');
   function desenhar() {
@@ -27,7 +27,6 @@ aulasMM.aulas['biotecnologia'] = raiz => {
   $('gel').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { escolhido = Number(b.dataset.k); desenhar(); } });
   desenhar();
 
-  // ---------- filminho: bactéria fabricando insulina ----------
   const { ator, por } = aulasMM;
   const T = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const anel = '<span style="display:block;width:46px;height:46px;border-radius:50%;border:5px solid #62a8ea"></span>';

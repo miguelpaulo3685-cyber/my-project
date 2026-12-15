@@ -10,7 +10,6 @@ aulasMM.aulas['subtracao'] = raiz => {
   const CASAS = ['Unidades', 'Dezenas', 'Centenas', 'Milhar'];
   const partes = n => [n % 10, Math.floor(n / 10) % 10, Math.floor(n / 100) % 10, Math.floor(n / 1000) % 10];
 
-  // ---------- caixa: tirar e destrocar ----------
   let a = 85, b = 32, mesa, feitas, emCima;
   const largura = () => String(a).length;
   function novaConta(x, y) { a = x; b = y; mesa = partes(a); feitas = 0; emCima = [null, null, null, null]; desenhar(); }
@@ -62,7 +61,6 @@ aulasMM.aulas['subtracao'] = raiz => {
   }));
   novaConta(85, 32);
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const moeda = '<i class="au-moeda">1</i>', nota10 = '<i class="au-nota10">10</i>';

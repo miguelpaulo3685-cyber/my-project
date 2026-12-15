@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-# Gera as aulas de Humanas no padrão das aulas do site (aulas/<id>.html + aulas/<id>.js)
-# e o teste de cada módulo (trilhas/teste-<id>.js) a partir do conteúdo em ferramentas-aulas/conteudo_*.py.
 # Uso: python3 -I ferramentas-aulas/gerar-aulas.py historia
-# Cada aula tem: abertura, uma parte interativa (linha do tempo, "toque em cada parte" ou
-# "mito ou verdade"), um filminho de causa e consequência, o texto, "Onde o ENEM pega",
-# um teste rápido de 2 questões e o botão de treinar. As peças interativas ficam em aulas/base.js.
 import glob, html, importlib.util, json, os, sys
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -122,7 +117,7 @@ def conferir(modulo):
     for enun, alts, certa, porque in modulo['teste']:
         assert enun and len(alts) >= 3 and 0 <= certa < len(alts) and porque, enun
     for a in modulo['aulas']:
-        if a.get('existente'):  # aula feita à mão que já está em aulas/: só entra no índice
+        if a.get('existente'):
             assert os.path.exists(os.path.join(RAIZ, 'aulas', f"{a['id']}.js")), a['id']
             continue
         for enun, alts, certa, porque in a['perguntas']:
@@ -134,7 +129,6 @@ def conferir(modulo):
 
 
 def main(qual):
-    # O conteúdo pode estar dividido em vários arquivos: conteudo_<materia>_*.py, cada um com MATERIA e MODULOS.
     pasta = os.path.dirname(os.path.abspath(__file__))
     modulos, materia = [], None
     for nome in sorted(glob.glob(os.path.join(pasta, f'conteudo_{qual}*.py'))):
@@ -143,8 +137,8 @@ def main(qual):
         spec.loader.exec_module(parte)
         materia = parte.MATERIA
         chave, icone = getattr(parte, 'CHAVE', None), getattr(parte, 'ICONE', None)
-        treinar = getattr(parte, 'TREINAR', None)  # (área do treino, nome) para a matéria toda
-        treinar_texto = getattr(parte, 'TREINAR_TEXTO', None)  # texto do botão, quando não é "Treinar questões de ..."
+        treinar = getattr(parte, 'TREINAR', None)
+        treinar_texto = getattr(parte, 'TREINAR_TEXTO', None)
         for mod in parte.MODULOS:
             for aula in mod['aulas']:
                 if treinar:
@@ -181,7 +175,6 @@ def js_texto(t):
     return "'" + t.replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 
-# Escreve a matéria no trilhas/indice.js (entre marcadores) e põe as aulas na lista de prontas.
 def atualizar_indice(chave, nome, icone, modulos):
     caminho = os.path.join(RAIZ, 'trilhas', 'indice.js')
     s = open(caminho, encoding='utf-8').read()
@@ -198,7 +191,6 @@ def atualizar_indice(chave, nome, icone, modulos):
         a, b = s.index(ini), s.index(fim) + len(fim)
         s = s[:a] + bloco + s[b:]
     else:
-        # antes do fechamento de "materias"
         pos = s.rindex('  }\n};')
         anterior = s[:pos].rstrip()
         if not anterior.endswith(','):

@@ -1,4 +1,3 @@
-# Filosofia, Módulos 1 (Origens), 2 (Platão e Aristóteles) e 3 (Filosofia medieval). Ver gerar-aulas.py.
 MATERIA = 'Filosofia'
 CHAVE = 'filosofia'
 ICONE = '🦉'

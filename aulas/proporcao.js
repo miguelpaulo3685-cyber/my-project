@@ -3,7 +3,6 @@ aulasMM.aulas['proporcao'] = raiz => {
   const br = aulasMM.br;
   const num = v => br(v, Number.isInteger(v) ? 0 : Number.isInteger(v * 2) ? 1 : 2);
 
-  // ---------- receita ----------
   const ING = [['🌾', .5, 'xícara de farinha', 'xícaras de farinha'], ['🥚', .5, 'ovo', 'ovos'], ['🥛', .25, 'copo de leite', 'copos de leite'], ['🍬', .25, 'xícara de açúcar', 'xícaras de açúcar']];
   function receita() {
     const n = Number($('pessoas').value);
@@ -12,7 +11,6 @@ aulasMM.aulas['proporcao'] = raiz => {
       const q = n * por;
       return `<div class="au-ingrediente"><span>${ic}</span><b>${num(q)}</b><small>${q <= 1 ? um : varios}</small></div>`;
     }).join('');
-    // Gráfico: pessoas (0 a 24) × xícaras de farinha (0 a 12).
     const X = v => 34 + v / 24 * 270, Y = v => 145 - v / 12 * 125;
     const pts = Array.from({ length: 12 }, (_, k) => (k + 1) * 2);
     $('grafico').innerHTML = `<line x1="34" y1="145" x2="306" y2="145" stroke="currentColor" opacity=".5"/><line x1="34" y1="145" x2="34" y2="14" stroke="currentColor" opacity=".5"/>
@@ -26,7 +24,6 @@ aulasMM.aulas['proporcao'] = raiz => {
   $('pessoas').addEventListener('input', receita);
   receita();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

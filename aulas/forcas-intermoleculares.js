@@ -1,6 +1,5 @@
 aulasMM.aulas['forcas-intermoleculares'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // [nome, fórmula, ponto de ebulição (°C), força principal, cor]
   const SUBS = [
     ['Gás de cozinha (propano)', 'C₃H₈', -42, 'dipolo induzido (fraca)', '#9aa6b2'],
     ['Metano', 'CH₄', -162, 'dipolo induzido (fraca)', '#b8c2cc'],
@@ -24,7 +23,6 @@ aulasMM.aulas['forcas-intermoleculares'] = raiz => {
   $('temp').addEventListener('input', fogao);
   fogao();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const agua = (carga = false) => `<span class="au-agua-mol"><b>O${carga ? '<sup>δ−</sup>' : ''}</b><i>H${carga ? '<sup>δ+</sup>' : ''}</i><i>H${carga ? '<sup>δ+</sup>' : ''}</i></span>`;

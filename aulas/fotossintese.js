@@ -4,12 +4,11 @@ aulasMM.aulas['fotossintese'] = raiz => {
   const tela = $('tela'), c = tela.getContext('2d');
   const W = 400, H = 300, CHAO = 236, RAIZ_X = 200;
   const calmo = aulasMM.calmo;
-  const RESPIRA = 20; // gasto constante da respiração
+  const RESPIRA = 20;
 
   const est = { luz: 70, agua: 70, co2: 60, tam: 0.08, murcha: 0, o2: 0, t: 0 };
   let particulas = [];
 
-  // Cada ingrediente vira um número de 0 a 1; a fotossíntese segue o menor deles.
   const fLuz = l => (1 - Math.exp(-l / 40)) / (1 - Math.exp(-2.5));
   const fAgua = a => Math.min(1, a / 55);
   const fCo2 = g => (1 - Math.exp(-g / 30)) / (1 - Math.exp(-100 / 30));
@@ -20,7 +19,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
     return { bruta, saldo: bruta - RESPIRA, limitante, f };
   }
 
-  // ---------- desenho ----------
   function ajustar() {
     const r = tela.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
     tela.width = Math.round(r.width * d); tela.height = Math.round(r.width * 0.75 * d);
@@ -43,13 +41,11 @@ aulasMM.aulas['fotossintese'] = raiz => {
   let pontasDasFolhas = [];
   function desenhar() {
     const k = est.luz / 100;
-    // céu: de noite azul-escuro, de dia azul-claro
     const topo = mistura([14, 20, 44], [96, 176, 236], k), base = mistura([30, 36, 66], [206, 232, 248], k);
     const ceu = c.createLinearGradient(0, 0, 0, CHAO);
     ceu.addColorStop(0, cor(topo)); ceu.addColorStop(1, cor(base));
     c.fillStyle = ceu; c.fillRect(0, 0, W, CHAO);
 
-    // sol (ou lua, sem luz)
     const sx = 330, sy = 52;
     if (k > 0.03) {
       const brilho = c.createRadialGradient(sx, sy, 6, sx, sy, 40 + 70 * k);
@@ -68,12 +64,10 @@ aulasMM.aulas['fotossintese'] = raiz => {
       c.fillStyle = cor(topo); c.beginPath(); c.arc(sx + 7, sy - 4, 13, 0, 7); c.fill();
     }
 
-    // solo: mais escuro quanto mais molhado
     const terra = mistura([176, 138, 96], [84, 58, 40], est.agua / 100);
     c.fillStyle = cor(terra); c.fillRect(0, CHAO, W, H - CHAO);
     c.fillStyle = cor(mistura(terra, [0, 0, 0], 0.18)); c.fillRect(0, CHAO, W, 4);
 
-    // raízes
     const g = est.tam;
     c.strokeStyle = 'rgba(236,222,196,.75)'; c.lineWidth = 1.6; c.lineCap = 'round';
     [[-1, 0.9], [1, 0.8], [-0.35, 1], [0.5, 0.95]].forEach(([dx, dy]) => {
@@ -81,7 +75,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
       c.quadraticCurveTo(RAIZ_X + dx * 14 * (0.4 + g), CHAO + 14, RAIZ_X + dx * 46 * (0.3 + g), CHAO + dy * 52 * (0.35 + g * 0.65)); c.stroke();
     });
 
-    // caule e folhas
     const altura = 18 + g * 172, inclina = est.murcha * 26;
     const topoX = RAIZ_X + inclina, topoY = CHAO - altura + est.murcha * altura * 0.12;
     const verde = cor(mistura([70, 168, 92], [148, 142, 78], est.murcha));
@@ -91,7 +84,7 @@ aulasMM.aulas['fotossintese'] = raiz => {
     pontasDasFolhas = [];
     const pares = Math.max(1, Math.floor(altura / 30));
     for (let i = 0; i < pares; i++) {
-      const u = (i + 1) / (pares + 0.6); // posição ao longo do caule
+      const u = (i + 1) / (pares + 0.6);
       const x = (1 - u) * (1 - u) * RAIZ_X + 2 * (1 - u) * u * (RAIZ_X - 6) + u * u * topoX;
       const y = (1 - u) * (1 - u) * CHAO + 2 * (1 - u) * u * (CHAO - altura * 0.5) + u * u * topoY;
       const tamanho = (14 + g * 30) * (1 - u * 0.35);
@@ -100,7 +93,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
       folha(x, y, tamanho, 1, est.murcha - balanco, verde);
       pontasDasFolhas.push([x - tamanho * 0.6, y - 4], [x + tamanho * 0.6, y - 4]);
     }
-    // broto no topo; flor quando a planta está grande e saudável
     folha(topoX, topoY, 10 + g * 14, 1, -0.6 + est.murcha, verde);
     if (g > 0.85 && est.murcha < 0.3) {
       const r = (g - 0.85) / 0.15 * 7;
@@ -109,7 +101,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
       c.fillStyle = '#f2b632'; c.beginPath(); c.arc(topoX, topoY - 8, r * 0.7, 0, 7); c.fill();
     }
 
-    // partículas
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '600 7px Inter, sans-serif';
     for (const p of particulas) {
       const alfa = Math.min(1, p.vida * 2, (p.dura - p.vida) * 3);
@@ -122,7 +113,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
     }
   }
 
-  // ---------- movimento ----------
   function nascer(dt, r) {
     const folhas = pontasDasFolhas;
     const sorteio = taxa => Math.random() < taxa * dt;
@@ -157,7 +147,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
     requestAnimationFrame(quadro);
   }
 
-  // ---------- painel ----------
   const NOME = { luz: 'luz', agua: 'água', co2: 'gás carbônico' };
   let ultimoRecado = '';
   function leituras(r) {
@@ -175,7 +164,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
     ponto(r);
   }
 
-  // ---------- gráfico ----------
   const X = l => 40 + l / 100 * 290, Y = s => 150 - (s + RESPIRA) / 100 * 130;
   function curva() {
     let d = '', comp = null;
@@ -197,7 +185,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
   }
   function ponto(r) { $('g-ponto').setAttribute('cx', X(est.luz)); $('g-ponto').setAttribute('cy', Y(r.saldo)); }
 
-  // ---------- controles ----------
   function ler() {
     for (const k of ['luz', 'agua', 'co2']) { est[k] = Number($(k).value); $('o-' + k).textContent = est[k] + '%'; }
     curva();
@@ -209,7 +196,6 @@ aulasMM.aulas['fotossintese'] = raiz => {
   }));
   $('recomecar').addEventListener('click', () => { est.tam = 0.08; est.o2 = 0; particulas = []; });
 
-  // ---------- teste rápido ----------
   addEventListener('resize', ajustar);
   ajustar(); ler(); requestAnimationFrame(quadro);
   return () => { vivo = false; removeEventListener('resize', ajustar); };

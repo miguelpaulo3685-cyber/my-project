@@ -30,7 +30,6 @@ aulasMM.aulas['ph'] = raiz => {
   raiz.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { k = Number(b.dataset.k); desenhar(); }));
   desenhar();
 
-  // ---------- filminho: chuva ácida ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const E = (e, t = 34) => `<span style="font-size:${t}px">${e}</span>`;

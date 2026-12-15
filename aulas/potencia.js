@@ -4,7 +4,6 @@ aulasMM.aulas['potencia'] = raiz => {
   const SOBRE = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   const elev = n => String(n).split('').map(d => SOBRE[d]).join('');
 
-  // ---------- corrente de mensagem ----------
   function corrente() {
     const b = Number($('base').value), r = Number($('rodadas').value);
     $('o-base').textContent = b + ' amigos'; $('o-rodadas').textContent = r;
@@ -24,7 +23,6 @@ aulasMM.aulas['potencia'] = raiz => {
   for (const id of ['base', 'rodadas']) $(id).addEventListener('input', corrente);
   corrente();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const quadrado = cel => `<div class="au-grade-filme" style="grid-template-columns:repeat(3, var(--au-cel));--au-cel:${cel}px">${'<b class="au-on"></b>'.repeat(9)}</div>`;

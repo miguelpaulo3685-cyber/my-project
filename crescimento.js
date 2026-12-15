@@ -1,8 +1,4 @@
-// Crescimento: de onde vêm as contas, quem volta e os convites.
-//
 // O painel só mostra números somados, nunca quem é quem. A origem é uma
-// palavra de uma lista fechada (nada de endereço de página ou texto livre),
-// e quem convidou quem só serve para dar o emblema de convite.
 
 const { notificar } = require('./social');
 
@@ -13,16 +9,12 @@ const NOMES_ORIGEM = {
   indicacao: 'Convite de amigo', outro: 'Outro site', direto: 'Direto (digitou ou salvou)', sem_registro: 'Antes do registro de origem'
 };
 
-// Emblemas de convite: só visuais, como os do baú. Um amigo dá o primeiro,
-// cinco dão o segundo. Conta falsa não rende nada além disso.
 const EMBLEMAS_CONVITE = [
   { item: 'convite', amigos: 1 },
   { item: 'turma', amigos: 5 }
 ];
 
-// Uso de cada parte do site (painel "Quem usa cada parte"). Lista fechada, como as origens.
 const PARTES = ['chegada', 'treinar', 'aulas', 'comunidade', 'simulado', 'arena', 'redacao', 'reels', 'mensagens', 'desafio', 'rumo', 'questoes', 'sisu', 'jogo'];
-// Páginas por onde alguém pode chegar ao site (além da página principal): guardam a origem também.
 const ENTRADAS = ['chegada', 'questoes', 'sisu', 'jogo'];
 const NOMES_PARTE = {
   chegada: 'Abriu o site', treinar: 'Treinar (fez questões)', aulas: 'O que cai no ENEM (aulas)', comunidade: 'Comunidade', simulado: 'Simulado',
@@ -30,8 +22,6 @@ const NOMES_PARTE = {
   questoes: 'Página de questão comentada (Google)', sisu: 'Página do simulador do SISU', jogo: 'Página do Conta Turbo'
 };
 const lerParte = valor => (PARTES.includes(valor) ? valor : null);
-// Visitante sem conta: o site manda um código sorteado no aparelho; aqui ele vira um resumo (hash),
-// para o banco não guardar nem o código.
 const visitanteValido = visitante => typeof visitante === 'string' && /^[a-z0-9]{12,40}$/.test(visitante);
 const resumo = texto => require('crypto').createHash('sha256').update(texto).digest('hex');
 const quemUsou = (usuario, visitante) => {
@@ -40,12 +30,8 @@ const quemUsou = (usuario, visitante) => {
   return { quem: 'v' + resumo(visitante).slice(0, 20), conta: false };
 };
 
-// Questões respondidas sem conta: cada resposta guarda um resumo do código do aparelho
-// (com outro tempero, para não bater com o do painel de uso). Quando a pessoa cria a conta
-// nesse aparelho, as respostas passam para ela e a nota TRI não começa do zero.
 const marcaDoVisitante = visitante => (visitanteValido(visitante) ? resumo('respostas:' + visitante).slice(0, 32) : null);
 
-// Só para conta recém-criada: assim ninguém junta respostas de outro aparelho numa conta antiga.
 async function juntarRespostasDoVisitante(pool, usuarioId, visitante) {
   const marca = marcaDoVisitante(visitante);
   if (!marca) return 0;
@@ -68,8 +54,6 @@ const SQL_USO = `
     COUNT(DISTINCT quem) FILTER (WHERE dia = ${HOJE})::int AS hoje
   FROM uso_partes WHERE dia > ${HOJE} - 7 GROUP BY parte`;
 
-// Pessoas diferentes que usaram o site em cada um dos últimos 14 dias, com e sem conta.
-// Mostra se os vídeos trazem gente mesmo quando ninguém cria conta.
 const SQL_PESSOAS = `
   SELECT to_char(d, 'YYYY-MM-DD') AS dia,
     COUNT(DISTINCT p.quem)::int AS pessoas,
@@ -78,9 +62,6 @@ const SQL_PESSOAS = `
   LEFT JOIN uso_partes p ON p.dia = d::date
   GROUP BY d ORDER BY d`;
 
-// Funil dos últimos 7 dias: aparelhos que chegaram (pela página principal ou por uma página de
-// entrada), pela primeira origem de fora (Instagram, Google...) de cada um, e quantos deles
-// fizeram questões (Treinar) nos mesmos 7 dias. Contas novas por origem vêm de usuarios.origem.
 const SQL_FUNIL = `
   WITH c AS (SELECT DISTINCT ON (quem) quem, COALESCE(origem, 'direto') AS origem FROM uso_partes
               WHERE dia > ${HOJE} - 7 AND (parte = 'chegada' OR (parte IN ('questoes', 'sisu', 'jogo') AND origem IS NOT NULL))
@@ -95,7 +76,6 @@ const SQL_CONTAS_7 = `SELECT COALESCE(origem, 'sem_registro') AS origem, COUNT(*
 const lerOrigem = valor => (ORIGENS.includes(valor) ? valor : null);
 const lerConvite = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
 
-// Grava de onde veio a conta nova e, se veio por convite, dá o emblema a quem
 // convidou. Nunca atrapalha o cadastro: qualquer erro só vai para o log.
 async function registrarOrigem(pool, novoId, { origem, convite } = {}) {
   try {
@@ -116,12 +96,8 @@ async function registrarOrigem(pool, novoId, { origem, convite } = {}) {
   }
 }
 
-// Brasília: o servidor guarda em UTC, o dia do aluno vira 3 horas depois.
 const DIA = "(created_at - INTERVAL '3 hours')::date";
 
-// Comunidade: das contas criadas nos últimos 30 dias, quantas criaram algum laço
-// na primeira semana, e se quem criou laço volta mais do que quem não criou.
-// "Voltou" é o mesmo do painel de cima: respondeu questão num dos 7 dias seguintes ao cadastro.
 const SQL_COMUNIDADE = `
   WITH u AS (
     SELECT id, created_at, ${DIA} AS dia FROM usuarios WHERE created_at > NOW() - INTERVAL '30 days'
@@ -152,8 +128,6 @@ const SQL_COMUNIDADE = `
     COUNT(*) FILTER (WHERE teve_7_dias AND NOT (seguiu OR grupo OR boas_vindas OR dupla OR conversou) AND voltou)::int AS sem_laco_voltou
   FROM l`;
 
-// Metas (PLANO PRO, 25/11/2026): 5.000 contas até 31/08/2027 e as condições para lançar o PRO.
-// Contas ativas = contas diferentes que responderam ao menos uma questão na semana (segunda a domingo, Brasília).
 const SQL_METAS_SEMANAS = `
   WITH s AS (
     SELECT generate_series(date_trunc('week', (NOW() - INTERVAL '3 hours')::date) - INTERVAL '7 weeks',
@@ -167,11 +141,9 @@ const SQL_METAS_SEMANAS = `
         AND r.created_at >= s.ini + INTERVAL '3 hours' AND r.created_at < s.ini + INTERVAL '7 days 3 hours') AS ativos
   FROM s ORDER BY s.ini`;
 
-// Pontos de controle da meta de contas (total acumulado em cada data).
 const MARCOS_CONTAS = [
   ['2026-11-25', 18], ['2026-12-31', 300], ['2027-03-31', 2650], ['2027-07-31', 4350], ['2027-08-31', 5000]
 ];
-// Meta de contas novas por semana, conforme o período do ano do ENEM.
 function metaDaSemana(iso) {
   const d = String(iso).slice(0, 10);
   if (d < '2027-01-01') return 60;
@@ -179,7 +151,6 @@ function metaDaSemana(iso) {
   if (d < '2027-08-01') return 100;
   return 140;
 }
-// Quantas contas o plano espera ter numa data (linha reta entre os pontos de controle).
 function contasPrevistas(iso) {
   const t = Date.parse(String(iso).slice(0, 10));
   const pontos = MARCOS_CONTAS.map(([d, n]) => [Date.parse(d), n]);
@@ -190,7 +161,6 @@ function contasPrevistas(iso) {
   }
   return pontos[pontos.length - 1][1];
 }
-// Condições do PLANO PRO a partir das semanas fechadas (a semana atual ainda está correndo).
 function condicoesPro(semanas, contas) {
   const fechadas = semanas.slice(0, -1).map(s => s.ativos);
   const seguidas = min => { let n = 0; for (let i = fechadas.length - 1; i >= 0 && fechadas[i] >= min; i--) n++; return n; };
@@ -201,12 +171,9 @@ function condicoesPro(semanas, contas) {
 }
 
 function registrarCrescimento(app, { pool, exigirModerador }) {
-  // O site avisa quando alguém abre uma parte (uma vez por parte e por dia em cada aparelho).
   app.post('/api/uso', async (req, res) => {
     const parte = lerParte(req.body?.parte), q = quemUsou(req.usuario, req.body?.visitante);
     if (!parte || !q) return res.status(400).json({ error: 'Pedido inválido.' });
-    // A origem (de onde a visita veio) só é guardada na chegada e nas páginas de entrada.
-    // Numa página de entrada aberta de dentro do próprio site, o aparelho não manda origem.
     const origem = parte === 'chegada' ? (lerOrigem(req.body?.origem) || 'direto')
       : ENTRADAS.includes(parte) ? lerOrigem(req.body?.origem) : null;
     try {
@@ -218,14 +185,11 @@ function registrarCrescimento(app, { pool, exigirModerador }) {
   app.get('/api/admin/crescimento', exigirModerador, async (req, res) => {
     try {
       const [porDia, semanas, origens, convites] = await Promise.all([
-        // Cadastros de cada um dos últimos 30 dias, com zero nos dias sem cadastro.
         pool.query(
           `SELECT to_char(d, 'YYYY-MM-DD') AS dia, COUNT(u.id)::int AS cadastros
              FROM generate_series((NOW() - INTERVAL '3 hours')::date - 29, (NOW() - INTERVAL '3 hours')::date, INTERVAL '1 day') d
              LEFT JOIN usuarios u ON (u.created_at - INTERVAL '3 hours')::date = d::date
             GROUP BY d ORDER BY d`),
-        // Voltou em 7 dias: respondeu alguma questão (treino, simulado ou Arena)
-        // num dos 7 dias depois do dia do cadastro. Só entra quem já teve os 7 dias.
         pool.query(
           `WITH u AS (SELECT id, ${DIA} AS dia FROM usuarios
                        WHERE ${DIA} <= (NOW() - INTERVAL '3 hours')::date - 8
@@ -246,7 +210,6 @@ function registrarCrescimento(app, { pool, exigirModerador }) {
                   COUNT(DISTINCT convidado_por)::int AS quem_convidou
              FROM usuarios`)
       ]);
-      // À parte: se esta conta der erro, o resto do painel continua aparecendo.
       const uso = await pool.query(SQL_USO).then(r => PARTES.map(p => {
         const linha = r.rows.find(x => x.parte === p) || { pessoas_7: 0, contas_7: 0, hoje: 0 };
         return { parte: p, nome: NOMES_PARTE[p], pessoas_7: linha.pessoas_7, contas_7: linha.contas_7, hoje: linha.hoje };

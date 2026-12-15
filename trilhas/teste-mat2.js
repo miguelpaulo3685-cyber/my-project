@@ -1,4 +1,3 @@
-// Teste do módulo mat2: [enunciado, alternativas, índice da certa, explicação]. Baixado só quando o aluno começa o teste.
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['mat2'] = [ [ "Num mapa de escala 1 : 200 000, duas cidades estão a 3 cm. Qual é a distância real?", [ "6 km", "600 m", "60 km" ], 0, "3 × 200 000 = 600 000 cm = 6 000 m = 6 km." ],
   [ "5 cadernos custam R$ 40. Quanto custam 8 cadernos iguais?", [ "R$ 64", "R$ 56", "R$ 72" ], 0, "Cada caderno custa 40 ÷ 5 = R$ 8. 8 × 8 = R$ 64." ],

@@ -1,4 +1,3 @@
-// Teste do módulo bio4 (evolução e filogenia): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['bio4'] = [
   ['Segundo Lamarck, o pescoço longo das girafas surgiu porque:', ['de tanto esticar o pescoço, ele cresceu e essa mudança passou aos filhos', 'as girafas de pescoço longo já existiam e sobreviveram mais', 'uma mutação apareceu de propósito para alcançar as folhas'], 0, 'Lamarck propôs o uso e desuso e a herança das características adquiridas. Hoje se sabe que o que se adquire durante a vida não passa aos filhos.'],

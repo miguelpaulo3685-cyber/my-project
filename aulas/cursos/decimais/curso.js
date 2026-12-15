@@ -1,4 +1,3 @@
-// Curso de Números decimais (Matemática · Módulo 1). Conteúdo próprio do M&M Estudos.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);
@@ -84,7 +83,6 @@
         const Nn = +n.value, D = +d.value; $(raiz, 'd3-n-o').textContent = Nn; $(raiz, 'd3-d-o').textContent = D;
         let r = D / mdc(Nn, D); while (r % 2 === 0) r /= 2; while (r % 5 === 0) r /= 5;
         const exato = r === 1;
-        // divisão longa para achar o período
         let resto = Nn % D, vistos = new Map(), dig = '', pos = 0, ini = -1;
         while (resto && pos < 12) { if (vistos.has(resto)) { ini = vistos.get(resto); break; } vistos.set(resto, pos); resto *= 10; dig += Math.floor(resto / D); resto %= D; pos++; }
         const inteiro = Math.floor(Nn / D);

@@ -1,7 +1,6 @@
 aulasMM.aulas['razao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
-  // Cor do suco: mistura do caju com a água, conforme a parte de concentrado.
   const corSuco = t => { const a = [214, 236, 255], b = [226, 104, 48]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * Math.min(1, t * 2.6))).join(',')})`; };
   const copo = (c, w, nome) => {
     const t = c / (c + w), alt = Math.min(100, (c + w) / 16 * 100);
@@ -9,7 +8,6 @@ aulasMM.aulas['razao'] = raiz => {
       <figcaption>${nome}<b>${c} : ${w}</b><small>${br(t * 100, Number.isInteger(t * 100) ? 0 : 1)}% concentrado</small></figcaption></figure>`;
   };
 
-  // ---------- suco ----------
   function suco() {
     const c = Number($('conc').value), w = Number($('agua').value);
     $('o-conc').textContent = c + (c === 1 ? ' copo' : ' copos'); $('o-agua').textContent = w + (w === 1 ? ' copo' : ' copos');
@@ -22,7 +20,6 @@ aulasMM.aulas['razao'] = raiz => {
   for (const id of ['conc', 'agua']) $(id).addEventListener('input', suco);
   suco();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

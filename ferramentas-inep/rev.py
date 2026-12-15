@@ -1,4 +1,3 @@
-# Mostra questões para revisão: texto, alternativas, gabarito e figuras.
 import json, sys, os, re
 sys.path.insert(0, os.path.dirname(__file__))
 from linhas import embaralhada, dec

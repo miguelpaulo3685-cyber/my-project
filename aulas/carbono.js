@@ -9,7 +9,6 @@ aulasMM.aulas['carbono'] = raiz => {
     if (n < 2) dupla = false; if (n < 3) { ram = false; anel = false; }
     if (anel) { dupla = false; ram = false; }
     $('no').textContent = n;
-    // Posições dos carbonos
     const P = [];
     for (let k = 0; k < n; k++) P.push(anel ? [160 + 44 * Math.cos(-Math.PI / 2 + k * 2 * Math.PI / n), 62 + 44 * Math.sin(-Math.PI / 2 + k * 2 * Math.PI / n)]
       : [160 - (n - 1) * 17 + k * 34, k % 2 ? 72 : 44]);
@@ -47,7 +46,6 @@ aulasMM.aulas['carbono'] = raiz => {
   $('anel').addEventListener('click', () => { anel = !anel; desenhar(); });
   desenhar();
 
-  // ---------- filminho: as 4 ligações do carbono ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const at = (c, t, w = 40) => `<span style="display:flex;align-items:center;justify-content:center;width:${w}px;height:${w}px;border-radius:50%;background:${c};font:800 14px var(--fonte);color:#10130f">${t}</span>`;

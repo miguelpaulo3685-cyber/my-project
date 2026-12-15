@@ -1,11 +1,7 @@
-// Aulas interativas (aba Aprender). Cada aula é um par de arquivos:
-// aulas/<id>.html (o texto e os controles) e aulas/<id>.js, que registra
-// aulasMM.aulas[id] = raiz => parar. O site só baixa a aula quando o aluno abre.
 window.aulasMM = {
   aulas: {},
   calmo: matchMedia('(prefers-reduced-motion: reduce)').matches,
   br: (n, casas = 0) => Number(n).toFixed(casas).replace('.', ','),
-  // Teste rápido: marca a certa e explica o porquê.
   teste(raiz) {
     raiz.querySelectorAll('.au-pergunta').forEach(p => {
       const certa = Number(p.dataset.certa), alts = [...p.querySelectorAll('.au-alt')], retorno = p.querySelector('.au-retorno');
@@ -18,10 +14,6 @@ window.aulasMM = {
     });
   },
 
-  // Filminho: uma animação que toca sozinha, em passos, com a legenda de cada passo
-  // embaixo. Não dá para mexer (só pausar e voltar ao começo). Só anda quando está
-  // na tela. roteiro = { montar(palco) => atores, passos: [[ms, legenda, atores => {...}], ...] }.
-  // Devolve a função que para tudo.
   filme(el, roteiro) {
     el.innerHTML = '<div class="au-palco" aria-hidden="true"></div><div class="au-filme-rodape">'
       + '<button type="button" class="au-filme-botao" aria-label="Pausar">❚❚</button>'
@@ -35,7 +27,7 @@ window.aulasMM = {
       palco.classList.add('au-sem-transicao');
       palco.innerHTML = '';
       atores = roteiro.montar(palco);
-      void palco.offsetWidth; // aplica a posição inicial sem animar
+      void palco.offsetWidth;
       palco.classList.remove('au-sem-transicao');
       i = 0;
     }
@@ -65,8 +57,6 @@ window.aulasMM = {
     if (olho) olho.observe(el); else { visivel = true; tocar(); }
     return () => { clearTimeout(relogio); if (olho) olho.disconnect(); };
   },
-  // ---------- peças prontas das aulas de Humanas (usadas pelas aulas geradas em ferramentas-aulas/) ----------
-  // Linha do tempo: paradas = [[ano, título, ícone, texto], ...]. Usa #au-tempo, #au-ano, #au-titulo, #au-o-tempo, #au-faixa e #au-recado.
   linhaDoTempo(raiz, paradas) {
     const $ = id => raiz.querySelector('#au-' + id);
     function mostrar() {
@@ -79,7 +69,6 @@ window.aulasMM = {
     $('tempo').addEventListener('input', mostrar);
     mostrar();
   },
-  // Toque em cada parte: partes = [[id, ícone, nome, texto], ...]. Usa #au-partes e #au-recado.
   partes(raiz, partes) {
     const $ = id => raiz.querySelector('#au-' + id);
     let atual = partes[0][0];
@@ -87,12 +76,10 @@ window.aulasMM = {
       $('partes').innerHTML = partes.map(([id, ic, nome]) => `<button type="button" data-parte="${id}" aria-pressed="${id === atual}"><b>${ic}</b>${nome}</button>`).join('');
       const [, ic, nome, texto] = partes.find(p => p[0] === atual);
       $('recado').innerHTML = `<b>${ic} ${nome}.</b> ${texto}`;
-      // Com muitas partes (ex.: as 20 regras da vírgula), a explicação fica abaixo da tela: rola até ela.
       $('partes').querySelectorAll('[data-parte]').forEach(b => b.addEventListener('click', () => { atual = b.dataset.parte; mostrar(); $('recado').scrollIntoView({ block: 'nearest', behavior: aulasMM.calmo ? 'auto' : 'smooth' }); }));
     }
     mostrar();
   },
-  // Mito ou verdade: frases = [[frase, é verdade?, explicação], ...]. Usa #au-frases e #au-recado.
   mitoVerdade(raiz, frases) {
     const $ = id => raiz.querySelector('#au-' + id);
     const respostas = frases.map(() => null);
@@ -110,9 +97,6 @@ window.aulasMM = {
     }
     mostrar();
   },
-  // Classificar: o aluno escolhe um item e toca na categoria certa (aulas de Química, pedido de 11/12).
-  // categorias = [[id, nome], ...]; itens = [[ícone, nome, detalhe, id da categoria certa, explicação], ...].
-  // Usa #au-itens, #au-opcoes, #au-leituras e #au-recado.
   classificar(raiz, categorias, itens, rotulos = ['Item', 'Detalhe']) {
     const $ = id => raiz.querySelector('#au-' + id);
     const respostas = itens.map(() => null);
@@ -133,8 +117,6 @@ window.aulasMM = {
     }
     mostrar();
   },
-  // Filminho em cadeia (causa → consequência): passos = [[ms, legenda, ícone, rótulo], ...], até 4.
-  // Cada passo acende um cartão, da esquerda para a direita. Devolve a função que para o filme.
   filmeCadeia(el, passos, fecho) {
     const { ator, por } = aulasMM, n = passos.length;
     const x = k => n === 1 ? 50 : 12 + k * (76 / (n - 1));
@@ -155,7 +137,6 @@ window.aulasMM = {
     });
   },
 
-  // Um "ator" do filminho: um elemento posto no palco em x/y (% do palco), pelo centro.
   ator(palco, html, x, y, classe = '') {
     const el = document.createElement('div');
     el.className = 'au-ator ' + classe;
@@ -164,7 +145,6 @@ window.aulasMM = {
     palco.appendChild(el);
     return el;
   },
-  // Muda posição (x, y), opacidade (o), tamanho (s) e conteúdo (html) de um ator; a transição do CSS anima.
   por(el, { x, y, o, s, html, atraso }) {
     if (atraso !== undefined) el.style.transitionDelay = atraso + 'ms';
     if (x !== undefined) el.style.left = x + '%';

@@ -1,4 +1,3 @@
-// Teste do módulo his1 (Brasil Colônia): [enunciado, alternativas, índice da certa, explicação]. Baixado só quando o aluno começa o teste.
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['his1'] = [
   ['Nas primeiras décadas após 1500, a exploração do pau-brasil dependia principalmente:', ['do trabalho de africanos escravizados nos engenhos', 'do escambo com os povos indígenas', 'de colonos portugueses assalariados'], 1, 'Os indígenas cortavam e carregavam a madeira em troca de objetos, sem dinheiro: o escambo.'],

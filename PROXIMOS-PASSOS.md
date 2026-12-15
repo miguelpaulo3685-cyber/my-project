@@ -15,6 +15,9 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - Testes: `npm test`. O GitHub roda os testes a cada envio para o master.
 
 ## Regras combinadas
+- **Comentários no código (15/12):** só os essenciais: segurança, regras do tipo "nunca faça X", diferenças entre navegadores
+  e marcadores de ferramentas ("Gerado por ... Edite lá", <gerado:...>). Nada de narrar o que o código faz nem "pedido de fulano"
+  (isso vai na mensagem do commit).
 - **Skills (Matheus, 04/12):** só usar skills quando Miguel ou Matheus pedirem, e sempre perguntar quais skills querem usar.
 
 - Desenvolver num branch e **publicar no master só com o "sim" explícito** de Miguel ou Matheus.

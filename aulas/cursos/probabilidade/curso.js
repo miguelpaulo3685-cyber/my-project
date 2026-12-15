@@ -1,5 +1,3 @@
-// Curso de Probabilidade (Matemática · Módulo 4). Conteúdo próprio do M&M Estudos.
-// Questões reais do ENEM: provas do INEP, resoluções nossas.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);

@@ -1,7 +1,6 @@
 aulasMM.aulas['excretor-endocrino'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // Glicose (mg/dL) a cada meia hora, durante 6 horas
   const CURVAS = {
     comer: [90, 130, 160, 145, 120, 100, 92, 90, 90, 90, 90, 90, 90],
     jejum: [90, 86, 81, 77, 74, 74, 76, 78, 79, 80, 80, 80, 80],
@@ -37,7 +36,6 @@ aulasMM.aulas['excretor-endocrino'] = raiz => {
   $('diab').addEventListener('click', () => { diab = !diab; desenhar(); });
   desenhar();
 
-  // ---------- filminho: o néfron ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

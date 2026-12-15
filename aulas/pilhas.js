@@ -2,7 +2,6 @@ aulasMM.aulas['pilhas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // Potencial padrão de redução (V) e cor do metal
   const METAIS = { Mg: [-2.37, '#cfd6db'], Zn: [-0.76, '#b8c4cc'], Fe: [-0.44, '#8d8d8d'], Pb: [-0.13, '#6f7a85'], Cu: [0.34, '#c8743c'], Ag: [0.80, '#e6e8ea'] };
   let a = 'Zn', b = 'Cu';
   function desenhar() {
@@ -33,7 +32,6 @@ aulasMM.aulas['pilhas'] = raiz => {
   raiz.querySelectorAll('[data-b]').forEach(x => x.addEventListener('click', () => { b = x.dataset.b; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: recarregar ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const E = (e, t = 40) => `<span style="font-size:${t}px">${e}</span>`;

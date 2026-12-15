@@ -1,4 +1,3 @@
-// Feita à mão (pedido de 11/12): lei de Coulomb com duas cargas, sinais e distância.
 aulasMM.aulas['eletrostatica'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
@@ -8,9 +7,8 @@ aulasMM.aulas['eletrostatica'] = raiz => {
     const d = Number($('dist').value), [s1, s2] = PARES[k], atrai = s1 !== s2;
     $('o-dist').textContent = d === 1 ? 'd' : d + 'd';
     const cx = 160, meio = 30 + d * 20, x1 = cx - meio, x2 = cx + meio, y = 58;
-    const tam = Math.max(6, 48 / (d * d)); // tamanho da seta proporcional à força
+    const tam = Math.max(6, 48 / (d * d));
     const cor = s => (s === '+' ? '#e8607a' : '#4a94d8');
-    // A seta da força sai de cada carga, um pouco acima dela.
     const seta = (x, dir) => { const x2b = x + dir * tam, ys = y - 28; return `<line x1="${x}" y1="${ys}" x2="${x2b}" y2="${ys}" stroke="var(--texto)" stroke-width="3"/><path d="M${x2b} ${ys} l${-dir * 7} -5 v10 Z" fill="var(--texto)"/>`; };
     let s = `<line x1="${x1}" x2="${x2}" y1="${y + 30}" y2="${y + 30}" stroke="var(--texto-fraco)" stroke-dasharray="3 3"/><text x="${cx}" y="${y + 44}" text-anchor="middle">distância ${d === 1 ? 'd' : d + 'd'}</text>`;
     s += atrai ? seta(x1, 1) + seta(x2, -1) : seta(x1, -1) + seta(x2, 1);

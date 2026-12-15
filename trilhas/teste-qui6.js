@@ -1,4 +1,3 @@
-// Teste do módulo qui6 (química orgânica II): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['qui6'] = [
   ['Butano e metilpropano têm a mesma fórmula, C₄H₁₀, mas um tem cadeia normal e o outro ramificada. São isômeros de:', ['função', 'cadeia', 'posição'], 1, 'Mesma função (hidrocarboneto), cadeias diferentes: isomeria de cadeia.'],

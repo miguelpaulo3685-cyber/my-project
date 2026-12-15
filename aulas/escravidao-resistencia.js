@@ -1,6 +1,5 @@
 aulasMM.aulas['escravidao-resistencia'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // Mito ou verdade: [frase, é verdade?, explicação].
   const FRASES = [
     ['Os africanos escravizados aceitavam a escravidão sem resistir.', false, 'Mito. Houve fugas, quilombos, revoltas, sabotagem, compra de alforria e a preservação das culturas africanas.'],
     ['O Brasil foi o lugar das Américas que mais recebeu africanos escravizados.', true, 'Verdade. Estima-se que cerca de 4,8 milhões desembarcaram aqui.'],
@@ -24,7 +23,6 @@ aulasMM.aulas['escravidao-resistencia'] = raiz => {
   }
   mostrar();
 
-  // ---------- filminho: rota direta Brasil–África ----------
   const { ator, por } = aulasMM;
   const T = (t, cls = 'au-pequeno') => `<span class="au-numero ${cls}">${t}</span>`;
   const E = (e, px = 30) => `<span style="font-size:${px}px">${e}</span>`;

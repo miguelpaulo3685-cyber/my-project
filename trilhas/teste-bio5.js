@@ -1,4 +1,3 @@
-// Teste do módulo bio5 (fisiologia humana): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['bio5'] = [
   ['A digestão do amido começa:', ['no estômago, pela pepsina', 'na boca, pela amilase da saliva', 'no intestino grosso'], 1, 'A amilase salivar começa a quebrar o amido ainda na boca; a amilase do pâncreas termina no intestino delgado.'],

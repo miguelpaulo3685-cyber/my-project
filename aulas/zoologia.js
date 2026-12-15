@@ -2,7 +2,6 @@ aulasMM.aulas['zoologia'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   const VEN = '#6c8cff', ART = '#ff6b6b', MIS = '#b47cd6';
-  // [nome, emoji, respiração, temperatura, coração, tipo de coração, explicação]
   const GRUPOS = {
     peixes: ['Peixes', '🐟', 'brânquias', 'varia com o ambiente', '2 cavidades', 2, 'Coração com 1 átrio e 1 ventrículo, só com sangue venoso: ele vai para as brânquias, pega oxigênio e segue direto para o corpo. A maioria tem fecundação externa, com ovos na água.'],
     anfibios: ['Anfíbios', '🐸', 'pulmões e pele', 'varia com o ambiente', '3 cavidades', 3, 'Dois átrios e um ventrículo, onde o sangue arterial e o venoso se misturam. O girino vive na água, com brânquias; o adulto tem pulmões e respira também pela pele úmida.'],
@@ -32,7 +31,6 @@ aulasMM.aulas['zoologia'] = raiz => {
   raiz.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { g = b.dataset.g; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: invertebrados ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const E = e => `<span style="font-size:36px">${e}</span>`;

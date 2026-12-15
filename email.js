@@ -1,22 +1,15 @@
 const nodemailer = require('nodemailer');
 const axios = require('axios');
 
-// Endereço onde o site está publicado. Os links dos e-mails apontam para cá,
 // e nunca para um endereço vindo do navegador: senão alguém poderia pedir a
 // redefinição da senha de outra pessoa com um link para um site falso.
 const SITE_URL = (process.env.SITE_URL || 'https://mmestudos.com.br/').replace(/\/?$/, '/');
 
-// O Render define RENDER=true; NODE_ENV pode não ter sido configurado lá.
 const emProducao = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
 
-// No Gmail o usuário SMTP já é o endereço. No Resend o usuário é "resend",
-// então o remetente precisa vir de EMAIL_REMETENTE.
 const remetente = process.env.EMAIL_REMETENTE ||
   (String(process.env.SMTP_USER || '').includes('@') ? `M&M Estudos <${process.env.SMTP_USER}>` : '');
 
-// Dois jeitos de enviar:
-// - Brevo, pela API HTTPS. O plano grátis do Render bloqueia as portas de
-//   SMTP, mas não HTTPS. Tem prioridade quando BREVO_API_KEY existe.
 // - SMTP genérico (Gmail com senha de app, Resend etc.).
 const usaBrevo = Boolean(process.env.BREVO_API_KEY);
 const usaSmtp = !usaBrevo && Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
@@ -25,7 +18,6 @@ if ((process.env.BREVO_API_KEY || process.env.SMTP_HOST) && !configurado) {
   console.error('❌ E-mail mal configurado: falta o remetente (EMAIL_REMETENTE).');
 }
 
-// "M&M Estudos <x@gmail.com>" -> { name, email }
 function separarRemetente(texto) {
   const m = texto.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
   return m ? { name: m[1] || 'M&M Estudos', email: m[2] } : { name: 'M&M Estudos', email: texto.trim() };
@@ -62,8 +54,6 @@ function montar({ nome, titulo, texto, botao, link, rodape }) {
 
 async function enviar(para, mensagem) {
   if (!configurado) {
-    // Sem SMTP o e-mail não sai. Em produção isso é erro; rodando local,
-    // mostrar o link no terminal basta para testar.
     if (emProducao) throw new Error('Envio de e-mail não configurado (BREVO_API_KEY ou SMTP_*).');
     console.log(`📧 [e-mail não enviado: envio não configurado] Para ${para}: ${mensagem.subject}\n${mensagem.text}`);
     return;
@@ -79,8 +69,6 @@ async function enviar(para, mensagem) {
         textContent: mensagem.text
       }, { headers: { 'api-key': process.env.BREVO_API_KEY }, timeout: 15000 });
     } catch (erro) {
-      // A mensagem do Brevo diz o motivo (chave errada, remetente não
-      // verificado...); sem ela o log mostraria só "status 400".
       const motivo = erro.response?.data?.message || erro.message;
       throw new Error(`Brevo recusou o envio: ${motivo}`);
     }

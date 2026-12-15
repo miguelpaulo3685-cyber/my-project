@@ -1,4 +1,3 @@
-# Filosofia, Módulos 4 (Conhecimento na modernidade) e 5 (Filosofia política). Ver gerar-aulas.py.
 MATERIA = 'Filosofia'
 CHAVE = 'filosofia'
 ICONE = '🦉'

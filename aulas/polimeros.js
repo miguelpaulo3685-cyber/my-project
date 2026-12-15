@@ -1,7 +1,6 @@
 aulasMM.aulas['polimeros'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [nome, emoji, monômero, adição?, cor, uso, explicação]
   const POLIS = {
     pe: ['Polietileno', '🛍️', 'eteno (CH₂=CH₂)', true, '#e9b949', 'sacolas, embalagens', 'O plástico mais produzido do mundo. Cada eteno abre a ligação dupla e se prende ao vizinho.'],
     pvc: ['PVC', '🚰', 'cloreto de vinila', true, '#6c8cff', 'canos, fios', 'Tem cloro na estrutura. Rígido e resistente: canos e capas de fios. Queimar PVC libera gases tóxicos.'],
@@ -34,7 +33,6 @@ aulasMM.aulas['polimeros'] = raiz => {
   $('n').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: reciclagem ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const E = (e, t = 36) => `<span style="font-size:${t}px">${e}</span>`;

@@ -1,4 +1,3 @@
-// Teste do módulo fis3 (energia e quantidade de movimento): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['fis3'] = [
   ['Um carro de 1 000 kg anda a 20 m/s. Sua energia cinética é:', ['200 000 J', '20 000 J', '10 000 J'], 0, 'Ec = m · v² ÷ 2 = 1 000 × 400 ÷ 2 = 200 000 J.'],

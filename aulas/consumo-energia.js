@@ -2,8 +2,7 @@ aulasMM.aulas['consumo-energia'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  const TARIFA = 0.8; // R$ por kWh (exemplo)
-  // [nome, potência W, horas por dia, máximo de horas, passo]
+  const TARIFA = 0.8;
   const APARELHOS = [
     ['🚿 Chuveiro', 5500, 0.5, 3, 0.25], ['🧊 Geladeira (média)', 150, 24, 24, 1], ['❄️ Ar-condicionado', 1500, 2, 12, 1],
     ['📺 TV', 100, 5, 12, 1], ['💡 6 lâmpadas LED', 54, 6, 12, 1], ['👕 Ferro de passar', 1000, 0.25, 2, 0.25]
@@ -24,7 +23,6 @@ aulasMM.aulas['consumo-energia'] = raiz => {
   APARELHOS.forEach((_, k) => $('h' + k).addEventListener('input', desenhar));
   desenhar();
 
-  // ---------- filminho: a conta ----------
   const { ator, por } = aulasMM;
   const N = (t, c = '') => `<span class="au-numero ${c}">${t}</span>`;
   const ROTEIROS = {

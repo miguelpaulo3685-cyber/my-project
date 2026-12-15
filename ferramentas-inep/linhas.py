@@ -1,5 +1,3 @@
-# Mostra as linhas numeradas de cada questão (pedaço.linha, altura, texto).
-# Linha com a fonte deslocada do INEP ganha a versão decodificada embaixo.
 import json, sys, re
 
 def dec(s):

@@ -1,5 +1,3 @@
-// Curso de Áreas e volumes dos sólidos (Matemática · Módulo 6). Conteúdo próprio do M&M Estudos.
-// Questões reais do ENEM: provas do INEP, resoluções nossas.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);

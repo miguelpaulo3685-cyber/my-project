@@ -1,6 +1,3 @@
-// Feedback: qualquer pessoa (com ou sem conta) manda uma mensagem curta para
-// a equipe pelo menu do site. Os administradores leem em Configurações →
-// Administração e marcam como lido.
 
 const TAMANHO = 1000;
 const TIPOS = ['ideia', 'problema', 'elogio', 'outro'];

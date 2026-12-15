@@ -1,12 +1,9 @@
-// Curso de Juros (Matemática · Módulo 2). Conteúdo próprio do M&M Estudos.
-// Questões reais do ENEM: provas do INEP (2009 a 2023), resoluções nossas.
 (() => {
   const K = cursoMM.kit();
   const { ator, por, N, COR, barra, largura, texto, br } = K;
   const $ = (raiz, id) => raiz.querySelector('#' + id);
   const reais = n => 'R$ ' + br(n, 2);
 
-  // ---------- simulações ----------
   const capitulos = {
     c1(raiz) {
       const c = $(raiz, 'j1-c'), i = $(raiz, 'j1-i'), t = $(raiz, 'j1-t');
@@ -62,7 +59,6 @@
     }
   };
 
-  // ---------- filminhos ----------
   const filmes = {
     simples: {
       montar(p) { return { bs: [0, 1, 2, 3].map(k => barra(p, '', 6, 16 + k * 20, 0, k ? COR.azul : COR.cinza, 22)), t: texto(p, '', 78, 50, 'au-medio') }; },
@@ -135,7 +131,6 @@
     }
   };
 
-  // ---------- questões ----------
   const basico = [
     { t: 'R$ 1 500 a juros simples de 2% ao mês, por 10 meses. Os juros são:', a: ['R$ 30', 'R$ 300', 'R$ 1 800', 'R$ 3 000'], c: 1, r: ['J = 1 500 × 0,02 × 10.', '<b>R$ 300</b>.'] },
     { t: 'R$ 1 000 a juros compostos de 10% ao mês, por 2 meses. O montante é:', a: ['R$ 1 200', 'R$ 1 210', 'R$ 1 100', 'R$ 1 221'], c: 1, r: ['M = 1 000 × 1,1².', '<b>R$ 1 210</b>.'] },

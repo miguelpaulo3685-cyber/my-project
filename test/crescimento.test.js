@@ -3,7 +3,6 @@ const assert = require('node:assert');
 const c = require('../crescimento');
 const arena = require('../arena');
 
-// Banco de mentira: guarda as consultas e responde pelo começo do SQL.
 function bancoFalso({ existe = true, amigos = 1 } = {}) {
   const feitas = [];
   return {
@@ -91,7 +90,7 @@ test('respostas sem conta: marca é um resumo, não o código; código inválido
   assert.match(m, /^[0-9a-f]{32}$/);
   assert.ok(!m.includes('abc123'));
   assert.strictEqual(c.marcaDoVisitante('abc123def456ghi7'), m);
-  assert.notStrictEqual(m, c.quemUsou(null, 'abc123def456ghi7').quem.slice(1)); // outro tempero que o painel de uso
+  assert.notStrictEqual(m, c.quemUsou(null, 'abc123def456ghi7').quem.slice(1));
   assert.strictEqual(c.marcaDoVisitante('curto'), null);
   assert.strictEqual(c.marcaDoVisitante("x' OR 1=1 --"), null);
   assert.strictEqual(c.marcaDoVisitante(undefined), null);
@@ -129,7 +128,6 @@ test('metas: meta semanal por período e contas previstas pelos pontos de contro
 
 test('metas: condições do PRO contam só semanas fechadas e seguidas', () => {
   const s = ativos => ativos.map(a => ({ ativos: a }));
-  // a última semana (corrente) não conta, mesmo com 999
   const p = c.condicoesPro(s([50, 210, 220, 90, 230, 240, 250, 999]), 1200);
   assert.strictEqual(p.lancar.semanas_com_200, 3);
   assert.strictEqual(p.lancar.ativos_ok, true);

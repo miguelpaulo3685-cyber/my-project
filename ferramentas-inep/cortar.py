@@ -1,4 +1,3 @@
-# Recorta (200 dpi, sem margem branca) as figuras e as alternativas em desenho do extraido.json.
 import json, sys, subprocess, os
 from PIL import Image, ImageChops
 ext, pdf, dest = sys.argv[1], sys.argv[2], sys.argv[3]

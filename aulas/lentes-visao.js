@@ -1,6 +1,5 @@
 aulasMM.aulas['lentes-visao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // Onde os raios se encontram (x) para cada olho; a retina fica em x = 262
   const RETINA = 262;
   const OLHOS = {
     normal: { foco: 262, corrigido: 262, lente: null, texto: 'No olho normal, a imagem se forma exatamente na retina: tudo nítido.', comOculos: 'O olho normal não precisa de óculos.' },
@@ -13,9 +12,8 @@ aulasMM.aulas['lentes-visao'] = raiz => {
     const ys = [70, 85, 100], cristalino = 175;
     let raios = '';
     for (const y of ys) {
-      const yl = y; // raios paralelos chegam
+      const yl = y;
       raios += `<line x1="10" y1="${yl}" x2="${cristalino}" y2="${yl}" stroke="#e9b949" stroke-width="2"/>`;
-      // depois do cristalino, vão até o foco (no eixo y=85) e seguem
       const fim = Math.min(foco, RETINA), yf = 85 + (yl - 85) * (1 - (fim - cristalino) / (foco - cristalino));
       raios += `<line x1="${cristalino}" y1="${yl}" x2="${fim}" y2="${yf}" stroke="#e9b949" stroke-width="2"/>`;
       if (foco < RETINA) { const y2 = 85 + (yl - 85) * (1 - (RETINA - cristalino) / (foco - cristalino)); raios += `<line x1="${foco}" y1="85" x2="${RETINA}" y2="${y2}" stroke="#e9b949" stroke-width="2" opacity=".7"/>`; }
@@ -38,7 +36,6 @@ aulasMM.aulas['lentes-visao'] = raiz => {
   $('oculos').addEventListener('click', () => { oculos = !oculos; desenhar(); });
   desenhar();
 
-  // ---------- filminho: o canudo quebrado ----------
   const { ator, por } = aulasMM;
   const ROTEIROS = {
     canudo: {

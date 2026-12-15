@@ -1,4 +1,3 @@
-# História, Módulo 6: Idade Moderna e revoluções. Ver gerar-aulas.py.
 MATERIA = 'História'
 
 MODULOS = [{

@@ -1,5 +1,3 @@
-/* Aulas interativas (aba Aprender). Tudo começa com "au-" para não bater com
-   as classes do resto do site. As cores vêm do tema que o aluno escolheu. */
 .aula { --au-folha: #3aa862; --au-agua: #4a94d8; max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; line-height: 1.6; }
 .aula p { margin: 0 0 10px; }
 .aula p:last-child { margin-bottom: 0; }
@@ -57,7 +55,6 @@
 .au-seguir { font: 700 15px var(--fonte); background: var(--marca); color: var(--sobre-marca); border: none; border-radius: 999px; padding: 12px 20px; cursor: pointer; }
 .au-nota { font-size: 12px; color: var(--texto-fraco); }
 
-/* Porcentagem (mercadinho) */
 .au-toldo { height: 26px; background: repeating-linear-gradient(90deg, var(--marca) 0 26px, var(--superficie-2) 26px 52px); border-bottom: 1px solid var(--borda); }
 .au-loja { padding: 12px 14px 4px; font: 600 15px var(--fonte-titulo); display: flex; flex-direction: column; gap: 0; }
 .au-loja small { font: 500 12px var(--fonte); color: var(--texto-fraco); }
@@ -95,7 +92,6 @@
 .au-trilho b { position: absolute; left: 8px; top: 0; line-height: 30px; font-size: 13px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.55); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .au-trilho em { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--texto-fraco); }
 
-/* Pirâmide etária */
 .au-piramide { padding: 16px 12px 10px; display: flex; flex-direction: column; gap: 3px; }
 .au-faixa { display: grid; grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); align-items: center; gap: 4px; font-size: 11px; color: var(--texto-fraco); text-align: center; font-variant-numeric: tabular-nums; }
 .au-faixa div { height: 20px; display: flex; }
@@ -105,7 +101,6 @@
 .au-faixa div:last-child i { background: var(--marca); }
 .au-piramide-topo { display: grid; grid-template-columns: 1fr 46px 1fr; font-size: 12px; font-weight: 600; text-align: center; color: var(--texto-fraco); margin-bottom: 4px; }
 
-/* Figuras de linguagem */
 .au-ficha { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .au-frase { font: 600 clamp(18px, 5vw, 22px)/1.35 var(--fonte-titulo); text-wrap: balance; min-height: 2.7em; }
 .au-frase mark { background: var(--marca-suave); color: inherit; border-radius: 6px; padding: 0 4px; box-shadow: inset 0 -2px 0 var(--marca); }
@@ -115,30 +110,25 @@
 .au-placar { font-size: 13px; color: var(--texto-fraco); font-variant-numeric: tabular-nums; }
 .aula [hidden] { display: none !important; }
 
-/* Com foto de fundo (ou no estilo Serra), a aula ganha um cartão por baixo para o texto e os gráficos continuarem legíveis. */
 body.com-imagem .aula, html[data-estilo="serra"] .aula {
   background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
   padding: 18px 16px 22px; box-shadow: var(--sombra-leve);
 }
 body.com-imagem .au-cena, html[data-estilo="serra"] .au-cena { background: var(--superficie-2); }
 
-/* Tela larga (computador, tablet deitado): ilustração à esquerda, parada enquanto o texto rola à direita.
-   No celular continua empilhado. A coluna .au-texto é montada pelo abrirAula no index.html. */
 @media (min-width: 900px) {
   .aula:has(> .au-texto) { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 36px; row-gap: 22px; align-items: start; }
   .aula:has(> .au-texto) > button, .aula:has(> .au-texto) > header { grid-column: 1 / -1; justify-self: start; }
-  .aula.au-fixa > .au-cena { position: sticky; top: 80px; } /* só quando cabe inteira na tela (aulaFixa no index.html) */
+  .aula.au-fixa > .au-cena { position: sticky; top: 80px; }
   .au-texto { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
   .au-texto > .au-bloco:first-child { border-top: 0; padding-top: 0; }
 }
 
-/* Celular e tablet (toque): botões da aula com pelo menos 44 px de altura, o mínimo confortável para o dedo. */
 @media (pointer: coarse) {
   .au-atalhos button, .au-alt, .au-seguir, .aula > .acao.pequena { min-height: 44px; }
   .aula input[type="range"] { height: 44px; }
 }
 
-/* Soma (caixa da lanchonete) */
 .au-mesa { display: flex; flex-direction: column; gap: 8px; }
 .au-linha-mesa { display: grid; grid-template-columns: 74px repeat(var(--au-cols, 3), minmax(0, 1fr)); gap: 6px; align-items: stretch; }
 .au-cabeca-mesa b { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--texto-fraco); text-align: center; font-weight: 600; }
@@ -178,7 +168,6 @@ body.com-imagem .au-cena, html[data-estilo="serra"] .au-cena { background: var(-
 .au-atalhos button:disabled { opacity: .45; cursor: default; }
 @media (max-width: 420px) { .au-linha-mesa { grid-template-columns: 58px repeat(var(--au-cols, 3), minmax(0, 1fr)); } }
 
-/* Filminhos (tocam sozinhos, passo a passo, com legenda) */
 .au-filme { background: var(--superficie-2); border: 1px solid var(--borda); border-radius: 16px; overflow: hidden; margin: 6px 0 12px; }
 .au-palco { position: relative; width: 100%; aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden;
   background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--marca) 8%, transparent), transparent 70%); }
@@ -191,7 +180,6 @@ body.com-imagem .au-cena, html[data-estilo="serra"] .au-cena { background: var(-
 .au-filme-pontos { grid-column: 2; display: flex; gap: 4px; }
 .au-filme-pontos i { flex: 1; height: 3px; border-radius: 2px; background: var(--borda); transition: background .3s; }
 .au-filme-pontos i.au-aceso { background: var(--marca); }
-/* peças dos filminhos */
 .au-palco i { display: block; font-style: normal; }
 .au-palco .au-moeda { width: 22px; height: 22px; border-radius: 50%; font: 700 10px/22px var(--fonte); text-align: center; }
 .au-palco .au-nota10, .au-palco .au-nota100 { width: 38px; height: 20px; border-radius: 4px; font: 700 10px/20px var(--fonte); text-align: center; color: #fff; }
@@ -214,7 +202,6 @@ body.com-imagem .au-cena, html[data-estilo="serra"] .au-cena { background: var(-
 .au-armadinha i { grid-column: 1 / -1; border-top: 2px solid var(--texto); margin: 2px 0; }
 .au-armadinha .au-r1, .au-armadinha .au-r2 { color: var(--certo); min-height: 1.3em; }
 
-/* Peças comuns das aulas da trilha */
 .au-pilha.au-atual { border: 2px solid var(--marca); }
 .au-pilha.au-fantasma { opacity: .55; border-style: dotted; }
 .au-ok-col { margin: auto; font: 800 18px var(--fonte); color: var(--certo); }
@@ -236,7 +223,6 @@ body.com-imagem .au-cena, html[data-estilo="serra"] .au-cena { background: var(-
 .au-grade-filme b.au-on2 { background: #62a8ea; }
 .au-pizza { width: 30%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--texto); transition: background .6s; }
 
-/* Multiplicação */
 .au-plateia { display: grid; grid-template-columns: repeat(var(--au-cols), minmax(0, 1fr)); gap: 3px; max-width: 520px; width: 100%; margin: 0 auto; }
 .au-plateia i { aspect-ratio: 1; border-radius: 3px 3px 6px 6px; background: #62a8ea; transition: background .3s; }
 .au-plateia i.au-b { background: #e9b949; }
@@ -246,7 +232,6 @@ body.com-imagem .au-cena, html[data-estilo="serra"] .au-cena { background: var(-
 .au-palco .au-grade-filme b.au-on { background: #62a8ea; }
 .au-palco .au-grade-filme b.au-on2 { background: #e9b949; }
 
-/* Divisão */
 .au-pratos { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
 .au-prato { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border-radius: 50% / 22%; background: var(--superficie); border: 1px solid var(--borda); min-height: 84px; }
 .au-prato > div { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; align-content: flex-start; flex: 1; }
@@ -264,7 +249,6 @@ i.au-bala.au-bala-sobra { background: radial-gradient(circle at 35% 30%, #ffd59e
 .au-palco .au-van .au-grade-filme b.au-on { background: #62a8ea; }
 .au-riscado-filme { text-decoration: line-through; text-decoration-color: var(--errado); text-decoration-thickness: 3px; opacity: .35; }
 
-/* Potência */
 .au-corrente { display: flex; flex-direction: column; gap: 6px; }
 .au-nivel { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; align-items: center; }
 .au-nivel small { font-size: 11px; color: var(--texto-fraco); line-height: 1.2; }
@@ -278,7 +262,6 @@ i.au-bala.au-bala-sobra { background: radial-gradient(circle at 35% 30%, #ffd59e
 .au-aceso-filme { background: color-mix(in srgb, var(--marca) 30%, transparent); }
 .au-camada { padding: 4px; border-radius: 6px; background: #2c5f8f; border: 2px solid #9cc9f2; transform: skewX(-12deg); }
 
-/* Frações */
 .au-mesa-pizza { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
 .au-pizza-grande { width: min(190px, 52vw); aspect-ratio: 1; border-radius: 50%; border: 6px solid #c98d4b; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
 .au-pizza-filme { aspect-ratio: 1; border-radius: 50%; border: 4px solid #c98d4b; }
@@ -295,7 +278,6 @@ i.au-bala.au-bala-sobra { background: radial-gradient(circle at 35% 30%, #ffd59e
 .au-palco i.au-aluno { width: 14px; height: 18px; border-radius: 7px 7px 3px 3px; background: var(--texto-fraco); transition: background .3s; }
 .au-palco i.au-aluno.au-on { background: #e9b949; }
 
-/* Decimais */
 .au-valor-grande { text-align: center; font: 800 clamp(30px, 9vw, 44px)/1.1 var(--fonte); font-variant-numeric: tabular-nums; }
 .au-cofre { display: grid; grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: stretch; }
 .au-col-cofre { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 10px; background: var(--superficie); border: 1px solid var(--borda); }
@@ -310,7 +292,6 @@ i.au-um { width: 13px; height: 13px; background: radial-gradient(circle at 35% 3
 .au-janela { width: 8.4%; height: 26px; border: 3px solid var(--marca); border-radius: 6px; }
 .au-palco i.au-ponto { width: 16px; height: 16px; border-radius: 50%; background: var(--certo); box-shadow: 0 0 0 4px color-mix(in srgb, var(--certo) 35%, transparent); }
 
-/* Contas com frações */
 .au-bancada { display: flex; flex-direction: column; gap: 10px; }
 .au-linha-fr { display: grid; grid-template-columns: 34px minmax(0, 1fr) 44px; gap: 8px; align-items: center; }
 .au-linha-fr > span:first-child { font: 700 13px var(--fonte); color: var(--texto-fraco); }
@@ -327,7 +308,6 @@ i.au-um { width: 13px; height: 13px; background: radial-gradient(circle at 35% 3
 .au-palco .au-grade-filme b.au-on { background: #62a8ea; }
 .au-preto { color: #3a2a16 !important; }
 
-/* Razão */
 .au-copos { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
 .au-copo-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .au-copo { position: relative; width: 74px; height: 120px; border: 3px solid var(--texto-fraco); border-top: none; border-radius: 0 0 16px 16px; overflow: hidden; background: color-mix(in srgb, var(--texto) 5%, transparent); }
@@ -345,7 +325,6 @@ i.au-um { width: 13px; height: 13px; background: radial-gradient(circle at 35% 3
 .au-regua i { border-right: 2px solid #5a4a20; }
 .au-estrada { width: 84%; height: 10px; border-radius: 5px; background: repeating-linear-gradient(90deg, var(--texto-fraco) 0 16px, transparent 16px 26px); }
 
-/* Proporção */
 .au-receita { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .au-ingrediente { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--borda); text-align: center; }
 .au-ingrediente span { font-size: 22px; }
@@ -356,7 +335,6 @@ i.au-um { width: 13px; height: 13px; background: radial-gradient(circle at 35% 3
 .au-taxi .au-km { background: #3f87c9; border-radius: 6px 6px 0 0; }
 .au-taxi .au-fixa { height: 40px; background: #7d7d84; border-radius: 0 0 6px 6px; }
 
-/* Regra de três */
 .au-enunciado { font-weight: 600; margin: 0 !important; }
 .au-tabela3 { position: relative; display: grid; gap: 6px; max-width: 360px; width: 100%; margin: 0 auto; padding: 0 34px; }
 .au-t3-cab, .au-t3-lin { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
@@ -370,7 +348,6 @@ i.au-um { width: 13px; height: 13px; background: radial-gradient(circle at 35% 3
 .au-equipe { display: flex; gap: 4px; font-size: 26px; }
 .au-marca-cem { width: 0; height: 52px; border-left: 2px dashed var(--texto-fraco); }
 
-/* Juros */
 .au-coluna-juros { display: flex; flex-direction: column; width: 54px; }
 .au-coluna-juros i { display: flex; align-items: center; justify-content: center; font: 700 10px var(--fonte); font-style: normal; color: #fff; border-bottom: 1px solid rgba(0,0,0,.25); }
 .au-coluna-juros i.au-base { background: #7d7d84; border-radius: 0 0 6px 6px; }
@@ -378,17 +355,14 @@ i.au-um { width: 13px; height: 13px; background: radial-gradient(circle at 35% 3
 .au-coluna-juros i:first-child { border-radius: 6px 6px 0 0; }
 .au-coluna-juros i:only-child { border-radius: 6px; }
 
-/* Gráficos */
 .au-barra-vert { width: 16%; background: #62a8ea; border-radius: 6px 6px 0 0; transition: height .8s, opacity .45s !important; }
 .au-leg { display: flex; align-items: center; gap: 6px; font: 700 13px var(--fonte); }
 .au-leg i { display: block; width: 14px; height: 14px; border-radius: 4px; }
 
-/* Médias */
 .au-linha-media { width: 88%; height: 0; border-top: 3px dashed #62a8ea; }
 .au-linha-media.au-linha-mediana { border-top-color: #e9b949; }
 .au-bloquinho-media { width: 16%; height: 16%; border-radius: 4px; background: #e9b949; }
 
-/* Biologia */
 .au-rotulo-filme { display: block; max-width: 84px; white-space: normal; text-align: center; font: 700 11px/1.25 var(--fonte); color: var(--texto-fraco); }
 .au-caso p { margin: 8px 0 0 !important; font-weight: 600; text-align: center; }
 .au-dupla { display: flex; justify-content: center; align-items: center; gap: 16px; }
@@ -414,7 +388,6 @@ i.au-um { width: 13px; height: 13px; background: radial-gradient(circle at 35% 3
 .au-morro { width: 44%; height: 26%; background: #4f7f4a; border-radius: 60% 60% 0 0; }
 .au-palco i.au-gota { width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #7fbaf0; transition: top 1.2s ease-in !important; }
 .au-palco i.au-vapor { background: #dfeefc; border-radius: 50%; width: 10px; height: 10px; }
-/* Impactos ambientais */
 .au-lagoa { border-radius: 14px; overflow: hidden; }
 .au-agua-lagoa { position: relative; height: 170px; background: linear-gradient(rgba(74,148,216,calc(.4 + var(--luz) * .5)), rgba(20,50,80,calc(1.1 - var(--luz) * .6))); }
 .au-tapete { position: absolute; left: 0; right: 0; top: 0; background: repeating-linear-gradient(90deg, #3fae4a 0 10px, #2f8f3a 10px 18px); transition: height .4s; }
@@ -438,19 +411,16 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-mercurio { display: flex; flex-wrap: wrap; gap: 2px; width: 46px; justify-content: center; }
 .au-mercurio i { display: block; width: 6px; height: 6px; border-radius: 50%; background: #e05252; }
 
-/* Radiciação */
 .au-quadrado-raiz { height: 190px; display: flex; align-items: flex-end; justify-content: center; }
 .au-piso { position: relative; max-width: 100%; margin-bottom: 24px; aspect-ratio: 1; min-width: 14px; border: 2px solid #62a8ea; border-radius: 3px;
   background-color: color-mix(in srgb, #62a8ea 22%, transparent); transition: width .2s; }
 .au-piso[data-inteiro="true"] { background-image: linear-gradient(90deg, rgba(255,255,255,.25) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.25) 1px, transparent 1px);
   background-size: calc(100% / var(--n)) calc(100% / var(--n)); }
 .au-piso span { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); font: 700 13px var(--fonte); white-space: nowrap; }
-/* Divisores */
 .au-fita { display: grid; grid-template-columns: repeat(var(--n), 1fr); height: 26px; border-radius: 4px; overflow: hidden; }
 .au-fita i { border-right: 1px solid rgba(0,0,0,.15); }
 .au-fita[data-corte="3"] i:nth-child(3n), .au-fita[data-corte="6"] i:nth-child(6n) { border-right: 4px solid #111; }
 .au-fita i:last-child { border-right: none !important; }
-/* Unidades */
 .au-escada { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; align-items: start; height: 150px; }
 .au-degrau { position: relative; margin-top: calc(var(--k) * 16px); min-height: 44px; border: 1px solid var(--borda); border-radius: 8px; background: var(--superficie); color: var(--texto); font: inherit; cursor: pointer; padding: 2px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .au-degrau b { font-size: 13px; }
@@ -464,7 +434,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-cubo i:nth-child(1) { left: 0; bottom: 0; }
 .au-cubo i:nth-child(2) { left: 14px; bottom: 14px; background: transparent; }
 .au-cubo i:nth-child(3) { left: 0; bottom: 0; width: 70px; height: 70px; border: none; background: linear-gradient(45deg, transparent 49%, #62a8ea 49% 51%, transparent 51%) 0 0 / 14px 14px no-repeat, linear-gradient(45deg, transparent 49%, #62a8ea 49% 51%, transparent 51%) 56px 0 / 14px 14px no-repeat, linear-gradient(45deg, transparent 49%, #62a8ea 49% 51%, transparent 51%) 56px 56px / 14px 14px no-repeat; }
-/* Combinatória */
 .au-turma { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .au-pessoa-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: var(--superficie); border: 1px solid var(--borda); font-size: 13px; }
 .au-pessoa-chip b { width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
@@ -476,7 +445,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-slot { display: inline-flex; width: 40px; height: 44px; border-radius: 8px; border: 2px dashed var(--marca); align-items: center; justify-content: center; font: 800 22px var(--fonte); }
 .au-par { display: inline-block; padding: 4px 8px; border-radius: 8px; background: var(--superficie); border: 1px solid var(--borda); font: 800 14px var(--fonte); transition: background .3s; }
 .au-par.au-repetido { background: color-mix(in srgb, var(--errado) 40%, var(--superficie)); }
-/* Probabilidade */
 .au-grade-dados { display: grid; grid-template-columns: 20px repeat(6, minmax(0, 1fr)); gap: 3px; max-width: 340px; width: 100%; margin: 0 auto; }
 .au-grade-dados i, .au-grade-dados b { display: flex; align-items: center; justify-content: center; height: 30px; font: 700 12px var(--fonte); font-style: normal; border-radius: 6px; }
 .au-grade-dados i.au-cab { color: var(--texto-fraco); }
@@ -491,7 +459,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-face.au-ok { color: var(--certo); }
 .au-chip.au-ok { border-color: var(--certo); }
 
-/* Química: átomo */
 .au-atomo-caixa { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .au-atomo-caixa svg { width: min(220px, 56vw); }
 .au-ficha-atomo { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; text-align: center; font-size: 13px; color: var(--texto-fraco); }
@@ -522,7 +489,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-nucleo { display: flex; flex-wrap: wrap; width: 64px; gap: 2px; justify-content: center; }
 .au-nucleo i { width: 14px; height: 14px; border-radius: 50%; }
 .au-nucleo .au-pr { background: #e05252; } .au-nucleo .au-ne { background: #9aa6b2; }
-/* Tabela periódica */
 .au-tabela-p { display: grid; grid-template-columns: 18px repeat(8, minmax(0, 1fr)); gap: 3px; }
 .au-tabela-p .au-cab-g { display: flex; align-items: center; justify-content: center; font: 700 10px var(--fonte); font-style: normal; color: var(--texto-fraco); }
 .au-tabela-p button { position: relative; aspect-ratio: 1; min-height: 36px; border-radius: 6px; border: 1px solid var(--borda); background: var(--superficie); color: #111; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -533,7 +499,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-grade-tab i { display: block; height: 26px; border-radius: 4px; background: var(--superficie); border: 1px solid var(--borda); transition: background .5s, opacity .5s; }
 .au-bolha-el { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #62a8ea; color: #fff; font: 800 12px var(--fonte); }
 .au-seta-grande { font: 900 70px var(--fonte); color: #e9b949; text-shadow: 0 2px 8px rgba(0,0,0,.4); }
-/* Ligações */
 .au-ligacao { min-height: 120px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .au-esfera-p { width: 52px; height: 52px; font-size: 15px; }
 .au-esfera sup { font-size: 12px; }
@@ -554,7 +519,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-cristal { display: grid; grid-template-columns: repeat(4, 28px); gap: 4px; }
 .au-cristal i { display: block; width: 28px; height: 28px; border-radius: 50%; }
 .au-cristal .au-na { background: #c9a0e8; transform: scale(.7); } .au-cristal .au-cl { background: #7fd17f; }
-/* Forças intermoleculares */
 .au-frascos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .au-frasco { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
 .au-vidro { position: relative; width: 40px; height: 70px; border: 2px solid var(--texto-fraco); border-top: none; border-radius: 0 0 12px 12px; overflow: hidden; }
@@ -577,7 +541,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-sabao { display: inline-flex; align-items: center; }
 .au-sabao b { width: 12px; height: 12px; border-radius: 50%; background: #3f87c9; }
 .au-sabao i { width: 18px; height: 4px; background: #e9b949; }
-/* Química ambiental */
 .au-escala-ph { position: relative; padding: 34px 0 30px; }
 .au-faixa-ph { display: grid; grid-template-columns: repeat(15, 1fr); height: 26px; border-radius: 6px; overflow: hidden; }
 .au-faixa-ph i { position: relative; }
@@ -587,7 +550,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-marca-ph.au-ref { top: auto; bottom: 0; }
 .au-marca-ph.au-ref span { font-size: 10px; color: var(--texto-fraco); white-space: nowrap; }
 .au-pedestal { display: inline-block; padding: 4px 12px; border-radius: 4px; background: #d8d2c4; color: #333; font: 700 11px var(--fonte); }
-/* Tratamento de água */
 .au-eta { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .au-trilha-eta { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 2px; }
 .au-trilha-eta span { font-size: 18px; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--superficie); border: 2px solid var(--borda); opacity: .5; }
@@ -605,7 +567,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-tanque-filme { width: 76%; height: 76%; border: 3px solid var(--texto-fraco); border-top: none; border-radius: 0 0 16px 16px; background: color-mix(in srgb, #4a94d8 35%, transparent); }
 .au-palco i.au-particula { width: 7px; height: 7px; border-radius: 50%; background: #8a6a3a; }
 .au-palco i.au-materia { width: 14px; height: 10px; border-radius: 40%; background: #7a5a2a; }
-/* Combustíveis */
 .au-ficha-comb { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: start; }
 .au-comb-ic { font-size: 44px; text-align: center; }
 .au-ficha-comb dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; font-size: 13px; }
@@ -614,7 +575,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-medidor-co2 { display: inline-block; width: 100%; max-width: 160px; height: 10px; border-radius: 5px; background: var(--superficie-2); overflow: hidden; vertical-align: middle; }
 .au-medidor-co2 i { display: block; height: 100%; background: linear-gradient(90deg, #e9b949, #c94b4b); transition: width .4s; }
 .au-torre { width: 18%; height: 84%; border-radius: 20px 20px 4px 4px; background: linear-gradient(#9cc9f2, #e9b949 60%, #c94b4b); opacity: .85; }
-/* Radioatividade */
 .au-amostra { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; max-width: 360px; width: 100%; margin: 0 auto; }
 .au-amostra i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--superficie-2); border: 1px solid var(--borda); transition: background .3s; }
 .au-amostra i.au-vivo { background: #7fd17f; box-shadow: 0 0 6px rgba(127,209,127,.6); }
@@ -625,7 +585,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-urano { display: inline-flex; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; background: #4fae6a; color: #fff; font: 800 15px var(--fonte); transition: transform .4s, opacity .4s; }
 .au-urano.au-quebrando { transform: scale(1.3); opacity: .4; }
 .au-frag { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #e9b949; }
-/* Bioquímica */
 .au-alimentos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .au-alimentos button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; min-height: 64px; border-radius: 12px; border: 2px solid var(--borda); background: var(--superficie); color: var(--texto); font: 600 12px var(--fonte); cursor: pointer; }
 .au-alimentos button span { font-size: 24px; }
@@ -638,7 +597,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-enzima { display: block; width: 90px; height: 70px; background: #3f87c9; border-radius: 16px; clip-path: polygon(0 0, 40% 0, 40% 40%, 60% 40%, 60% 0, 100% 0, 100% 100%, 0 100%); transition: clip-path .8s, transform .8s, border-radius .8s; }
 .au-enzima.au-desnaturada { clip-path: polygon(0 20%, 30% 0, 55% 25%, 80% 5%, 100% 35%, 90% 100%, 10% 90%); transform: rotate(-12deg); }
 .au-substrato { display: block; width: 18px; height: 28px; background: #e9b949; border-radius: 4px; }
-/* Membrana */
 .au-osmose { position: relative; height: 170px; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, #4a94d8 25%, var(--superficie)); }
 .au-meio-sal { position: absolute; inset: 0; }
 .au-meio-sal i { position: absolute; width: 6px; height: 6px; background: #fff; opacity: .8; border-radius: 1px; }
@@ -648,7 +606,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-membrana-v { width: 14px; height: 86%; border-radius: 7px; background: repeating-linear-gradient(180deg, #e9b949 0 8px, #c9971d 8px 10px); }
 .au-bomba { display: inline-flex; width: 38px; height: 54px; border-radius: 10px; align-items: center; justify-content: center; background: #8a55c9; color: #fff; font: 700 10px var(--fonte); writing-mode: vertical-rl; }
 .au-ion { display: inline-flex; padding: 3px 7px; border-radius: 999px; color: #111; font: 800 12px var(--fonte); }
-/* Organelas */
 .au-celula { position: relative; height: 240px; }
 .au-citoplasma { position: absolute; inset: 6px 4%; border-radius: 48% 52% 46% 54% / 50% 46% 54% 50%; background: color-mix(in srgb, #7fd17f 18%, var(--superficie)); border: 4px solid #e9b949; }
 .au-org { position: absolute; transform: translate(-50%, -50%); background: none; border: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--texto); }
@@ -664,7 +621,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-o-memb span { width: 10px; height: 40px; border-radius: 5px; background: #e9b949; }
 .au-estacao { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .au-estacao span { font-size: 26px; } .au-estacao small { font-size: 11px; color: var(--texto-fraco); }
-/* Metabolismo energético */
 .au-via { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .au-no-via { padding: 4px 12px; border-radius: 999px; background: var(--superficie); border: 1px solid var(--borda); font-size: 14px; }
 .au-passo-via { font-size: 12px; color: var(--texto-fraco); }
@@ -676,7 +632,6 @@ i.au-bolha { position: absolute; bottom: 10px; width: 6px; height: 6px; border-r
 .au-massa { display: block; width: 130px; height: 48px; border-radius: 50% 50% 12px 12px; background: #e8cf98; transition: height 1.4s, width 1.4s; }
 .au-massa.au-cresceu { width: 160px; height: 96px; }
 .au-palco i.au-bolha-pao { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; }
-/* Equações */
 .au-balanca-eq { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); align-items: end; gap: 6px; min-height: 120px; border-bottom: 4px solid var(--texto-fraco); padding-bottom: 6px; }
 .au-prato-eq { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-content: flex-end; min-height: 60px; padding: 6px; border-radius: 0 0 30px 30px; border: 3px solid var(--texto-fraco); border-top: none; }
 .au-fiel { text-align: center; font: 800 26px var(--fonte); color: var(--texto-fraco); }
@@ -684,7 +639,6 @@ i.au-caixa-x { display: inline-flex; width: 34px; height: 34px; border-radius: 6
 i.au-peso { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #e9b949; color: #4a3a12; align-items: center; justify-content: center; font: 800 10px var(--fonte); font-style: normal; }
 .au-peso-grande { display: inline-flex; width: 50px; height: 50px; border-radius: 50%; background: #e9b949; color: #4a3a12; align-items: center; justify-content: center; font: 800 18px var(--fonte); }
 .au-linha-texto { display: inline-block; max-width: min(320px, 86vw); white-space: normal; text-align: center; font: 700 15px/1.3 var(--fonte); }
-/* Sistemas e funções */
 .au-pedido { display: inline-block; padding: 6px 14px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--borda); font: 800 16px var(--fonte); }
 .au-pedido.au-dif { border-color: var(--certo); color: var(--certo); }
 .au-maquina { display: inline-flex; padding: 22px 18px; border-radius: 14px; background: #8a55c9; color: #fff; font: 800 15px var(--fonte); box-shadow: inset 0 -6px 0 rgba(0,0,0,.25); }
@@ -692,7 +646,6 @@ i.au-peso { display: inline-flex; width: 20px; height: 20px; border-radius: 50%;
 .au-colonia{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:min(260px,72vw)}
 .au-colonia i{width:12px;height:12px;border-radius:50%;background:#8bc34a;display:block}
 
-/* ---------- Biologia Módulo 3 (genética) ---------- */
 .au-gen-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
 .au-gen-rot { width: 100%; text-align: center; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-fraco); margin-top: 4px; }
 .au-gen-codon { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; border: 1px solid var(--borda); }
@@ -733,10 +686,8 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .au-gen-poco.au-gen-escolhido small { color: #b4f28c; font-weight: 700; }
 @media (max-width: 420px) { .au-gen-base { width: 24px; height: 28px; line-height: 28px; font-size: 13px; } .au-gen-quadro { grid-template-columns: 44px repeat(2, minmax(0, 1fr)); } }
 
-/* Leituras com palavras (não números): letra menor para caber no celular */
 .au-leituras-txt .au-leitura strong { font-size: 14px; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
 
-/* ---------- História: linha do tempo, partes clicáveis, mito ou verdade ---------- */
 .au-his-ano { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .au-his-ano span { font: 800 clamp(28px, 8vw, 44px)/1 var(--fonte); font-variant-numeric: tabular-nums; }
 .au-his-ano small { font: 600 15px var(--fonte); color: var(--texto-fraco); }
@@ -761,7 +712,6 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .au-his-frase .au-his-explica { font-size: 14px; color: var(--texto-fraco); margin: 0; }
 @media (pointer: coarse) { .au-his-partes button { min-height: 44px; } }
 
-/* ---------- Sólidos em 3D (three.js) e realidade aumentada (model-viewer) ---------- */
 .au-3d-palco { position: relative; height: min(56vh, 460px); min-height: 300px; touch-action: none; cursor: grab; background: radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--marca) 14%, transparent), transparent); }
 .au-3d-palco:active { cursor: grabbing; }
 .au-3d-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -770,9 +720,6 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .au-3d-ar { display: block; width: 100%; height: min(60vh, 420px); border-radius: var(--raio); background: radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--marca) 12%, transparent), var(--superficie-2)); --poster-color: transparent; }
 .au-3d-botao-ar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; }
 
-/* Nível cursinho (pedido do Miguel, 04/12): a aula continua simples e interativa em cima; embaixo, quem
-   quer ir fundo abre teoria completa, como o ENEM cobra, questões resolvidas, exercícios e resumo.
-   Tudo em <details>: abre e fecha sem script. */
 .au-fundo { display: flex; flex-direction: column; gap: 10px; }
 .au-fundo > p { color: var(--texto-fraco); }
 .au-fundo-selo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
@@ -801,7 +748,6 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .au-tabela th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-fraco); }
 .au-rolar { overflow-x: auto; }
 
-/* ---------- Cursos (aulas/curso.js) ---------- */
 .cr-topo { display: flex; flex-direction: column; gap: 4px; }
 .cr-resumo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px; padding: 14px 16px; }
 .cr-resumo > div:nth-child(2) { flex: 1; min-width: 160px; }
@@ -851,7 +797,6 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .cr-resultado { text-align: center; align-items: center; }
 .cr-resultado .au-fim { justify-content: center; }
 .cr-placar { font-size: 18px; margin: 0; }
-/* Capítulos: caixas de teoria e simulações */
 .cr-ideia { background: var(--marca-suave); border-radius: 14px; padding: 12px 14px; }
 .cr-ideia b:first-child { color: var(--marca-texto, var(--marca)); }
 .cr-sim { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio, 18px); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -882,7 +827,6 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .cr-mapa .tx-centro { fill: var(--sobre-marca); font-weight: 800; }
 .cr-mapa line { stroke: var(--borda); stroke-width: 2; }
 @media (max-width: 480px) { .cr-trio { grid-template-columns: 1fr 1fr 1fr; } .cr-num { font-size: 22px; } }
-/* Resolução das questões do curso: os passos aparecem um de cada vez, como se a conta fosse montada na hora. */
 .cr-resolucao .au-passos li { opacity: 0; transform: translateY(6px); animation: cr-passo .45s ease forwards; }
 .cr-resolucao .au-passos li:nth-child(2) { animation-delay: .7s; }
 .cr-resolucao .au-passos li:nth-child(3) { animation-delay: 1.4s; }

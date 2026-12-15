@@ -1,4 +1,3 @@
-// Teste do módulo qui4 (eletroquímica): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['qui4'] = [
   ['O número de oxidação do enxofre no ácido sulfúrico, H₂SO₄, é:', ['+6', '+4', '−2'], 0, '2(+1) + S + 4(−2) = 0 → S = +6.'],

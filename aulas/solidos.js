@@ -17,7 +17,7 @@ aulasMM.aulas['solidos'] = raiz => {
         <text x="${cx}" y="${cy + 14}" text-anchor="middle">${a} cm</text><text x="${cx - w / 2 - 6}" y="${cy - h / 2}" text-anchor="end">${c} cm</text><text x="${cx + w / 2 + d / 2 + 6}" y="${cy - d / 2 + 4}">${b} cm</text>`;
       conta = `V = ${a} × ${b} × ${c} = ${br(V, 0)} cm³`;
     } else {
-      const r = a / 2, h = c; // na lata, o 1º controle é o diâmetro
+      const r = a / 2, h = c;
       V = Math.PI * r * r * h; A = 2 * Math.PI * r * r + 2 * Math.PI * r * h;
       const w = a * k, hh = h * k, ry = w * 0.18;
       svg = `<path d="M${cx - w / 2} ${cy - hh} v${hh} a${w / 2} ${ry} 0 0 0 ${w} 0 v${-hh}" fill="${cor}" fill-opacity=".3" stroke="currentColor" stroke-width="2"/>
@@ -41,7 +41,6 @@ aulasMM.aulas['solidos'] = raiz => {
   ['a', 'b', 'c'].forEach(id => $(id).addEventListener('input', desenhar));
   trocar('caixa');
 
-  // ---------- filminho: planificar a lata ----------
   const { ator, por } = aulasMM;
   const circ = '<span style="display:block;width:46px;height:46px;border-radius:50%;background:#62a8ea;opacity:.8"></span>';
   const ROTEIROS = {

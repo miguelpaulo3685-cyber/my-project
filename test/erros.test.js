@@ -49,7 +49,6 @@ test('vigia: junta os iguais e avisa uma vez quando aparece erro novo', async ()
   assert.strictEqual(banco.feitas.filter(f => f.sql.includes('INSERT INTO erros_site')).length, 1);
   assert.strictEqual(avisos.length, 1);
   assert.match(avisos[0].linhas[0], /Erro ao listar/);
-  // Segundo erro novo logo depois: dentro das 3 horas, sem outro aviso.
   v.registrar('site', 'outro erro');
   await v.gravar();
   assert.strictEqual(avisos.length, 1);

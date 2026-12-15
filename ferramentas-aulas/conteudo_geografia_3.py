@@ -1,4 +1,3 @@
-# Geografia, Módulos 5 (População e cidades) e 6 (Campo, indústria e energia). Ver gerar-aulas.py.
 MATERIA = 'Geografia'
 CHAVE = 'geografia'
 ICONE = '🌎'

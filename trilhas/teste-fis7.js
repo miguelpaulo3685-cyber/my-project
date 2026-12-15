@@ -1,4 +1,3 @@
-// Teste do módulo fis7 (eletricidade e magnetismo): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['fis7'] = [
   ['Um resistor de 10 Ω é percorrido por uma corrente de 2 A. A tensão nos seus terminais é:', ['20 V', '5 V', '0,2 V'], 0, 'U = R · i = 10 × 2 = 20 V.'],

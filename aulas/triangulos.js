@@ -26,7 +26,6 @@ aulasMM.aulas['triangulos'] = raiz => {
   function sombra() {
     const s = Number($('v1').value), S = Number($('v2').value), h = 1.8, H = h * S / s;
     $('o1').textContent = num(s) + ' m'; $('o2').textContent = S + ' m';
-    // Escala única para os dois triângulos caberem
     const k = Math.min(170 / H, 120 / S, 60 / s), base = 196;
     const xp = 40, xpr = 150;
     $('graf').innerHTML = `<line x1="8" y1="${base}" x2="314" y2="${base}" stroke="currentColor" opacity=".5"/>
@@ -52,7 +51,6 @@ aulasMM.aulas['triangulos'] = raiz => {
   $('v1').addEventListener('input', desenhar); $('v2').addEventListener('input', desenhar);
   trocar('pitagoras');
 
-  // ---------- filminho: os quadrados de Pitágoras ----------
   const { ator, por } = aulasMM;
   const grade = (n, cor) => `<span style="display:grid;grid-template-columns:repeat(${n},9px);gap:1px">${('<i style="width:9px;height:9px;border-radius:2px;background:' + cor + '"></i>').repeat(n * n)}</span>`;
   const ROTEIROS = {

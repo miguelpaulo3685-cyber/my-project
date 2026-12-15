@@ -1,8 +1,7 @@
 aulasMM.aulas['isomeria-plana'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  const D = t => `<tspan style="fill:#e9b949">${t}</tspan>`; // destaca a diferença
-  // [rótulo, fórmula molecular, [estrutura A, nome A, extra A], [B...], o que muda, explicação]
+  const D = t => `<tspan style="fill:#e9b949">${t}</tspan>`;
   const TIPOS = {
     funcao: ['Função', 'C₂H₆O', [`CH₃–CH₂–${D('OH')}`, 'etanol (álcool)', 'ferve a 78 °C'], [`CH₃–${D('O')}–CH₃`, 'metoximetano (éter)', 'ferve a −24 °C'], 'a função', 'Um é álcool, o outro é éter. O álcool faz ligação de hidrogênio e é líquido; o éter, com a mesma fórmula, é gás.'],
     cadeia: ['Cadeia', 'C₄H₁₀', [`CH₃–CH₂–CH₂–CH₃`, 'butano (normal)', 'ferve a −0,5 °C'], [`CH₃–${D('CH(CH₃)')}–CH₃`, 'metilpropano (ramificada)', 'ferve a −12 °C'], 'o tipo de cadeia', 'Mesma função (hidrocarboneto), mas uma cadeia é normal e a outra ramificada. A ramificada é mais "redonda" e ferve mais baixo.'],
@@ -27,7 +26,6 @@ aulasMM.aulas['isomeria-plana'] = raiz => {
   raiz.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { t = b.dataset.t; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: mesmas peças ----------
   const { ator, por } = aulasMM;
   const N = x => `<span class="au-numero">${x}</span>`;
   const F = x => `<span style="font:800 22px var(--fonte)">${x}</span>`;

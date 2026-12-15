@@ -1,11 +1,9 @@
-// Curso de Funções e leitura de gráficos (Matemática · Módulo 3). Conteúdo próprio do M&M Estudos.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);
   const P = (h) => `<section class="au-bloco"><h2>Confira se entendeu</h2>${h}</section>`;
   const perg = (txt, alts, certa, porque) => `<div class="au-pergunta" data-certa="${certa}" data-porque="${porque}"><p>${txt}</p>${alts.map(a => `<button type="button" class="au-alt">${a}</button>`).join('')}<div class="au-retorno" aria-live="polite"></div></div>`;
   const ctl = (id, rot, min, max, v) => `<div class="au-controle"><label for="${id}">${rot}</label><input id="${id}" type="range" min="${min}" max="${max}" value="${v}"><output id="${id}-o">${v}</output></div>`;
-  // temperatura ao longo de um dia (gráfico de exemplo)
   const temp = [14, 13, 12, 12, 13, 15, 18, 21, 24, 26, 27, 27, 26, 24, 22, 20, 18, 16, 15];
   const svgEixos = (w, h) => `<line x1="0" y1="${h}" x2="${w}" y2="${h}" stroke="currentColor" stroke-width=".6" opacity=".5"/><line x1="0" y1="0" x2="0" y2="${h}" stroke="currentColor" stroke-width=".6" opacity=".5"/>`;
 

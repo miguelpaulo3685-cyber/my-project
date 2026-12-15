@@ -1,8 +1,3 @@
-// Desafio da semana: as mesmas 10 questões para todo mundo, de segunda a
-// domingo (horário de Brasília), uma tentativa por pessoa e ranking.
-//
-// Diferente do treino, o gabarito não vai para o navegador antes da entrega:
-// a correção é no servidor, senão o ranking seria fácil de fraudar.
 
 const tri = require('./tri');
 const imagens = require('./imagens');
@@ -10,25 +5,20 @@ const { podeVerNotasSql } = require('./privacidade-notas');
 const { registrarAtividade } = require('./comunidade');
 const { questaoCompletaSql } = require('./provas');
 
-// Composição: 2 de Linguagens, 3 de Humanas, 2 de Natureza e 3 de Matemática,
-// só questões com parâmetros do INEP (para sair nota TRI) e sem língua estrangeira.
 const COMPOSICAO = [['linguagens', 2], ['ciencias-humanas', 3], ['ciencias-natureza', 2], ['matematica', 3]];
-const BRASILIA = -3 * 3600 * 1000; // o Brasil não tem horário de verão desde 2019
+const BRASILIA = -3 * 3600 * 1000;
 
-// Semana ISO no horário de Brasília: "2026-W43".
 function semanaDe(data = new Date()) {
   const d = new Date(data.getTime() + BRASILIA);
-  const dia = (d.getUTCDay() + 6) % 7; // segunda = 0
+  const dia = (d.getUTCDay() + 6) % 7;
   const quinta = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dia + 3));
   const ano = quinta.getUTCFullYear();
-  // A semana 1 é a que tem a primeira quinta-feira do ano.
   const jan4 = new Date(Date.UTC(ano, 0, 4));
   const primeiraQuinta = Date.UTC(ano, 0, 4 - ((jan4.getUTCDay() + 6) % 7) + 3);
   const semana = 1 + Math.round((quinta - primeiraQuinta) / (7 * 86400000));
   return `${ano}-W${String(semana).padStart(2, '0')}`;
 }
 
-// Quando o desafio atual acaba: próxima segunda, 00:00 em Brasília.
 function fimDaSemana(data = new Date()) {
   const d = new Date(data.getTime() + BRASILIA);
   const dia = (d.getUTCDay() + 6) % 7;
@@ -38,8 +28,6 @@ function fimDaSemana(data = new Date()) {
 function registrarDesafio(app, { pool, auth, limitar, exigirLogin }) {
   const freio = limitar(auth.criarFreio(10, 60 * 60 * 1000), 'Muitas tentativas. Espere um pouco.', req => `u${req.usuario.id}`);
 
-  // Sorteia as questões na primeira visita da semana; quem chegar depois
-  // recebe as mesmas (ON CONFLICT resolve dois sorteios ao mesmo tempo).
   async function desafioDa(semana) {
     const atual = await pool.query('SELECT questoes FROM desafios WHERE semana = $1', [semana]);
     if (atual.rows[0]) return atual.rows[0].questoes;
@@ -53,7 +41,6 @@ function registrarDesafio(app, { pool, auth, limitar, exigirLogin }) {
     }
     const total = COMPOSICAO.reduce((t, [, n]) => t + n, 0);
     if (ids.length < total) {
-      // Faltou questão com parâmetros do INEP: completa com outras.
       const { rows } = await pool.query(
         `SELECT id FROM questoes WHERE lingua IS NULL AND NOT (id = ANY($1::int[])) AND ${questaoCompletaSql()} ORDER BY RANDOM() LIMIT $2`, [ids, total - ids.length]
       );
@@ -83,7 +70,6 @@ function registrarDesafio(app, { pool, auth, limitar, exigirLogin }) {
         'SELECT acertos, nota, segundos, respostas FROM desafio_resultados WHERE semana = $1 AND usuario_id = $2', [semana, req.usuario.id]
       )).rows[0] : null;
       const participantes = (await pool.query('SELECT COUNT(*)::int AS n FROM desafio_resultados WHERE semana = $1', [semana])).rows[0].n;
-      // O gabarito só aparece para quem já entregou.
       const questoes = (await questoesDoDesafio(ids, Boolean(meu))).map(semTri);
       res.json({ semana, termina_em: fimDaSemana(), participantes, questoes, meu: meu || null });
     } catch (erro) {
@@ -125,7 +111,6 @@ function registrarDesafio(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Ranking: geral, só de quem você segue ou de um grupo seu.
   app.get('/api/desafio/ranking', async (req, res) => {
     const semana = /^\d{4}-W\d{2}$/.test(req.query.semana || '') ? req.query.semana : semanaDe();
     const eu = req.usuario;
@@ -147,7 +132,6 @@ function registrarDesafio(app, { pool, auth, limitar, exigirLogin }) {
           ORDER BY posicao, r.created_at`,
         [semana, filtro === 'seguindo' ? 'seguindo' : 'geral', eu ? eu.id : null, grupoId]
       );
-      // Quem escolheu esconder as notas continua contando na posição, mas sem nome nem foto.
       const linha = r => r.visivel ? ({
         posicao: Number(r.posicao), id: r.usuario_id, nome: r.nome, acertos: r.acertos, nota: r.nota, segundos: r.segundos,
         foto: eu ? imagens.urlAssinada(r.foto_id) : null, eu: Boolean(eu && eu.id === r.usuario_id)

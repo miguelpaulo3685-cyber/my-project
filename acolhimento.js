@@ -1,13 +1,3 @@
-// Acolhimento: o que faz o aluno achar a sua turma e se sentir recebido.
-//
-// - Escola no perfil (opcional): "colegas da sua escola" junta quem estudou
-//   no mesmo lugar. O nome é comparado sem acento, maiúscula ou pontuação.
-// - Boas-vindas: quem chegou nos últimos 7 dias aparece para os outros, e um
-//   toque manda "boas-vindas 👋" (vira notificação para quem chegou).
-// - Estudando junto: quantos colegas da escola e do grupo do objetivo
-//   estudaram hoje, para o treino não parecer solitário.
-//
-// Tudo só para quem está logado, e sempre fora quem bloqueou ou foi bloqueado.
 
 const imagens = require('./imagens');
 const { notificar } = require('./social');
@@ -18,7 +8,6 @@ const ONLINE = "INTERVAL '3 minutes'";
 const INICIO_DE_HOJE = "(date_trunc('day', NOW() - INTERVAL '3 hours') + INTERVAL '3 hours')";
 const SEM_BLOQUEIO = `NOT EXISTS (SELECT 1 FROM bloqueios b WHERE (b.usuario_id = $1 AND b.bloqueado_id = u.id) OR (b.usuario_id = u.id AND b.bloqueado_id = $1))`;
 
-// "Colégio Estadual São José " e "colegio estadual sao jose" são a mesma escola.
 function chaveDaEscola(nome) {
   return String(nome || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -37,7 +26,6 @@ function lerEscola(valor) {
 
 const UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
 
-// Cidade e estado, os dois opcionais. Estado só com a sigla certa.
 function lerCidade(cidade, uf) {
   const r = {};
   if (cidade !== undefined) {
@@ -60,8 +48,6 @@ function registrarAcolhimento(app, { pool, auth, limitar, exigirLogin }) {
   const idValido = v => { const n = Number(v); return Number.isInteger(n) && n > 0 ? n : null; };
   const pessoa = r => ({ id: r.id, nome: r.nome, foto: imagens.urlAssinada(r.foto_id) });
 
-  // 🔍 Encontrar pessoas: pelo nome; sem nome, quem quer o mesmo curso e mora na
-  // mesma cidade ou estado, de qualquer escola.
   app.get('/api/pessoas', exigirLogin, async (req, res) => {
     const eu = req.usuario.id;
     const busca = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 40) : '';
@@ -96,7 +82,6 @@ function registrarAcolhimento(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Sugestões para o campo de escola: os nomes que mais gente já escreveu.
   app.get('/api/escolas', exigirLogin, async (req, res) => {
     const busca = chaveDaEscola(req.query.q);
     if (busca.length < 2) return res.json({ escolas: [] });
@@ -134,7 +119,6 @@ function registrarAcolhimento(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Quem chegou nesta semana: primeiro os da sua escola, depois os do seu grupo.
   app.get('/api/comunidade/chegaram', exigirLogin, async (req, res) => {
     const eu = req.usuario.id;
     try {
@@ -173,7 +157,6 @@ function registrarAcolhimento(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Para o Treinar e o fim do bloco: quem da sua escola e do seu grupo estudou hoje.
   app.get('/api/comunidade/junto', exigirLogin, async (req, res) => {
     const eu = req.usuario.id;
     try {

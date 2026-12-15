@@ -1,12 +1,3 @@
-// Comunidade viva: o que faz o aluno sentir que não estuda sozinho.
-//
-// - Presença: quem está no site agora e em qual sala (um sinal por minuto).
-// - Atividade: metas do dia (como os stories), desafio feito, sequência,
-//   pergunta nova, melhor resposta, pomodoros. Dá para reagir com 👏 🔥 💡.
-// - Salas de estudo: todo mundo no mesmo pomodoro (25 min de foco, 5 de
-//   pausa), alinhado ao relógio, e o bate-papo só abre na pausa.
-// - Sequência, XP, nível e selos: o progresso que aparece para os outros.
-// - Boas-vindas: os primeiros passos que conectam quem acabou de chegar.
 
 const imagens = require('./imagens');
 const { notificar } = require('./social');
@@ -23,15 +14,13 @@ const SALAS = [
 ];
 const SALA_POR_ID = new Map(SALAS.map(s => [s.id, s]));
 
-const CICLO = 30 * 60 * 1000; // começa sempre na hora cheia e na meia hora
+const CICLO = 30 * 60 * 1000;
 const FOCO = 25 * 60 * 1000;
 const ONLINE = "INTERVAL '3 minutes'";
 const REACOES = ['👏', '🔥', '💡'];
 const DENUNCIAS_PARA_ESCONDER = 3;
 const MARCOS_DE_SEQUENCIA = [3, 7, 14, 30, 60, 100, 200, 365];
 
-// Em que parte do pomodoro coletivo estamos. Igual para todo mundo, sem
-// guardar nada: basta o relógio.
 function faseDoPomodoro(agora = Date.now()) {
   const ciclo = Math.floor(agora / CICLO);
   const inicio = ciclo * CICLO;
@@ -39,13 +28,10 @@ function faseDoPomodoro(agora = Date.now()) {
   return { ciclo, foco, inicio: new Date(inicio).toISOString(), termina_em: new Date(inicio + (foco ? FOCO : CICLO)).toISOString() };
 }
 
-// Dia no horário de Brasília, como "2026-10-20".
 const BRASILIA = 3 * 3600 * 1000;
 const hojeEmBrasilia = (agora = Date.now()) => new Date(agora - BRASILIA).toISOString().slice(0, 10);
 const diasAntes = (dia, n) => new Date(Date.parse(dia + 'T00:00:00Z') - n * 86400000).toISOString().slice(0, 10);
 
-// Dias seguidos estudando. Se hoje ainda não estudou, a sequência de ontem
-// continua valendo (está "em risco" até a meia-noite).
 function contarSequencia(dias, hoje = hojeEmBrasilia()) {
   const tem = new Set(dias);
   const base = tem.has(hoje) ? hoje : diasAntes(hoje, 1);
@@ -53,7 +39,7 @@ function contarSequencia(dias, hoje = hojeEmBrasilia()) {
   while (tem.has(diasAntes(base, atual))) atual++;
   let maior = 0;
   for (const d of tem) {
-    if (tem.has(diasAntes(d, 1))) continue; // só conta a partir do primeiro dia de cada sequência
+    if (tem.has(diasAntes(d, 1))) continue;
     let n = 0;
     while (tem.has(diasAntes(d, -n))) n++;
     maior = Math.max(maior, n);
@@ -61,7 +47,6 @@ function contarSequencia(dias, hoje = hojeEmBrasilia()) {
   return { dias: atual, hoje: tem.has(hoje), maior: Math.max(maior, atual) };
 }
 
-// Dias (de Brasília) em que a pessoa estudou: treino, pomodoro, desafio ou simulado.
 async function sequenciaDe(pool, usuarioId) {
   const { rows } = await pool.query(
     `SELECT to_char((created_at - INTERVAL '3 hours')::date, 'YYYY-MM-DD') AS d FROM respostas WHERE usuario_id = $1 AND created_at > NOW() - INTERVAL '400 days'
@@ -71,11 +56,9 @@ async function sequenciaDe(pool, usuarioId) {
   return contarSequencia(rows.map(r => r.d));
 }
 
-// XP de cada coisa que a pessoa faz. Ajudar os outros vale mais que treinar sozinho.
 const XP = { questao: 1, acerto: 1, pomodoro: 10, desafio: 20, ajuda: 5, melhor: 25, util: 3, correcao: 15, correcao_util: 5 };
 const TITULOS = [[1, 'Calouro'], [3, 'Estudante'], [5, 'Focado'], [8, 'Dedicado'], [12, 'Veterano'], [16, 'Mestre'], [22, 'Lenda']];
 
-// Nível n começa em 25·n·(n-1) XP: 0, 50, 150, 300, 500...
 const xpDoNivel = n => 25 * n * (n - 1);
 function nivelDoXp(xp) {
   const nivel = Math.max(1, Math.floor((1 + Math.sqrt(1 + (4 * xp) / 25)) / 2));
@@ -108,7 +91,6 @@ async function registrarAtividade(pool, { usuarioId, tipo, texto = null, alvoId 
   }
 }
 
-// Começo do dia de hoje em Brasília, no relógio do banco (UTC).
 const INICIO_DE_HOJE = "(date_trunc('day', NOW() - INTERVAL '3 hours') + INTERVAL '3 hours')";
 
 function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
@@ -120,9 +102,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
   const idValido = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
   const pessoa = (id, nome, fotoId) => ({ id, nome, foto: imagens.urlAssinada(fotoId) });
 
-  // ---------- presença ----------
-  // Trocar de sala (ou ficar 3 minutos sem sinal) recomeça o "desde", que é
-  // o que vale para contar o pomodoro.
   app.post('/api/presenca', exigirLogin, async (req, res) => {
     const sala = req.body?.sala && SALA_POR_ID.has(req.body.sala) ? req.body.sala : null;
     try {
@@ -139,8 +118,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // ---------- agora no site ----------
-  // Sem conta: só os números. Com conta: quem está, as metas e a atividade.
   app.get('/api/comunidade/agora', async (req, res) => {
     const eu = req.usuario;
     try {
@@ -166,8 +143,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
             WHERE p.visto_em > NOW() - ${ONLINE}
             ORDER BY (u.id = $1) DESC, EXISTS (SELECT 1 FROM seguidores s WHERE s.seguidor_id = $1 AND s.seguido_id = u.id) DESC, p.visto_em DESC
             LIMIT 12`, [eu.id]),
-        // A meta mais recente de cada pessoa nas últimas 24 horas: a sua
-        // primeiro, depois de quem você segue.
         pool.query(
           `SELECT * FROM (
              SELECT DISTINCT ON (a.usuario_id) a.id, a.texto, a.feito, a.created_at, u.id AS autor_id, u.username AS autor, u.foto_id,
@@ -217,8 +192,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // ---------- meta do dia ----------
-  // Uma por dia: escrever de novo troca o texto.
   app.post('/api/comunidade/meta', exigirLogin, freioMeta, async (req, res) => {
     const texto = typeof req.body?.texto === 'string' ? req.body.texto.trim().replace(/\s+/g, ' ') : '';
     if (texto.length < 3 || texto.length > 120) return res.status(400).json({ error: 'A meta precisa ter de 3 a 120 caracteres.' });
@@ -238,7 +211,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Cumpriu a meta: quem apoiou fica sabendo.
   app.post('/api/comunidade/meta/feito', exigirLogin, async (req, res) => {
     try {
       const r = await pool.query(
@@ -257,8 +229,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // ---------- reações ----------
-  // Mesma reação de novo tira; outra troca.
   app.post('/api/atividades/:id/reagir', exigirLogin, freioReagir, async (req, res) => {
     const id = idValido(req.params.id);
     const emoji = Number(req.body?.emoji);
@@ -314,7 +284,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // ---------- meu progresso: sequência, XP, nível, selos e boas-vindas ----------
   app.get('/api/comunidade/eu', exigirLogin, async (req, res) => {
     const eu = req.usuario.id;
     try {
@@ -349,7 +318,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
         + c.correcoes * XP.correcao + c.correcoes_uteis * XP.correcao_util + c.arena_xp;
       const contagem = { ...c, maior: sequencia.maior };
 
-      // Marco de sequência vira atividade (uma vez por marco).
       if (sequencia.hoje && MARCOS_DE_SEQUENCIA.includes(sequencia.dias)) {
         await pool.query(
           `INSERT INTO atividades (usuario_id, tipo, alvo_id)
@@ -378,8 +346,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Pessoas para seguir: primeiro quem tem o mesmo objetivo, depois quem
-  // está estudando de verdade nesta semana.
   app.get('/api/comunidade/sugestoes', exigirLogin, async (req, res) => {
     try {
       const { rows } = await pool.query(
@@ -404,7 +370,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // ---------- salas de estudo ----------
   app.get('/api/salas/:sala', exigirLogin, async (req, res) => {
     const sala = SALA_POR_ID.get(req.params.sala);
     if (!sala) return res.status(404).json({ error: 'Sala não encontrada.' });
@@ -438,7 +403,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // O chat só abre na pausa: no foco, todo mundo estuda.
   app.post('/api/salas/:sala/mensagens', exigirLogin, freioChat, async (req, res) => {
     const sala = SALA_POR_ID.get(req.params.sala);
     if (!sala) return res.status(404).json({ error: 'Sala não encontrada.' });
@@ -486,8 +450,6 @@ function registrarComunidade(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Pomodoro completo: vale se a pessoa estava na sala desde o começo do
-  // foco (com 3 minutos de folga) e ainda está nela agora, na pausa.
   app.post('/api/salas/:sala/pomodoro', exigirLogin, async (req, res) => {
     const sala = SALA_POR_ID.get(req.params.sala);
     if (!sala) return res.status(404).json({ error: 'Sala não encontrada.' });

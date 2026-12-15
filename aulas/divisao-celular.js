@@ -1,10 +1,7 @@
-// Feita à mão (pedido de 11/12): mitose e meiose fase a fase, com uma célula de 2n = 4
-// (um par de cromossomos longos e um de curtos; vermelho veio da mãe, azul do pai).
 aulasMM.aulas['divisao-celular'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   const V = '#e8607a', A = '#4a94d8', LONGO = 30, CURTO = 18;
-  // Um cromossomo: cromátides lado a lado (1 ou 2), cada uma com cor e, se houve crossing-over, a ponta de outra cor.
   function crom(x, y, L, cromatides) {
     const w = 5, n = cromatides.length, x0 = x - (n * w + (n - 1)) / 2;
     return cromatides.map(([cor, ponta], i) => {
@@ -15,7 +12,7 @@ aulasMM.aulas['divisao-celular'] = raiz => {
   }
   const celula = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--marca-suave)" stroke="var(--texto-fraco)" stroke-width="1.5"/>`;
   const fusos = (x1, x2, ys) => ys.map(y => `<line x1="${x1}" y1="75" x2="${x2}" y2="${y}" stroke="var(--texto-fraco)" stroke-width=".6" opacity=".6"/>`).join('');
-  const D = c => [[c], [c]]; // duplicado, sem crossing-over
+  const D = c => [[c], [c]];
   const FASES = {
     mitose: [
       ['Interfase', 'A célula cresce e duplica o DNA. Os cromossomos ainda estão esticados, difíceis de ver.', '1', '4 (2n)',

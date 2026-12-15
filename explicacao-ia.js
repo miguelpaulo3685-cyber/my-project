@@ -1,29 +1,17 @@
-// "Por que errei?": explicação de uma questão do ENEM gerada por IA (Gemini, do
-// Google, no plano gratuito).
-//
-// Vai para a IA só a questão (texto, figuras, alternativas e gabarito), que é
-// pública. Nada do aluno vai junto. Cada questão é explicada uma vez só: a
-// explicação fica guardada e serve para todo mundo que errar a mesma questão.
-// Fica desligada sem GEMINI_API_KEY no servidor.
 
 const axios = require('axios');
 
-// O Google aposenta modelos de tempos em tempos (o gemini-2.5-flash saiu em
-// novembro de 2026). Por isso o servidor pergunta à própria API quais modelos
-// a chave pode usar e escolhe o "flash" mais novo, com o "flash-lite" mais
-// novo de reserva. GEMINI_MODELO, se existir, é tentado primeiro.
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 const MODELOS_RESERVA = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
 const VALIDADE_DA_LISTA = 12 * 60 * 60 * 1000;
 let listaGuardada = { em: 0, modelos: null };
-// Para a Administração: o que aconteceu na última tentativa.
-const estado = { ok: null, modelo: null, erro: null, em: null, antes: [], recusadas: [] }; // recusadas: últimas barradas pela trava // antes: modelos que falharam nesta tentativa
+const estado = { ok: null, modelo: null, erro: null, em: null, antes: [], recusadas: [] };
 
 function escolherModelos(lista) {
   const estaveis = (Array.isArray(lista) ? lista : [])
     .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
     .map(m => String(m.name || '').replace(/^models\//, ''))
-    .map(nome => ({ nome, m: nome.match(/^gemini-(\d+(?:\.\d+)?)-flash(-lite)?$/) })) // sem "preview", "exp", "tts", "image"
+    .map(nome => ({ nome, m: nome.match(/^gemini-(\d+(?:\.\d+)?)-flash(-lite)?$/) }))
     .filter(x => x.m)
     .map(x => ({ nome: x.nome, versao: Number(x.m[1]), lite: Boolean(x.m[2]) }));
   const melhor = lite => estaveis.filter(e => e.lite === lite).sort((a, b) => b.versao - a.versao)[0];
@@ -36,7 +24,7 @@ async function modelosParaTentar(http) {
     try {
       const r = await http.get(`${API}/models?pageSize=200`, { headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY }, timeout: 15000 });
       achados = escolherModelos(r.data && r.data.models);
-    } catch (e) { /* sem a lista, vale a reserva */ }
+    } catch (e) {  }
     listaGuardada = { em: achados.length ? Date.now() : 0, modelos: achados.length ? achados : MODELOS_RESERVA };
   }
   const escolhido = process.env.GEMINI_MODELO;
@@ -49,7 +37,7 @@ const MODELO = () => estado.modelo || process.env.GEMINI_MODELO || MODELOS_RESER
 const LIMITE_DO_DIA = () => Number(process.env.EXPLICACAO_LIMITE_DIARIO) || 400;
 const ligada = () => Boolean(process.env.GEMINI_API_KEY);
 const LETRAS = ['A', 'B', 'C', 'D', 'E'];
-const MAX_FIGURAS = 6; // a do enunciado + uma por alternativa (questões com alternativas em desenho)
+const MAX_FIGURAS = 6;
 const MAX_BYTES_FIGURA = 4 * 1024 * 1024;
 
 const INSTRUCOES = `Você é um professor de cursinho que explica questões do ENEM para estudantes, muitos adolescentes.
@@ -69,7 +57,6 @@ const FIGURA = /!\[[^\]]*\]\(([^)\s]+)\)/g;
 const urlsDasFiguras = texto => [...String(texto || '').matchAll(FIGURA)].map(m => m[1]);
 const semFiguras = texto => String(texto || '').replace(FIGURA, '[figura]').trim();
 
-// Baixa as figuras (gráficos, tabelas, charges) para a IA ver a questão inteira.
 async function baixarFiguras(urls, http) {
   const partes = [];
   for (const url of urls.slice(0, MAX_FIGURAS)) {
@@ -78,7 +65,7 @@ async function baixarFiguras(urls, http) {
       const tipo = String(r.headers?.['content-type'] || '').split(';')[0];
       if (!/^image\/(png|jpe?g|webp|gif)$/.test(tipo)) continue;
       partes.push({ inline_data: { mime_type: tipo, data: Buffer.from(r.data).toString('base64') } });
-    } catch (e) { /* sem a figura, a explicação segue só com o texto */ }
+    } catch (e) {  }
   }
   return partes;
 }
@@ -88,16 +75,9 @@ function montarPergunta(q) {
   return `ENEM ${q.ano || ''}${q.numero ? `, questão ${q.numero}` : ''}\n\n${semFiguras(q.contexto)}\n\nAlternativas:\n${alternativas}\n\nGabarito: ${LETRAS[q.correta]}`;
 }
 
-// IA do Google sobrecarregada (503), sem cota (429), fora do ar (5xx) ou demorando demais.
 const iaForaDoAr = erro => [429, 500, 502, 503, 504].includes(erro?.response?.status)
   || ['ECONNABORTED', 'ETIMEDOUT', 'ECONNRESET'].includes(erro?.code) || /timeout/i.test(erro?.message || '');
 
-// ---------- trava de qualidade ----------
-// Uma explicação errada com cara de certa é pior do que nenhuma. Antes de
-// guardar (e de mostrar uma já guardada), o servidor recusa o texto se a IA
-// avisou que a conta não bate, se ela se corrigiu no meio do texto, se a
-// resposta final não é a do gabarito ou se alguma conta simples escrita no
-// texto está errada (ex.: "4 × 3 × 2 = 972").
 const HESITACAO = /(^|[^a-zà-ú])(opa|ops|espere|vamos refazer|refazendo a conta|me enganei|o gabarito oficial (da questão )?é|aceita pela banca)([^a-zà-ú]|$)/i;
 const NUMERO = '\\d{1,3}(?:[ .]\\d{3})+(?:,\\d+)?|\\d+(?:[.,]\\d+)?';
 const CONTA = new RegExp(`(?<![×÷*/+\\-=^(]\\s*)(?<![\\d.,])(?<!\\d[ .])((?:${NUMERO})(?:\\s*[×÷*/+\\-]\\s*(?:${NUMERO}))+)\\s*=\\s*(-?(?:${NUMERO}))(?![ .,]?\\d)(?!\\s*[×÷*/+\\-^%⁰¹²³⁴-⁹])`, 'g');
@@ -115,7 +95,6 @@ function calcular(expressao) {
   return pilha.reduce((a, b) => a + b, 0);
 }
 
-// As contas simples do texto (só números, × ÷ + −) cujo resultado escrito não confere.
 function contasErradas(texto) {
   const limpo = String(texto || '').replace(/\$|\*\*/g, '').replace(/\\times|\\cdot|·/g, '×').replace(/\\div/g, '÷').replace(/−|–/g, '-');
   const erradas = [];
@@ -123,7 +102,6 @@ function contasErradas(texto) {
     const certo = calcular(m[1]);
     const escrito = valor(m[2]);
     if (!Number.isFinite(certo) || !Number.isFinite(escrito)) continue;
-    // Só inteiros com × + −: tem de dar exato. Com divisão ou decimais, aceita arredondamento de até 1%.
     const exata = !/[÷/,]/.test(m[1]) && !/\d\.\d{1,2}(\D|$)/.test(m[1]);
     const folga = exata ? 1e-9 : Math.max(0.01 * Math.abs(certo), 0.051);
     if (Math.abs(certo - escrito) > folga) erradas.push(m[0].trim());
@@ -142,7 +120,6 @@ function problemaNaExplicacao(texto, q) {
   return null;
 }
 
-// Tenta os modelos em ordem: se um foi aposentado, está sem cota ou fora do ar, vai o próximo.
 async function explicarComModelo(q, http = axios) {
   const figuras = await baixarFiguras([q.contexto, ...(q.alternativas || [])].flatMap(urlsDasFiguras), http);
   const modelos = await modelosParaTentar(http);
@@ -170,21 +147,18 @@ async function explicarComModelo(q, http = axios) {
       ultimoErro = erro;
       antes.push({ modelo, erro: motivoDoErro(erro) });
       Object.assign(estado, { ok: false, modelo, erro: motivoDoErro(erro), em: new Date().toISOString(), antes: antes.slice(0, -1) });
-      // Chave recusada: trocar de modelo não resolve.
       if (erro.response?.status === 401) break;
     }
   }
   if (ultimoErro && ultimoErro.recusada) {
     estado.recusadas = [{ questao: `${q.ano || '?'}-${q.numero || '?'}`, motivo: ultimoErro.recusada }, ...estado.recusadas].slice(0, 10);
   } else {
-    listaGuardada.em = 0; // na próxima, pergunta de novo quais modelos existem
+    listaGuardada.em = 0;
   }
   throw ultimoErro;
 }
 const explicarQuestao = async (q, http) => (await explicarComModelo(q, http)).texto;
 
-// "Por que errei?": a linha da explicação que fala da alternativa que o aluno marcou
-// (a IA escreve "C) motivo"; aceita também "**C)**", "- C)" e "C:").
 function trechoDaAlternativa(texto, indice) {
   const letra = LETRAS[indice];
   if (!letra) return null;
@@ -196,29 +170,21 @@ function trechoDaAlternativa(texto, indice) {
   return null;
 }
 
-// O aluno espera no máximo isto. Se a IA demorar mais (modelo principal
-// sobrecarregado), a rota responde "demorando" e a explicação continua sendo
-// feita no servidor: o site pergunta de novo sozinho e pega a mesma geração.
 const ESPERA_DO_ALUNO = 20000;
 
-// Adiantar: quando um bloco do Treinar é entregue, o servidor já vai escrevendo
-// as explicações que faltam, uma de cada vez. Quando o aluno toca em "Por que
-// errei?", ela costuma estar pronta. Desliga com EXPLICACAO_ADIANTAR=0.
-const PAUSA_ENTRE_ADIANTADAS = 4000;       // respeita o limite por minuto do plano gratuito
-const PARTE_DO_DIA_PARA_ADIANTAR = 0.7;    // o resto do limite diário fica para quem pedir na hora
+const PAUSA_ENTRE_ADIANTADAS = 4000;
+const PARTE_DO_DIA_PARA_ADIANTAR = 0.7;
 const DESCANSO_SEM_COTA = 10 * 60 * 1000;
 let adiantarNaFila = () => {};
 
 function registrarExplicacoes(app, { pool, auth, exigirModerador, espera = ESPERA_DO_ALUNO, explicar = explicarComModelo, pausa = PAUSA_ENTRE_ADIANTADAS }) {
-  // Por aparelho: 30 explicações novas por hora. As já guardadas não contam.
   const freio = auth.criarFreio(30, 60 * 60 * 1000);
-  const emAndamento = new Map(); // a mesma questão pedida por dois alunos ao mesmo tempo gera uma vez só
-  const recusadas = new Map();   // questão barrada pela trava: só tenta de novo no dia seguinte (ou se a equipe apagar)
+  const emAndamento = new Map();
+  const recusadas = new Map();
   const SEM_EXPLICACAO = 'A IA não conseguiu explicar esta questão com segurança. Veja a resolução em vídeo logo abaixo.';
   const recusadaHoje = id => recusadas.has(id) && Date.now() - recusadas.get(id) < 24 * 60 * 60 * 1000;
   const feitasHoje = async () => (await pool.query(`SELECT COUNT(*)::int AS n FROM explicacoes_ia WHERE created_at > NOW() - INTERVAL '1 day'`)).rows[0].n;
 
-  // Gera e guarda a explicação de uma questão. Quem pedir a mesma questão enquanto isso pega a mesma geração.
   // Nunca rejeita: devolve { texto } ou { erro }, porque pode terminar depois de o aluno já ter recebido "demorando".
   function gerar(id) {
     if (!emAndamento.has(id)) {
@@ -232,9 +198,6 @@ function registrarExplicacoes(app, { pool, auth, exigirModerador, espera = ESPER
             [id, texto, modelo]);
           return { texto };
         } catch (erro) {
-          // Recusa da trava de qualidade e IA do Google sobrecarregada ou sem cota (passa sozinho)
-          // não são defeito do site: já aparecem no status da IA (Administração) e não devem
-          // encher a lista de erros nem disparar alerta.
           if (!erro.recusada && iaForaDoAr(erro)) {
             console.log(`Explicação por IA da questão ${id} adiada (IA fora do ar):`, motivoDoErro(erro));
           } else if (erro.recusada) {
@@ -248,28 +211,26 @@ function registrarExplicacoes(app, { pool, auth, exigirModerador, espera = ESPER
     return emAndamento.get(id);
   }
 
-  // ---------- adiantar as explicações do bloco que o aluno acabou de receber ----------
   let fila = [];
   let adiantando = false;
   let semCotaAte = 0;
   async function adiantar(ids) {
     if (!ligada() || process.env.EXPLICACAO_ADIANTAR === '0' || Date.now() < semCotaAte) return;
     const novos = (ids || []).map(Number).filter(id => Number.isInteger(id) && id > 0 && !fila.includes(id));
-    fila = [...novos, ...fila].slice(0, 40); // o bloco mais novo passa na frente
+    fila = [...novos, ...fila].slice(0, 40);
     if (adiantando) return;
     adiantando = true;
     try {
       while (fila.length) {
         const id = fila.shift();
         if (emAndamento.has(id) || recusadaHoje(id)) continue;
-        // Já tem explicação da IA, ou resolução escrita pela equipe (aí a IA nem aparece).
         const pronta = (await pool.query(
           'SELECT 1 FROM explicacoes_ia WHERE questao_id = $1 UNION ALL SELECT 1 FROM resolucoes WHERE questao_id = $1 LIMIT 1', [id])).rows[0];
         if (pronta) continue;
         if (await feitasHoje() >= LIMITE_DO_DIA() * PARTE_DO_DIA_PARA_ADIANTAR) { fila = []; break; }
         const r = await gerar(id);
         const estado429 = r.erro && r.erro.response && r.erro.response.status === 429;
-        if (estado429) { fila = []; semCotaAte = Date.now() + DESCANSO_SEM_COTA; break; } // sem cota: para e descansa
+        if (estado429) { fila = []; semCotaAte = Date.now() + DESCANSO_SEM_COTA; break; }
         if (fila.length) await new Promise(pronto => setTimeout(pronto, pausa));
       }
     } catch (erro) {
@@ -287,7 +248,6 @@ function registrarExplicacoes(app, { pool, auth, exigirModerador, espera = ESPER
         'SELECT e.texto, q.correta FROM explicacoes_ia e JOIN questoes q ON q.id = e.questao_id WHERE e.questao_id = $1', [id])).rows[0];
       const marcada = Number.isInteger(req.body?.marcada) ? req.body.marcada : -1;
       if (guardada) {
-        // Guardada antes da trava (ou antes de uma correção do gabarito): se não passa, sai e é refeita.
         const problema = problemaNaExplicacao(guardada.texto, guardada);
         if (!problema) return res.json({ explicacao: guardada.texto, sua: trechoDaAlternativa(guardada.texto, marcada) });
         console.log(`🧹 Explicação da questão ${id} apagada pela trava: ${problema}`);
@@ -295,7 +255,6 @@ function registrarExplicacoes(app, { pool, auth, exigirModerador, espera = ESPER
       }
       if (recusadaHoje(id)) return res.status(422).json({ error: SEM_EXPLICACAO });
       if (!ligada()) return res.status(503).json({ error: 'A explicação por IA ainda não está disponível.' });
-      // Quem pergunta de novo por uma geração já em andamento não gasta o freio nem o limite do dia.
       if (!emAndamento.has(id)) {
         if (freio.bloqueado(req.ip)) return res.status(429).json({ error: 'Muitas explicações seguidas. Espere um pouco.' });
         if (await feitasHoje() >= LIMITE_DO_DIA()) return res.status(429).json({ error: 'As explicações novas de hoje acabaram. Amanhã tem mais!' });
@@ -321,9 +280,7 @@ function registrarExplicacoes(app, { pool, auth, exigirModerador, espera = ESPER
     }
   });
 
-  // Administração: a IA está respondendo? Com qual modelo, ou por que não.
   if (exigirModerador) {
-    // Explicação errada: a equipe apaga e a próxima pessoa que pedir gera outra.
     app.delete('/api/admin/questoes/:id/explicacao', exigirModerador, async (req, res) => {
       const id = Number(req.params.id);
       if (!Number.isInteger(id) || id <= 0) return res.status(404).json({ error: 'Questão não encontrada.' });
@@ -343,6 +300,5 @@ function registrarExplicacoes(app, { pool, auth, exigirModerador, espera = ESPER
 }
 
 module.exports = registrarExplicacoes;
-// Chamado pelo servidor ao entregar um bloco de questões; não espera nem dá erro para quem chama.
 const adiantar = ids => { Promise.resolve().then(() => adiantarNaFila(ids)).catch(() => {}); };
 Object.assign(module.exports, { adiantar, ligada, explicarQuestao, explicarComModelo, escolherModelos, problemaNaExplicacao, contasErradas, estado, trechoDaAlternativa, montarPergunta, urlsDasFiguras, semFiguras, MODELO });

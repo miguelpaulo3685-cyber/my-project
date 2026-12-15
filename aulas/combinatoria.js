@@ -1,7 +1,6 @@
 aulasMM.aulas['combinatoria'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- escolher da turma ----------
   const GENTE = [['A', 'Ana', '#62a8ea'], ['B', 'Bia', '#e9b949'], ['C', 'Caio', '#2f9e6a'], ['D', 'Davi', '#c96b4b'], ['E', 'Eva', '#8a55c9']];
   let ordem = true;
   const arranjos = (k, usados = []) => k === 0 ? [usados] : GENTE.map(g => g[0]).filter(l => !usados.includes(l)).flatMap(l => arranjos(k - 1, [...usados, l]));
@@ -23,7 +22,6 @@ aulasMM.aulas['combinatoria'] = raiz => {
   $('k').addEventListener('input', turma);
   turma();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

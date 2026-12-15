@@ -22,9 +22,7 @@ test('comunidade: dia de Brasília vira à meia-noite de lá', () => {
 test('comunidade: sequência de dias seguidos', () => {
   const hoje = '2026-10-20';
   assert.deepStrictEqual(contarSequencia(['2026-10-20', '2026-10-19', '2026-10-18'], hoje), { dias: 3, hoje: true, maior: 3 });
-  // Ainda não estudou hoje: a sequência de ontem continua valendo.
   assert.deepStrictEqual(contarSequencia(['2026-10-19', '2026-10-18'], hoje), { dias: 2, hoje: false, maior: 2 });
-  // Pulou ontem: zerou, mas a maior fica guardada.
   assert.deepStrictEqual(contarSequencia(['2026-10-17', '2026-10-16', '2026-10-15', '2026-10-14'], hoje), { dias: 0, hoje: false, maior: 4 });
   assert.deepStrictEqual(contarSequencia([], hoje), { dias: 0, hoje: false, maior: 0 });
   assert.strictEqual(contarSequencia(['2026-03-01', '2026-02-28'], '2026-03-01').dias, 2, 'virada de mês');

@@ -28,7 +28,6 @@
   </style>
   <script>
     try { const t = localStorage.getItem('mm_tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
-    // Mesma cor de destaque escolhida no site (só valores de cor válidos).
     try {
       const v = JSON.parse(localStorage.getItem('mm_cores_css'));
       if (v && /^#[0-9a-f]{6}$/i.test(v['--marca-texto'])) document.documentElement.style.setProperty('--marca', v['--marca-texto']);

@@ -1,4 +1,3 @@
-// Teste do módulo mat3: [enunciado, alternativas, índice da certa, explicação]. Baixado só quando o aluno começa o teste.
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['mat3'] = [ [ "Um número somado ao seu dobro dá 36. Que número é esse?", [ "12", "18", "9" ], 0, "x + 2x = 36 → 3x = 36 → x = 12." ],
   [ "Num estacionamento há carros e motos, 20 veículos e 64 rodas. Quantos são carros?", [ "12", "8", "16" ], 0, "c + m = 20 e 4c + 2m = 64. Tirando 2 × a primeira: 2c = 24, c = 12." ],

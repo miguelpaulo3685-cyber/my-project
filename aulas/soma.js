@@ -2,8 +2,6 @@ aulasMM.aulas['soma'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-  // ---------- caixa da lanchonete: notas, moedas e o "vai um" ----------
-  // Colunas da direita para a esquerda: moedas de 1, notas de 10, notas de 100, notas de 1000.
   const TIPOS = [
     { nome: 'moedas de R$ 1', um: 'moeda de R$ 1', valor: 1, classe: 'au-moeda' },
     { nome: 'notas de R$ 10', um: 'nota de R$ 10', valor: 10, classe: 'au-nota10' },
@@ -12,8 +10,8 @@ aulasMM.aulas['soma'] = raiz => {
   ];
   const partes = n => [n % 10, Math.floor(n / 10) % 10, Math.floor(n / 100) % 10, Math.floor(n / 1000) % 10];
   let a = 47, b = 38;
-  let mesa = null;        // depois de juntar: quantidade em cada coluna
-  let sobe = [0, 0, 0, 0]; // "vai um" que chegou em cada coluna (vindo da anterior)
+  let mesa = null;
+  let sobe = [0, 0, 0, 0];
 
   const pilha = (qtd, t, novo = 0) => Array.from({ length: qtd }, (_, i) =>
     `<i class="${t.classe}${i >= qtd - novo ? ' au-nova' : ''}">${t.valor}</i>`).join('');
@@ -37,8 +35,6 @@ aulasMM.aulas['soma'] = raiz => {
     $('mesa').innerHTML = `<div class="au-linha-mesa au-cabeca-mesa"><span></span>${cabeca}</div>${linhas}`;
     $('mesa').style.setProperty('--au-cols', cols.length);
 
-    // Conta armada: o "1" de cada troca aparece em cima da coluna; o resultado de uma coluna
-    // só aparece quando ela e as da direita já estão resolvidas (menos de 10).
     const largura = cols.length;
     const casa = (n, i) => { const d = partes(n)[i]; return n >= TIPOS[i].valor || i === 0 ? d : ''; };
     const resolvida = i => mesa && mesa.slice(0, i + 1).every(q => q < 10);
@@ -51,7 +47,7 @@ aulasMM.aulas['soma'] = raiz => {
     const cheia = mesa ? mesa.findIndex(q => q >= 10) : -1;
     $('juntar').disabled = Boolean(mesa);
     $('trocar').disabled = cheia < 0;
-    $('trocar').setAttribute('aria-pressed', String(cheia >= 0)); // aceso quando é a hora de trocar
+    $('trocar').setAttribute('aria-pressed', String(cheia >= 0));
     $('juntar').setAttribute('aria-pressed', String(!mesa));
     $('trocar').textContent = cheia < 0 ? '2. Trocar 10 por 1' : `2. Trocar 10 ${TIPOS[cheia].nome} por 1 ${TIPOS[cheia + 1].um}`;
     $('recado').textContent = !mesa
@@ -84,7 +80,6 @@ aulasMM.aulas['soma'] = raiz => {
     novaConta(x, y);
   });
 
-  // ---------- duplas que fecham redondo ----------
   const CONJUNTOS = [[37, 48, 63, 52, 25, 75], [16, 91, 84, 9, 47, 53], [128, 36, 72, 64, 150, 50]];
   let conjunto = 0, fichas = [], escolhida = null;
   function prepararFichas() {
@@ -117,7 +112,6 @@ aulasMM.aulas['soma'] = raiz => {
   });
   $('outras-fichas').addEventListener('click', () => { conjunto = (conjunto + 1) % CONJUNTOS.length; prepararFichas(); });
 
-  // ---------- compensação: passar 1 de um para o outro ----------
   let esq = 198, dir = 47;
   const redondo = n => n % 10 === 0;
   function desenharBalanca() {
@@ -136,7 +130,6 @@ aulasMM.aulas['soma'] = raiz => {
     [esq, dir] = bt.dataset.par.split(',').map(Number); desenharBalanca();
   }));
 
-  // ---------- horas: a troca é de 60 ----------
   const hm = m => (m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}` : `${m} min`);
   function desenharRelogio() {
     const x = Number($('onibus').value), y = Number($('metro').value);
@@ -152,12 +145,10 @@ aulasMM.aulas['soma'] = raiz => {
 
   desenharCaixa(); prepararFichas(); desenharBalanca(); desenharRelogio();
 
-  // ---------- filminhos: cada ideia mostrada passo a passo, tocando sozinha ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const moeda = '<i class="au-moeda">1</i>', nota10 = '<i class="au-nota10">10</i>', nota100 = '<i class="au-nota100">100</i>';
   const ROTEIROS = {
-    // 247 = 200 + 40 + 7
     valor: {
       montar(p) {
         const a = {
@@ -182,7 +173,6 @@ aulasMM.aulas['soma'] = raiz => {
         [3400, 'Então 247 = <b>200 + 40 + 7</b>. O mesmo "2" valeria 2 se estivesse nas unidades.', a => por(a.conta, { o: 1 })]
       ]
     },
-    // armar 125 + 37
     alinhar: {
       montar(p) {
         const a = {
@@ -208,7 +198,6 @@ aulasMM.aulas['soma'] = raiz => {
         [3000, 'Agora cada casa soma com a sua: 5 + 7, 2 + 3, 1 + 0. Resultado: <b>162</b>.', a => a.res.forEach((r, k) => por(r, { o: 1, atraso: (2 - k) * 350 }))]
       ]
     },
-    // 47 + 38: o "vai um" é uma troca
     vaiUm: {
       montar(p) {
         const a = { ud: [], dz: [] };
@@ -239,7 +228,6 @@ aulasMM.aulas['soma'] = raiz => {
         }]
       ]
     },
-    // 247 + 138 por partes
     partes: {
       montar(p) {
         const pecas = (vals, y) => vals.map((v, k) => ator(p, N(v, 'au-medio ' + ['au-cor-c', 'au-cor-d', 'au-cor-u'][k]), 50, y));
@@ -263,7 +251,6 @@ aulasMM.aulas['soma'] = raiz => {
         [3000, 'Agora é só juntar: <b>300 + 70 + 15 = 385</b>. Logo no começo você já sabia que passava de 300.', a => por(a.total, { o: 1 })]
       ]
     },
-    // duplas que fecham redondo
     duplas: {
       montar(p) {
         const a = { c: [[37, 14, 26], [48, 40, 72], [63, 66, 22], [52, 88, 70]].map(([v, x, y]) => ator(p, `<span class="au-chip">${v}</span>`, x, y)),
@@ -285,7 +272,6 @@ aulasMM.aulas['soma'] = raiz => {
         [3000, 'Total: <b>200</b>. A ordem das parcelas não muda a soma, então escolha a ordem mais fácil.', a => por(a.total, { o: 1, s: 1 })]
       ]
     },
-    // compensação: 198 + 47 = 200 + 45
     compensa: {
       montar(p) {
         const a = { azul: ator(p, '198', 38, 40, 'au-bloquinho'), verde: ator(p, '47', 80, 40, 'au-bloquinho'),
@@ -304,7 +290,6 @@ aulasMM.aulas['soma'] = raiz => {
         [3400, 'Nada sumiu, só mudou de lugar. <b>200 + 45 = 245</b>, igual a 198 + 47.', a => por(a.conta, { html: N('200 + 45 = 245', 'au-medio au-certo-txt') })]
       ]
     },
-    // estimativa
     estimar: {
       montar(p) {
         const linhas = [['1 987', '2 000'], ['512', '500'], ['498', '500']];
@@ -325,7 +310,6 @@ aulasMM.aulas['soma'] = raiz => {
         [3200, 'A conta exata dá <b>2 997</b>. Se a sua desse 3 997, a estimativa já mostraria o erro.', a => por(a.exato, { o: 1 })]
       ]
     },
-    // horas: troca de 60
     horas: {
       montar(p) {
         const a = { rel: ator(p, '<i class="au-hora"></i><i class="au-min"></i>', 28, 50, 'au-relogio-filme'),

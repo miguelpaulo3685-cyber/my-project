@@ -47,7 +47,6 @@ aulasMM.aulas['trabalho-energia'] = raiz => {
   ['m', 'x'].forEach(id => $(id).addEventListener('input', desenhar));
   trocar('cinetica');
 
-  // ---------- filminho: a velocidade ao quadrado ----------
   const { ator, por } = aulasMM;
   const barra = (n, cor) => `<span style="display:flex;gap:3px">${('<i style="width:22px;height:22px;border-radius:4px;background:' + cor + '"></i>').repeat(n)}</span>`;
   const ROTEIROS = {

@@ -1,9 +1,3 @@
-// Índice das trilhas "O que cai no ENEM" (lista de conteúdos do Miguel, 17/11/2026).
-// Fica fora do index.html e só é baixado quando o aluno vê o cartão da trilha: o site
-// abre leve. Cada aula é um par de arquivos em aulas/ (baixado só quando o aluno abre)
-// e só aparece como pronta se o id estiver em "prontas". O teste de cada módulo fica
-// em trilhas/teste-<id>.js e só é baixado quando o aluno começa o teste.
-// Aula: [id, nome, ícone]. Módulo com teste: teste: true.
 window.TRILHAS_MM = {
   prontas: ['soma', 'subtracao', 'multiplicacao', 'divisao', 'fracoes', 'contas-fracoes', 'decimais', 'potencia',
     'razao', 'proporcao', 'regra-de-tres', 'porcentagem', 'juros', 'graficos', 'medias', 'fotossintese',
@@ -50,10 +44,7 @@ window.TRILHAS_MM = {
     'repeticao-palavras', 'banco-conectivos',
     'virgula',
     'pontuacao-redacao'],
-  // Aulas com o bloco "Nível cursinho" (aulas/fundo/<id>.html): teoria completa, como o ENEM cobra,
-  // questões resolvidas, exercícios e resumo. Pedido do Miguel (04/12): profundidade de cursinho.
   fundo: [],
-  // Assuntos que viraram curso completo (aulas/curso.js + aulas/cursos/<id>/): número de etapas de cada um.
   cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 8, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8 },
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
@@ -144,7 +135,6 @@ window.TRILHAS_MM = {
         ['circuitos', 'Corrente, resistência e circuitos', '🔌'], ['consumo-energia', 'Potência elétrica e conta de luz', '🧾'],
         ['magnetismo', 'Magnetismo e geradores', '🧲'], ['eletrostatica', 'Eletrostática, raios e para-raios', '⚡']] }
     ] },
-    // História (pedido do Miguel em 01/12): Brasil primeiro, que é o que mais cai; depois geral.
     historia: { nome: 'História', icone: '🏛️', modulos: [
       { id: 'his1', nome: 'Brasil Colônia', sobre: 'Indígenas, açúcar, escravidão e ouro: a base de muitas questões de Humanas.', teste: true, aulas: [
         ['brasil-indigena', 'Indígenas e a chegada dos portugueses', '⛵'], ['engenho-acucar', 'O engenho de açúcar e o pacto colonial', '🌾'],

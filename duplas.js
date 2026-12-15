@@ -1,13 +1,3 @@
-// Dupla de estudo e conquistas para comemorar junto.
-//
-// Dupla: duas pessoas se acompanham. Uma convida, a outra aceita (cada um tem
-// uma dupla por vez). Ao aceitar, as duas passam a se seguir, o que libera as
-// mensagens. No painel da dupla cada um vê como o outro está hoje (questões,
-// meta, sequência) e pode "chamar para estudar" (vira notificação).
-//
-// Comemorar: conquistas recentes de quem você segue, da sua dupla e da sua
-// escola (sequência, nota TRI subindo, Arena, desafio...) aparecem juntas para
-// um 👏 de um toque. A reação já avisa quem conquistou.
 
 const imagens = require('./imagens');
 const { notificar } = require('./social');
@@ -19,11 +9,9 @@ const ONLINE = "INTERVAL '3 minutes'";
 const INICIO_DE_HOJE = "(date_trunc('day', NOW() - INTERVAL '3 hours') + INTERVAL '3 hours')";
 const bloqueio = (a, b) => `EXISTS (SELECT 1 FROM bloqueios x WHERE (x.usuario_id = ${a} AND x.bloqueado_id = ${b}) OR (x.usuario_id = ${b} AND x.bloqueado_id = ${a}))`;
 const TIPOS_DE_CONQUISTA = ['sequencia', 'tri', 'arena', 'desafio', 'melhor_resposta', 'pomodoros', 'correcoes', 'dupla', 'rumo'];
-const SUBIDA_QUE_CONTA = 15; // pontos de TRI a mais para virar conquista
+const SUBIDA_QUE_CONTA = 15;
 const NOME_DA_AREA = { linguagens: 'Linguagens', 'ciencias-humanas': 'Humanas', 'ciencias-natureza': 'Natureza', matematica: 'Matemática' };
 
-// Nota TRI nova: a primeira de uma área ou um recorde 15 pontos acima do
-// anterior vira conquista. Chamado depois de calcular as notas do aluno.
 async function registrarRecordesTri(pool, usuarioId, notas) {
   for (const [area, n] of Object.entries(notas || {})) {
     if (!n || n.nota === null || n.nota === undefined || !NOME_DA_AREA[area]) continue;
@@ -79,7 +67,6 @@ function registrarDuplas(app, { pool, auth, limitar, exigirLogin }) {
            FROM duplas d JOIN usuarios u ON u.id = CASE WHEN d.convidou_id = $1 THEN d.convidado_id ELSE d.convidou_id END
           WHERE d.status = 'pendente' AND (d.convidou_id = $1 OR d.convidado_id = $1)
           ORDER BY d.created_at DESC LIMIT 20`, [eu]);
-      // Sugestões: mesma escola ou mesmo grupo do objetivo, sem dupla e ativo nas últimas 2 semanas.
       const sugestoes = await pool.query(
         `SELECT * FROM (SELECT u.id, u.username, u.foto_id,
                 (u.escola_chave IS NOT NULL AND u.escola_chave = (SELECT escola_chave FROM usuarios WHERE id = $1)) AS mesma_escola,
@@ -112,7 +99,6 @@ function registrarDuplas(app, { pool, auth, limitar, exigirLogin }) {
       const existe = (await pool.query(`SELECT 1 FROM usuarios u WHERE u.id = $2 AND NOT ${bloqueio('$1', 'u.id')}`, [eu, outro])).rowCount;
       if (!existe) return res.status(404).json({ error: 'Não dá para convidar essa pessoa.' });
       if (await duplaAtiva(outro)) return res.status(409).json({ error: 'Essa pessoa já tem uma dupla de estudo.' });
-      // Ela já tinha me convidado: vira dupla na hora.
       const inverso = (await pool.query(`SELECT id FROM duplas WHERE status = 'pendente' AND convidou_id = $2 AND convidado_id = $1`, [eu, outro])).rows[0];
       if (inverso) return res.json(await aceitar(inverso.id, eu));
       const pendentes = (await pool.query(`SELECT COUNT(*)::int AS n FROM duplas WHERE status = 'pendente' AND convidou_id = $1`, [eu])).rows[0].n;
@@ -132,7 +118,6 @@ function registrarDuplas(app, { pool, auth, limitar, exigirLogin }) {
     if (!d) return { erro: 404, error: 'Esse convite não existe mais.' };
     if (await duplaAtiva(eu) || await duplaAtiva(d.convidou_id)) return { erro: 409, error: 'Uma de vocês já tem dupla agora.' };
     await pool.query(`UPDATE duplas SET status = 'ativa', aceita_em = NOW() WHERE id = $1`, [d.id]);
-    // Os outros convites das duas pessoas perdem o sentido.
     await pool.query(`DELETE FROM duplas WHERE status = 'pendente' AND (convidou_id IN ($1, $2) OR convidado_id IN ($1, $2))`, [d.convidou_id, d.convidado_id]);
     await pool.query(
       `INSERT INTO seguidores (seguidor_id, seguido_id) VALUES ($1, $2), ($2, $1) ON CONFLICT DO NOTHING`, [d.convidou_id, d.convidado_id]);
@@ -153,7 +138,6 @@ function registrarDuplas(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Recusar (quem foi convidado) ou cancelar (quem convidou), sem avisar ninguém.
   app.post('/api/dupla/:id/recusar', exigirLogin, async (req, res) => {
     try {
       await pool.query(`DELETE FROM duplas WHERE id = $1 AND status = 'pendente' AND (convidou_id = $2 OR convidado_id = $2)`, [idValido(req.params.id), req.usuario.id]);
@@ -175,7 +159,6 @@ function registrarDuplas(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Desfazer é silencioso: ninguém recebe aviso de que a dupla acabou.
   app.post('/api/dupla/desfazer', exigirLogin, async (req, res) => {
     try {
       await pool.query(`DELETE FROM duplas WHERE status = 'ativa' AND (convidou_id = $1 OR convidado_id = $1)`, [req.usuario.id]);
@@ -185,8 +168,6 @@ function registrarDuplas(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Conquistas das últimas 48 h de quem você segue, da sua dupla e da sua escola,
-  // que você ainda não comemorou.
   app.get('/api/comunidade/comemorar', exigirLogin, async (req, res) => {
     const eu = req.usuario.id;
     try {

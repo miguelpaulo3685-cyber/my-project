@@ -5,7 +5,6 @@ const tri = require('../tri');
 const porAno = tri.carregar();
 const AREA = { LC: 'linguagens', CH: 'ciencias-humanas', CN: 'ciencias-natureza', MT: 'matematica' };
 
-// Um caderno real do INEP, para montar "questões do banco" de mentira.
 function caderno(ano, cor, area) {
   const linhas = porAno.get(ano).filter(l => l.area === area && l.cor.toUpperCase().startsWith(cor));
   return linhas.filter(l => l.prova === linhas[0].prova);
@@ -15,8 +14,6 @@ test('carrega os 15 anos dos microdados', () => {
   for (let ano = 2009; ano <= 2023; ano++) assert.ok(porAno.get(ano)?.length > 0, `faltou ${ano}`);
 });
 
-// Prova inteira de um ano como a api.enem.dev entrega (1 a 180), a partir dos
-// cadernos azuis. Títulos repetidos (inglês/espanhol) ficam só uma vez.
 function provaApi(ano, numerar, { semLingua = false } = {}) {
   const linhas = porAno.get(ano).filter(l => l.cor.toUpperCase().startsWith('AZUL'));
   const qs = [];
@@ -97,7 +94,6 @@ test('nota: mais acertos, nota maior; errar fácil pesa mais que errar difícil'
   const tudoErrado = tri.estimarNota(responder(prova, false)).nota;
   assert.ok(tudoCerto > 800 && tudoErrado < 450, `${tudoCerto} / ${tudoErrado}`);
 
-  // Mesmo número de acertos: padrão coerente vale mais que acertar só as difíceis.
   const coerente = tri.estimarNota([...responder(faceis, true), ...responder(dificeis, false)]).nota;
   const chute = tri.estimarNota([...responder(faceis, false), ...responder(dificeis, true)]).nota;
   assert.ok(coerente > chute + 100, `coerente ${coerente}, chute ${chute}`);
@@ -105,7 +101,6 @@ test('nota: mais acertos, nota maior; errar fácil pesa mais que errar difícil'
 
 test('nota: estimativa se aproxima da nota real com a prova inteira', () => {
   const prova = caderno(2023, 'AZUL', 'MT').filter(l => l.b !== null);
-  // Aluno de nota 650 (theta 1.5) que responde exatamente como o modelo espera.
   const real = 1.5;
   const respostas = prova.map(q => ({ ...q, acertou: tri.chanceDeAcertar(real, q) >= 0.5 }));
   const { nota } = tri.estimarNota(respostas);

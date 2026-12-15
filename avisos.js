@@ -1,13 +1,3 @@
-// Avisos fora do site: notificação no celular ou no computador (Web Push)
-// e o resumo semanal por e-mail. É o que traz o aluno de volta.
-//
-// - Cada notificação do sino também vira aviso no aparelho, para quem ativou.
-// - 19h: "sua sequência acaba hoje", para quem estudou ontem e ainda não hoje.
-// - 19h55: "a sessão das 20h vai começar", só para quem pediu.
-// - Segunda de manhã: resumo da semana por e-mail (dá para sair com 1 clique).
-//
-// As chaves dos avisos (VAPID) podem vir de VAPID_PUBLICO e VAPID_PRIVADO;
-// sem elas, o servidor cria um par na primeira vez e guarda no banco.
 
 const crypto = require('crypto');
 const cron = require('node-cron');
@@ -15,12 +5,12 @@ const webpush = require('web-push');
 const correio = require('./email');
 
 const FUSO = { timezone: 'America/Sao_Paulo' };
-const MAXIMO_POR_HORA = 8;          // ninguém quer o celular apitando sem parar
-const EMAILS_POR_SEMANA = 250;      // o plano grátis do Brevo manda 300 por dia
+const MAXIMO_POR_HORA = 8;
+const EMAILS_POR_SEMANA = 250;
 const SEGREDO = process.env.SEGREDO_IMAGENS || null;
 
 let chavePublica = null;
-const enviadosPorPessoa = new Map(); // usuario_id -> horários dos últimos avisos
+const enviadosPorPessoa = new Map();
 
 async function prepararChaves(pool) {
   let publica = process.env.VAPID_PUBLICO, privada = process.env.VAPID_PRIVADO;
@@ -34,7 +24,6 @@ async function prepararChaves(pool) {
       await pool.query(
         `INSERT INTO configuracoes (chave, valor) VALUES ('vapid_publico', $1), ('vapid_privado', $2)
          ON CONFLICT (chave) DO NOTHING`, [publica, privada]);
-      // Se outro processo gravou primeiro, vale o que está no banco.
       const { rows: agora } = await pool.query(`SELECT chave, valor FROM configuracoes WHERE chave IN ('vapid_publico', 'vapid_privado')`);
       const v = Object.fromEntries(agora.map(r => [r.chave, r.valor]));
       publica = v.vapid_publico; privada = v.vapid_privado;
@@ -44,7 +33,6 @@ async function prepararChaves(pool) {
   chavePublica = publica;
 }
 
-// Endereço do site com um pedido do que abrir (?abrir=pergunta:12).
 const linkPara = abrir => `${correio.SITE_URL}${abrir ? `?abrir=${encodeURIComponent(abrir)}` : ''}`;
 
 function podeAvisar(usuarioId) {
@@ -56,7 +44,6 @@ function podeAvisar(usuarioId) {
   return true;
 }
 
-// Manda para todos os aparelhos da pessoa. Inscrição vencida (404/410) sai do banco.
 async function enviarPush(pool, usuarioId, { titulo, corpo, abrir, tag }) {
   if (!chavePublica || !podeAvisar(usuarioId)) return 0;
   const { rows } = await pool.query('SELECT id, endpoint, p256dh, auth FROM push_inscricoes WHERE usuario_id = $1', [usuarioId]);
@@ -74,8 +61,6 @@ async function enviarPush(pool, usuarioId, { titulo, corpo, abrir, tag }) {
   return enviados;
 }
 
-// O que cada notificação do sino diz no celular. Tipos que não estão aqui
-// (reação, publicação de quem você segue) ficam só no sino: seria barulho demais.
 const AVISO_DA_NOTIFICACAO = {
   seguidor: (ator) => ({ titulo: `${ator} começou a seguir você`, abrir: 'comunidade' }),
   boas_vindas: (ator) => ({ titulo: `${ator} te deu boas-vindas 👋`, abrir: 'comunidade' }),
@@ -109,13 +94,10 @@ function avisarNotificacao(pool, n) {
   })().catch(erro => console.error('Erro ao avisar notificação:', erro.message));
 }
 
-// Link de "não quero mais o e-mail semanal": funciona sem entrar na conta.
 const assinarDescadastro = id => SEGREDO && crypto.createHmac('sha256', SEGREDO).update(`descadastrar:${id}`).digest('base64url').slice(0, 32);
 
-// ---------- avisos agendados ----------
 async function lembrarSequencias(pool) {
   const { sequenciaDe } = require('./comunidade');
-  // Estudou ontem e ainda não hoje (dias de Brasília), com aviso ligado.
   const { rows } = await pool.query(
     `SELECT DISTINCT u.id FROM usuarios u JOIN push_inscricoes p ON p.usuario_id = u.id
       WHERE u.aviso_sequencia
@@ -214,13 +196,11 @@ function registrarAvisos(app, { pool, auth, limitar, exigirLogin }) {
     res.json({ chave: chavePublica });
   });
 
-  // O navegador manda a inscrição que criou; ela fica ligada à conta.
   app.post('/api/avisos/inscrever', exigirLogin, freio, async (req, res) => {
     const i = req.body?.inscricao || {};
     const endpoint = typeof i.endpoint === 'string' ? i.endpoint : '';
     const p256dh = typeof i.keys?.p256dh === 'string' ? i.keys.p256dh : '';
     const chaveAuth = typeof i.keys?.auth === 'string' ? i.keys.auth : '';
-    // Só endereços https dos serviços de aviso dos navegadores, nada de URL qualquer.
     if (!/^https:\/\/[a-z0-9.-]+(:\d+)?\//i.test(endpoint) || endpoint.length > 1000 || !p256dh || !chaveAuth || p256dh.length > 200 || chaveAuth.length > 100) {
       return res.status(400).json({ error: 'Inscrição inválida.' });
     }
@@ -229,7 +209,6 @@ function registrarAvisos(app, { pool, auth, limitar, exigirLogin }) {
         `INSERT INTO push_inscricoes (usuario_id, endpoint, p256dh, auth) VALUES ($1, $2, $3, $4)
          ON CONFLICT (endpoint) DO UPDATE SET usuario_id = EXCLUDED.usuario_id, p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth`,
         [req.usuario.id, endpoint, p256dh, chaveAuth]);
-      // Limite de aparelhos por conta: fica com os 5 mais recentes.
       await pool.query(
         `DELETE FROM push_inscricoes WHERE usuario_id = $1 AND id NOT IN (
            SELECT id FROM push_inscricoes WHERE usuario_id = $1 ORDER BY id DESC LIMIT 5)`, [req.usuario.id]);
@@ -274,7 +253,6 @@ function registrarAvisos(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Aviso de teste, para a pessoa ver que funcionou.
   app.post('/api/avisos/teste', exigirLogin, freio, async (req, res) => {
     try {
       const n = await enviarPush(pool, req.usuario.id, { titulo: 'Avisos ligados ✅', corpo: 'É assim que o M&M Estudos vai te chamar quando algo acontecer.', abrir: 'comunidade', tag: 'teste' });
@@ -284,7 +262,6 @@ function registrarAvisos(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // "Não quero mais o e-mail semanal", pelo link do próprio e-mail.
   app.post('/api/avisos/descadastrar', async (req, res) => {
     const [id, assinatura] = String(req.body?.token || '').split('.');
     const esperado = assinarDescadastro(Number(id));

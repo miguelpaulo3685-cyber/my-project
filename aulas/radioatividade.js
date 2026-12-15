@@ -3,7 +3,6 @@ aulasMM.aulas['radioatividade'] = raiz => {
   const br = aulasMM.br;
   const ISO = { iodo: ['Iodo-131', 8, 'dias'], cesio: ['Césio-137', 30, 'anos'], carbono: ['Carbono-14', 5730, 'anos'] };
   let iso = 'carbono';
-  // Ordem fixa de "sorteio" para cada núcleo: decai na meia-vida em que a vez dele chegar.
   const ORDEM = Array.from({ length: 64 }, (_, k) => (k * 37) % 64);
   function amostra() {
     const m = Number($('meias').value), restam = Math.round(64 / 2 ** m), [nome, t, un] = ISO[iso];
@@ -19,7 +18,6 @@ aulasMM.aulas['radioatividade'] = raiz => {
   raiz.querySelectorAll('[data-iso]').forEach(b => b.addEventListener('click', () => { iso = b.dataset.iso; amostra(); }));
   amostra();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

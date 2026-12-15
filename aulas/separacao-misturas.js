@@ -1,4 +1,3 @@
-// Feita à mão (pedido de 11/12): escolher o método de separação de cada mistura.
 aulasMM.aulas['separacao-misturas'] = raiz => {
   aulasMM.classificar(raiz, [
     ['filtracao', 'Filtração'], ['decantacao', 'Decantação'], ['destilacao', 'Destilação simples'],

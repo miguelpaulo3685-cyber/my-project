@@ -28,7 +28,7 @@ test('explicação: manda as figuras para a IA e lê a resposta', async () => {
   const texto = await ex.explicarQuestao(questao, http);
   assert.equal(texto, 'Passo 1... **Resposta: C**');
   const partes = pedidos[0].corpo.contents[0].parts;
-  assert.equal(partes.filter(p => p.inline_data).length, 2); // figura do texto e da alternativa D
+  assert.equal(partes.filter(p => p.inline_data).length, 2);
   assert.equal(pedidos[0].opcoes.headers['x-goog-api-key'], 'teste');
   assert.match(pedidos[0].url, /generateContent$/);
   delete process.env.GEMINI_API_KEY;
@@ -117,7 +117,6 @@ test('trava: explicação recusada não é devolvida e fica anotada para a equip
   delete process.env.GEMINI_API_KEY;
 });
 
-// Rota de mentira: guarda os manipuladores e chama direto.
 function rotaDeTeste(opcoes) {
   const rotas = {};
   const app = { post: (caminho, f) => { rotas.post = f; }, get() {}, delete() {} };
@@ -155,8 +154,8 @@ test('espera: IA lenta devolve "demorando" e a geração continua; a segunda per
   const r = await segunda;
   assert.equal(r.codigo, 200);
   assert.match(r.corpo.explicacao, /Resposta: C/);
-  assert.equal(chamadas, 1);      // uma geração só
-  assert.equal(usos.freio, 1);    // perguntar de novo não gasta o freio
+  assert.equal(chamadas, 1);
+  assert.equal(usos.freio, 1);
   assert.equal(guardadas.length, 1);
   delete process.env.GEMINI_API_KEY;
 });
@@ -169,7 +168,7 @@ test('espera: erro depois do "demorando" não derruba o servidor e a recusa fica
   assert.equal((await pedir()).codigo, 202);
   falhar();
   await new Promise(r => setTimeout(r, 5));
-  assert.equal((await pedir()).codigo, 422); // barrada: não tenta de novo hoje
+  assert.equal((await pedir()).codigo, 422);
   delete process.env.GEMINI_API_KEY;
 });
 
@@ -182,14 +181,14 @@ test('adiantar: escreve as explicações do bloco antes do pedido; depois o alun
   const { pedir, guardadas, usos } = rotaDeTeste({ explicar, pausa: 1 });
   ex.adiantar([7, 8, 7]);
   await esperar(40);
-  assert.deepEqual(guardadas.map(g => g.id).sort(), [7, 8]); // as duas, sem repetir
+  assert.deepEqual(guardadas.map(g => g.id).sort(), [7, 8]);
   const r = await pedir(7);
   assert.equal(r.codigo, 200);
-  assert.equal(pedidas.length, 2);  // o pedido do aluno não gerou de novo
-  assert.equal(usos.freio, 0);      // nem gastou o freio dele
+  assert.equal(pedidas.length, 2);
+  assert.equal(usos.freio, 0);
   ex.adiantar([7, 8]);
   await esperar(20);
-  assert.equal(pedidas.length, 2);  // o que já está guardado não é refeito
+  assert.equal(pedidas.length, 2);
   delete process.env.GEMINI_API_KEY;
 });
 
@@ -203,9 +202,9 @@ test('adiantar: para quando chega a 70% do limite do dia, sem cota ou quando est
 
   const semCota = rotaDeTeste({ explicar: async () => { chamadas++; throw Object.assign(new Error('cota'), { response: { status: 429 } }); }, pausa: 1 });
   ex.adiantar([7, 8, 9]); await esperar(20);
-  assert.equal(chamadas, 1); // parou na primeira, não insistiu
+  assert.equal(chamadas, 1);
   ex.adiantar([10]); await esperar(20);
-  assert.equal(chamadas, 1); // e descansa antes de tentar de novo
+  assert.equal(chamadas, 1);
   assert.equal(semCota.guardadas.length, 0);
 
   process.env.EXPLICACAO_ADIANTAR = '0';

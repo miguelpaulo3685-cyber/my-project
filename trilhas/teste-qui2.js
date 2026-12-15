@@ -1,4 +1,3 @@
-// Teste do módulo qui2 (estequiometria e soluções): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['qui2'] = [
   ['A massa molar do ácido sulfúrico, H₂SO₄ (H = 1, S = 32, O = 16), é:', ['49 g/mol', '98 g/mol', '96 g/mol'], 1, 'H₂SO₄ = 2 × 1 + 32 + 4 × 16 = 98 g/mol.'],

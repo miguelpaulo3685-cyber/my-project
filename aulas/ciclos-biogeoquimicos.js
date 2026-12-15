@@ -1,7 +1,6 @@
 aulasMM.aulas['ciclos-biogeoquimicos'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- siga o átomo ----------
   const CICLOS = {
     carbono: ['#9aa6b2', [
       ['🌫️', 'CO₂ no ar', 'O átomo de carbono começa no ar, preso numa molécula de CO₂ (gás carbônico).'],
@@ -51,7 +50,6 @@ aulasMM.aulas['ciclos-biogeoquimicos'] = raiz => {
   raiz.querySelectorAll('[data-ciclo]').forEach(b => b.addEventListener('click', () => { ciclo = b.dataset.ciclo; k = 0; desenhar(); }));
   desenhar();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const E = (e, tam = 28) => `<span style="font-size:${tam}px">${e}</span>`;

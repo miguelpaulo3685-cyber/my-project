@@ -23,15 +23,12 @@ body{font-family:Inter,sans-serif;color:#111;position:relative}
 </style></head><body>
 <div class="grao"></div>
 
-<!-- H gancho: números passando rápido, P&B -->
 <div class="cena" id="H" style="background:radial-gradient(circle at 50% 50%,#9a9a9a,#2a2a2a)">
   <div id="Hw" class="branco" style="font-size:460px;font-weight:800;letter-spacing:-20px;opacity:.92">612</div>
 </div>
 
-<!-- I Introduzindo -->
 <div class="cena" id="I"><div class="branco" style="font-size:66px;font-weight:600;display:flex;align-items:center;gap:14px"><span id="It"></span><span id="Id" style="width:22px;height:22px;border-radius:50%;background:#fff;display:inline-block"></span></div></div>
 
-<!-- N nota TRI sobre "filmagem" P&B (texto real da questão, borrado e andando) -->
 <div class="cena" id="N" style="background:#1a1a1a;overflow:hidden">
   <div id="Nbg" style="position:absolute;left:-200px;top:40px;width:2600px;font-size:118px;line-height:1.25;font-weight:700;color:#bdbdbd;filter:blur(7px);opacity:.55">Uma torneira não foi fechada corretamente e ficou pingando, da meia-noite às seis horas da manhã, com a frequência de uma gota a cada três segundos. Cada gota d’água tem volume de 0,2 mL.</div>
   <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.1),rgba(0,0,0,.75))"></div>
@@ -39,7 +36,6 @@ body{font-family:Inter,sans-serif;color:#111;position:relative}
   <div id="Ns" class="branco" style="position:relative;font-size:34px;font-weight:500;opacity:.85;margin-top:6px">descubra a sua em 10 minutos</div>
 </div>
 
-<!-- C cartão Bora treinar (estado do botão muda) -->
 <div class="cena" id="C">
   <div class="card" id="Cc" style="width:820px;padding:0 0 46px;overflow:hidden">
     <div style="height:230px;background:linear-gradient(135deg,#2b2b2b,#6d6d6d);position:relative;display:flex;align-items:flex-end;padding:26px 44px">
@@ -56,7 +52,6 @@ body{font-family:Inter,sans-serif;color:#111;position:relative}
   </div>
 </div>
 
-<!-- Q questão -->
 <div class="cena" id="Q">
   <div class="card" id="Qc" style="width:1080px;padding:44px 52px">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -71,7 +66,6 @@ body{font-family:Inter,sans-serif;color:#111;position:relative}
   </div>
 </div>
 
-<!-- L checklist do bloco -->
 <div class="cena" id="L">
   <div class="card" style="width:860px;padding:44px 52px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div id="Lt" style="font-size:54px;font-weight:800">Hoje</div><div class="cinza" style="font-size:28px;font-weight:600" id="Ln">0/5</div></div>
@@ -84,7 +78,6 @@ body{font-family:Inter,sans-serif;color:#111;position:relative}
   </div>
 </div>
 
-<!-- S sequência de dias -->
 <div class="cena" id="S">
   <div class="card" style="width:1000px;padding:44px 52px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px"><div style="font-size:54px;font-weight:800">Sua sequência 🔥</div><div class="tag">EXEMPLO</div></div>
@@ -93,7 +86,6 @@ body{font-family:Inter,sans-serif;color:#111;position:relative}
   </div>
 </div>
 
-<!-- T nota subindo, cartões empilhados -->
 <div class="cena" id="T">
   <div style="position:relative;width:760px;height:560px">
     <div class="card" id="T2" style="position:absolute;inset:0;background:#cfcfcc;transform:translate(-90px,40px) rotate(-6deg) scale(.9)"></div>
@@ -106,13 +98,11 @@ body{font-family:Inter,sans-serif;color:#111;position:relative}
   </div>
 </div>
 
-<!-- G grátis -->
 <div class="cena" id="G" style="background:#161616;overflow:hidden">
   <div style="position:absolute;inset:-40px;font-size:220px;font-weight:800;color:#3a3a3a;filter:blur(10px);line-height:1;opacity:.8" id="Gbg">ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM ENEM</div>
   <div class="branco" id="Gt" style="position:relative;font-size:118px;font-weight:700;text-align:center;line-height:1.05;letter-spacing:-3px">Grátis.<br>De verdade.</div>
 </div>
 
-<!-- E marca -->
 <div class="cena" id="E">
   <div style="display:flex;align-items:center;gap:30px">
     <div id="El" style="width:150px;height:150px;border-radius:36px;background:#22c55e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:96px;color:#06210f">M</div>
@@ -128,16 +118,14 @@ const p=(t,a,b)=>cl((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const lerp=(a,b,x)=>a+(b-a)*x;
-// cenas: [início, fim, tipo de entrada]
 const C={H:[0,1.0],I:[1.0,2.3],N:[2.3,4.3],C:[4.3,6.9],Q:[6.9,9.6],L:[9.6,11.8],S:[11.8,14.0],T:[14.0,16.6],G:[16.6,18.2],E:[18.2,20.5]};
-const DUR=20.5, TR=.22; // transição curta, com borrão de movimento
-// grade de dias
+const DUR=20.5, TR=.22;
 for(let i=1;i<=14;i++){const d=document.createElement('div');d.className='dia';d.id='d'+i;d.textContent=i;$('Sg').appendChild(d)}
 function cena(id,t,{entra='zoom',sai='zoom'}={}){
   const [a,b]=C[id],el=$(id);
   if(t<a-0.001||t>=b){el.style.opacity=0;return null}
   const r=t-a, ki=p(t,a,a+TR), ko=id==='E'?0:p(t,b-TR,b);
-  let tx=0,sc=lerp(1,1.06,p(t,a,b))*('CQLST'.includes(id)?1.18:1),bl=0,op=1; // empurrão lento sempre
+  let tx=0,sc=lerp(1,1.06,p(t,a,b))*('CQLST'.includes(id)?1.18:1),bl=0,op=1;
   if(ki<1){ if(entra==='chicote'){tx=lerp(700,0,eo(ki));bl=(1-ki)*28} else {sc*=lerp(1.35,1,eo(ki));bl=(1-ki)*22} op=ki<.15?ki/.15:1 }
   if(ko>0){ if(sai==='chicote'){tx=lerp(0,-700,ko*ko);bl=ko*28} else {sc*=lerp(1,.75,ko*ko);bl=ko*22} op=1-ko*ko }
   el.style.opacity=op; el.style.transform=`translateX(${tx}px) scale(${sc})`; el.style.filter=bl>.3?`blur(${bl}px)`:'none';
@@ -145,7 +133,6 @@ function cena(id,t,{entra='zoom',sai='zoom'}={}){
 }
 function render(t){
   let r;
-  // H: números passando a cada 0,2 s
   if((r=cena('H',t,{entra:'zoom',sai:'zoom'}))!==null){
     const w=['00:09','ENEM','612','TRI','5/5'], i=Math.min(4,Math.floor(r/0.2)), k=(r%0.2)/0.2, e=$('Hw');
     e.textContent=w[i]; e.style.transform=`scale(${lerp(1.25,.95,k)}) translateX(${lerp(60,-60,k)}px)`; e.style.filter=`blur(${lerp(10,2,eo(k))}px)`;
@@ -153,7 +140,6 @@ function render(t){
   if((r=cena('I',t,{entra:'zoom',sai:'zoom'}))!==null){
     const s='Introduzindo', n=Math.min(s.length,Math.floor(r/0.045)); $('It').textContent=s.slice(0,n);
     $('Id').style.opacity=r<0.9?1:0;
-    // atravessa o texto (zoom) no fim
     const z=p(r,0.85,1.3); $('It').parentElement.style.transform=`scale(${lerp(1,9,z*z)})`; $('It').parentElement.style.filter=z>0?`blur(${z*16}px)`:'none';
   }
   if((r=cena('N',t,{entra:'zoom',sai:'chicote'}))!==null){
@@ -175,7 +161,6 @@ function render(t){
     if(r>=1.15){const q=$('q2');q.style.borderColor='#22c55e';q.style.background='#dcfce7';q.style.transform=`scale(${lerp(1.08,1,eo(p(r,1.15,1.45)))})`;
       for(const i of [0,1,3,4]) $('q'+i).style.opacity=lerp(1,.35,p(r,1.25,1.55));}
     const o=$('Qok'); o.style.opacity=p(r,1.2,1.35); o.style.transform=`scale(${back(p(r,1.2,1.5))})`;
-    // o cartão encolhe e sobe, como no "post" da referência
     const f=p(r,2.1,2.6); $('Qc').style.transform=`translateY(${-520*f*f}px) scale(${lerp(1,.45,eo(f))})`;
   }
   if((r=cena('L',t,{entra:'zoom',sai:'zoom'}))!==null){

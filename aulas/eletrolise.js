@@ -26,7 +26,6 @@ aulasMM.aulas['eletrolise'] = raiz => {
   $('t').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: alumínio e reciclagem ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const E = (e, t = 38) => `<span style="font-size:${t}px">${e}</span>`;

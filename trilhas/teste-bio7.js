@@ -1,4 +1,3 @@
-// Teste do módulo bio7 (botânica, zoologia e parasitas): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['bio7'] = [
   ['As samambaias são maiores que os musgos principalmente porque têm:', ['flores', 'vasos condutores de seiva', 'sementes'], 1, 'Com xilema e floema, a água e o alimento chegam longe, e a planta pode crescer. Musgos não têm vasos.'],

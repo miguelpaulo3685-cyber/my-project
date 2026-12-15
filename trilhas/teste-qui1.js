@@ -1,4 +1,3 @@
-// Teste do módulo qui1 (estrutura da matéria): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['qui1'] = [
   ['O que define a qual elemento químico um átomo pertence?', ['O número de prótons', 'O número de nêutrons', 'O número de elétrons'], 0, 'O número atômico (Z), a quantidade de prótons, define o elemento.'],

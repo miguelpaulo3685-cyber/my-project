@@ -1,4 +1,3 @@
-// Feita à mão (pedido de 11/12): gangorra com torque M = F · d (g = 10 m/s²).
 aulasMM.aulas['alavancas-torque'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
@@ -8,8 +7,8 @@ aulasMM.aulas['alavancas-torque'] = raiz => {
     const m1 = Number($('m1').value), d1 = Number($('d1').value), m2 = Number($('m2').value), d2 = Number($('d2').value);
     $('o-m1').textContent = m1 + ' kg'; $('o-d1').textContent = num(d1) + ' m'; $('o-m2').textContent = m2 + ' kg'; $('o-d2').textContent = num(d2) + ' m';
     const M1 = m1 * 10 * d1, M2 = m2 * 10 * d2, dif = M2 - M1;
-    const ang = Math.max(-14, Math.min(14, dif / 60)); // positivo: desce à direita
-    const cx = 160, cy = 96, px = 40; // 40 px por metro
+    const ang = Math.max(-14, Math.min(14, dif / 60));
+    const cx = 160, cy = 96, px = 40;
     const caixa = (d, m, lado) => {
       const x = cx + lado * d * px, lado2 = 12 + m / 5;
       return `<g><rect x="${x - lado2 / 2}" y="${cy - 5 - lado2}" width="${lado2}" height="${lado2}" rx="3" fill="${lado < 0 ? '#62a8ea' : '#e9b949'}"/>`

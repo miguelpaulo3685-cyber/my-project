@@ -1,12 +1,9 @@
-// Curso de Proporção (Matemática · Módulo 2). Conteúdo próprio do M&M Estudos.
-// Questões reais do ENEM: provas do INEP (2009 a 2023), resoluções nossas.
 (() => {
   const K = cursoMM.kit();
   const { ator, por, N, COR, barra, largura, texto, some, br } = K;
   const $ = (raiz, id) => raiz.querySelector('#' + id);
   const reais = n => 'R$ ' + br(n, 2);
 
-  // ---------- simulações ----------
   const capitulos = {
     c1(raiz) {
       const r = $(raiz, 'p1-n');
@@ -63,7 +60,6 @@
     }
   };
 
-  // ---------- filminhos ----------
   const filmes = {
     cruzado: {
       montar(p) { return { a: texto(p, 'x', 32, 30), b: texto(p, '12', 32, 58), c: texto(p, '5', 62, 30), d: texto(p, '4', 62, 58), igual: texto(p, '=', 47, 44), t: texto(p, '', 50, 86) }; },
@@ -138,7 +134,6 @@
     }
   };
 
-  // ---------- questões ----------
   const basico = [
     { t: 'Em x/8 = 3/4, quanto vale x?', a: ['4', '6', '10,7', '32'], c: 1, r: ['4x = 8 · 3 = 24.', 'x = <b>6</b>.'] },
     { t: 'Uma receita para 6 pessoas usa 3 ovos. Quantos ovos para 10 pessoas?', a: ['4', '5', '6', '7'], c: 1, r: ['Meio ovo por pessoa.', '10 × 0,5 = <b>5 ovos</b>.'] },

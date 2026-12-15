@@ -19,7 +19,6 @@ aulasMM.aulas['metabolismo-energetico'] = raiz => {
   raiz.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => { via = b.dataset.via; desenhar(); }));
   desenhar();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

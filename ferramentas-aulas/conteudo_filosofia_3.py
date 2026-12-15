@@ -1,4 +1,3 @@
-# Filosofia, Módulos 6 (Ética) e 7 (Filosofia contemporânea). Ver gerar-aulas.py.
 MATERIA = 'Filosofia'
 CHAVE = 'filosofia'
 ICONE = '🦉'

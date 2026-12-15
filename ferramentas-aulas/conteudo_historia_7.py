@@ -1,4 +1,3 @@
-# História, Módulo 7: Século XX. Ver gerar-aulas.py.
 MATERIA = 'História'
 
 MODULOS = [{

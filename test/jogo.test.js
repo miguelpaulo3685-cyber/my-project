@@ -4,7 +4,6 @@ const j = require('../jogo');
 const { ITEM_POR_ID, sortearItem } = require('../arena');
 const { registrarPartida } = require('../jogo-contas');
 
-// Calcula a conta a partir do texto que aparece na tela, para conferir a resposta do gerador.
 function calcular(texto) {
   let m;
   if ((m = texto.match(/^(\d+)% de (\d+)$/))) return Number(m[1]) * Number(m[2]) / 100;
@@ -22,7 +21,7 @@ test('jogo: toda conta de todo nível tem resposta inteira, não negativa e cert
       for (let k = 0; k < 25; k++) {
         const [texto, resposta] = proxima(nivel);
         assert.ok(Number.isInteger(resposta) && resposta >= 0, `${texto} = ${resposta}`);
-        assert.ok(resposta < 10000, texto); // cabe nos 5 dígitos do teclado
+        assert.ok(resposta < 10000, texto);
         assert.strictEqual(calcular(texto), resposta, texto);
       }
     }
@@ -31,7 +30,6 @@ test('jogo: toda conta de todo nível tem resposta inteira, não negativa e cert
 
 test('jogo: mesma semente, mesmas contas em cada nível (desafio justo)', () => {
   const a = j.criarSequencia(12345), b = j.criarSequencia(12345);
-  // "a" pula contas no nível 1; "b" não. A sequência do nível 2 continua igual para os dois.
   for (let i = 0; i < 9; i++) a(1);
   for (let i = 0; i < 5; i++) b(1);
   const doA = [a(2), a(2), a(2)], doB = [b(2), b(2), b(2)];
@@ -48,7 +46,7 @@ test('jogo: contas misturadas e Mestre usam só + − × ÷ (e parênteses)', ()
     for (let i = 0; i < 300; i++) {
       const [t] = proxima(nivel);
       assert.match(t, /^[\d +−×÷()]+$/, t);
-      assert.ok((t.match(/[+−×÷]/g) || []).length >= 2, t); // pelo menos duas operações
+      assert.ok((t.match(/[+−×÷]/g) || []).length >= 2, t);
       for (const op of t.match(/[+−×÷]/g)) vistos.add(op);
     }
     assert.deepStrictEqual([...vistos].sort(), ['+', '×', '÷', '−'].sort(), nome);
@@ -75,8 +73,8 @@ test('jogo: tempo por conta volta cheio, maior nas difíceis, e o Mestre aperta 
   assert.strictEqual(j.TEMPO_POR_NIVEL.length, j.NIVEIS.length);
   assert.strictEqual(j.tempoDaConta(0), 6);
   assert.strictEqual(j.tempoDaConta(4), 6);
-  assert.strictEqual(j.tempoDaConta(25), 12); // Misturadas
-  assert.strictEqual(j.tempoDaConta(50), 15); // começo do Mestre
+  assert.strictEqual(j.tempoDaConta(25), 12);
+  assert.strictEqual(j.tempoDaConta(50), 15);
   assert.strictEqual(j.tempoDaConta(60), 13);
   assert.strictEqual(j.tempoDaConta(400), 7);
   assert.strictEqual(j.VIDAS, 3);
@@ -136,7 +134,6 @@ test('jogo: registrar partida sobe o recorde e entrega só os emblemas novos', a
   assert.strictEqual(r2.novo_recorde, false);
 });
 
-// ===================== Pistas =====================
 const { salvarPistas } = require('../jogo-contas');
 
 test('pistas: toda conta das 50 fases de cada pista é inteira, não negativa, certa e cabe no teclado', () => {
@@ -158,7 +155,6 @@ test('pistas: as contas crescem com a fase', () => {
   for (const id of ['soma', 'subtracao', 'multiplicacao', 'divisao']) {
     assert.ok(media(id, 1) < media(id, 25) && media(id, 25) < media(id, 50), id);
   }
-  // A divisão é sempre exata e a pista de Soma usa só +.
   const r = j.aleatorioCom(3);
   for (let i = 0; i < 100; i++) assert.match(j.PISTAS[0].gerar(r, 40)[0], /^[\d +]+$/);
 });
@@ -184,7 +180,7 @@ test('pistas: progresso só aceita o formato certo e junta ficando com a melhor 
   assert.strictEqual(j.faseLiberada(junto, 'soma'), 4);
   assert.strictEqual(j.faseLiberada({}, 'soma'), 1);
   assert.strictEqual(j.faseLiberada({ soma: { estrelas: Array(50).fill(1) } }, 'soma'), 50);
-  assert.strictEqual(j.fasesPassadas({ soma: { estrelas: [3, 0, 3] } }, 'soma'), 1); // buraco na fase 2
+  assert.strictEqual(j.fasesPassadas({ soma: { estrelas: [3, 0, 3] } }, 'soma'), 1);
   assert.strictEqual(j.totalDeEstrelas(junto), 9);
 });
 

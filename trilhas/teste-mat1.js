@@ -1,4 +1,3 @@
-// Teste do módulo mat1: [enunciado, alternativas, índice da certa, explicação]. Baixado só quando o aluno começa o teste.
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['mat1'] = [ [ "Quanto é 2 345 + 1 678?", [ "3 913", "4 023", "4 013" ], 1, "Unidades: 5 + 8 = 13 (vai 1). Dezenas: 4 + 7 + 1 = 12 (vai 1). Centenas: 3 + 6 + 1 = 10 (vai 1). Milhar: 2 + 1 + 1 = 4." ],
   [ "Quanto é 1 000 − 357?", [ "753", "643", "657" ], 1, "Conte para a frente: de 357 até 360 são 3, até 400 são 40, até 1 000 são 600. 3 + 40 + 600 = 643." ],

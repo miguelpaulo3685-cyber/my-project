@@ -1,6 +1,5 @@
 aulasMM.aulas['brasil-indigena'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // Linha do tempo: cada parada acende um marco na faixa e explica o que mudou.
   const PARADAS = [
     ['1500', 'Chegada de Cabral', '⛵', 'A esquadra de <b>Pedro Álvares Cabral</b> chega ao litoral da atual Bahia. Aqui já viviam <b>milhões de indígenas</b>, de centenas de povos.'],
     ['1501–1530', 'Pau-brasil e escambo', '🌳', 'Portugal manda expedições para buscar <b>pau-brasil</b>. Os indígenas cortam a madeira em troca de ferramentas e objetos: o <b>escambo</b>. Há só <b>feitorias</b> (entrepostos) no litoral.'],
@@ -19,7 +18,6 @@ aulasMM.aulas['brasil-indigena'] = raiz => {
   $('tempo').addEventListener('input', mostrar);
   mostrar();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const T = (t, cls = 'au-pequeno') => `<span class="au-numero ${cls}">${t}</span>`;
   const E = (e, px = 34) => `<span style="font-size:${px}px">${e}</span>`;

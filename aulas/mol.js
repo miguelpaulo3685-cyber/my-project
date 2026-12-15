@@ -4,7 +4,6 @@ aulasMM.aulas['mol'] = raiz => {
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const cient = x => { let e = Math.floor(Math.log10(x)), m = Math.round(x / 10 ** e * 10) / 10; if (m >= 10) { m /= 10; e++; } return `${br(m, 1)} × 10${String(e).split('').map(c => SUP[c]).join('')}`; };
-  // [nome, fórmula, massa molar, conta, emoji, partícula]
   const SUBS = {
     agua: ['Água', 'H₂O', 18, '2 × 1 + 16', '💧', 'moléculas'],
     sal: ['Sal', 'NaCl', 58.5, '23 + 35,5', '🧂', 'pares Na⁺Cl⁻'],
@@ -38,7 +37,6 @@ aulasMM.aulas['mol'] = raiz => {
   $('m').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: a dúzia do químico ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero">${t}</span>`;
   const ROTEIROS = {

@@ -2,7 +2,6 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { registrarRecordesTri, SUBIDA_QUE_CONTA } = require('../duplas');
 
-// Banco de mentira: guarda recordes e as conquistas registradas.
 function bancoFalso(recordes = {}) {
   const atividades = [];
   return { atividades, recordes, query: async (sql, p) => {

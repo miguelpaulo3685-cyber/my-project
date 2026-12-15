@@ -1,17 +1,15 @@
 aulasMM.aulas['calor-temperatura'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
-  // "Rapidez" com que o calor sobe pelo cabo (escala didática, proporcional à condutividade)
   const MATERIAIS = { cobre: ['cobre', 1, '#c87533', 'O'], aco: ['aço', 0.15, '#9aa3ad', 'O'], madeira: ['madeira', 0.0015, '#b98a52', 'A'], plastico: ['plástico', 0.002, '#e9e3d4', 'O'] };
   let mat = 'aco';
-  const cor = T => { // 25 °C azulado → 90 °C vermelho
+  const cor = T => {
     const f = Math.min(1, Math.max(0, (T - 25) / 65));
     return `rgb(${Math.round(80 + 175 * f)},${Math.round(140 - 90 * f)},${Math.round(220 - 190 * f)})`;
   };
   function desenhar() {
     const t = Number($('t').value), [nome, k, corMat, art] = MATERIAIS[mat];
     $('o').textContent = t + ' s';
-    // Temperatura ao longo do cabo (0 = dentro da sopa a 90 °C, 1 = ponta da mão)
     const T = x => 25 + 65 * Math.exp(-x / Math.max(0.02, Math.sqrt(k * t * 0.05) + 0.02));
     let gomos = '';
     for (let i = 0; i < 24; i++) { const x = i / 23; gomos += `<rect x="${60 + i * 9.5}" y="40" width="10" height="12" fill="${cor(T(x))}"/>`; }
@@ -30,7 +28,6 @@ aulasMM.aulas['calor-temperatura'] = raiz => {
   $('t').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: convecção ----------
   const { ator, por } = aulasMM;
   const ar = c => `<i style="width:16px;height:16px;border-radius:50%;background:${c}"></i>`;
   const ROTEIROS = {

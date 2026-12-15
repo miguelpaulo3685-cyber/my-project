@@ -31,7 +31,6 @@ aulasMM.aulas['isomeria-espacial'] = raiz => {
   raiz.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { m = b.dataset.m; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: as mãos ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const mao = (inv) => `<span style="display:inline-block;font-size:52px;transform:scaleX(${inv ? -1 : 1})">🤚</span>`;

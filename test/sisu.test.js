@@ -12,7 +12,6 @@ test('lê notas com vírgula e recusa o que não é nota do ENEM', () => {
 });
 
 test('média ponderada do SISU', () => {
-  // (800*2 + 700*1 + 650*1 + 720*2 + 760*2) / 8 = 738.75
   assert.strictEqual(s.mediaPonderada([800, 700, 650, 720, 760], [2, 1, 1, 2, 2]), 738.75);
   assert.strictEqual(s.mediaPonderada([600, 600, 600, 600, 600], [1, 1, 1, 1, 1]), 600);
 });
@@ -104,16 +103,12 @@ test('notas de corte da UFC (SISU 2025) e da UTFPR (SISU 2026) conferidas com os
 });
 
 test('onde vale estudar: maior peso, mas pula área perto do máximo; peso igual vai para a nota mais baixa', () => {
-  // UFPE Computação (2023): Matemática pesa 4
   assert.strictEqual(s.recomendacao([820, 690, 700, 710, 760], [2, 2, 1, 1, 4]).alvo.area, 'Matemática');
-  // Matemática já 930: vai para a próxima de maior peso, e no empate (Redação x Linguagens) a de nota mais baixa
   const r = s.recomendacao([820, 690, 700, 710, 930], [2, 2, 1, 1, 4]);
   assert.strictEqual(r.alvo.area, 'Linguagens');
   assert.ok(r.areas.find(x => x.area === 'Matemática').alta);
-  // Peso igual (UFMG): nota mais baixa
   const u = s.recomendacao([820, 690.5, 700, 710, 760], [1, 1, 1, 1, 1]);
   assert.strictEqual(u.pesoIgual, true);
   assert.strictEqual(u.alvo.area, 'Linguagens');
-  // Redação pesa mais e tem espaço: a recomendação é redação (sem treino de questões)
   assert.strictEqual(s.recomendacao([700, 700, 700, 700, 700], [3, 1, 1, 1, 1]).alvo.treino, null);
 });

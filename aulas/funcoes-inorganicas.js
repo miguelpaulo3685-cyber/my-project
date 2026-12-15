@@ -1,4 +1,3 @@
-// Feita à mão (pedido de 11/12): classificar substâncias em ácido, base, sal ou óxido.
 aulasMM.aulas['funcoes-inorganicas'] = raiz => {
   aulasMM.classificar(raiz, [['acido', 'Ácido'], ['base', 'Base'], ['sal', 'Sal'], ['oxido', 'Óxido']], [
     ['🫙', 'Vinagre', 'ácido acético (CH₃COOH)', 'acido', 'Libera H⁺ na água. É um ácido orgânico fraco, responsável pelo gosto azedo.'],

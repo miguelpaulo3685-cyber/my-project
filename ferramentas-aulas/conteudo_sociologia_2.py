@@ -1,4 +1,3 @@
-# Sociologia, Módulos 4 (Desigualdades) e 5 (Política e cidadania). Ver gerar-aulas.py.
 MATERIA = 'Sociologia'
 CHAVE = 'sociologia'
 ICONE = '👥'

@@ -1,4 +1,3 @@
-// Teste do módulo bio3 (genética e biologia molecular): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['bio3'] = [
   ['Uma diferença entre DNA e RNA é que:', ['o RNA tem uracila (U) no lugar da timina (T)', 'o DNA tem fita simples e o RNA, fita dupla', 'só o RNA tem a base citosina'], 0, 'O DNA tem A, T, C e G em fita dupla; o RNA tem A, U, C e G em fita simples.'],

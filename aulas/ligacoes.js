@@ -1,6 +1,5 @@
 aulasMM.aulas['ligacoes'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // [rótulo, átomo 1, cor, átomo 2, cor, tipo, fórmula, nome, explicação]
   const PARES = [
     ['Na + Cl', 'Na', '#c9a0e8', 'Cl', '#7fd17f', 'iônica', 'NaCl', 'sal de cozinha', 'Sódio é metal (1 elétron na última camada) e cloro é ametal (7). O sódio entrega o elétron: Na⁺ e Cl⁻ se atraem.'],
     ['Mg + O', 'Mg', '#e9b949', 'O', '#e05252', 'iônica', 'MgO', 'óxido de magnésio', 'O magnésio (metal) entrega 2 elétrons ao oxigênio (ametal): Mg²⁺ e O²⁻.'],
@@ -25,7 +24,6 @@ aulasMM.aulas['ligacoes'] = raiz => {
   $('pares').addEventListener('click', e => { const x = e.target.closest('[data-i]'); if (x) { i = Number(x.dataset.i); desenhar(); } });
   desenhar();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

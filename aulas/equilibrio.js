@@ -2,7 +2,6 @@ aulasMM.aulas['equilibrio'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // Fração de NO₂ no equilíbrio, conforme temperatura (T) e pressão (P), de -1 a 1
   const fracao = (T, P) => Math.min(.9, Math.max(.1, .5 + .22 * T - .15 * P));
   const ICONE = { 'T+': '🔥', 'T-': '❄️', 'P+': '⬇️', 'P-': '⬆️' };
   const TEXTO = {
@@ -46,7 +45,6 @@ aulasMM.aulas['equilibrio'] = raiz => {
   }));
   reiniciar();
 
-  // ---------- filminho: equilíbrio dinâmico ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const bola = c => `<span style="display:block;width:18px;height:18px;border-radius:50%;background:${c}"></span>`;

@@ -1,7 +1,7 @@
 aulasMM.aulas['areas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br, num = v => br(v, Number.isInteger(v) ? 0 : 1);
-  const U = 24, X0 = 16, Y0 = 194; // 1 m = 24 px; malha de 12 × 7
+  const U = 24, X0 = 16, Y0 = 194;
   const P = (x, y) => `${X0 + x * U},${Y0 - y * U}`;
   const ROTULOS = {
     retangulo: ['Base', 'Altura'], triangulo: ['Base', 'Altura'], paralelogramo: ['Base', 'Altura'],
@@ -63,7 +63,6 @@ aulasMM.aulas['areas'] = raiz => {
   raiz.querySelector('[data-fig="retangulo"]').setAttribute('aria-pressed', 'true');
   desenhar();
 
-  // ---------- filminho: o triângulo é metade do retângulo ----------
   const { ator, por } = aulasMM;
   const ROTEIROS = {
     metade: {

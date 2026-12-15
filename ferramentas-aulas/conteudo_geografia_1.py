@@ -1,4 +1,3 @@
-# Geografia, Módulos 1 (Cartografia) e 2 (Relevo, solos e recursos). Ver gerar-aulas.py.
 MATERIA = 'Geografia'
 CHAVE = 'geografia'
 ICONE = '🌎'

@@ -1,4 +1,3 @@
-// Teste do módulo qui3 (físico-química): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['qui3'] = [
   ['Uma reação com ΔH = −120 kJ/mol é:', ['endotérmica, pois absorve calor', 'exotérmica, pois libera calor', 'nem exo nem endotérmica'], 1, 'ΔH negativo: os produtos têm menos energia que os reagentes e o excesso sai como calor.'],

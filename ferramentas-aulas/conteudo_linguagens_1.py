@@ -1,4 +1,3 @@
-# Linguagens, Módulos 1 (Língua e comunicação), 2 (Leitura e sentido) e 3 (Gramática no texto). Ver gerar-aulas.py.
 MATERIA = 'Linguagens'
 CHAVE = 'linguagens'
 ICONE = '📖'

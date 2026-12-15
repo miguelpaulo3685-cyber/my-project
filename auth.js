@@ -7,7 +7,6 @@ const scrypt = promisify(crypto.scrypt);
 const DIAS_DE_SESSAO = 30;
 const TAMANHO_MINIMO_SENHA = 8;
 // Limite de cima: sem ele, alguém mandaria senhas enormes só para ocupar o
-// servidor calculando hash.
 const TAMANHO_MAXIMO_SENHA = 128;
 const TAMANHO_MAXIMO_EMAIL = 254;
 
@@ -21,9 +20,6 @@ async function criarHashDeSenha(senha) {
   return `${salt}:${hash.toString('hex')}`;
 }
 
-// Quando o e-mail não existe, o login responderia mais rápido (não há hash
-// para conferir), e pelo tempo daria para descobrir quem tem conta. Esta
-// função gasta o mesmo tempo de uma conferência de verdade.
 const SAL_FALSO = crypto.randomBytes(16).toString('hex');
 async function gastarTempoDeConferencia(senha) {
   await scrypt(String(senha).slice(0, TAMANHO_MAXIMO_SENHA), SAL_FALSO, 64);
@@ -43,7 +39,6 @@ async function senhaConfere(senha, guardado) {
 
 // ============ TOKENS DE SESSÃO ============
 // O token vai para o navegador; no banco fica só o hash dele. Assim, quem
-// conseguir ler a tabela de sessões não consegue entrar na conta de ninguém.
 
 function criarToken() {
   const token = crypto.randomBytes(32).toString('hex');
@@ -60,7 +55,6 @@ function validadeDaSessao() {
   return d;
 }
 
-// ============ VALIDAÇÕES ============
 
 function problemaNaSenha(senha) {
   if (typeof senha !== 'string' || senha.length < TAMANHO_MINIMO_SENHA) {
@@ -87,10 +81,6 @@ const PROVEDORES_CONHECIDOS = new Set([
   'bol.com.br', 'terra.com.br', 'ig.com.br', 'protonmail.com', 'proton.me'
 ]);
 
-// Confere o formato e pergunta ao DNS se o domínio realmente recebe e-mails.
-// Isso pega erro de digitação e domínio inventado. O que NÃO dá para saber por
-// aqui é se a caixa existe: só o Google sabe, e não conta para ninguém. Para
-// isso seria preciso enviar um e-mail de confirmação ou usar login do Google.
 async function problemaNoEmail(email) {
   if (typeof email !== 'string' || email.length > TAMANHO_MAXIMO_EMAIL ||
       !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) {
@@ -102,8 +92,6 @@ async function problemaNoEmail(email) {
     return `Você quis dizer @${DOMINIOS_COMUNS[dominio]}?`;
   }
 
-  // Provedores conhecidos recebem e-mail com certeza: consultar o DNS só
-  // abriria a chance de recusar um aluno por uma falha passageira de rede.
   if (PROVEDORES_CONHECIDOS.has(dominio)) return null;
 
   try {
@@ -113,21 +101,15 @@ async function problemaNoEmail(email) {
     if (erro.code === 'ENOTFOUND' || erro.code === 'ENODATA') {
       return `O domínio @${dominio} não existe ou não recebe e-mails.`;
     }
-    // DNS fora do ar não é culpa de quem está se cadastrando: deixa passar.
     console.error('Falha ao consultar DNS de', dominio, erro.code);
   }
   return null;
 }
 
-// ============ FREIOS ============
-// Contam pedidos por chave (IP, IP+e-mail...) dentro de uma janela de tempo.
-// Guardados em memória: reiniciam junto com o servidor, o que é aceitável
-// para o tamanho deste projeto.
 
 function criarFreio(limite, janelaMs) {
   const contagens = new Map();
 
-  // Sem essa faxina o mapa cresceria para sempre com IPs que não voltam.
   setInterval(() => {
     const agora = Date.now();
     for (const [chave, reg] of contagens) {
@@ -159,11 +141,9 @@ function criarFreio(limite, janelaMs) {
 // Sem isso, dá para testar milhares de senhas.
 const freioDeSenha = criarFreio(5, 15 * 60 * 1000);
 
-// ============ LOGIN COM GOOGLE ============
 // O botão do Google entrega ao navegador um "ID token" assinado. Quem confere
 // a assinatura é o próprio Google (rota tokeninfo); aqui conferimos que o
 // token foi emitido para o NOSSO site, que não venceu e que o e-mail foi
-// verificado pelo Google. Devolve { email, nome } ou null.
 const EMISSORES_GOOGLE = new Set(['accounts.google.com', 'https://accounts.google.com']);
 
 async function conferirTokenGoogle(credencial, clientId, buscar = fetch) {

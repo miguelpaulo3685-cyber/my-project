@@ -25,7 +25,6 @@ aulasMM.aulas['cinematica'] = raiz => {
     $('v-prev').setAttribute('d', caminho(vel, est.vMax, T_MAX));
   }
 
-  // ---------- gráficos ----------
   const GX = t => 26 + t / T_MAX * 138, GY = (y, max) => 98 - y / max * 88;
   function caminho(f, max, ate) {
     let d = '';
@@ -42,7 +41,6 @@ aulasMM.aulas['cinematica'] = raiz => {
     $('v-ponto').setAttribute('cx', GX(t)); $('v-ponto').setAttribute('cy', GY(vel(t), est.vMax));
   }
 
-  // ---------- cena ----------
   function ajustar() {
     const r = tela.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
     tela.width = Math.round(r.width * d); tela.height = Math.round(r.width * 0.45 * d);
@@ -59,7 +57,6 @@ aulasMM.aulas['cinematica'] = raiz => {
     c.beginPath(); c.moveTo(0, PISTA + 8); c.lineTo(W, PISTA + 8); c.stroke(); c.setLineDash([]);
     c.fillStyle = '#efe9da'; c.fillRect(0, PISTA + 22, W, H - PISTA - 22);
 
-    // régua em metros
     c.fillStyle = '#3b382f'; c.strokeStyle = '#3b382f'; c.lineWidth = 1; c.font = '600 9px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'top';
     for (let i = 0; i <= 5; i++) {
       const s = est.L * i / 5, x = PX(s);
@@ -67,7 +64,6 @@ aulasMM.aulas['cinematica'] = raiz => {
       c.fillText(br(s, est.L < 50 && s % 1 ? 1 : 0) + ' m', x, PISTA + 32);
     }
 
-    // marcas a cada segundo
     c.textBaseline = 'bottom'; c.font = '600 8px Inter, sans-serif';
     for (let n = 0; n <= Math.floor(Math.min(est.t, est.fim) + 1e-6); n++) {
       const x = PX(pos(n));
@@ -75,7 +71,6 @@ aulasMM.aulas['cinematica'] = raiz => {
       c.fillStyle = '#2b2a26'; c.fillText(n + ' s', x, PISTA - 19);
     }
 
-    // carro
     const x = PX(pos(est.t)), y = PISTA + 2;
     c.fillStyle = '#c0392b';
     c.beginPath(); c.roundRect(x - 26, y - 14, 34, 12, 4); c.fill();
@@ -83,10 +78,9 @@ aulasMM.aulas['cinematica'] = raiz => {
     c.fillStyle = '#d6ecf7'; c.fillRect(x - 16, y - 20, 13, 6);
     c.fillStyle = '#1c1c1f';
     for (const dx of [-18, 0]) { c.beginPath(); c.arc(x + dx, y - 1, 4.5, 0, 7); c.fill(); }
-    if (vel(est.t) > 0.2 && est.a < 0) { c.fillStyle = '#ff5a4a'; c.fillRect(x - 28, y - 12, 3, 4); } // luz de freio
+    if (vel(est.t) > 0.2 && est.a < 0) { c.fillStyle = '#ff5a4a'; c.fillRect(x - 28, y - 12, 3, 4); }
   }
 
-  // ---------- painel ----------
   let ultimo = '';
   function leituras() {
     const t = est.t, v = vel(t), s = pos(t);
@@ -108,7 +102,7 @@ aulasMM.aulas['cinematica'] = raiz => {
   function quadro(agora) {
     if (!vivo) return;
     const dt = Math.min(0.05, (agora - antes) / 1000 || 0); antes = agora;
-    if (est.t < T_MAX) est.t = Math.min(T_MAX, est.t + dt * 1.6); // um pouco mais rápido que o tempo real
+    if (est.t < T_MAX) est.t = Math.min(T_MAX, est.t + dt * 1.6);
     desenhar(); graficos(); leituras();
     requestAnimationFrame(quadro);
   }

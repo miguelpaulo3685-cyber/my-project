@@ -3,7 +3,6 @@ aulasMM.aulas['piramide-etaria'] = raiz => {
   const br = aulasMM.br;
   const FAIXAS = ['0–9', '10–19', '20–29', '30–39', '40–49', '50–59', '60–69', '70–79', '80+'];
 
-  // de cima (80+) para baixo (0–9)
   const piramide = $('piramide');
   const linhas = FAIXAS.map((nome, i) => {
     const d = document.createElement('div');
@@ -13,15 +12,13 @@ aulasMM.aulas['piramide-etaria'] = raiz => {
   });
   [...linhas].reverse().forEach(l => piramide.appendChild(l.el));
 
-  // Modelo simplificado: cada geração é maior ou menor que a anterior conforme
-  // os filhos por mulher (2,1 repõe), e parte dela sobrevive até cada idade.
   function populacao(filhos, vida) {
     const porDecada = Math.pow(filhos / 2.1, 10 / 32);
     return FAIXAS.map((_, i) => {
       const idade = 10 * i + 5;
       const vivos = Math.exp(-Math.pow(idade / (1.25 * vida), 3));
       const geracao = Math.pow(porDecada, -i) * vivos;
-      const extra = Math.max(0, i - 5) * 0.06; // mulheres vivem mais, em média
+      const extra = Math.max(0, i - 5) * 0.06;
       return { h: geracao * (1 - extra), m: geracao * (1 + extra) };
     });
   }

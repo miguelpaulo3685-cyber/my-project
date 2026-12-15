@@ -2,7 +2,6 @@ aulasMM.aulas['juros'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const reais = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 
-  // ---------- simulador ----------
   const C = 1000;
   function simular() {
     const i = Number($('taxa').value) / 100, n = Number($('meses').value);
@@ -24,10 +23,8 @@ aulasMM.aulas['juros'] = raiz => {
   for (const id of ['taxa', 'meses']) $(id).addEventListener('input', simular);
   simular();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
-  // Coluna empilhada: a dívida inicial embaixo e os juros de cada mês por cima.
   const coluna = (p, x, partes) => {
     const el = ator(p, `<div class="au-coluna-juros">${partes.map(([h, cls, t]) => `<i class="${cls}" style="height:${h}px">${t}</i>`).join('')}</div>`, x, 84);
     el.style.transform = 'translate(-50%, -100%)';

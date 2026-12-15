@@ -4,9 +4,9 @@ aulasMM.aulas['luz-espelhos'] = raiz => {
   function desenhar() {
     const ang = Number($('ang').value), t = rad(ang);
     $('o').textContent = ang + '°';
-    const cx = 160, cy = 160, L = 140; // ponto onde o raio bate no espelho (embaixo)
-    const ix = cx - L * Math.sin(t), iy = cy - L * Math.cos(t); // de onde vem o laser
-    const rx = cx + L * Math.sin(t), ry = cy - L * Math.cos(t); // para onde vai o refletido
+    const cx = 160, cy = 160, L = 140;
+    const ix = cx - L * Math.sin(t), iy = cy - L * Math.cos(t);
+    const rx = cx + L * Math.sin(t), ry = cy - L * Math.cos(t);
     const arco = (a1, a2, r) => `M${cx + r * Math.sin(a1)} ${cy - r * Math.cos(a1)} A${r} ${r} 0 0 ${a2 > a1 ? 1 : 0} ${cx + r * Math.sin(a2)} ${cy - r * Math.cos(a2)}`;
     $('graf').innerHTML = `<rect x="20" y="160" width="280" height="10" fill="#bfe3ff" stroke="currentColor"/>
       <line x1="${cx}" y1="160" x2="${cx}" y2="14" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><text x="${cx + 4}" y="22">normal</text>
@@ -22,7 +22,6 @@ aulasMM.aulas['luz-espelhos'] = raiz => {
   $('ang').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: AMBULÂNCIA no retrovisor ----------
   const { ator, por } = aulasMM;
   const palavra = inv => `<span style="display:inline-block;font:900 20px var(--fonte);color:var(--errado);${inv ? 'transform:scaleX(-1)' : ''}">AMBULÂNCIA</span>`;
   const ROTEIROS = {

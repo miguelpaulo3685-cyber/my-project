@@ -2,7 +2,6 @@ aulasMM.aulas['solidos-3d'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = (n, c = 1) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: c });
   const PI = 3.14;
-  // Sólidos: medidas [chave, nome, mín, máx, inicial], volume, área total, fórmula e o sólido de comparação.
   const SOLIDOS = {
     cubo: { nome: 'Cubo', ic: '🧊', med: [['a', 'Aresta', 2, 8, 5]], vol: m => m.a ** 3, area: m => 6 * m.a ** 2, formula: 'V = a³', planifica: true },
     prisma: { nome: 'Prisma', ic: '🔺', med: [['l', 'Lado da base', 2, 8, 5], ['h', 'Altura', 2, 10, 7]], vol: m => Math.sqrt(3) / 4 * m.l ** 2 * m.h, area: m => Math.sqrt(3) / 2 * m.l ** 2 + 3 * m.l * m.h, formula: 'V = área da base × altura (base: triângulo equilátero)' },
@@ -15,7 +14,6 @@ aulasMM.aulas['solidos-3d'] = raiz => {
   let vivo = true, pedido = 0, giro = !aulasMM.calmo, ro = null, renderer = null, T = null;
   const palco = $('palco');
 
-  // ---------- painel (funciona mesmo antes do 3D carregar) ----------
   function painel() {
     const S = SOLIDOS[tipo];
     $('solidos').innerHTML = Object.entries(SOLIDOS).map(([id, s]) => `<button type="button" data-t="${id}" aria-pressed="${id === tipo}"><b>${s.ic}</b>${s.nome}</button>`).join('');
@@ -56,7 +54,6 @@ aulasMM.aulas['solidos-3d'] = raiz => {
   medidas = Object.fromEntries(SOLIDOS[tipo].med.map(([k, , , , v]) => [k, v]));
   painel(); atualizar();
 
-  // ---------- cena 3D (three.js, baixado só aqui) ----------
   let cena, camera, mesa, matSolido, matFantasma, matAgua, matLinha, dist = 6.2, yaw = 0.7, pitch = 0.42;
   const ESC = 0.32;
   function geometria(t, m) {
@@ -69,7 +66,6 @@ aulasMM.aulas['solidos-3d'] = raiz => {
   }
   const altura = (t, m) => (t === 'esfera' ? 2 * m.r : t === 'cubo' ? m.a : m.h) * ESC;
   const comBordas = (geo, mat) => { const g = new T.Group(); g.add(new T.Mesh(geo, mat)); g.add(new T.LineSegments(new T.EdgesGeometry(geo, 25), matLinha)); return g; };
-  // Planificação do cubo: base parada, quatro faces presas nas arestas da base e a tampa presa na face de trás.
   function rede(a, t) {
     const g = new T.Group(), L = a * ESC, face = () => comBordas(new T.PlaneGeometry(L, L), matSolido), ang = t * Math.PI / 2;
     const base = face(); base.rotation.x = -Math.PI / 2; g.add(base);
@@ -122,7 +118,6 @@ aulasMM.aulas['solidos-3d'] = raiz => {
     ro = new ResizeObserver(() => { const w = palco.clientWidth, h = palco.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); pedir(); });
     ro.observe(palco);
     $('dica').textContent = 'arraste para girar · pinça para aproximar';
-    // Girar com o dedo ou o mouse; aproximar com pinça ou rodinha.
     const toques = new Map(); let pinca = 0;
     palco.addEventListener('pointerdown', e => { palco.setPointerCapture(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]); giro = false; $('dica').hidden = true; });
     palco.addEventListener('pointermove', e => {

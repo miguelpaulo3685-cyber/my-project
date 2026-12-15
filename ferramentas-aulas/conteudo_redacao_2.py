@@ -1,4 +1,3 @@
-# Redação, Módulos 3 a 5: as competências uma a uma e a revisão final. Ver gerar-aulas.py.
 MATERIA = 'Redação'
 CHAVE = 'redacao'
 ICONE = '✍️'

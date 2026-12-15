@@ -1,4 +1,3 @@
-// Curso de Gráficos e tabelas (Matemática · Módulo 4). Conteúdo próprio do M&M Estudos.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);

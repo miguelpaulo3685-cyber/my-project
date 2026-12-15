@@ -2,7 +2,7 @@ aulasMM.aulas['leis-newton'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  const X0 = 62, ESC = 246 / 30; // 30 m de pista entre x = 62 e 308
+  const X0 = 62, ESC = 246 / 30;
   let quadro = null;
   function cena(t) {
     const F = Number($('f').value), m = Number($('m').value), a = F / m;

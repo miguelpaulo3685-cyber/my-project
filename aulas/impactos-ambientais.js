@@ -1,7 +1,6 @@
 aulasMM.aulas['impactos-ambientais'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- lagoa ----------
   function lagoa() {
     const n = Number($('nutri').value);
     $('o-nutri').textContent = ['nenhum', 'pouco', 'pouco', 'médio', 'médio', 'muito', 'muito', 'muito', 'demais', 'demais', 'demais'][n];
@@ -24,7 +23,6 @@ aulasMM.aulas['impactos-ambientais'] = raiz => {
   $('nutri').addEventListener('input', lagoa);
   lagoa();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const E = (e, tam = 28) => `<span style="font-size:${tam}px">${e}</span>`;

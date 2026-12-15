@@ -1,4 +1,3 @@
-# Sociologia, Módulos 1 (Os clássicos), 2 (Cultura e identidade) e 3 (Trabalho). Ver gerar-aulas.py.
 MATERIA = 'Sociologia'
 CHAVE = 'sociologia'
 ICONE = '👥'

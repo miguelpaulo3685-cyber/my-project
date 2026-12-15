@@ -1,15 +1,9 @@
-// Turmas e grupos: onde a comunidade começa pequena.
-//
-// Grupos por objetivo (Medicina, Direito...) são abertos: qualquer um com
-// conta entra. Turmas são criadas pelos alunos (a sala da escola, o grupo do
-// cursinho) e só entra quem tem o código de convite. Cada grupo tem o próprio
-// feed (posts com grupo_id) e o próprio ranking do desafio da semana.
 
 const crypto = require('crypto');
 const imagens = require('./imagens');
 const { registrarAtividade } = require('./comunidade');
 
-const LETRAS_DO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sem 0/O e 1/I, que confundem
+const LETRAS_DO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const MAXIMO_DE_TURMAS_CRIADAS = 10;
 
 function novoCodigo() {
@@ -17,8 +11,6 @@ function novoCodigo() {
   return Array.from(bytes, b => LETRAS_DO_CODIGO[b % LETRAS_DO_CODIGO.length]).join('');
 }
 
-// Pode ver e postar no feed do grupo? Turma: só membros. Objetivo: ler é
-// para quem tem conta; postar, só membros.
 async function acessoAoGrupo(pool, grupoId, usuario) {
   const g = await pool.query('SELECT tipo FROM grupos WHERE id = $1', [grupoId]);
   if (!g.rows[0]) return { existe: false };
@@ -42,7 +34,6 @@ function registrarGrupos(app, { pool, auth, limitar, exigirLogin }) {
   const resumo = (g, eu) => ({
     id: g.id, nome: g.nome, descricao: g.descricao, tipo: g.tipo, membros: g.membros,
     sou_membro: Boolean(g.papel), papel: g.papel || null,
-    // O código só aparece para quem já está na turma (para convidar os colegas).
     ...(g.tipo === 'turma' && g.papel ? { codigo: g.codigo } : {})
   });
 
@@ -105,7 +96,7 @@ function registrarGrupos(app, { pool, auth, limitar, exigirLogin }) {
             `INSERT INTO grupos (nome, descricao, tipo, codigo, criador_id) VALUES ($1, $2, 'turma', $3, $4) RETURNING id, codigo`,
             [nome, descricao, novoCodigo(), req.usuario.id]
           )).rows[0];
-        } catch (erro) { if (erro.code !== '23505') throw erro; } // código repetido: sorteia outro
+        } catch (erro) { if (erro.code !== '23505') throw erro; }
       }
       await pool.query(`INSERT INTO grupo_membros (grupo_id, usuario_id, papel) VALUES ($1, $2, 'dono')`, [grupo.id, req.usuario.id]);
       res.status(201).json({ id: grupo.id, codigo: grupo.codigo });
@@ -115,7 +106,6 @@ function registrarGrupos(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Entrar numa turma pelo código de convite.
   app.post('/api/grupos/entrar', exigirLogin, freioEntrar, async (req, res) => {
     const codigo = String(req.body?.codigo || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (codigo.length !== 6) return res.status(400).json({ error: 'O código tem 6 letras e números.' });
@@ -130,7 +120,6 @@ function registrarGrupos(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Entrar num grupo por objetivo (aberto).
   app.post('/api/grupos/:id/entrar', exigirLogin, freioEntrar, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Grupo não encontrado.' });
@@ -142,7 +131,6 @@ function registrarGrupos(app, { pool, auth, limitar, exigirLogin }) {
       const existe = await pool.query(`SELECT tipo, nome FROM grupos WHERE id = $1`, [id]);
       if (!existe.rows[0]) return res.status(404).json({ error: 'Grupo não encontrado.' });
       if (existe.rows[0].tipo !== 'objetivo') return res.status(403).json({ error: 'Para entrar numa turma você precisa do código de convite.' });
-      // Só grupos por objetivo viram atividade: turma é coisa privada.
       if (r.rowCount > 0) await registrarAtividade(pool, { usuarioId: req.usuario.id, tipo: 'grupo', texto: existe.rows[0].nome, alvoId: id });
       res.json({ entrou: r.rowCount > 0 });
     } catch (erro) {
@@ -151,8 +139,6 @@ function registrarGrupos(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Sair. Se o dono sai, a turma passa para o membro mais antigo; se ninguém
-  // sobra, a turma é apagada junto com o feed dela.
   app.post('/api/grupos/:id/sair', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Grupo não encontrado.' });
@@ -174,7 +160,6 @@ function registrarGrupos(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // O dono da turma ou um administrador apaga a turma inteira.
   app.delete('/api/grupos/:id', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Grupo não encontrado.' });

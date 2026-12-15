@@ -1,23 +1,15 @@
-// Canais automáticos dos Reels: a equipe escolhe canais do YouTube e o servidor
-// confere de 3 em 3 horas se eles postaram Shorts novos. Cada vídeo novo entra
-// na fila de aprovação dos Reels (ou direto no ar, se o canal for marcado como
-// confiável). Usa o feed público do canal: não precisa de chave do YouTube.
-//
-// O TikTok não tem feed público, então só o YouTube entra aqui.
 
 const { infoDoVideo } = require('./reels');
 
 const INTERVALO = 3 * 60 * 60 * 1000;
-const POR_BUSCA = 5;         // no máximo 5 vídeos novos por canal a cada busca
-const DIAS_ATRAS = 30;       // ao seguir um canal, traz os Shorts do último mês
+const POR_BUSCA = 5;
+const DIAS_ATRAS = 30;
 const TIPOS = ['resolucao', 'dica'];
 const AREAS = ['linguagens', 'humanas', 'natureza', 'matematica', 'redacao'];
-// Sem isso, servidor na Europa recebe a página de consentimento de cookies.
 const CABECALHOS = { 'User-Agent': 'Mozilla/5.0 (M&M Estudos)', Cookie: 'SOCS=CAI; CONSENT=YES+1', 'Accept-Language': 'pt-BR' };
 
 const ID_CANAL = /^UC[\w-]{22}$/;
 
-// youtube.com/channel/UC..., youtube.com/@nome (e /@nome/shorts), ou o código UC... sozinho.
 function lerLinkCanal(link) {
   const texto = typeof link === 'string' ? link.trim() : '';
   if (ID_CANAL.test(texto)) return { id: texto };
@@ -32,7 +24,6 @@ function lerLinkCanal(link) {
   return handle ? { handle: handle[1] } : null;
 }
 
-// @nome -> UC...: o código aparece no HTML da página do canal.
 async function idDoHandle(handle, buscar = fetch) {
   try {
     const r = await buscar(`https://www.youtube.com/${handle}`, { headers: CABECALHOS, signal: AbortSignal.timeout(10000) });
@@ -45,7 +36,6 @@ async function idDoHandle(handle, buscar = fetch) {
 
 const desfazer = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
-// Feed do canal: os 15 vídeos mais recentes, com código, título e data.
 function lerFeed(xml) {
   const nome = (xml.match(/<author>\s*<name>([^<]*)<\/name>/) || [])[1];
   const videos = [];
@@ -64,8 +54,6 @@ async function buscarFeed(canalId, buscar = fetch) {
   return lerFeed(await r.text());
 }
 
-// Short abre em /shorts/ID; vídeo comum é mandado para /watch. Na dúvida, aceita
-// (vai para a fila e um administrador decide).
 async function ehShort(id, buscar = fetch) {
   try {
     const r = await buscar(`https://www.youtube.com/shorts/${id}`, { method: 'HEAD', redirect: 'manual', headers: CABECALHOS, signal: AbortSignal.timeout(8000) });
@@ -105,9 +93,6 @@ async function buscarNovos(pool, buscar = fetch) {
   return novos;
 }
 
-// canais-iniciais.json: lista que a equipe manda ([{ "link", "tipo", "area", "direto" }]).
-// Ao ligar, o servidor passa a seguir os que ainda não segue. Canal removido pelo
-// site volta no próximo início se continuar no arquivo: tire-o daqui também.
 async function seguirCanaisIniciais(pool, arquivo = require('path').join(__dirname, 'canais-iniciais.json'), buscar = fetch) {
   let lista;
   try { lista = JSON.parse(require('fs').readFileSync(arquivo, 'utf8')); } catch (e) { return 0; }

@@ -3,10 +3,9 @@ aulasMM.aulas['conservacao-energia'] = raiz => {
   const br = aulasMM.br;
   const G = 10;
   let atrito = 0, quadro = null;
-  // Pista: altura (m) em função de x (0 a 1). Vale em U com uma lombada no meio.
   const altura = (x, h0) => {
-    const vale = h0 * (Math.cos(x * 2 * Math.PI) + 1) / 2; // h0 nas pontas, 0 no meio
-    return vale + 8 * Math.exp(-(((x - 0.5) / 0.06) ** 2)); // lombada de 8 m no centro
+    const vale = h0 * (Math.cos(x * 2 * Math.PI) + 1) / 2;
+    return vale + 8 * Math.exp(-(((x - 0.5) / 0.06) ** 2));
   };
   const PX = x => 20 + x * 280, PY = h => 175 - h * 3;
   function pista(h0) {
@@ -25,11 +24,9 @@ aulasMM.aulas['conservacao-energia'] = raiz => {
       ${barra(0, Ep, '#62a8ea', 'altura (Ep)')}${barra(1, Ec, '#e9b949', 'movimento (Ec)')}${barra(2, perdido, 'var(--errado)', 'calor')}`;
     return { Ec, h };
   }
-  // A velocidade sai da própria energia: v = √(2 · (E − g · h)). Sem atrito, E não muda
-  // (volta sempre à mesma altura); com atrito, E diminui a cada metro andado.
   function soltar() {
     cancelAnimationFrame(quadro);
-    const h0 = Number($('h').value), L = 280 / 3; // a pista tem ~93 m na horizontal
+    const h0 = Number($('h').value), L = 280 / 3;
     let x = 0.0005, dir = 1, E = G * h0, antes = 0, tempo = 0, parado = 0;
     const passo = agora => {
       const dt = antes ? Math.min(0.03, (agora - antes) / 1000) * 1.6 : 0; antes = agora; tempo += dt;
@@ -37,8 +34,8 @@ aulasMM.aulas['conservacao-energia'] = raiz => {
         const h = altura(x, h0), v = Math.sqrt(Math.max(0, 2 * (E - G * h)));
         const inclin = (altura(x + 1e-4, h0) - altura(x - 1e-4, h0)) / 2e-4 / L;
         const ds = Math.max(v, 0.3) * dt / 20, nx = x + dir * ds / Math.sqrt(1 + inclin * inclin) / L;
-        if (nx <= 0 || nx >= 1 || G * altura(nx, h0) > E) { dir = -dir; continue; } // não tem energia para subir mais: volta
-        x = nx; E -= atrito * 0.12 * G * ds; // atrito: tira energia proporcional ao caminho
+        if (nx <= 0 || nx >= 1 || G * altura(nx, h0) > E) { dir = -dir; continue; }
+        x = nx; E -= atrito * 0.12 * G * ds;
       }
       const { Ec } = cena(x, E, h0);
       parado = Ec < 0.3 && atrito ? parado + dt : 0;
@@ -61,7 +58,6 @@ aulasMM.aulas['conservacao-energia'] = raiz => {
   $('soltar').addEventListener('click', soltar);
   resumo();
 
-  // ---------- filminho: a usina hidrelétrica ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

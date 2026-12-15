@@ -1,7 +1,6 @@
 aulasMM.aulas['parasitologia'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [nome, origem (emoji), rótulo da origem, entrada (boca/pe/braco), causador, prevenção curta, explicação]
   const DOENCAS = {
     lombriga: ['Lombriga', '🥬', 'água e verduras com ovos', 'boca', 'Ascaris (verme)', 'saneamento e higiene', 'Os ovos saem nas fezes de quem está doente. Sem esgoto, contaminam a água e as verduras. Lavar as mãos e os alimentos e beber água tratada evita.'],
     amarelao: ['Amarelão', '🦶', 'solo com larvas', 'pe', 'Ancylostoma (verme)', 'andar calçado', 'A larva vive no solo contaminado por fezes e entra pela pele dos pés descalços. No intestino, o verme suga sangue e causa anemia: a pessoa fica fraca e amarelada.'],
@@ -31,7 +30,6 @@ aulasMM.aulas['parasitologia'] = raiz => {
   raiz.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { d = b.dataset.d; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: ciclo da esquistossomose ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const E = e => `<span style="font-size:34px">${e}</span>`;

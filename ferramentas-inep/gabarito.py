@@ -1,4 +1,3 @@
-# Lê o gabarito oficial do INEP (caderno azul) -> {"1-ingles": "C", "1-espanhol": "C", "6": "E", ...}
 import re, subprocess, sys, json
 def ler(pdf):
     t = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout

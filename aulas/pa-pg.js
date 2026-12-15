@@ -26,7 +26,6 @@ aulasMM.aulas['pa-pg'] = raiz => {
   ['a1', 'r'].forEach(id => $(id).addEventListener('input', desenhar));
   desenhar();
 
-  // ---------- filminho: somar × dobrar ----------
   const { ator, por } = aulasMM;
   const N = (t, c = '') => `<span class="au-numero ${c}">${t}</span>`;
   const ROTEIROS = {

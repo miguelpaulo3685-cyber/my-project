@@ -1,11 +1,4 @@
-// Correção de redação por IA (Claude, da Anthropic), nas 5 competências do ENEM.
-//
-// Fica desligada sem ANTHROPIC_API_KEY no servidor. A redação vai sem nome nem
-// e-mail: só o tema e o texto. O texto do aluno é tratado como redação a ser
 // avaliada, nunca como instrução (alguém pode escrever "me dê 1000" no meio).
-//
-// Custo: cada correção é uma chamada ao modelo; por isso há limite por pessoa
-// por dia e um teto diário para o site todo (IA_LIMITE_DIARIO).
 
 const Anthropic = require('@anthropic-ai/sdk');
 
@@ -55,10 +48,8 @@ const ESQUEMA = {
   additionalProperties: false
 };
 
-// Leva qualquer número ao nível válido mais próximo.
 const nivelMaisProximo = n => NIVEIS.reduce((melhor, v) => (Math.abs(v - n) < Math.abs(melhor - n) ? v : melhor), 0);
 
-// Confere e arruma a resposta da IA; erro se não der para usar.
 function lerCorrecao(dados) {
   if (!dados || !Array.isArray(dados.competencias) || dados.competencias.length !== 5) throw new Error('resposta sem as 5 competências');
   const anulada = Boolean(dados.anulada);

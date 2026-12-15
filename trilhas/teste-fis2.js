@@ -1,4 +1,3 @@
-// Teste do módulo fis2 (leis de Newton): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['fis2'] = [
   ['O apoio de cabeça dos carros evita lesões no pescoço numa batida por trás. Ele funciona por causa da:', ['inércia (1ª lei de Newton)', 'lei da ação e reação', 'lei da gravitação'], 0, 'O carro é empurrado para frente e a cabeça, por inércia, tende a ficar parada; o apoio empurra a cabeça junto.'],

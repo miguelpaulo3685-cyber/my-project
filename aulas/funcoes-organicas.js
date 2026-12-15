@@ -1,7 +1,6 @@
 aulasMM.aulas['funcoes-organicas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [nome, emoji, antes do grupo, grupo, depois, função, nome do grupo, onde aparece, explicação]
   const COMPS = {
     etanol: ['Etanol', '🍺', 'CH₃–CH₂–', 'OH', '', 'álcool', 'hidroxila (–OH)', 'combustível, bebidas', 'O –OH ligado a um carbono de cadeia faz do etanol um álcool. Ele mistura bem com água por causa desse grupo.'],
     vinagre: ['Ácido acético', '🫙', 'CH₃–', 'COOH', '', 'ácido carboxílico', 'carboxila (–COOH)', 'vinagre', 'O –COOH libera H⁺ na água: é por isso que o vinagre é azedo. Nome oficial: ácido etanoico.'],
@@ -25,7 +24,6 @@ aulasMM.aulas['funcoes-organicas'] = raiz => {
   raiz.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { c = b.dataset.c; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: do vinho ao vinagre ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero">${t}</span>`;
   const F = (a, g) => `<span style="font:800 22px var(--fonte)">${a}<span style="color:#e9b949">${g}</span></span>`;

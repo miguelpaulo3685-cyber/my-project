@@ -2,7 +2,6 @@ aulasMM.aulas['concentracao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // Posições fixas (de 0 a 1) para os grãos de açúcar dentro do líquido
   const GRAOS = Array.from({ length: 20 }, (_, k) => [((k * 37) % 19) / 19, ((k * 53) % 17) / 17]);
   function desenhar() {
     const m = Number($('m').value), v = Number($('v').value), C = m / (v / 1000);
@@ -25,7 +24,6 @@ aulasMM.aulas['concentracao'] = raiz => {
   $('v').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: qual é mais doce? ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const copo = (h, a) => `<span style="display:block;width:64px;height:90px;border:3px solid currentColor;border-top:none;border-radius:0 0 10px 10px;position:relative;opacity:.9">

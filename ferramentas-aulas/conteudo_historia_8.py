@@ -1,4 +1,3 @@
-# História, Módulo 8: América e África (pedido de 11/12: os assuntos que faltavam). Ver gerar-aulas.py.
 MATERIA = 'História'
 
 MODULOS = [{

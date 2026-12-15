@@ -2,7 +2,6 @@ aulasMM.aulas['propriedades-organicas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [nome, fórmula, ponto de ebulição (°C), força entre moléculas, mistura com água, explicação]
   const COMPS = [
     ['Metano', 'CH₄', -162, 'fraca (London)', 'não', 'Molécula pequena e apolar: as moléculas mal se atraem. É gás mesmo muito frio.'],
     ['Propano', 'C₃H₈', -42, 'fraca (London)', 'não', 'Maior que o metano, mas ainda apolar e pequeno: gás em temperatura ambiente. Está no gás de cozinha.'],
@@ -36,7 +35,6 @@ aulasMM.aulas['propriedades-organicas'] = raiz => {
   raiz.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { k = Number(b.dataset.k); desenhar(); }));
   desenhar();
 
-  // ---------- filminho: o que mistura com água ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const copo = (camadas) => `<span style="display:flex;flex-direction:column;justify-content:flex-end;width:60px;height:86px;border:3px solid currentColor;border-top:none;border-radius:0 0 10px 10px;overflow:hidden">${camadas}</span>`;

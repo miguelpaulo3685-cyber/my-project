@@ -1,4 +1,3 @@
-// Curso de Sólidos em 3D: poliedros, Euler e planificações (Matemática · Módulo 6). Conteúdo próprio do M&M Estudos.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);
@@ -64,7 +63,6 @@
     },
     c2(raiz) {
       const d = $(raiz, 'd2-d');
-      // planificação em cruz: faces 1 (centro), 2 (cima), 5 (baixo), 3 (esq), 4 (dir), 6 (abaixo do 5)
       const des = () => {
         const D = +d.value / 100, s = 22, enc = 1 - 0.55 * D;
         const sq = (x, y, w, h, n, cor) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${cor}" opacity=".55" stroke="currentColor" stroke-width=".5"/><text x="${x + w / 2}" y="${y + h / 2 + 3}" font-size="9" text-anchor="middle" fill="currentColor">${n}</text>`;

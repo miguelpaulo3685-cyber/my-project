@@ -1,4 +1,3 @@
-// Teste do módulo bio2 (citologia e bioquímica celular): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['bio2'] = [
   ['Qual é a principal função dos carboidratos, como o amido do arroz?', ['Fornecer energia rápida', 'Formar anticorpos', 'Guardar a informação genética'], 0, 'Carboidratos são a principal fonte de energia rápida para as células.'],

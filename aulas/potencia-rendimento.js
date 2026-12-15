@@ -2,7 +2,6 @@ aulasMM.aulas['potencia-rendimento'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [potência (W), rendimento, o que é útil, texto]
   const APARELHOS = {
     incandescente: [60, 0.05, 'luz', 'Só uns 5% viram luz: o resto esquenta o ambiente. Por isso ela é quente ao toque e foi saindo do mercado.'],
     led: [9, 0.4, 'luz', 'A LED de 9 W dá a mesma luz que a incandescente de 60 W: transforma uma parte muito maior em luz e quase não esquenta.'],
@@ -27,7 +26,6 @@ aulasMM.aulas['potencia-rendimento'] = raiz => {
   raiz.querySelectorAll('[data-ap]').forEach(b => b.addEventListener('click', () => { ap = b.dataset.ap; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: subir a escada andando ou correndo ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

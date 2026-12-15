@@ -1,4 +1,3 @@
-# Linguagens, Módulos 6 (Modernismo e literatura contemporânea) e 7 (Artes, corpo e línguas estrangeiras). Ver gerar-aulas.py.
 MATERIA = 'Linguagens'
 CHAVE = 'linguagens'
 ICONE = '📖'

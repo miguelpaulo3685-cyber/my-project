@@ -40,7 +40,6 @@ aulasMM.aulas['microbiologia'] = raiz => {
   raiz.querySelectorAll('[data-grupo]').forEach(b => b.addEventListener('click', () => { grupo = b.dataset.grupo; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: o vírus usa a célula ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const V = '<span style="font-size:20px">🦠</span>';

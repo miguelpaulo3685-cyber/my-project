@@ -1,15 +1,6 @@
-// Cursos das trilhas (pedido do Miguel, 04/12): um assunto deixa de ser uma aula só e vira um curso com
-// profundidade de cursinho, sem perder o jeito interativo. Etapas:
-//   Aprender  – a aula interativa de sempre (Base) e capítulos com teoria completa, cada um com uma simulação;
-//   Praticar  – listas em 3 níveis (básico, ENEM, ENEM difícil), uma questão por vez, com resolução passo a passo;
-//   ENEM      – questões reais de provas anteriores, resolvidas;
-//   Fechar    – revisão (resumo e mapa) e teste final, que conclui o assunto na trilha.
-// O conteúdo de cada curso fica em aulas/cursos/<id>/ (curso.js e um .html por capítulo) e só é baixado
-// quando a pessoa abre o curso. O progresso de cada etapa vai para a trilha com o nome "<id>--<etapa>"
-// (feita) e, nas listas, a melhor nota em porcentagem.
 window.cursoMM = {
   cursos: {},
-  NOTA_FINAL: 70, // % no teste final para concluir o assunto
+  NOTA_FINAL: 70,
 
   chave: (id, etapa) => `${id}--${etapa}`,
   feita(t, id, etapa) { return !!t.aulas[this.chave(id, etapa)]; },
@@ -23,7 +14,6 @@ window.cursoMM = {
     salvarTrilha(t);
   },
 
-  // ---------- tela do curso ----------
   abrir(id) {
     const c = this.cursos[id], t = lerTrilha(), tela = document.getElementById('tela-aula');
     this.parar();
@@ -56,7 +46,6 @@ window.cursoMM = {
     </article>`;
   },
 
-  // ---------- uma etapa ----------
   etapa(id, etapaId) {
     const c = this.cursos[id], e = c.etapas.find(x => x.id === etapaId);
     this.parar();
@@ -100,14 +89,12 @@ window.cursoMM = {
     aulasMM.teste(raiz);
     const fn = this.cursos[id].capitulos?.[e.id], paradas = [];
     if (fn) paradas.push(fn(raiz));
-    // Filminhos do capítulo: <div class="au-filme" data-filme="nome">, roteiro em cursos[id].filmes
     const filmes = this.cursos[id].filmes || {};
     raiz.querySelectorAll('[data-filme]').forEach(el => { if (filmes[el.dataset.filme]) paradas.push(aulasMM.filme(el, filmes[el.dataset.filme])); });
     this.pararCap = () => paradas.forEach(p => { if (typeof p === 'function') p(); });
     if (e.tipo === 'revisao') this.lista(id, e, raiz.querySelector('#cr-teste-final'));
   },
 
-  // ---------- listas de questões: uma por vez, resolução passo a passo ----------
   lista(id, e, dentro = null, soEstas = null) {
     const tela = dentro || document.getElementById('tela-aula');
     const ordem = soEstas || e.questoes.map((_, k) => k);
@@ -181,7 +168,6 @@ window.cursoMM = {
     desenhar();
   },
 
-  // Revisão gerada a partir dos dados (mapa mental com 6 ideias, tabela-resumo e armadilhas), sem arquivo .html.
   htmlRevisao(c, r) {
     const pos = [[10, 30, 110], [430, 30, 530], [0, 160, 90], [460, 160, 550], [10, 290, 110], [430, 290, 530]];
     const larg = (i) => (i === 2 || i === 3 ? 180 : 200);
@@ -200,7 +186,6 @@ window.cursoMM = {
       <section class="au-bloco"><h2>As armadilhas que mais derrubam</h2><ul class="au-pegadinhas">${r.armadilhas.map(x => `<li>${x}</li>`).join('')}</ul></section>`;
   },
 
-  // Monta um curso no formato padrão: Base (aula interativa) + capítulos + 3 níveis + ENEM real + revisão.
   definir(id, d) {
     const L = (q, nivel) => q.map(x => ({ ...x, nivel }));
     this.cursos[id] = {
@@ -216,12 +201,10 @@ window.cursoMM = {
       ]
     };
   },
-  // Questão real do ENEM: texto em parágrafos, alternativas na ordem da prova.
   real(fonte, t, a, c, r, armadilha) {
     return { fonte, fixa: true, t: t.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join(''), a, c, r, armadilha };
   },
 
-  // Peças dos filminhos, iguais em todos os cursos (aulasMM.filme): barras, grades de 100, textos.
   kit() {
     const { ator, por } = aulasMM;
     const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;

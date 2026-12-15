@@ -1,17 +1,3 @@
-// Rumo ao curso: a pessoa escolhe o curso (e, se quiser, a faculdade) e a
-// nota de corte dele. O "nível" é a distância entre a nota dela e esse corte,
-// no lugar de XP: é um número real, que diz se ela passaria hoje.
-//
-// Nota do rumo: média das melhores notas TRI de cada área (tri_recordes) e da
-// melhor redação corrigida. Só vale com pelo menos 3 das 5 notas, senão uma
-// área boa sozinha já "passaria" em qualquer curso.
-//
-// Competição: rankings do mesmo curso (quem está mais perto do corte), geral
-// (% do caminho), da escola e da semana (quem mais subiu de segunda a domingo).
-// Quem mais subiu na semana passada ganha emblema. Recompensas só visuais.
-//
-// As notas de corte da lista são APROXIMADAS (média das federais no SISU,
-// ampla concorrência). A pessoa pode ajustar para a faculdade dela.
 
 const imagens = require('./imagens');
 const { podeVerNotasSql } = require('./privacidade-notas');
@@ -33,11 +19,9 @@ const CURSOS = [
 const CURSO_POR_ID = new Map(CURSOS.map(c => [c.id, c]));
 
 const AREAS = ['linguagens', 'ciencias-humanas', 'ciencias-natureza', 'matematica'];
-const MINIMO_DE_NOTAS = 3; // de 5 (4 áreas + redação)
+const MINIMO_DE_NOTAS = 3;
 const CORTE_MIN = 300, CORTE_MAX = 1000;
 
-// Marcos do caminho (faltam X pontos ou menos). Cada um vira um emblema.
-// O primeiro vem ao liberar a nota (3 das 5 notas), para ninguém começar sem nada.
 const MARCOS = [
   { id: 'rumo_inicio', falta: Infinity, emoji: '👣', nome: 'Primeiro passo' },
   { id: 'rumo_200', falta: 200, emoji: '🗺️', nome: 'Na estrada' },
@@ -48,12 +32,9 @@ const MARCOS = [
 ];
 const EMBLEMAS_DA_SEMANA = { campeao: 'rumo_campeao', podio: 'rumo_podio' };
 
-// Segunda-feira desta semana (e da anterior) no horário de Brasília, como data do banco.
 const SEGUNDA = "date_trunc('week', NOW() - INTERVAL '3 hours')::date";
 const HOJE = "(NOW() - INTERVAL '3 hours')::date";
 
-// Nota do rumo de cada pessoa: média das melhores notas por área e da melhor redação.
-// Redação: a nota da IA, ou a média das correções da comunidade (sem as anuladas).
 const NOTAS_SQL = `
   SELECT usuario_id, ROUND(AVG(nota))::int AS nota, COUNT(*)::int AS partes FROM (
     SELECT usuario_id, nota::numeric AS nota FROM tri_recordes WHERE area = ANY('{${AREAS.join(',')}}'::text[])
@@ -65,8 +46,6 @@ const NOTAS_SQL = `
       FROM redacoes r WHERE NOT r.oculto GROUP BY r.usuario_id
   ) p WHERE nota IS NOT NULL GROUP BY usuario_id`;
 
-// Quanto cada um subiu numa semana: última nota da semana menos a última de antes dela
-// (ou, para quem começou nessa semana, a primeira da semana).
 const SUBIDA_SQL = inicio => `
   SELECT f.usuario_id, f.nota - COALESCE(a.nota, p.nota) AS subida FROM
     (SELECT DISTINCT ON (usuario_id) usuario_id, nota FROM rumo_historico
@@ -76,9 +55,7 @@ const SUBIDA_SQL = inicio => `
     LEFT JOIN (SELECT DISTINCT ON (usuario_id) usuario_id, nota FROM rumo_historico
       WHERE dia >= ${inicio} AND dia < ${inicio} + 7 ORDER BY usuario_id, dia ASC) p USING (usuario_id)`;
 
-// ---------- contas puras (testadas em test/rumo.test.js) ----------
 
-// Situação de quem tem nota N e quer um curso de corte C.
 function situacao(nota, partes, corte) {
   if (nota === null || nota === undefined || partes < MINIMO_DE_NOTAS) {
     return { valida: false, faltam_notas: MINIMO_DE_NOTAS - (partes || 0) };
@@ -88,13 +65,11 @@ function situacao(nota, partes, corte) {
   return { valida: true, falta, pct, passou: falta <= 0 };
 }
 
-// Marcos já alcançados para quem está a "falta" pontos do corte.
 function marcosAlcancados(falta) {
   if (falta === null || falta === undefined) return [];
   return MARCOS.filter(m => falta <= m.falta).map(m => m.id);
 }
 
-// Limpa o que a pessoa mandou ao escolher a meta. Devolve { erro } ou a meta pronta.
 function validarMeta(corpo = {}) {
   const curso = CURSO_POR_ID.get(String(corpo.curso || ''));
   if (!curso) return { erro: 'Escolha um curso da lista.' };
@@ -108,7 +83,6 @@ function validarMeta(corpo = {}) {
   return { curso: curso.id, faculdade: faculdade || null, nota_corte: corte };
 }
 
-// Posições com empate (1, 2, 2, 4...) numa lista já ordenada.
 function comPosicoes(lista, chave) {
   let anterior, pos = 0;
   return lista.map((l, i) => {
@@ -118,14 +92,12 @@ function comPosicoes(lista, chave) {
   });
 }
 
-// ---------- banco ----------
 
 async function notaDe(pool, usuarioId) {
   const { rows } = await pool.query(`SELECT nota, partes FROM (${NOTAS_SQL}) n WHERE usuario_id = $1`, [usuarioId]);
   return rows[0] || { nota: null, partes: 0 };
 }
 
-// Quais das 5 notas a pessoa já tem (para mostrar o que falta fazer).
 async function partesDe(pool, usuarioId) {
   const { rows } = await pool.query(`SELECT area, nota FROM tri_recordes WHERE usuario_id = $1 AND area = ANY($2::text[])`, [usuarioId, AREAS]);
   const porArea = new Map(rows.map(r => [r.area, r.nota]));
@@ -133,9 +105,6 @@ async function partesDe(pool, usuarioId) {
   return [...AREAS.map(a => ({ parte: a, nota: porArea.has(a) ? porArea.get(a) : null })), { parte: 'redacao', nota: red ? red.nota : null }];
 }
 
-// Notas no formato do simulador do SISU (red, lin, hum, nat, mat; null = ainda não tem).
-// Simulado: a nota TRI de cada área no simulado MAIS RECENTE que a tem (é a prova "de verdade").
-// Treino: a melhor nota TRI de cada área nos blocos. Redação: a melhor corrigida, nas duas.
 const DO_SIMULADO = { linguagens: 'lin', humanas: 'hum', natureza: 'nat', matematica: 'mat' };
 const DO_TREINO = { linguagens: 'lin', 'ciencias-humanas': 'hum', 'ciencias-natureza': 'nat', matematica: 'mat', redacao: 'red' };
 const SQL_SIMULADO_SISU = `
@@ -152,8 +121,6 @@ async function notasParaSisu(pool, usuarioId) {
   return { simulado, treino };
 }
 
-// Guarda a nota de hoje de quem tem meta (base da subida da semana) e entrega os emblemas
-// dos marcos. Chamado depois de cada nota TRI nova e quando a pessoa abre o Rumo.
 async function anotar(pool, usuarioId) {
   const meta = (await pool.query('SELECT curso, nota_corte FROM rumo_metas WHERE usuario_id = $1', [usuarioId])).rows[0];
   if (!meta) return null;
@@ -168,7 +135,6 @@ async function anotar(pool, usuarioId) {
     const r = await pool.query('INSERT INTO arena_itens (usuario_id, item) VALUES ($1, $2) ON CONFLICT DO NOTHING', [usuarioId, id]);
     if (r.rowCount) novos.push(id);
   }
-  // Só o marco mais alto conquistado agora vai para a comunidade comemorar.
   if (novos.length) {
     const curso = (CURSO_POR_ID.get(meta.curso) || {}).nome || 'o curso';
     await registrarAtividade(pool, { usuarioId, tipo: 'rumo', texto: `${novos[novos.length - 1]}|${curso}` });
@@ -176,7 +142,6 @@ async function anotar(pool, usuarioId) {
   return { meta, nota, partes, situacao: s, novos };
 }
 
-// Campeões da semana passada: calculados uma vez, na primeira visita da semana nova.
 async function garantirCampeoes(pool) {
   const ja = await pool.query(`SELECT 1 FROM rumo_campeoes WHERE semana = ${SEGUNDA} - 7 LIMIT 1`);
   if (ja.rowCount) return;
@@ -184,7 +149,6 @@ async function garantirCampeoes(pool) {
     `SELECT s.usuario_id, s.subida FROM (${SUBIDA_SQL(`(${SEGUNDA} - 7)`)}) s
       JOIN rumo_metas m ON m.usuario_id = s.usuario_id
      WHERE s.subida > 0 ORDER BY s.subida DESC, s.usuario_id LIMIT 3`);
-  // Linha com posição 0 marca "semana já calculada", mesmo sem ninguém no pódio.
   await pool.query(`INSERT INTO rumo_campeoes (semana, posicao, usuario_id, subida) VALUES (${SEGUNDA} - 7, 0, NULL, 0)
                     ON CONFLICT DO NOTHING`);
   for (const [i, r] of rows.entries()) {
@@ -206,7 +170,6 @@ function registrarRumo(app, { pool, auth, limitar, exigirLogin }) {
   const marcoParaJson = m => ({ ...m, falta: Number.isFinite(m.falta) ? m.falta : null });
   app.get('/api/rumo/cursos', (req, res) => res.json({ cursos: CURSOS, minimo_de_notas: MINIMO_DE_NOTAS, marcos: MARCOS.map(marcoParaJson) }));
 
-  // Simulador do SISU (sisu.html): as 5 notas da pessoa, do último simulado e do treino.
   app.get('/api/sisu/minhas-notas', exigirLogin, async (req, res) => {
     try {
       res.json(await notasParaSisu(pool, req.usuario.id));
@@ -216,7 +179,6 @@ function registrarRumo(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Minha meta, minha nota e os marcos.
   app.get('/api/rumo', exigirLogin, async (req, res) => {
     try {
       garantirCampeoes(pool).catch(e => console.error('Erro nos campeões do rumo:', e.message));
@@ -267,7 +229,6 @@ function registrarRumo(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Rankings. Quem escolheu esconder as notas conta na posição, mas aparece sem nome nem foto.
   app.get('/api/rumo/ranking', exigirLogin, async (req, res) => {
     const tipo = TIPOS_DE_RANKING.includes(req.query.tipo) ? req.query.tipo : 'curso';
     const eu = req.usuario.id;

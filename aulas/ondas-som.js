@@ -3,7 +3,7 @@ aulasMM.aulas['ondas-som'] = raiz => {
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   let v = 340;
-  const METROS = 4; // a tela mostra 4 metros
+  const METROS = 4;
   function desenhar() {
     const f = Number($('f').value), a = Number($('a').value), lambda = v / f;
     $('of').textContent = f + ' Hz'; $('oa').textContent = ['', 'fraco', 'baixo', 'médio', 'alto', 'muito alto'][a];
@@ -23,7 +23,6 @@ aulasMM.aulas['ondas-som'] = raiz => {
   ['f', 'a'].forEach(id => $(id).addEventListener('input', desenhar));
   desenhar();
 
-  // ---------- filminho: o eco do morcego ----------
   const { ator, por } = aulasMM;
   const ROTEIROS = {
     eco: {

@@ -28,7 +28,7 @@ test('pontos: acertar devagar vale mais que nada, e rapidez e sequência somam',
   assert.strictEqual(a.pontosDoAcerto(60, 60, 1), 600);
   assert.strictEqual(a.pontosDoAcerto(0, 60, 1), 1000);
   assert.strictEqual(a.pontosDoAcerto(60, 60, 3), 800);
-  assert.strictEqual(a.pontosDoAcerto(60, 60, 50), 1100); // bônus de sequência para em 500
+  assert.strictEqual(a.pontosDoAcerto(60, 60, 50), 1100);
 });
 
 test('XP: participação, acertos, pódio e limite do dia', () => {

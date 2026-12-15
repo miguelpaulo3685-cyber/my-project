@@ -1,4 +1,3 @@
-# Sociologia, Módulos 6 (Pensando o Brasil) e 7 (Mundo contemporâneo). Ver gerar-aulas.py.
 MATERIA = 'Sociologia'
 CHAVE = 'sociologia'
 ICONE = '👥'

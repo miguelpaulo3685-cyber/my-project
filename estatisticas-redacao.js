@@ -1,14 +1,3 @@
-// Estatísticas da redação: um ranking dos eixos temáticos com mais chance de
-// cair no próximo ENEM, feito só com a história dos temas (1998 em diante).
-//
-// Cada tema foi classificado em um eixo principal (peso 1) e, às vezes, um
-// secundário (peso 0,5). Três contas simples disputam:
-//   - frequencia: quantas vezes o eixo já caiu;
-//   - recente:    o mesmo, mas cada ano vale metade do que valia 8 anos depois;
-//   - sem_repetir: "recente" com desconto para o eixo principal do ano anterior
-//                  (em 28 trocas de ano, o eixo principal só se repetiu 1 vez).
-// Vale a que mais acertou quando testada nos últimos 10 anos, sempre usando só
-// os anos anteriores ao ano testado. É um guia de treino, não uma garantia.
 
 const EIXOS = {
   direitos: 'Direitos humanos e grupos vulneráveis',
@@ -21,7 +10,6 @@ const EIXOS = {
   ambiente: 'Meio ambiente'
 };
 
-// [ano, tema, eixo principal, eixo secundário]
 const TEMAS = [
   [1998, 'Viver e aprender', 'educacao'],
   [1999, 'Cidadania e participação social', 'cidadania'],
@@ -54,7 +42,6 @@ const TEMAS = [
   [2026, 'A valorização do Sistema Único de Saúde (SUS) como direito universal', 'saude']
 ].map(([ano, tema, principal, secundario = null]) => ({ ano, tema, principal, secundario }));
 
-// Assuntos para treinar em cada eixo: escolha da equipe (ainda não caíram), não é estatística.
 const ASSUNTOS = {
   direitos: ['Inclusão de pessoas com deficiência', 'População em situação de rua', 'Combate ao racismo'],
   tecnologia: ['Inteligência artificial no dia a dia', 'Desinformação e notícias falsas', 'Excesso de telas na infância e adolescência'],
@@ -66,9 +53,9 @@ const ASSUNTOS = {
   ambiente: ['Crise climática e eventos extremos', 'Lixo e reciclagem', 'Acesso à água e ao saneamento']
 };
 
-const MEIA_VIDA = 8;        // anos para um tema antigo valer a metade
+const MEIA_VIDA = 8;
 const DESCONTO_REPETIR = 0.25;
-const SUAVIZACAO = 0.5;     // nenhum eixo fica com chance zero
+const SUAVIZACAO = 0.5;
 const ANOS_DE_TESTE = 10;
 
 const MODELOS = {
@@ -82,7 +69,6 @@ const NOME_DO_MODELO = {
   sem_repetir: 'os anos recentes pesam mais, e o eixo do ano passado perde força (quase nunca se repete)'
 };
 
-// Chance de cada eixo para o ano alvo, usando só os temas anteriores a ele.
 function chances(alvo, modelo = 'sem_repetir', temas = TEMAS) {
   const antes = temas.filter(t => t.ano < alvo);
   const pontos = Object.fromEntries(Object.keys(EIXOS).map(e => [e, SUAVIZACAO]));
@@ -99,7 +85,6 @@ function chances(alvo, modelo = 'sem_repetir', temas = TEMAS) {
   return Object.keys(EIXOS).map(eixo => ({ eixo, chance: pontos[eixo] / total })).sort((a, b) => b.chance - a.chance);
 }
 
-// Teste no passado: para cada um dos últimos anos, em que posição ficou o eixo que caiu de verdade.
 function testar(modelo, temas = TEMAS) {
   const anos = temas.slice(-ANOS_DE_TESTE).map(t => {
     const ranking = chances(t.ano, modelo, temas).map(r => r.eixo);
@@ -113,7 +98,6 @@ function testar(modelo, temas = TEMAS) {
   };
 }
 
-// O modelo que mais acertou entre os 3 primeiros (desempate: melhor posição média).
 function melhorModelo(temas = TEMAS) {
   return Object.keys(MODELOS).map(m => testar(m, temas))
     .sort((a, b) => (b.top3 - a.top3) || (a.posicao_media - b.posicao_media))[0];
@@ -131,7 +115,6 @@ function estatisticas(temas = TEMAS) {
   });
   return {
     alvo, desde: temas[0].ano, ate: temas[temas.length - 1].ano, ranking,
-    // Sorteando 3 dos eixos ao acaso, o certo ficaria entre eles em 3/8 das vezes.
     teste: { como: NOME_DO_MODELO[teste.modelo], anos: teste.anos.map(a => ({ ...a, nome: EIXOS[a.eixo] })), top3: teste.top3, total: teste.anos.length,
       ao_acaso: Math.round(teste.anos.length * 3 / Object.keys(EIXOS).length) },
     historico: temas.slice().reverse().map(t => ({ ano: t.ano, tema: t.tema, eixo: EIXOS[t.principal] }))
@@ -139,9 +122,9 @@ function estatisticas(temas = TEMAS) {
 }
 
 function registrarEstatisticasDaRedacao(app, { pool } = {}) {
-  const pronto = estatisticas(); // os dados só mudam quando sai um tema novo
+  const pronto = estatisticas();
   const noticias = require('./noticias-redacao');
-  let guardado = { em: 0, resumo: null }; // o resumo das notícias é refeito no máximo de hora em hora
+  let guardado = { em: 0, resumo: null };
   app.get('/api/redacoes/estatisticas', async (req, res) => {
     if (pool && Date.now() - guardado.em > 60 * 60 * 1000) {
       guardado = { em: Date.now(), resumo: guardado.resumo };

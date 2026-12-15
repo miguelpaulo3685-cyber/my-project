@@ -1,7 +1,6 @@
 aulasMM.aulas['botanica'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [nome, emoji, exemplo, explicação]; o índice diz quantas novidades o grupo tem (0 a 3)
   const GRUPOS = [
     ['Briófitas', '🌱', 'musgos', 'Sem vasos, a água passa de célula em célula. Por isso são baixinhas, vivem em lugar úmido e precisam de água para o gameta masculino nadar até o feminino.'],
     ['Pteridófitas', '🌿', 'samambaias', 'Ganharam vasos condutores e podem ser maiores. Embaixo das folhas há pontinhos (soros) que liberam esporos. Ainda precisam de água para a fecundação.'],
@@ -34,7 +33,6 @@ aulasMM.aulas['botanica'] = raiz => {
   raiz.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { g = Number(b.dataset.g); desenhar(); }));
   desenhar();
 
-  // ---------- filminho: polinização ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const E = (e, t = 40) => `<span style="font-size:${t}px">${e}</span>`;

@@ -1,6 +1,3 @@
-# Redação, Módulos 1 e 2 (pedido de 11/12: a redação vale até 1000 pontos e não tinha trilha). Ver gerar-aulas.py.
-# Regras conferidas com a Cartilha do Participante do INEP: 5 competências de 0 a 200, dois corretores,
-# terceiro corretor quando a diferença passa de 100 pontos no total ou de 80 numa competência.
 MATERIA = 'Redação'
 CHAVE = 'redacao'
 ICONE = '✍️'

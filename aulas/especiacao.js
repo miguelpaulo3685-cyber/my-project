@@ -1,6 +1,6 @@
 aulasMM.aulas['especiacao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  const LIMITE = 6; // a partir daqui, não geram mais filhos férteis
+  const LIMITE = 6;
   let tentou = false;
   // Pássaro desenhado com cor e tamanho de bico que mudam com o tempo
   const passaro = (x, y, cor, bico) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="14" ry="10" fill="${cor}"/><circle cx="10" cy="-8" r="7" fill="${cor}"/>
@@ -9,8 +9,8 @@ aulasMM.aulas['especiacao'] = raiz => {
     const t = Number($('t').value);
     $('o').textContent = t === 0 ? 'nada' : `${t * 10} mil anos`;
     const f = t / 10;
-    const corA = `rgb(${Math.round(98 + 120 * f)},${Math.round(168 - 60 * f)},${Math.round(234 - 150 * f)})`; // azul → avermelhado
-    const corB = `rgb(${Math.round(98 - 40 * f)},${Math.round(168 + 30 * f)},${Math.round(234 - 160 * f)})`;  // azul → verde
+    const corA = `rgb(${Math.round(98 + 120 * f)},${Math.round(168 - 60 * f)},${Math.round(234 - 150 * f)})`;
+    const corB = `rgb(${Math.round(98 - 40 * f)},${Math.round(168 + 30 * f)},${Math.round(234 - 160 * f)})`;
     const bicoA = f * 10, bicoB = -f * 3;
     let aves = '';
     for (let k = 0; k < 4; k++) aves += passaro(36 + (k % 2) * 46, 40 + Math.floor(k / 2) * 50, corA, bicoA) + passaro(204 + (k % 2) * 46, 40 + Math.floor(k / 2) * 50, corB, bicoB);
@@ -28,7 +28,6 @@ aulasMM.aulas['especiacao'] = raiz => {
   $('juntar').addEventListener('click', () => { tentou = true; desenhar(); });
   desenhar();
 
-  // ---------- filminho: órgãos homólogos ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {
