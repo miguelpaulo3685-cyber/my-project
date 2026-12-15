@@ -1,7 +1,6 @@
 
 const crypto = require('crypto');
 const tri = require('./tri');
-const imagens = require('./imagens');
 const { registrarAtividade, hojeEmBrasilia } = require('./comunidade');
 const { questaoCompletaSql } = require('./provas');
 

@@ -84,7 +84,7 @@ const CONTA = new RegExp(`(?<![×÷*/+\\-=^(]\\s*)(?<![\\d.,])(?<!\\d[ .])((?:${
 const valor = t => Number(t.replace(/[ .](?=\d{3}(?:\D|$))/g, '').replace(',', '.'));
 
 function calcular(expressao) {
-  const partes = expressao.split(/\s*([×÷*/+\-])\s*/).filter(Boolean);
+  const partes = expressao.split(/\s*([×÷*/+-])\s*/).filter(Boolean);
   const pilha = [valor(partes[0])];
   for (let i = 1; i < partes.length; i += 2) {
     const n = valor(partes[i + 1]);

@@ -1,0 +1,137 @@
+// Testes das telas principais num navegador de verdade, com o servidor simulado (não usa o banco).
+// Rodar: npm run test:telas
+const { test, expect } = require('@playwright/test');
+const fs = require('fs');
+const path = require('path');
+
+const QUESTOES = JSON.parse(fs.readFileSync(path.join(__dirname, 'dados', 'questoes.json'), 'utf8'));
+const reel = (id, titulo, meu) => ({ id, youtube_id: 'dQw4w9WgXcQ', plataforma: 'youtube', titulo, descricao: '', tipo: 'dica', area: 'humanas',
+  canal: 'Canal', curtidas: 1, comentarios: 0, curti: false, salvei: false, status: 'aprovado', meu });
+
+// Player do YouTube de mentira: avisa o estado como o de verdade e obedece a pausar e continuar.
+const PLAYER = `<html><body style="margin:0;background:#264"><script>
+  let estado = -1;
+  const avisa = s => { estado = s; parent.postMessage(JSON.stringify({ event: 'infoDelivery', info: { playerState: s } }), '*'); };
+  addEventListener('message', e => { const d = JSON.parse(e.data);
+    if (d.event === 'listening') avisa(estado === -1 ? 1 : estado);
+    if (d.func === 'pauseVideo') avisa(2);
+    if (d.func === 'playVideo') avisa(1); });
+</script></body></html>`;
+
+async function preparar(page) {
+  const erros = [];
+  page.on('pageerror', e => erros.push(e.message));
+  await page.route(/^https?:\/\/(?!localhost)/, r => {
+    const u = r.request().url();
+    if (u.includes('youtube-nocookie.com/embed')) return r.fulfill({ body: PLAYER, contentType: 'text/html' });
+    return r.abort();
+  });
+  await page.route('http://localhost:3000/**', r => {
+    const u = new URL(r.request().url());
+    if (u.pathname.startsWith('/api/questoes/')) return r.fulfill({ json: QUESTOES });
+    if (u.pathname.includes('/comentarios')) return r.fulfill({ json: { comentarios: [] } });
+    if (u.pathname.startsWith('/api/reels')) return r.fulfill({ json: { reels: [reel(1, 'Meu reel', true), reel(2, 'Reel de outra pessoa', false)], mais: false, moderador: false } });
+    return r.fulfill({ status: 404, json: {} });
+  });
+  return erros;
+}
+
+async function entrarSemConta(page) {
+  await page.goto('/index.html');
+  await page.getByText('Pular para entrar').click();
+  await page.getByText('Começar 5 questões sem cadastro').click();
+}
+
+async function fecharBoasVindas(page) {
+  await page.getByText('Agora não, quero explorar sozinho').click();
+}
+
+test('entrada: quem chega sem conta consegue começar as 5 questões', async ({ page }) => {
+  const erros = await preparar(page);
+  await entrarSemConta(page);
+  await page.locator('.modal.visita button:visible', { hasText: 'Matemática' }).first().click();
+  await expect(page.locator('#lista-alts .alt').first()).toBeVisible();
+  expect(erros).toEqual([]);
+});
+
+test('questão: responder as 5 e ver o resultado', async ({ page }) => {
+  const erros = await preparar(page);
+  await entrarSemConta(page);
+  await fecharBoasVindas(page);
+  await page.evaluate(() => abrirMateria('matematica'));
+  for (let i = 0; i < 5; i++) {
+    await page.locator('#lista-alts .alt').first().tap();
+    await page.locator('#confirmar-resposta').tap();
+    const seguir = page.locator('#area-resultado .acao', { hasText: /Próxima questão|Ver resultado/ });
+    await expect(seguir).toBeVisible();
+    await seguir.tap();
+  }
+  await expect(page.locator('#tela-resultado')).toBeVisible();
+  expect(erros).toEqual([]);
+});
+
+test('trilhas: a matéria escolhida aparece na barra e a aula abre', async ({ page }) => {
+  const erros = await preparar(page);
+  await entrarSemConta(page);
+  await fecharBoasVindas(page);
+  await page.evaluate(() => irPara('trilha'));
+  const barra = page.locator('.tm-materias');
+  await barra.locator('button', { hasText: 'História' }).tap();
+  await expect(page.locator('.tr-topo h1')).toContainText('História');
+  const ativa = await barra.locator('button.ativa').boundingBox(), caixa = await barra.boundingBox();
+  expect(ativa.x).toBeGreaterThanOrEqual(caixa.x - 1);
+  expect(ativa.x + ativa.width).toBeLessThanOrEqual(caixa.x + caixa.width + 1);
+  await page.locator('.tr-continuar').tap();
+  await expect(page.locator('.aula h1')).toBeVisible();
+  expect(erros).toEqual([]);
+});
+
+test('aulas: todas as aulas das trilhas abrem sem erro', async ({ page }) => {
+  test.setTimeout(600000);
+  const erros = await preparar(page);
+  await entrarSemConta(page);
+  await fecharBoasVindas(page);
+  await page.evaluate(() => indiceTrilhas());
+  const ids = await page.evaluate(() => Object.values(TRILHAS).flatMap(m => m.modulos.flatMap(x => x.aulas.map(a => a[0]))));
+  expect(ids.length).toBeGreaterThan(200);
+  const falhas = [];
+  for (const id of ids) {
+    erros.length = 0;
+    await page.evaluate(() => document.querySelectorAll('.aula h1').forEach(h => h.remove()));
+    await page.evaluate(id => abrirAula(id), id);
+    const abriu = await page.locator(`.aula h1`).first().waitFor({ timeout: 8000 }).then(() => true, () => false);
+    await page.evaluate(() => document.querySelectorAll('.aula .au-cena input[type=range]').forEach(r => { r.value = r.max; r.dispatchEvent(new Event('input')); }));
+    if (!abriu || erros.length) falhas.push(`${id}: ${abriu ? erros.join(' | ') : 'não abriu'}`);
+  }
+  expect(falhas).toEqual([]);
+});
+
+test('reels: toca, pausa com a capa por cima e a lixeira só aparece no reel da pessoa', async ({ page }) => {
+  const erros = await preparar(page);
+  await entrarSemConta(page);
+  await fecharBoasVindas(page);
+  await page.evaluate(() => irPara('reels'));
+  const quadro = page.locator('.reel.tocando .reel-quadro');
+  await expect(quadro.locator('iframe.yt')).toHaveCount(1);
+  await expect(page.locator('.reel').nth(0).locator('[aria-label="Apagar reel"]')).toHaveCount(1);
+  await expect(page.locator('.reel').nth(1).locator('[aria-label="Apagar reel"]')).toHaveCount(0);
+  await page.evaluate(() => { somReels = true; });
+  await quadro.locator('.reel-toque').click();
+  await expect(quadro).toHaveClass(/pausado/);
+  await quadro.locator('.reel-toque').click();
+  await expect(quadro).not.toHaveClass(/pausado/);
+  expect(erros).toEqual([]);
+});
+
+test('telas sem conta abrem sem erro', async ({ page }) => {
+  const erros = await preparar(page);
+  await entrarSemConta(page);
+  await fecharBoasVindas(page);
+  for (const tela of ['treinar', 'explorar', 'comunidade', 'redacao', 'simulado']) {
+    await page.evaluate(t => irPara(t), tela);
+    await expect(page.locator(`#tela-${tela}`)).toBeVisible();
+  }
+  await page.evaluate(() => abrirArena());
+  await expect(page.locator('#tela-arena')).toBeVisible();
+  expect(erros).toEqual([]);
+});

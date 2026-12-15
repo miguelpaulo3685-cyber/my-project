@@ -7,7 +7,9 @@
     "start": "node migrations/init.js && node server.js",
     "dev": "node --watch server.js",
     "migrate": "node migrations/init.js",
-    "test": "node --test"
+    "test": "node --test",
+    "lint": "eslint .",
+    "test:telas": "playwright test"
   },
   "keywords": [
     "enem",
@@ -31,5 +33,12 @@
   },
   "engines": {
     "node": "22.x"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-html": "^8.2.1",
+    "globals": "^15.15.0"
   }
 }
