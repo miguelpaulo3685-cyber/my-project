@@ -51,7 +51,11 @@ function montar({ nome, titulo, texto, botao, link, rodape }) {
   <span style="word-break:break-all">${link}</span></p>
   <p style="font-size:13px;color:#697189;line-height:1.6">${rodape}</p>
 </div>`;
-  const semTags = t => t.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '');
+  const semTags = t => {
+    let antes, depois = t.replace(/<br\s*\/?>/g, '\n');
+    do { antes = depois; depois = antes.replace(/<[^>]*>/g, ''); } while (depois !== antes);
+    return depois.replace(/[<>]/g, '');
+  };
   const textoPuro = `Oi, ${nome}!\n\n${semTags(texto)}\n\n${link}\n\n${semTags(rodape)}`;
   return { subject: titulo, html, text: textoPuro };
 }

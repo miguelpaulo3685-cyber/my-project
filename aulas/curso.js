@@ -15,6 +15,7 @@ window.cursoMM = {
   },
 
   abrir(id) {
+    if (!/^[a-z0-9-]+$/.test(id)) return;
     const c = this.cursos[id], t = lerTrilha(), tela = document.getElementById('tela-aula');
     this.parar();
     window.scrollTo(0, 0);
@@ -47,6 +48,7 @@ window.cursoMM = {
   },
 
   etapa(id, etapaId) {
+    if (!/^[a-z0-9-]+$/.test(id) || !/^[a-z0-9-]+$/.test(etapaId)) return;
     const c = this.cursos[id], e = c.etapas.find(x => x.id === etapaId);
     this.parar();
     window.scrollTo(0, 0);
