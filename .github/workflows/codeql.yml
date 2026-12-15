@@ -31,3 +31,10 @@ jobs:
       - uses: github/codeql-action/analyze@v3
         with:
           category: /language:${{ matrix.linguagem }}
+          output: resultados
+      # A lista completa dos alertas também fica como arquivo da execução (para quem não tem acesso à aba Security).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codeql-${{ matrix.linguagem }}
+          path: resultados
+          retention-days: 7
