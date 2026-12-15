@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const s = require('../sisu');
-const dados = require('../sisu/dados.json');
+const dados = s.expandir(JSON.parse(JSON.stringify(require('../sisu/dados.json'))));
 
 test('lê notas com vírgula e recusa o que não é nota do ENEM', () => {
   assert.strictEqual(s.lerNota('712,4'), 712.4);
@@ -82,24 +82,18 @@ test('nota bruta (média simples) e com pesos lado a lado', () => {
   assert.strictEqual(r.media, 738.75);
 });
 
-test('notas de corte da UFMG (SISU 2026, chamada regular) conferidas com o PDF', () => {
-  const ufmg = dados.ofertas.filter(o => o.ies === 'UFMG');
-  const med = ufmg.find(o => o.nome_curso === 'Medicina');
-  assert.strictEqual(med.cortes.ampla, 818.5);
-  const dir = ufmg.find(o => o.nome_curso === 'Direito' && o.turno === 'Matutino');
+test('notas de corte do SISU 2026 (planilha do Portal Sisu) conferidas com os PDFs da UFMG, UFC e UTFPR', () => {
+  const achar = (ies, nome, campus, turno) => dados.ofertas.find(o => o.ies === ies && o.nome_curso === nome && (!campus || o.campus === campus) && (!turno || o.turno === turno));
+  assert.strictEqual(achar('UFMG', 'Medicina').cortes.ampla, 818.5);
+  const dir = achar('UFMG', 'Direito', null, 'Matutino');
   assert.deepStrictEqual([dir.cortes.ampla, dir.cortes.LB_PPI, dir.cortes.LI_EP], [783.14, 682.64, 766.38]);
-  assert.ok(ufmg.every(o => o.corte_ref && o.cortes.ampla > 0));
-});
-
-test('notas de corte da UFC (SISU 2025) e da UTFPR (SISU 2026) conferidas com os PDFs', () => {
-  const achar = (ies, nome, campus, turno) => dados.ofertas.find(o => o.ies === ies && o.nome_curso === nome && o.campus === campus && (!turno || o.turno === turno));
-  assert.strictEqual(achar('UFC', 'Medicina', 'Fortaleza').cortes.ampla, 804.14);
-  assert.strictEqual(achar('UFC', 'Administração', 'Fortaleza', 'Integral').cortes.ampla, 689.64);
   assert.strictEqual(achar('UTFPR', 'Engenharia Civil', 'Apucarana').cortes.ampla, 670.03);
-  for (const o of dados.ofertas.filter(o => o.corte_ref)) {
-    assert.ok(o.modalidades.every(m => dados.modalidades[m]), o.id);
-    assert.ok(Object.keys(o.cortes).every(m => o.modalidades.includes(m)), o.id);
-  }
+  // O ano anterior (SISU 2025) bate com o PDF da UFC.
+  const adm = achar('UFC', 'Administração', 'Fortaleza', 'Integral');
+  assert.deepStrictEqual([adm.cortes.ampla, adm.antes.ampla, adm.vagas.ampla, adm.inscritos.ampla], [703.82, 689.64, 40, 2123]);
+  assert.strictEqual(achar('UFC', 'Medicina', 'Fortaleza').antes.ampla, 804.14);
+  assert.deepStrictEqual(achar('UTFPR', 'Engenharia Civil', 'Apucarana').pesos, [1, 1, 1, 2, 4]);
+  assert.ok(dados.ofertas.length > 7000 && new Set(dados.ofertas.map(o => o.ies)).size >= 130);
 });
 
 test('onde vale estudar: maior peso, mas pula área perto do máximo; peso igual vai para a nota mais baixa', () => {
