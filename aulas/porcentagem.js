@@ -4,16 +4,15 @@ aulasMM.aulas['porcentagem'] = raiz => {
   const reais = v => 'R$ ' + br(v, Number.isInteger(v) ? 0 : 2);
   const sinal = p => (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + '%';
 
-  // ---------- mercadinho ----------
   const PRODUTOS = [
     { nome: 'Chocolate', emoji: '🍫', preco: 8 }, { nome: 'Suco', emoji: '🧃', preco: 6 }, { nome: 'Biscoito', emoji: '🍪', preco: 4 },
     { nome: 'Queijo', emoji: '🧀', preco: 20 }, { nome: 'Arroz 5 kg', emoji: '🍚', preco: 25 }, { nome: 'Café', emoji: '☕', preco: 16 }
   ];
-  const carrinho = [2, 0, 0, 1, 0, 0]; // começa com uma compra de exemplo
+  const carrinho = [2, 0, 0, 1, 0, 0];
   const prateleira = $('prateleira');
   const dinheiro = v => 'R$ ' + br(v, 2);
 
-  let modo = 'desconto'; // ou 'acrescimo'
+  let modo = 'desconto';
 
   function loja() {
     const taxa = Number($('cupom').value), sobe = modo === 'acrescimo';
@@ -35,7 +34,6 @@ aulasMM.aulas['porcentagem'] = raiz => {
         <div class="au-linha ${sobe ? 'au-acres' : 'au-desc'}"><span>${nome} de ${taxa}% <small>${br(taxa / 100, 2)} × ${br(subtotal)}</small></span><span>${sobe ? '+' : '−'} ${dinheiro(diferenca)}</span></div>
         <div class="au-linha au-total"><span>Total <small>${br(fator, 2)} × ${br(subtotal)}</small></span><span>${dinheiro(total)}</span></div>`);
 
-    // Barra: no desconto, as duas partes somam o preço (100%); no acréscimo, o preço inteiro e o que entra a mais.
     const inteiro = sobe ? 100 + taxa : 100;
     $('partes').classList.toggle('au-sobe', sobe);
     $('paga').style.width = (sobe ? 100 : 100 - taxa) / inteiro * 100 + '%'; $('poupa').style.width = taxa / inteiro * 100 + '%';
@@ -54,7 +52,6 @@ aulasMM.aulas['porcentagem'] = raiz => {
   raiz.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => { modo = b.dataset.modo; loja(); }));
   $('esvaziar').addEventListener('click', () => { carrinho.fill(0); loja(); });
 
-  // ---------- aumentos e descontos seguidos ----------
   const INICIAL = 100;
   function precos() {
     const a = Number($('m-a').value), b = Number($('m-b').value);
@@ -77,7 +74,6 @@ aulasMM.aulas['porcentagem'] = raiz => {
 
   loja(); precos();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

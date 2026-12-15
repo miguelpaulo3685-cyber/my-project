@@ -46,15 +46,12 @@ aulasMM.aulas['poligonos'] = raiz => {
   $('v').addEventListener('input', desenhar);
   trocar('poligono');
 
-  // ---------- filminho: ladrilhos ----------
   const { ator, por } = aulasMM;
-  // n polígonos regulares de lado L em volta de um ponto (cx, cy)
   function roseta(n, quantos, cor) {
     const ang = (n - 2) * 180 / n, L = 34, R = L / (2 * Math.sin(Math.PI / n));
     let s = '';
     for (let q = 0; q < quantos; q++) {
       const giro = q * ang + ang / 2;
-      // centro do polígono fica na bissetriz do canto, à distância R do vértice comum
       const cx = 70 + R * Math.cos(rad(giro)), cy = 70 - R * Math.sin(rad(giro));
       const pts = Array.from({ length: n }, (_, k) => { const t = giro + 180 + k * 360 / n; return [cx + R * Math.cos(rad(t)), cy - R * Math.sin(rad(t))]; });
       s += `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${cor}" stroke="var(--superficie-2)" stroke-width="2"/>`;

@@ -1,20 +1,9 @@
-// Correção de redação pela comunidade, do jeito do ENEM.
-//
-// O aluno envia a redação; colegas corrigem às cegas (não veem quem escreveu)
-// nas 5 competências, de 0 a 200 cada, de 40 em 40. Como no ENEM, cada
-// redação tem 2 correções; se as duas forem muito diferentes (mais de 100
-// pontos no total ou mais de 80 numa competência), vai para uma terceira, e
-// a nota final é a média da terceira com a mais próxima dela.
-//
-// Para a fila andar: cada correção feita libera o envio de mais uma redação
-// (a primeira é livre, e se não houver nada para corrigir, também pode).
 
 const imagens = require('./imagens');
 const { notificar } = require('./social');
 const { registrarAtividade } = require('./comunidade');
 
 const NIVEIS = [0, 40, 80, 120, 160, 200];
-// Motivos de nota zero no ENEM. (Desrespeitar os direitos humanos zera só a competência 5.)
 const ANULACOES = ['fuga_ao_tema', 'nao_dissertativo', 'ate_7_linhas', 'copia', 'improprios'];
 const POR_SEMANA = 3;
 const DENUNCIAS_PARA_ESCONDER = 3;
@@ -22,14 +11,11 @@ const MARCOS_DE_CORRECOES = [1, 5, 10, 25, 50, 100];
 
 const soma = notas => notas.reduce((t, n) => t + n, 0);
 const discrepantes = (a, b) => Math.abs(soma(a) - soma(b)) > 100 || a.some((n, i) => Math.abs(n - b[i]) > 80);
-// Prova de corretor: perto da nota fechada pela comunidade é a mesma regra que
-// chama a 3ª correção (até 100 no total e até 80 em cada competência).
 const pertoDaNota = (minhas, oficiais) => !discrepantes(minhas, oficiais.map(n => Math.round(n)));
-const PROVAS_PARA_APROVAR = 2;   // seguidas, dentro da regra
-const MINIMO_PARA_TER_PROVA = 3; // redações com nota fechada; antes disso, todo mundo corrige
+const PROVAS_PARA_APROVAR = 2;
+const MINIMO_PARA_TER_PROVA = 3;
 const media = (a, b) => ({ nota: Math.round((soma(a) + soma(b)) / 2), competencias: a.map((n, i) => (n + b[i]) / 2) });
 
-// Situação da redação a partir das notas das correções, na ordem em que chegaram.
 function resultadoDaRedacao(lista) {
   if (!lista.length) return { situacao: 'aguardando', faltam: 2, nota: null, competencias: null };
   if (lista.length === 1) return { situacao: 'parcial', faltam: 1, nota: soma(lista[0]), competencias: lista[0] };
@@ -40,8 +26,6 @@ function resultadoDaRedacao(lista) {
   return { situacao: 'corrigida', faltam: 0, usadas: [pertoDeA ? 0 : 1, 2], ...media(c, pertoDeA ? a : b) };
 }
 
-// Com as correções do banco ({ notas, professor }): a de um professor da escola
-// fecha a nota sozinha (vale a mais recente); sem professor, vale a regra do ENEM.
 function resultadoDasCorrecoes(correcoes) {
   const i = correcoes.map(c => Boolean(c.professor)).lastIndexOf(true);
   if (i < 0) return resultadoDaRedacao(correcoes.map(c => c.notas));
@@ -49,8 +33,6 @@ function resultadoDasCorrecoes(correcoes) {
   return { situacao: 'corrigida', faltam: 0, usadas: [i], nota: soma(notas), competencias: notas, professor: true };
 }
 
-// Notas que já aparecem marcadas para o professor: as da comunidade (arredondadas
-// para o nível mais próximo) ou, se ninguém corrigiu ainda, as da IA.
 const nivelMaisProximo = n => NIVEIS.reduce((melhor, nivel) => (Math.abs(nivel - n) < Math.abs(melhor - n) ? nivel : melhor), 0);
 function sugestaoDeNotas(resultado, notasDaIa) {
   if (resultado && resultado.competencias) return { origem: 'comunidade', notas: resultado.competencias.map(nivelMaisProximo) };
@@ -58,7 +40,6 @@ function sugestaoDeNotas(resultado, notasDaIa) {
   return { origem: null, notas: [null, null, null, null, null] };
 }
 
-// Urgente na fila do professor: a comunidade discordou, ou a redação espera há mais de 3 dias.
 const DIAS_PARA_URGENTE = 3;
 function urgenteParaProfessor(situacao, criadaEm, agora = Date.now()) {
   if (situacao === 'discrepante') return true;
@@ -68,8 +49,6 @@ function urgenteParaProfessor(situacao, criadaEm, agora = Date.now()) {
 const ia = require('./correcao-ia');
 
 function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModerador }) {
-  // ---------- correção por IA ----------
-  // Começa a correção (sem esperar): o site mostra "corrigindo…" e pergunta de novo.
   async function pedirCorrecaoIa(redacaoId, usuarioId) {
     if (!ia.ligada()) return null;
     const { rows: [c] } = await pool.query(
@@ -93,7 +72,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
       await pool.query(`UPDATE redacoes SET ia_status = 'erro' WHERE id = $1`, [redacaoId]).catch(() => {});
     }
   }
-  // Correção que travou (o servidor reiniciou no meio) conta como erro depois de 10 minutos.
   const situacaoIa = r => (r.ia_status === 'corrigindo' && r.ia_em && Date.now() - new Date(r.ia_em) > 10 * 60000) ? 'erro' : r.ia_status;
   const correcaoIaDe = r => {
     const status = situacaoIa(r);
@@ -118,7 +96,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     return mapa;
   }
 
-  // A próxima redação que esta pessoa pode corrigir (a mais antiga esperando).
   async function proximaDaFila(eu, pular = []) {
     const { rows } = await pool.query(
       `SELECT r.id, r.tema, r.texto, r.created_at FROM redacoes r
@@ -131,9 +108,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     return { proxima: abertas[0] || null, na_fila: abertas.length };
   }
 
-  // ---------- prova de corretor ----------
-  // Redações com nota fechada que servem de prova para esta pessoa (as que ela
-  // escreveu ou já corrigiu ficam de fora; as que já usou na prova, só se pedir).
   async function redacoesDeProva(eu, incluirUsadas = false) {
     const { rows } = await pool.query(
       `SELECT r.id, r.tema, r.texto FROM redacoes r
@@ -146,14 +120,10 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     return rows.map(r => ({ ...r, oficial: resultadoDasCorrecoes(notas.get(r.id)) }))
       .filter(r => r.oficial.situacao === 'corrigida');
   }
-  // Precisa fazer a prova? Não, se já foi aprovado, se é da equipe ou se ainda
-  // não há redações com nota fechada suficientes no site.
   async function situacaoDaProva(usuario) {
     const u = (await pool.query('SELECT corretor_aprovado, COALESCE(admin, FALSE) AS admin FROM usuarios WHERE id = $1', [usuario.id])).rows[0];
     if (!u || u.corretor_aprovado || u.admin) return { precisa: false };
-    // Poucas redações com nota fechada no site: ainda não há prova, todos corrigem.
     if ((await redacoesDeProva(usuario.id, true)).length < MINIMO_PARA_TER_PROVA) return { precisa: false };
-    // Já usou todas as que existem: segue sem prova até aparecerem outras.
     const disponiveis = await redacoesDeProva(usuario.id);
     if (!disponiveis.length) return { precisa: false };
     const ultimas = (await pool.query('SELECT ok FROM redacoes_provas WHERE usuario_id = $1 ORDER BY id DESC LIMIT $2',
@@ -220,7 +190,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // A redação com as correções: só para quem escreveu (e administradores).
   app.get('/api/redacoes/:id(\\d+)', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
     const eu = req.usuario;
@@ -251,7 +220,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // Resposta da prova de corretor: compara com a nota fechada pela comunidade.
   app.post('/api/redacoes/:id(\\d+)/prova', exigirLogin, freioCorrigir, async (req, res) => {
     const id = idValido(req.params.id);
     const eu = req.usuario.id;
@@ -277,7 +245,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // Tentar de novo a correção por IA (deu erro ou ainda não tinha sido pedida).
   app.post('/api/redacoes/:id(\\d+)/ia', exigirLogin, freioEnviar, async (req, res) => {
     const id = idValido(req.params.id);
     try {
@@ -295,7 +262,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // Fila de correção: às cegas, sem o nome de quem escreveu.
   app.get('/api/redacoes/fila', exigirLogin, async (req, res) => {
     const pular = String(req.query.pular || '').split(',').map(Number).filter(n => Number.isInteger(n) && n > 0).slice(0, 50);
     try {
@@ -350,7 +316,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // Quem escreveu marca a correção que ajudou: o corretor ganha XP e fica sabendo.
   app.post('/api/redacoes/correcoes/:id(\\d+)/util', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
     try {
@@ -376,8 +341,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // Redação ofensiva (denunciada por quem corrige) ou correção desrespeitosa
-  // (denunciada por quem escreveu: aí sai na hora, porque só ela vê).
   app.post('/api/redacoes/:tipo(redacao|correcao)/:id(\\d+)/denunciar', exigirLogin, freioDenunciar, async (req, res) => {
     const { tipo } = req.params;
     const id = idValido(req.params.id);
@@ -404,10 +367,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // ---------- ferramenta do professor ----------
-  // Professor (marcado pela equipe) vê só as redações de quem pôs a mesma escola
-  // no perfil. Só ele vê o nome de quem escreveu (os colegas corrigem às cegas).
-  // A correção dele fecha a nota.
   async function exigirProfessor(req, res, next) {
     if (!req.usuario) return res.status(401).json({ error: 'Faça login para continuar.' });
     try {
@@ -421,7 +380,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   }
 
-  // A redação tem de ser de um aluno da escola do professor e não ser dele.
   async function redacaoDaEscola(id, req) {
     if (!id || !req.professor.escola_chave) return null;
     return (await pool.query(
@@ -431,7 +389,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
       [id, req.usuario.id, req.professor.escola_chave])).rows[0] || null;
   }
 
-  // Fila da escola: o que nenhum professor corrigiu ainda, com as urgentes primeiro.
   app.get('/api/professor/fila', exigirProfessor, async (req, res) => {
     const p = req.professor;
     if (!p.escola_chave) return res.json({ escola: null, redacoes: [] });
@@ -454,7 +411,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // Uma redação para revisar: o texto, as notas sugeridas e o que a comunidade escreveu.
   app.get('/api/professor/redacoes/:id(\\d+)', exigirProfessor, async (req, res) => {
     try {
       const r = await redacaoDaEscola(idValido(req.params.id), req);
@@ -473,7 +429,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // Correção do professor. O comentário geral é opcional (os comentários prontos já ajudam).
   app.post('/api/professor/redacoes/:id(\\d+)/correcao', exigirProfessor, freioProfessor, async (req, res) => {
     const eu = req.usuario.id;
     const anulada = ANULACOES.includes(req.body?.anulada) ? req.body.anulada : null;
@@ -499,7 +454,6 @@ function registrarRedacoes(app, { pool, auth, limitar, exigirLogin, exigirModera
     }
   });
 
-  // A equipe marca (ou desmarca) quem é professor, pelo e-mail da conta.
   app.get('/api/admin/professores', exigirModerador, async (req, res) => {
     try {
       const { rows } = await pool.query(

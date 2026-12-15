@@ -1,6 +1,5 @@
 aulasMM.aulas['sintese-proteica'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // Código genético padrão: códons na ordem U, C, A, G (1ª, 2ª e 3ª letra).
   const B = 'UCAG', LETRAS = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
   const NOMES = { F: 'Fenilalanina', L: 'Leucina', S: 'Serina', Y: 'Tirosina', C: 'Cisteína', W: 'Triptofano', P: 'Prolina',
     H: 'Histidina', Q: 'Glutamina', R: 'Arginina', I: 'Isoleucina', M: 'Metionina', T: 'Treonina', N: 'Asparagina', K: 'Lisina',
@@ -8,13 +7,12 @@ aulasMM.aulas['sintese-proteica'] = raiz => {
   const aminoacido = c => LETRAS[B.indexOf(c[0]) * 16 + B.indexOf(c[1]) * 4 + B.indexOf(c[2])];
   const PAR = { A: 'U', T: 'A', C: 'G', G: 'C' };
   const CICLO = { A: 'T', T: 'C', C: 'G', G: 'A' };
-  // Fita molde: TAC AAA CCG CTT ACT → RNA AUG UUU GGC GAA UGA → Met Phe Gly Glu PARE
   const ORIGINAL = 'TACAAACCGCTTACT';
   const EXEMPLOS = {
     original: ORIGINAL,
-    silenciosa: 'TACAAGCCGCTTACT', // UUU → UUC: continua fenilalanina
-    troca: 'TACAAACCGCATACT',      // GAA → GUA: ácido glutâmico vira valina (como na anemia falciforme)
-    parada: 'TACAAACCGATTACT'      // GAA → UAA: parada antes da hora
+    silenciosa: 'TACAAGCCGCTTACT',
+    troca: 'TACAAACCGCATACT',
+    parada: 'TACAAACCGATTACT'
   };
   let dna = ORIGINAL.split('');
   const proteina = fita => {
@@ -34,7 +32,6 @@ aulasMM.aulas['sintese-proteica'] = raiz => {
     $('rna').innerHTML = `<div class="au-gen-rot">RNA mensageiro (códons)</div>${trincas(rna.split(''), false)}`;
     $('prot').innerHTML = '<div class="au-gen-rot">Proteína (aminoácidos)</div>' + aas.map(({ a, depois }, k) =>
       `<span class="au-gen-aa${a === '*' ? ' au-gen-pare' : ''}${a !== base0.aas[k].a && !depois ? ' au-gen-mudou' : ''}${depois ? ' au-gen-apagado' : ''}">${depois ? '—' : NOMES[a]}</span>`).join('');
-    // O que aconteceu com a proteína
     const iguais = aas.every((x, k) => x.a === base0.aas[k].a);
     const mudouDna = dna.join('') !== ORIGINAL;
     const primeiraParada = aas.findIndex(x => x.a === '*');
@@ -59,7 +56,6 @@ aulasMM.aulas['sintese-proteica'] = raiz => {
   raiz.querySelectorAll('[data-exemplo]').forEach(b => b.addEventListener('click', () => { dna = EXEMPLOS[b.dataset.exemplo].split(''); desenhar(); }));
   desenhar();
 
-  // ---------- filminho: tradução ----------
   const { ator, por } = aulasMM;
   const cod = t => `<span class="au-gen-codon">${t.split('').map(b => `<span class="au-gen-base au-gen-${b}">${b}</span>`).join('')}</span>`;
   const ROTEIROS = {

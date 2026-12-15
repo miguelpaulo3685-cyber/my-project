@@ -1,4 +1,3 @@
-// Folha de revisão: original do caderno | como fica no site. Uso: node folha.js saida.png ano dia chave...
 const { chromium } = require('playwright');
 const fs = require('fs');
 const [saida, ano, dia, ...chaves] = process.argv.slice(2);

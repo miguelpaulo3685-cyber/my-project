@@ -1,5 +1,3 @@
-// Curso de Múltiplos, divisores, primos, MMC e MDC (Matemática · Módulo 1). Conteúdo próprio do M&M Estudos.
-// Questão real do ENEM: prova do INEP, resolução nossa.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);

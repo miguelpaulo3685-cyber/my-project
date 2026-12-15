@@ -1,4 +1,3 @@
-// Teste do módulo mat6 (geometria espacial e projeções): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['mat6'] = [
   ['A vista de cima de um cilindro em pé é:', ['um círculo', 'um retângulo', 'um triângulo'], 0, 'Olhando de cima, só aparece a tampa circular.'],

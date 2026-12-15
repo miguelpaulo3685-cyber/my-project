@@ -2,7 +2,7 @@ aulasMM.aulas['atrito'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br, rad = g => g * Math.PI / 180;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  const M = 10, G = 10, P = M * G; // caixa de 10 kg: peso de 100 N
+  const M = 10, G = 10, P = M * G;
   let mi = 0.4;
   const seta = (x, y, dx, dy, cor, txt) => {
     const L = Math.hypot(dx, dy); if (L < 2) return '';
@@ -17,14 +17,13 @@ aulasMM.aulas['atrito'] = raiz => {
     const empurra = P * Math.sin(t), normal = P * Math.cos(t), segura = mi * normal;
     const escorrega = empurra > segura + 1e-9;
     const a = escorrega ? G * (Math.sin(t) - mi * Math.cos(t)) : 0;
-    // Rampa: base em (20,180), sobe para a direita com o ângulo
     const L = Math.min(270, 165 / Math.max(Math.sin(t), 0.01)), xb = 20, yb = 180, xt = xb + L * Math.cos(t), yt = yb - L * Math.sin(t);
-    const d = L * 0.6, cx = xb + d * Math.cos(t), cy = yb - d * Math.sin(t); // centro da base da caixa
-    const lado = 34, nx = -Math.sin(t), ny = -Math.cos(t); // normal para fora da rampa (no SVG)
-    const ux = Math.cos(t), uy = -Math.sin(t); // ao longo da rampa, subindo
+    const d = L * 0.6, cx = xb + d * Math.cos(t), cy = yb - d * Math.sin(t);
+    const lado = 34, nx = -Math.sin(t), ny = -Math.cos(t);
+    const ux = Math.cos(t), uy = -Math.sin(t);
     const canto = (s, h) => `${cx + ux * s + nx * h},${cy + uy * s + ny * h}`;
     const centro = [cx + nx * lado / 2, cy + ny * lado / 2];
-    const k = 0.55; // px por newton
+    const k = 0.55;
     $('graf').innerHTML = `<polygon points="${xb},${yb} ${xt},${yb} ${xt},${yt}" fill="color-mix(in srgb, currentColor 12%, transparent)" stroke="currentColor" stroke-width="2"/>
       <text x="${xb + 34}" y="${yb - 6}">${ang}°</text>
       <polygon points="${canto(-lado / 2, 0)} ${canto(lado / 2, 0)} ${canto(lado / 2, lado)} ${canto(-lado / 2, lado)}" fill="${escorrega ? 'var(--errado)' : '#62a8ea'}"/>
@@ -47,7 +46,6 @@ aulasMM.aulas['atrito'] = raiz => {
   $('ang').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: atrito estático ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

@@ -1,0 +1,6 @@
+// Gerado por ferramentas-aulas/gerar-aulas.py a partir de ferramentas-aulas/conteudo_*.py. Edite lá.
+aulasMM.aulas['desenvolvimento'] = raiz => {
+  aulasMM.partes(raiz, [["topico", "📌", "Tópico frasal", "A primeira frase diz qual é a ideia do parágrafo: \"Em primeiro lugar, a falta de informação dificulta...\""], ["repertorio", "📚", "Repertório", "Um dado, uma lei, um pensador, um fato histórico que comprove ou ilumine o argumento."], ["explicacao", "🧠", "Explicação", "A parte mais importante: explique <b>como</b> o repertório se relaciona com o problema. É aqui que muita gente perde nota, porque só cita e não explica."], ["consequencia", "➡️", "Consequência", "Mostre o efeito do problema na vida das pessoas. Isso aprofunda o argumento."], ["fecho", "🔒", "Fechamento", "Uma frase que conclui o parágrafo e retoma a tese: \"Dessa forma, fica claro que...\"."]]);
+  const paradas = [...raiz.querySelectorAll('[data-filme]')].map(el => aulasMM.filmeCadeia(el, [[2600, "Tópico frasal: a ideia do parágrafo.", "📌", "tópico"], [2600, "Repertório: um dado ou um autor.", "📚", "repertório"], [2800, "Explicação: por que isso tem a ver com o tema.", "🧠", "explicação"], [2800, "Fechamento: volta para a tese.", "🔒", "fecho"]], "argumento completo"));
+  return () => paradas.forEach(p => p());
+};

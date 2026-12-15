@@ -1,14 +1,10 @@
-// Curso de Porcentagem (Matemática · Módulo 2). Conteúdo próprio do M&M Estudos.
-// Questões reais do ENEM: provas do INEP (2024 e 2025), resoluções nossas.
 (() => {
   const br = (n, c = 2) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: c });
   const reais = n => 'R$ ' + Number(n).toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
   const $ = (raiz, id) => raiz.querySelector('#' + id);
   const mdc = (a, b) => (b ? mdc(b, a % b) : a);
 
-  // ---------- simulações dos capítulos ----------
   const capitulos = {
-    // Cap. 1: conversor porcentagem / fração / decimal, com a grade de 100 quadradinhos
     c1(raiz) {
       const r = $(raiz, 'c1-p'), grades = $(raiz, 'c1-grades');
       const desenhar = () => {
@@ -31,7 +27,6 @@
       desenhar();
     },
 
-    // Cap. 2: parte, todo e taxa
     c2(raiz) {
       let modo = 'parte';
       const a = $(raiz, 'c2-a'), b = $(raiz, 'c2-b');
@@ -60,7 +55,6 @@
       desenhar();
     },
 
-    // Cap. 3: cadeia de aumentos e descontos
     c3(raiz) {
       const r = $(raiz, 'c3-p'); let passos = [];
       const sinal = p => (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + '%';
@@ -81,7 +75,6 @@
       desenhar();
     },
 
-    // Cap. 4: antes e depois
     c4(raiz) {
       const a = $(raiz, 'c4-a'), d = $(raiz, 'c4-d');
       const desenhar = () => {
@@ -100,7 +93,6 @@
       desenhar();
     },
 
-    // Cap. 5: grupo dentro de grupo (modelo de área)
     c5(raiz) {
       const g = $(raiz, 'c5-g'), s = $(raiz, 'c5-s');
       const desenhar = () => {
@@ -115,7 +107,6 @@
       desenhar();
     },
 
-    // Cap. 6: comparador de ofertas
     c6(raiz) {
       const n = $(raiz, 'c6-n'), pr = $(raiz, 'c6-pr');
       const desenhar = () => {
@@ -139,11 +130,9 @@
     }
   };
 
-  // ---------- filminhos dos capítulos (aulasMM.filme): a ideia de cada parte do texto, em movimento ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const COR = { azul: '#3f87c9', verde: '#2f9e6a', vermelho: '#c94b4b', amarelo: '#c9971d', roxo: '#8a55c9', cinza: '#7d7d84' };
-  // barra que cresce da esquerda: x e y em % do palco, largura em %
   const barra = (p, txt, x, y, larg, cor, alto = 26) => {
     const b = ator(p, txt, x, y, 'au-barra-filme');
     b.style.cssText += `;width:${larg}%;height:${alto}px;line-height:${alto}px;background:${cor};transform:translate(0,-50%)`;
@@ -156,7 +145,6 @@
   const some = el => por(el, { o: 0 });
 
   const filmes = {
-    // ----- Capítulo 1 -----
     'tres-formas': {
       montar(p) { return { g: grade(p, 28, 50), t: texto(p, '100 quadradinhos', 72, 30), u: por(texto(p, '', 72, 62, 'au-pequeno'), { o: 0 }) }; },
       passos: [
@@ -175,7 +163,6 @@
         [3400, '…e ela <b>cresceu 50%</b>. "É 150% de" e "cresceu 50%" dizem a mesma coisa.', a => por(a.t, { html: N('cresceu 50%', 'au-medio au-certo-txt') })]
       ]
     },
-    // ----- Capítulo 2 -----
     decompor: {
       montar(p) {
         return { base: barra(p, '240 = 100%', 6, 18, 80, COR.cinza), b10: barra(p, '', 6, 42, 0, COR.azul), b25: barra(p, '', 6, 62, 0, COR.amarelo), t: por(texto(p, '', 50, 86), { o: 0 }) };
@@ -195,7 +182,6 @@
         [3200, 'Dez linhas formam o todo: <b>100% = 40 alunos</b>.', a => { pinta(a.g, () => true, 'au-on', 5); por(a.t, { html: N('100% = 40', 'au-medio au-certo-txt') }); por(a.u, { html: N('todo = 12 ÷ 0,3', 'au-pequeno') }); }]
       ]
     },
-    // ----- Capítulo 3 -----
     'sobe-desce': {
       montar(p) { const a = { m: ator(p, '', 56, 38, 'au-marca-cem'), b: barra(p, 'R$ 100', 6, 38, 50, COR.azul, 30), t: texto(p, 'R$ 100 = 100%', 50, 76) }; return a; },
       passos: [
@@ -224,7 +210,6 @@
         [3200, 'Três anos: 1,1 × 1,1 × 1,1 = <b>1,1³ = 1,331</b> → cresceu <b>33,1%</b>, e não 30%.', a => por(a.t, { o: 1, html: N('1,1³ = 1,331', 'au-medio au-certo-txt') })]
       ]
     },
-    // ----- Capítulo 4 -----
     'base-muda': {
       montar(p) { return { a: barra(p, 'antes: 80', 6, 22, 48, COR.azul), d: barra(p, 'depois: 100', 6, 46, 60, COR.vermelho), t: texto(p, 'diferença: 20', 50, 78) }; },
       passos: [
@@ -250,7 +235,6 @@
         [3000, 'Lucro <b>sobre a venda</b>: 20 ÷ 100 = <b>20%</b>. O enunciado diz qual base usar.', a => { a.c.style.outline = ''; a.v.style.outline = '3px solid #e9b949'; por(a.t, { html: N('20 ÷ 100 = 20%', 'au-medio') }); }]
       ]
     },
-    // ----- Capítulo 5 -----
     subgrupo: {
       montar(p) { return { g: grade(p, 30, 50), t: texto(p, '100 pessoas', 74, 32), u: por(texto(p, '', 74, 64, 'au-medio'), { o: 0 }) }; },
       passos: [
@@ -271,7 +255,6 @@
         [3400, '✓ Conte as pessoas: 32 + 3 = <b>35 aprovados de 50</b> → <b>70%</b>.', a => por(a.t, { html: N('35 ÷ 50 = 70% ✓', 'au-medio au-certo-txt') })]
       ]
     },
-    // ----- Capítulo 6 -----
     pp: {
       montar(p) { return { a: barra(p, '8%', 6, 26, 32, COR.azul), b: barra(p, '', 6, 50, 0, COR.vermelho), t: texto(p, 'desemprego', 50, 80, 'au-pequeno') }; },
       passos: [
@@ -294,8 +277,6 @@
     }
   };
 
-  // ---------- questões ----------
-  // t: enunciado · a: alternativas · c: índice da certa · r: passos da resolução · armadilha: o erro mais comum
   const basico = [
     { t: 'Quanto é 20% de 150?', a: ['15', '20', '30', '130'], c: 2, r: ['20% = 1/5.', '150 ÷ 5 = <b>30</b>.'] },
     { t: 'Qual a forma decimal de 7%?', a: ['7,0', '0,7', '0,07', '0,007'], c: 2, r: ['7% = 7 ÷ 100.', 'A vírgula anda duas casas para a esquerda: <b>0,07</b>.'], armadilha: 'Escrever 0,7, que é 70%.' },

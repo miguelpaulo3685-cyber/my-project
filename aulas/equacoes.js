@@ -1,6 +1,5 @@
 aulasMM.aulas['equacoes'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // Equações a·x + b = c, com a, b e x inteiros pequenos.
   const EQS = [[2, 3, 4], [3, 2, 5], [2, 5, 3], [4, 1, 2], [3, 4, 3]];
   let qual = 0, a, b, c, xs, uns, outro, x;
   function nova() { [a, b, x] = EQS[qual]; c = a * x + b; xs = a; uns = b; outro = c; desenhar(); }
@@ -21,7 +20,6 @@ aulasMM.aulas['equacoes'] = raiz => {
   $('nova').addEventListener('click', () => { qual = (qual + 1) % EQS.length; nova(); });
   nova();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

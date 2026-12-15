@@ -1,6 +1,5 @@
 aulasMM.aulas['bioquimica'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // [emoji, nome, carboidratos g, proteínas g, lipídios g, destaque] por porção (valores aproximados)
   const AL = [
     ['🍚', 'Arroz', 28, 3, 0, 'amido'], ['🫘', 'Feijão', 14, 5, 0, 'proteína vegetal e ferro'], ['🍗', 'Frango', 0, 27, 4, 'proteína animal'],
     ['🥚', 'Ovo', 1, 6, 5, 'proteína completa'], ['🥑', 'Abacate', 9, 2, 15, 'gordura boa'], ['🍞', 'Pão', 25, 4, 2, 'amido'],
@@ -23,7 +22,6 @@ aulasMM.aulas['bioquimica'] = raiz => {
   $('alimentos').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = Number(b.dataset.k); prato.has(k) ? prato.delete(k) : prato.add(k); desenhar(); });
   desenhar();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const CORES = ['#e05252', '#62a8ea', '#e9b949', '#2f9e6a', '#8a55c9', '#c96b4b', '#4fb3bf', '#e080b0'];

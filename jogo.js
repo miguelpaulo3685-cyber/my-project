@@ -1,24 +1,11 @@
-// Conta Turbo (jogo.html). Dois modos:
-// - Pistas: Soma, Subtração, Multiplicação, Divisão e Misturadas, com 50 fases de 10 contas cada.
-//   Passa a fase com 8 certas; 8 = 1 estrela, 9 = 2, 10 = 3 (no ritmo Calma, sem relógio, no máximo 2).
-//   O ritmo (Calma, Normal, Turbo) muda o tempo de cada conta.
-// - Corrida infinita: cada conta tem o seu relógio, que volta cheio a cada acerto. Deixar o tempo
-//   acabar (ou pular) custa uma das 3 vidas. A cada 5 certas o nível sobe, da soma ao Mestre.
-// Regras puras em cima (também usadas pelo servidor em jogo-contas.js e nos testes), tela embaixo.
-//
-// Desafio: as contas saem de uma semente. Quem recebe o link ?d=<semente>&r=<acertos>
-// joga exatamente as mesmas contas: a k-ésima conta de cada nível é sempre a mesma,
-// mesmo que um dos dois pule contas ou erre mais.
 (function (raiz) {
   'use strict';
 
-  const POR_NIVEL = 5;         // acertos para subir de nível
-  const VIDAS = 3;             // tempo esgotado ou pulo custa uma
-  const MAX_ACERTOS = 500;     // o servidor recusa partidas acima disso
-  // Segundos para cada conta, por nível: as difíceis ganham mais tempo.
+  const POR_NIVEL = 5;
+  const VIDAS = 3;
+  const MAX_ACERTOS = 500;
   const TEMPO_POR_NIVEL = [6, 6, 7, 7, 7, 12, 10, 10, 12, 12, 15];
 
-  // Gerador pseudoaleatório com semente (mulberry32): mesma semente, mesma sequência.
   function aleatorioCom(semente) {
     let a = semente >>> 0;
     return function () {
@@ -32,14 +19,12 @@
   const inteiro = (r, a, b) => a + Math.floor(r() * (b - a + 1));
   const escolher = (r, lista) => lista[Math.floor(r() * lista.length)];
 
-  // Cada nível devolve [conta em texto, resposta inteira e não negativa].
   const NIVEIS = [
     { nome: 'Soma', gerar: r => { const a = inteiro(r, 2, 9), b = inteiro(r, 2, 9); return [`${a} + ${b}`, a + b]; } },
     { nome: 'Subtração', gerar: r => { const b = inteiro(r, 2, 9), c = inteiro(r, 1, 12); return [`${b + c} − ${b}`, c]; } },
     { nome: 'Soma maior', gerar: r => { const a = inteiro(r, 12, 59), b = inteiro(r, 3, 9); return r() < 0.5 ? [`${a} + ${b}`, a + b] : [`${b} + ${a}`, a + b]; } },
     { nome: 'Tabuada', gerar: r => { const a = inteiro(r, 3, 9), b = inteiro(r, 3, 9); return [`${a} × ${b}`, a * b]; } },
     { nome: 'Divisão', gerar: r => { const b = inteiro(r, 2, 9), q = inteiro(r, 2, 9); return [`${b * q} ÷ ${b}`, q]; } },
-    // Contas misturadas: só as 4 operações básicas, com a ordem certa (× e ÷ antes de + e −).
     { nome: 'Misturadas', dica: '× e ÷ antes de + e −', gerar: r => {
       const t = inteiro(r, 0, 5);
       if (t === 0) { const a = inteiro(r, 1, 20), b = inteiro(r, 2, 9), c = inteiro(r, 2, 9); return r() < 0.5 ? [`${a} + ${b} × ${c}`, a + b * c] : [`${b} × ${c} + ${a}`, a + b * c]; }
@@ -55,7 +40,6 @@
     } },
     { nome: 'Multiplicação', gerar: r => { const a = inteiro(r, 12, 25), b = inteiro(r, 3, 9); return [`${a} × ${b}`, a * b]; } },
     { nome: 'Porcentagem', gerar: r => {
-      // [porcentagem, base sempre múltipla de, base mínima, base máxima]: a resposta sai inteira.
       const [p, passo, min, max] = escolher(r, [[10, 10, 30, 500], [20, 5, 20, 250], [25, 4, 20, 200], [50, 2, 20, 300], [75, 4, 20, 120], [5, 20, 40, 400]]);
       const base = passo * inteiro(r, Math.ceil(min / passo), Math.floor(max / passo));
       return [`${p}% de ${base}`, base * p / 100];
@@ -66,7 +50,6 @@
       if (t === 1) { const x = inteiro(r, 11, 15); return [`${x}²`, x * x]; }
       const x = inteiro(r, 4, 15); return [`√${x * x}`, x];
     } },
-    // Mestre: contas misturadas maiores, ainda só com + − × ÷ (e parênteses).
     { nome: 'Mestre', dica: 'parênteses primeiro', gerar: r => {
       const t = inteiro(r, 0, 5);
       if (t === 0) { const a = inteiro(r, 2, 12), b = inteiro(r, 2, 9), c = inteiro(r, 2, 6); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
@@ -84,8 +67,6 @@
 
   const nivelDe = acertos => Math.min(NIVEIS.length, Math.floor(acertos / POR_NIVEL) + 1);
 
-  // Tempo da conta (segundos). No Mestre, cada acerto a mais tira 0,2 s, até o mínimo de 7 s:
-  // assim a partida sempre termina, mesmo para quem é muito rápido.
   function tempoDaConta(acertos) {
     const nivel = nivelDe(acertos);
     const base = TEMPO_POR_NIVEL[nivel - 1];
@@ -94,20 +75,17 @@
     return Math.max(7, Math.round((base - 0.2 * alem) * 10) / 10);
   }
 
-  // Uma sequência de contas por nível, cada uma com o seu gerador: assim a k-ésima conta
-  // do nível N é a mesma para todo mundo que joga com a mesma semente.
   function criarSequencia(semente) {
     const fluxos = {};
     return function proxima(nivel) {
       const f = fluxos[nivel] || (fluxos[nivel] = { r: aleatorioCom((semente ^ Math.imul(nivel, 0x9E3779B1)) >>> 0), ultima: null });
       let conta = NIVEIS[nivel - 1].gerar(f.r);
-      for (let i = 0; i < 5 && conta[0] === f.ultima; i++) conta = NIVEIS[nivel - 1].gerar(f.r); // não repete a anterior
+      for (let i = 0; i < 5 && conta[0] === f.ultima; i++) conta = NIVEIS[nivel - 1].gerar(f.r);
       f.ultima = conta[0];
       return conta;
     };
   }
 
-  // Emblemas: só visuais. Com conta, vão para o baú (arena_itens, raridade 'jogo').
   const EMBLEMAS = [
     { id: 'jogo_10', emoji: '🛴', nome: 'Patinete', regra: 'Acerte 10 contas numa partida', ganhou: p => p.acertos >= 10 },
     { id: 'jogo_20', emoji: '🚲', nome: 'Bicicleta', regra: 'Acerte 20 contas numa partida', ganhou: p => p.acertos >= 20 },
@@ -118,7 +96,6 @@
   ];
   const emblemasDaPartida = p => EMBLEMAS.filter(e => e.ganhou(p)).map(e => e.id);
 
-  // O que o servidor aceita guardar de uma partida.
   function partidaValida(p) {
     if (!p || typeof p !== 'object') return null;
     const { acertos, erros } = p;
@@ -127,7 +104,6 @@
     return { acertos, erros };
   }
 
-  // Link de desafio: ?d=<semente em base 36>&r=<acertos de quem desafiou>.
   function lerDesafio(busca) {
     const p = new URLSearchParams(busca || '');
     const d = p.get('d') || '', r = p.get('r') || '';
@@ -138,19 +114,16 @@
   }
   const linkDoDesafio = (semente, acertos) => `https://mmestudos.com.br/jogo.html?d=${(semente >>> 0).toString(36)}&r=${acertos}`;
 
-  // ===================== Pistas =====================
   const FASES = 50, CONTAS_POR_FASE = 10, PARA_PASSAR = 8;
   const RITMOS = ['calma', 'normal', 'turbo'];
-  const FATOR_DO_RITMO = { normal: 1, turbo: 0.6 }; // calma: sem relógio
+  const FATOR_DO_RITMO = { normal: 1, turbo: 0.6 };
 
-  // O maior número da soma cresce devagar: 6 na fase 1, ~16 na 10, ~90 na 25, ~1.580 na 50.
   const teto = f => Math.round(5 * Math.pow(1.122, f));
-  // [a mínimo, a máximo, b mínimo, b máximo] da multiplicação (e da divisão, ao contrário).
   function faixaMult(f) {
-    if (f <= 8) return [2, f + 1, 2, 10];            // tabuada, um número de cada vez
-    if (f <= 16) return [2, 12, 2, 12];              // tabuada completa até 12
-    if (f <= 30) return [11, 9 + (f - 16) * 3, 3, 9]; // dois dígitos × um dígito
-    return [12, 51 + (f - 30) * 2, 11, 11 + (f - 30)]; // dois dígitos × dois dígitos
+    if (f <= 8) return [2, f + 1, 2, 10];
+    if (f <= 16) return [2, 12, 2, 12];
+    if (f <= 30) return [11, 9 + (f - 16) * 3, 3, 9];
+    return [12, 51 + (f - 30) * 2, 11, 11 + (f - 30)];
   }
 
   const PISTAS = [
@@ -175,8 +148,8 @@
       return [`${q * d} ÷ ${d}`, q];
     } },
     { id: 'misturadas', nome: 'Misturadas', op: '±', resumo: 'as quatro juntas, com parênteses no fim', gerar: (r, f) => {
-      if (f <= 15) return NIVEIS[5].gerar(r);  // duas operações
-      if (f <= 35) return NIVEIS[10].gerar(r); // três ou quatro números, parênteses
+      if (f <= 15) return NIVEIS[5].gerar(r);
+      if (f <= 35) return NIVEIS[10].gerar(r);
       const t = inteiro(r, 0, 3);
       if (t === 0) { const a = inteiro(r, 10, 40), b = inteiro(r, 10, 40), c = inteiro(r, 2, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
       if (t === 1) {
@@ -191,14 +164,12 @@
   ];
   const PISTA_POR_ID = Object.fromEntries(PISTAS.map(p => [p.id, p]));
 
-  // Segundos para cada conta numa fase (null no ritmo Calma: sem relógio).
   function tempoNaPista(id, f, ritmo) {
     if (!FATOR_DO_RITMO[ritmo]) return null;
     const base = { soma: 6 + f * 0.14, subtracao: 6 + f * 0.14, multiplicacao: 7 + f * 0.2, divisao: 7 + f * 0.2, misturadas: 10 + f * 0.2 }[id];
     return Math.max(3, Math.round(base * FATOR_DO_RITMO[ritmo]));
   }
 
-  // 8 certas = 1 estrela, 9 = 2, 10 = 3. Sem relógio (Calma), no máximo 2.
   function estrelasDaFase(certas, ritmo) {
     if (certas < PARA_PASSAR) return 0;
     if (certas === PARA_PASSAR) return 1;
@@ -206,7 +177,6 @@
     return ritmo === 'calma' ? 2 : 3;
   }
 
-  // Progresso: { soma: { estrelas: [3, 2, 0, ...] }, ... } (posição = fase - 1). Só aceita o formato certo.
   function limparProgresso(p) {
     const saida = {};
     if (!p || typeof p !== 'object' || Array.isArray(p)) return saida;
@@ -216,7 +186,6 @@
     }
     return saida;
   }
-  // Junta dois progressos (do aparelho e da conta) ficando com a melhor nota de cada fase.
   function juntarProgresso(a, b) {
     const A = limparProgresso(a), B = limparProgresso(b), saida = {};
     for (const { id } of PISTAS) {
@@ -227,7 +196,6 @@
     return saida;
   }
   const estrelasDe = (prog, id) => (prog && prog[id] ? prog[id].estrelas : []);
-  // Fases passadas em sequência desde a 1: a seguinte é a que está liberada.
   function fasesPassadas(prog, id) { const e = estrelasDe(prog, id); let n = 0; while (n < e.length && e[n] > 0) n++; return n; }
   const faseLiberada = (prog, id) => Math.min(FASES, fasesPassadas(prog, id) + 1);
   const estrelasDaPista = (prog, id) => estrelasDe(prog, id).reduce((s, x) => s + x, 0);
@@ -240,26 +208,21 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
 
-  // ===================== Tela =====================
   const API_URL = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:3000' : 'https://enem-api-cbo6.onrender.com';
   const CHAVE = 'mm_jogo_contas';
   const $ = id => document.getElementById(id);
   const lerLocal = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } };
-  const gravarLocal = d => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) { /* aba anônima: segue sem guardar */ } };
+  const gravarLocal = d => { try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) {  } };
   const atualizarLocal = mudar => { const d = lerLocal(); mudar(d); gravarLocal(d); return d; };
   const token = () => { try { return localStorage.getItem('mm_token'); } catch (e) { return null; } };
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-  // Visual: corrida espacial (data-tema="espaco" no <html>). O 3D já vem ligado, só em aparelho que aguenta
-  // (veja pode3D); ?3d=0 ou TEMA_3D = false (prévias) desliga e fica a versão em CSS.
   document.documentElement.dataset.tema = 'espaco';
   const MEDALHAS = ['', 'bronze', 'prata', 'ouro'];
   const DESTINOS = { soma: 'à Lua', subtracao: 'a Marte', multiplicacao: 'a Júpiter', divisao: 'a Saturno', misturadas: 'a Netuno' };
   // Planetas do visual espaço, desenhados em SVG: superfície com textura (ruído e faixas que ondulam),
-  // sombra do lado da noite, brilho da atmosfera na borda e anéis que passam por trás e pela frente.
-  // k é um prefixo para os ids não se repetirem na página (cada planeta aparece uma vez por prefixo).
   function svgPlaneta(id, k) {
-    const y = lat => (50 - 40 * Math.sin(lat * Math.PI / 180)).toFixed(1); // faixas mais finas perto dos polos, como numa esfera
+    const y = lat => (50 - 40 * Math.sin(lat * Math.PI / 180)).toFixed(1);
     const faixas = lista => lista.map(([de, ate, cor]) => `<rect x="-15" y="${y(ate)}" width="130" height="${(y(de) - y(ate) + 0.8).toFixed(1)}" fill="${cor}"/>`).join('');
     const ruido = (freq, forca, semente) => `<filter id="${k}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="5" seed="${semente}"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${forca} 0 0 0 ${(-forca / 2.4).toFixed(2)}"/></filter>`;
     const ondas = escala => `<filter id="${k}d" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.16" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="${escala}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
@@ -286,7 +249,6 @@
     }[id];
     if (!P) return '';
     const g = P.inclina ? ` transform="rotate(${P.inclina} 50 50)"` : '';
-    // Anéis: C (fraco), B (o mais claro), a divisão de Cassini (o vão), A e a borda fina de fora.
     const aneis = metade => `<g clip-path="url(#${k}${metade})" fill="none">
       <ellipse cx="50" cy="50" rx="54" ry="11.6" stroke="#8f7d62" stroke-opacity=".35" stroke-width="3.5"/>
       <ellipse cx="50" cy="50" rx="59" ry="12.7" stroke="#e8d3a4" stroke-opacity=".85" stroke-width="5"/>
@@ -307,7 +269,6 @@
       ${P.anel ? `<g${g}>${aneis('f')}</g>` : ''}</svg>`;
   }
   // Vira <img>: o navegador desenha o planeta uma vez e guarda; SVG com filtros solto na página é redesenhado
-  // sempre que algo anima por perto (era isso que deixava a tela travando).
   const imgPlaneta = (id, k) => `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgPlaneta(id, k))}" alt="" decoding="async" draggable="false">`;
   function pode3D() {
     try {
@@ -321,7 +282,6 @@
   const fundo = document.querySelector('.ceu .planeta-fundo'); if (fundo) fundo.innerHTML = imgPlaneta('divisao', 'pf-');
   const pedido3D = new URLSearchParams(location.search).get('3d');
   const quer3D = pedido3D !== '0' && raiz.TEMA_3D !== false;
-  // Carrega o Three.js (já guardado no site) e a cena só depois que o jogo está pronto para usar.
   function carregar3D() {
     if (!quer3D || !pode3D()) return;
     const carregar = src => new Promise((ok, falha) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = falha; document.head.append(s); });
@@ -330,12 +290,12 @@
     if (!raiz.ContaTurbo3D) passos.push(() => carregar('jogo-3d.js'));
     passos.reduce((p, f) => p.then(f), Promise.resolve())
       .then(() => { document.documentElement.dataset.cena3d = 'on'; raiz.ContaTurbo3D.iniciar(); })
-      .catch(() => { /* sem 3D: fica a versão em CSS */ });
+      .catch(() => {  });
   }
   const icone = (id, classe = '') => `<svg class="ic ${classe}" aria-hidden="true"><use href="#i-${id}"></use></svg>`;
 
   const desafio = lerDesafio(location.search);
-  let conta = null; // dados da conta no servidor: { recorde, partidas, tem: [ids], pistas }
+  let conta = null;
   const j = {
     modo: 'corrida', fase: 'inicio', semente: 0, proxima: null, acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS,
     pista: null, nFase: 1, ritmo: 'normal', r: null, feitas: 0, certas: 0, marcas: [], tempoAtivo: 0, contaDesde: 0,
@@ -355,7 +315,6 @@
   function recordeAtual() { return Math.max(lerLocal().recorde || 0, conta ? conta.recorde : 0); }
   const textoEstrelas = n => [1, 2, 3].map(i => icone('estrela', i <= n ? 'cheia' : 'vazia')).join('');
 
-  // ---------- Tela inicial ----------
   function desenharInicio() {
     const prog = progresso();
     $('total-estrelas').innerHTML = `${icone('estrela')}<span>${totalDeEstrelas(prog)}</span>`;
@@ -387,13 +346,11 @@
     desenharEmblemas($('emblemas-inicio'), new Set([...(lerLocal().emblemas || []), ...(conta ? conta.tem : [])]), new Set());
   }
 
-  // Velocímetro: contas certas por minuto na última fase de pista (0 a 60).
   function desenharVelocimetro() {
     const v = lerLocal().velocidade;
     const tem = Number.isFinite(v) && v > 0;
     $('crono-numero').textContent = tem ? v : '–';
   }
-  // Conta-giros da Corrida: um traço por nível, aceso até o melhor nível já alcançado.
   function desenharGiro() {
     const melhor = lerLocal().melhorNivel || 0;
     $('giro').innerHTML = NIVEIS.map((n, i) => `<i class="${i < melhor ? 'aceso' : ''}${i >= 8 ? ' vermelho' : i >= 5 ? ' amarelo' : ''}" title="${n.nome}"></i>`).join('');
@@ -419,7 +376,6 @@
     desenharInicio();
   }
 
-  // ---------- Mapa de fases de uma pista ----------
   function abrirMapa(id) {
     j.pista = id;
     j.fase = 'mapa';
@@ -447,7 +403,6 @@
     try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch (e) { return Math.floor(Math.random() * 4294967296); }
   }
 
-  // ---------- Partida (os dois modos usam a mesma tela) ----------
   function prepararTela() {
     const pista = j.modo === 'pista';
     $('vidas').hidden = pista;
@@ -477,7 +432,7 @@
     contar();
   }
 
-  function comecar() { // Corrida infinita
+  function comecar() {
     Object.assign(j, { modo: 'corrida', fase: 'contagem', semente: desafio ? desafio.semente : novaSemente(), acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS, digitado: '' });
     j.proxima = criarSequencia(j.semente);
     prepararTela();
@@ -506,7 +461,7 @@
       j.duracao = s ? s * 1000 : 0;
     } else {
       [j.texto, j.resposta] = j.proxima(nivelDe(j.acertos));
-      j.duracao = tempoDaConta(j.acertos) * 1000; // o relógio volta cheio a cada conta nova
+      j.duracao = tempoDaConta(j.acertos) * 1000;
     }
     j.digitado = '';
     $('conta').textContent = j.texto;
@@ -518,7 +473,7 @@
 
   function relogio() {
     if (j.fase !== 'jogando') return;
-    if (!j.duracao) return; // ritmo Calma: sem relógio
+    if (!j.duracao) return;
     const resta = Math.max(0, j.fimEm - performance.now());
     $('barra').style.transform = `scaleX(${resta / j.duracao})`;
     $('segundos').textContent = Math.ceil(resta / 1000);
@@ -544,7 +499,6 @@
     $('pontos-fase').setAttribute('aria-label', `${j.certas} certas de ${j.marcas.length} contas`);
   }
 
-  // Corrida: tempo esgotado ou pulo mostra a resposta certa, tira uma vida e segue (ou acaba).
   function perderVida(motivo) {
     j.fase = 'pausa';
     cancelAnimationFrame(j.quadro);
@@ -553,7 +507,7 @@
     desenharVidas();
     mostrarErro(motivo, 80);
     setTimeout(() => {
-      if (j.fase !== 'pausa') return; // saiu do jogo
+      if (j.fase !== 'pausa') return;
       if (j.vidas <= 0) return terminar();
       j.fase = 'jogando';
       proximaConta();
@@ -561,7 +515,6 @@
     }, 1100);
   }
 
-  // Pista: cada conta tem uma tentativa. Errou, o tempo acabou ou pulou: mostra a certa e vai para a próxima.
   function errouNaPista(motivo) {
     j.fase = 'pausa';
     cancelAnimationFrame(j.quadro);
@@ -586,7 +539,7 @@
   }
 
   function marcar(ok) {
-    j.tempoAtivo += performance.now() - j.contaDesde; // só o tempo diante das contas, sem as pausas
+    j.tempoAtivo += performance.now() - j.contaDesde;
     j.marcas.push(ok);
     j.feitas++;
     if (ok) j.certas++;
@@ -647,7 +600,7 @@
   function piscar(tipo) {
     const el = $('quadro-conta');
     el.classList.remove('certo', 'erro');
-    void el.offsetWidth; // reinicia a animação
+    void el.offsetWidth;
     el.classList.add(tipo);
   }
 
@@ -667,7 +620,6 @@
     desenharInicio();
   }
 
-  // ---------- Fim de uma fase ----------
   function terminarFase() {
     j.fase = 'fimfase';
     cancelAnimationFrame(j.quadro);
@@ -719,7 +671,6 @@
     }
   }
 
-  // ---------- Fim da Corrida infinita ----------
   function terminar() {
     j.fase = 'fim';
     cancelAnimationFrame(j.quadro);
@@ -792,7 +743,7 @@
       conta = { recorde: d.recorde, partidas: d.partidas, tem: d.tem, pistas: limparProgresso(d.pistas) };
       if (j.fase === 'inicio') desenharInicio();
       else if (j.fase === 'mapa') abrirMapa(j.pista);
-    } catch (e) { /* sem internet ou servidor acordando: segue com o que está no aparelho */ }
+    } catch (e) {  }
   }
 
   async function copiarLink() {
@@ -805,11 +756,10 @@
   function voltarAoInicio() { j.fase = 'inicio'; mostrar('tela-inicio'); desenharInicio(); }
 
   function ligar() {
-    // O teclado responde no toque (pointerdown), sem esperar o "click", que no celular atrasa.
     for (const b of document.querySelectorAll('#teclado button')) {
       const agir = () => { const v = b.dataset.tecla; if (v === 'apagar') apagar(); else if (v === 'pular') pular(); else digitar(v); };
       b.addEventListener('pointerdown', e => { e.preventDefault(); agir(); });
-      b.addEventListener('click', e => { if (e.detail === 0) agir(); }); // ativado pelo teclado (Enter/espaço)
+      b.addEventListener('click', e => { if (e.detail === 0) agir(); });
     }
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -834,10 +784,10 @@
     const ajuda = $('ajuda');
     $('abrir-ajuda').addEventListener('click', () => {
       if (ajuda.showModal) ajuda.showModal(); else ajuda.setAttribute('open', '');
-      ajuda.scrollTop = 0; $('ajuda-titulo').focus({ preventScroll: true }); // abre no começo, não no botão do fim
+      ajuda.scrollTop = 0; $('ajuda-titulo').focus({ preventScroll: true });
     });
     $('fechar-ajuda').addEventListener('click', () => { if (ajuda.close) ajuda.close(); else ajuda.removeAttribute('open'); });
-    ajuda.addEventListener('click', e => { if (e.target === ajuda && ajuda.close) ajuda.close(); }); // toque fora fecha
+    ajuda.addEventListener('click', e => { if (e.target === ajuda && ajuda.close) ajuda.close(); });
   }
 
   ligar();

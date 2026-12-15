@@ -1,15 +1,10 @@
-// Conta Turbo, corrida espacial em 3D. Usa o Three.js r128 guardado em aulas/vendor/. Só é carregado por jogo.js
-// depois que o jogo está pronto e se o aparelho aguenta (pode3D); ?3d=0 desliga.
-// Duas cenas: o espaço no topo (estrelas na velocidade escolhida, Saturno, nebulosas e a nave que passa; arrastar
-// inclina a câmera) e a nave girando no resultado com as estrelas ganhas. Pausa fora da tela e com a aba escondida.
 (function (raiz) {
   'use strict';
   const THREE = raiz.THREE;
   const html = document.documentElement;
   const DPR = Math.min(raiz.devicePixelRatio || 1, 1.5);
-  let medalhaAtual = null; // desmonta a cena 3D do resultado ao sair da tela
+  let medalhaAtual = null;
 
-  // ===================== Espaço =====================
   function formaEstrela(r1, r2) {
     const f = new THREE.Shape();
     for (let i = 0; i < 10; i++) { const r = i % 2 ? r2 : r1, a = Math.PI / 2 + i * Math.PI / 5; f[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
@@ -22,14 +17,12 @@
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     return new THREE.CanvasTexture(c);
   }
-  // Brilho que soma luz sem apagar o fundo da página (o canvas é transparente): soma a cor e não mexe no alfa.
   function aditivo(m) {
     m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation;
     m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneFactor;
     m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor;
     m.transparent = true; m.depthWrite = false; return m;
   }
-  // Ruído suave (value noise) para as texturas procedurais.
   function ruido2D(semente) {
     const T = new Float32Array(256 * 256); let x = semente * 9301 + 49297;
     for (let i = 0; i < T.length; i++) { x = (x * 9301 + 49297) % 233280; T[i] = x / 233280; }
@@ -40,15 +33,13 @@
     return (px, py, oit = 4) => { let soma = 0, amp = 0.5, f = 1; for (let o = 0; o < oit; o++) { soma += base(px * f, py * f) * amp; amp /= 2; f *= 2; } return soma; };
   }
 
-  // Fogo do motor: cone com shader. Perto do bocal é quase branco-azulado, depois laranja, e some na ponta;
-  // um ruído que corre para trás faz a chama tremular, e a borda do cone fica macia (sem contorno duro).
   const FOGO_VS = 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vec4 p = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p; }';
   const FOGO_FS = [
     'uniform float tempo; uniform float forca; uniform vec3 corPerto; uniform vec3 corLonge; varying vec2 vUv; varying vec3 vN; varying vec3 vV;',
     'float h(float n){ return fract(sin(n) * 43758.5453); }',
     'float r(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); float n = i.x + i.y*57.0; return mix(mix(h(n),h(n+1.0),f.x), mix(h(n+57.0),h(n+58.0),f.x), f.y); }',
     'void main(){',
-    '  float t = vUv.y;', // 0 no bocal, 1 na ponta
+    '  float t = vUv.y;',
     '  float n = r(vec2(vUv.x * 8.0, t * 6.0 - tempo * 14.0)) * 0.6 + r(vec2(vUv.x * 17.0, t * 13.0 - tempo * 23.0)) * 0.4;',
     '  float corpo = pow(1.0 - t, 1.7) * (0.55 + 0.6 * n);',
     '  float lado = pow(abs(dot(normalize(vN), normalize(vV))), 1.6);',
@@ -57,15 +48,13 @@
     '}'].join('\n');
   function criarFogo(raio, comprimento, corPerto, corLonge) {
     const geo = new THREE.ConeGeometry(raio, comprimento, 24, 6, true);
-    geo.rotateX(-Math.PI / 2); geo.translate(0, 0, -comprimento / 2); // base no bocal (z = 0), ponta para trás
+    geo.rotateX(-Math.PI / 2); geo.translate(0, 0, -comprimento / 2);
     return new THREE.Mesh(geo, aditivo(new THREE.ShaderMaterial({
       uniforms: { tempo: { value: 0 }, forca: { value: 1 }, corPerto: { value: new THREE.Color(corPerto) }, corLonge: { value: new THREE.Color(corLonge) } },
       vertexShader: FOGO_VS, fragmentShader: FOGO_FS, side: THREE.DoubleSide
     })));
   }
 
-  // Nave: caça espacial com fuselagem achatada, cabine de vidro, asas delta com bordas arredondadas,
-  // dois motores laterais e um central, deriva, faixa laranja e luzes de navegação que piscam. Nariz para +z.
   function criarNave() {
     const raizNave = new THREE.Group();
     const casco = new THREE.MeshPhongMaterial({ color: 0xe6eaf8, specular: 0x8796c0, shininess: 70 });
@@ -75,7 +64,6 @@
     const metal = new THREE.MeshPhongMaterial({ color: 0x8a92b4, specular: 0xffffff, shininess: 110 });
     const quente = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc58a).multiplyScalar(2.6) });
     const add = (geo, mat, x = 0, y = 0, z = 0, sy = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.y = sy; raizNave.add(m); return m; };
-    // Fuselagem (perfil girado no torno, depois achatada em cima e embaixo).
     const perfil = [[0, -1.95], [0.3, -1.93], [0.43, -1.55], [0.48, -0.6], [0.47, 0.3], [0.39, 1.0], [0.25, 1.6], [0.1, 2.05], [0, 2.2]];
     const fus = new THREE.LatheGeometry(perfil.map(([r, y]) => new THREE.Vector2(r, y)), 40); fus.rotateX(Math.PI / 2);
     add(fus, casco, 0, 0, 0, 0.8);
@@ -83,9 +71,7 @@
     add(faixa, laranja, 0, 0, -0.15, 0.8);
     const ponta = new THREE.CylinderGeometry(0.255, 0.39, 0.14, 40, 1, true); ponta.rotateX(Math.PI / 2);
     add(ponta, laranja, 0, 0, 1.3, 0.8);
-    // Cabine.
     const cab = add(new THREE.SphereGeometry(0.3, 28, 18), vidro, 0, 0.27, 0.72); cab.scale.set(0.72, 0.58, 1.9);
-    // Asas delta (extrudadas com chanfro) e a ponteira laranja.
     // Cada asa é desenhada já do seu lado (espelhar com escala inverteria a luz de uma delas).
     const geoDaAsa = lado => {
       const a = new THREE.Shape(); a.moveTo(lado * 0.3, 0.75); a.lineTo(lado * 2.05, -1.05); a.lineTo(lado * 2.1, -1.42); a.lineTo(lado * 0.3, -1.5); a.closePath();
@@ -98,7 +84,6 @@
     for (const lado of [1, -1]) {
       add(new THREE.BoxGeometry(0.07, 0.08, 0.5), laranja, lado * 2.1, 0.08, -1.2);
       luzes.push(add(new THREE.SphereGeometry(0.055, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(lado > 0 ? 0x5ef0b0 : 0xff4d6a).multiplyScalar(2.6) }), lado * 2.12, 0.08, -0.92));
-      // Motor lateral (nacele) com bocal e brilho quente lá dentro.
       const nac = new THREE.CylinderGeometry(0.19, 0.23, 1.5, 28); nac.rotateX(Math.PI / 2);
       add(nac, metal, lado * 0.66, -0.1, -1.1);
       const anelNac = new THREE.TorusGeometry(0.2, 0.035, 8, 28); add(anelNac, laranja, lado * 0.66, -0.1, -0.36);
@@ -107,13 +92,11 @@
       add(new THREE.CircleGeometry(0.17, 24), quente, lado * 0.66, -0.1, -1.9).rotation.y = Math.PI;
     }
     add(new THREE.CircleGeometry(0.28, 28), quente, 0, 0, -1.94, 0.8).rotation.y = Math.PI;
-    // Deriva (aleta de cima).
     const der = new THREE.Shape(); der.moveTo(-1.9, 0); der.lineTo(-0.85, 0); der.lineTo(-1.45, 0.8); der.lineTo(-1.85, 0.82); der.closePath();
     const geoDer = new THREE.ExtrudeGeometry(der, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1 });
     geoDer.rotateY(-Math.PI / 2); geoDer.translate(0.025, 0.22, 0);
     add(geoDer, grafite);
     add(new THREE.BoxGeometry(0.07, 0.07, 0.42), laranja, 0, 1.04, -1.65);
-    // Chamas: duas dos motores laterais e uma maior do central, cada uma com um núcleo azulado e um brilho no bocal.
     const fogos = [], bocais = [];
     const brilho = texturaBrilho('rgba(255,150,70,1)');
     [[0.66, -0.1, -1.98, 0.17, 2.2], [-0.66, -0.1, -1.98, 0.17, 2.2], [0, 0, -1.98, 0.24, 2.7]].forEach(([x, y, z, r, c]) => {
@@ -135,7 +118,6 @@
     return raizNave;
   }
 
-  // Saturno: faixas finas e suaves por latitude, polos um pouco mais escuros, ondulação leve.
   function texturaSaturno() {
     const L = 512, A = 256, c = document.createElement('canvas'); c.width = L; c.height = A;
     const g = c.getContext('2d'), img = g.createImageData(L, A), n = ruido2D(11);
@@ -154,24 +136,22 @@
     g.putImageData(img, 0, 0);
     const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
   }
-  // Anéis de Saturno: anel C (fraco), B (o mais claro), a divisão de Cassini, anel A e a falha de Encke.
   function texturaAnel() {
     const c = document.createElement('canvas'); c.width = 1024; c.height = 4;
     const g = c.getContext('2d'), n = ruido2D(3);
     for (let x = 0; x < 1024; x++) {
       const r = x / 1024, fino = 0.75 + 0.25 * n(r * 160, 0.5, 2);
       let a, cor;
-      if (r < 0.22) { a = 0.12 + r * 0.9; cor = [150, 132, 110]; }            // C
-      else if (r < 0.58) { a = 0.78 + 0.18 * n(r * 50, 1.5, 2); cor = [236, 216, 172]; } // B
-      else if (r < 0.65) { a = 0.06; cor = [120, 100, 80]; }                  // Cassini
-      else if (r < 0.9) { a = 0.55 + 0.15 * n(r * 40, 2.5, 2); cor = [214, 192, 150]; } // A
-      else if (r < 0.915) { a = 0.05; cor = [120, 100, 80]; }                 // Encke
+      if (r < 0.22) { a = 0.12 + r * 0.9; cor = [150, 132, 110]; }
+      else if (r < 0.58) { a = 0.78 + 0.18 * n(r * 50, 1.5, 2); cor = [236, 216, 172]; }
+      else if (r < 0.65) { a = 0.06; cor = [120, 100, 80]; }
+      else if (r < 0.9) { a = 0.55 + 0.15 * n(r * 40, 2.5, 2); cor = [214, 192, 150]; }
+      else if (r < 0.915) { a = 0.05; cor = [120, 100, 80]; }
       else { a = 0.45 * (1 - (r - 0.915) / 0.085); cor = [205, 185, 145]; }
       g.fillStyle = `rgba(${cor.map(v => Math.round(v * fino)).join(',')},${(a * fino).toFixed(3)})`; g.fillRect(x, 0, 1, 4);
     }
     return new THREE.CanvasTexture(c);
   }
-  // O anel recebe a sombra do planeta: o pedaço atrás do planeta (do lado oposto ao sol) fica escuro.
   function criarAnel(dentro, fora, sol) {
     return new THREE.Mesh(new THREE.RingGeometry(dentro, fora, 160, 1), new THREE.ShaderMaterial({
       uniforms: { mapa: { value: texturaAnel() }, centro: { value: new THREE.Vector3() }, raio: { value: 5 }, sol: { value: sol }, dentro: { value: dentro }, fora: { value: fora } },
@@ -187,7 +167,6 @@
       side: THREE.DoubleSide, transparent: true, depthWrite: false
     }));
   }
-  // Brilho da atmosfera: casca maior que acende só perto da borda do planeta.
   function criarAtmosfera(raio, cor, forca) {
     return new THREE.Mesh(new THREE.SphereGeometry(raio * 1.1, 48, 32), aditivo(new THREE.ShaderMaterial({
       uniforms: { cor: { value: new THREE.Color(cor) }, forca: { value: forca } },
@@ -199,12 +178,10 @@
   function luzesDoEspaco(cena) {
     cena.add(new THREE.HemisphereLight(0xb4c6ff, 0x3a2a5a, 0.6));
     const sol = new THREE.DirectionalLight(0xfff1dc, 1.05); sol.position.set(-8, 5, 4); cena.add(sol);
-    const contra = new THREE.DirectionalLight(0x5ee7ff, 0.6); contra.position.set(6, 2, -8); cena.add(contra); // brilho ciano nas bordas
+    const contra = new THREE.DirectionalLight(0x5ee7ff, 0.6); contra.position.set(6, 2, -8); cena.add(contra);
     return sol;
   }
 
-  // ---- 1. Estrelas calculadas na placa de vídeo: o deslocamento é um "mod" no shader (zero trabalho por estrela no
-  // processador). Tamanhos puxados para o pequeno (a maioria fraquinha, poucas fortes), quatro cores e um leve piscar.
   function criarEstrelas(N) {
     const pos = new Float32Array(N * 3), tam = new Float32Array(N), cor = new Float32Array(N * 3), fase = new Float32Array(N);
     const paleta = [[1, 1, 1, 0.5], [0.72, 0.84, 1, 0.3], [1, 0.87, 0.68, 0.15], [1, 0.66, 0.58, 0.05]];
@@ -235,7 +212,6 @@
     pontos.frustumCulled = false;
     return pontos;
   }
-  // ---- 2. Rastro em fita: uma tira que segue o bocal, sempre virada para a câmera, afinando e sumindo no fim.
   function criarFita(n, largura, corPerto, corLonge, vida = 0.5) {
     const hist = Array.from({ length: n }, () => new THREE.Vector3()), idade = new Float32Array(n).fill(9);
     const pos = new Float32Array(n * 6), tt = new Float32Array(n * 2), idx = [];
@@ -291,8 +267,6 @@
     });
   }
   // ---- 4. Bloom (brilho que "estoura"): a cena é desenhada numa imagem com cores acima de 1, só o que passa de 1
-  // (fogo, luzes, centro das estrelas) é borrado em meia e em um quarto da resolução e somado de volta.
-  // Só em notebook/PC (mouse e tela larga) com WebGL2; ?bloom=0 ou ?bloom=1 força.
   const querBloom = (() => {
     const pedido = new URLSearchParams(location.search).get('bloom');
     if (pedido === '0' || pedido === '1') return pedido === '1';
@@ -319,21 +293,19 @@
       desenhar(cena, camera) {
         renderer.setRenderTarget(cenaRT); renderer.clear(); renderer.render(cena, camera);
         claro.uniforms.t.value = cenaRT.texture; passe(claro, a);
-        borrar(a, b, 1, 0); borrar(b, a, 0, 1);       // meia resolução
-        borrar(a, c, 1, 0); borrar(c, d, 0, 1);       // um quarto: brilho mais largo
+        borrar(a, b, 1, 0); borrar(b, a, 0, 1);
+        borrar(a, c, 1, 0); borrar(c, d, 0, 1);
         passe(junta, null);
       },
       soltar() { [cenaRT, a, b, c, d].forEach(r => r.dispose()); [claro, borra, junta].forEach(m => m.dispose()); quad.geometry.dispose(); }
     };
   }
-  // ---- 5. Modo leve automático: mede o tempo dos quadros; se ficar lento (abaixo de ~42 quadros/s por 2 s seguidos),
-  // desliga um efeito por vez: bloom, depois resolução cheia, depois metade das estrelas e as faíscas.
   function vigiaDeQuadros(aoPiorar) {
     let soma = 0, n = 0, aquecendo = 1.5, nivel = 0, ruins = 0;
     return {
       reiniciar() { soma = 0; n = 0; aquecendo = 1.5; },
       medir(dtReal) {
-        if (dtReal > 0.25) { this.reiniciar(); return; }            // aba voltou, travada pontual: ignora
+        if (dtReal > 0.25) { this.reiniciar(); return; }
         if (aquecendo > 0) { aquecendo -= dtReal; return; }
         soma += dtReal; n++;
         if (soma < 2) return;
@@ -345,7 +317,6 @@
   }
 
   const VEL_ESPACO = { calma: 6, normal: 16, turbo: 42 };
-  // Ponto de uma curva de Bézier cúbica (a, b, c, d) em f.
   const bezier = (a, b, c, d, f, saida) => {
     const g = 1 - f;
     return saida.set(
@@ -358,12 +329,11 @@
     renderer.setPixelRatio(DPR);
     const cena = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 400); camera.position.set(0, 0, 10);
-    cena.fog = new THREE.Fog(0x070b1f, 40, 260); // estrelas longe somem aos poucos
+    cena.fog = new THREE.Fog(0x070b1f, 40, 260);
     const sol = luzesDoEspaco(cena);
     let bloom = criarBloom(renderer);
     const N = 1800, estrelas = criarEstrelas(N); cena.add(estrelas);
     const nebulosas = criarNebulosas(cena);
-    // Saturno: faixas, atmosfera discreta, anéis com sombra do planeta e uma lua.
     const planeta = new THREE.Group();
     const globo = new THREE.Mesh(new THREE.SphereGeometry(5, 72, 48), new THREE.MeshPhongMaterial({ map: texturaSaturno(), shininess: 4, specular: 0x111111, emissive: 0x0d0a06 }));
     const dirSol = sol.position.clone().normalize();
@@ -373,7 +343,6 @@
     planeta.add(lua);
     planeta.position.set(9, -6, -34); planeta.rotation.z = 0.32;
     cena.add(planeta);
-    // Nave e o rastro de faíscas que ela deixa.
     const nave = criarNave(); nave.scale.setScalar(0.85); cena.add(nave);
     const antes = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]; let temAntes = false, faiscas = true;
     const fitas = [criarFita(40, 0.1, 0xffb46b, 0xff3d10, 0.45), criarFita(40, 0.1, 0xffb46b, 0xff3d10, 0.45), criarFita(44, 0.15, 0xbfe2ff, 0xff5a1a, 0.55)];
@@ -399,9 +368,8 @@
       estrelas.material.uniforms.uEscala.value = h * renderer.getPixelRatio() / (2 * Math.tan(camera.fov * Math.PI / 360));
       if (bloom) bloom.tamanho(w, h);
       planeta.position.x = Math.min(19, 5 + 7 * camera.aspect);
-      // Trajetória: entra por trás da borda esquerda, passa perto da tela fazendo curva e some ao longe à direita.
       const meia = 5.2 * camera.aspect;
-      const dy = camera.aspect < 1.2 ? -2.4 : 0; // no celular em pé, passa mais embaixo (o título ocupa o alto)
+      const dy = camera.aspect < 1.2 ? -2.4 : 0;
       P[0].set(-meia - 6, -3.4 + dy, -1); P[1].set(-meia * 0.35, 0.4 + dy, 5); P[2].set(meia * 0.45, 2.2 + dy, 2.5); P[3].set(meia + 10, 4.2 + dy, -16);
       planeta.updateMatrixWorld(); anel.material.uniforms.centro.value.setFromMatrixPosition(planeta.matrixWorld);
     }
@@ -415,7 +383,6 @@
       nebulosas.forEach((n, i) => { n.material.rotation = Math.sin(t * 0.03 + i) * 0.15; });
       globo.rotation.y += dt * 0.05;
       lua.position.set(Math.cos(t * 0.3) * 14, Math.sin(t * 0.3) * 1.5, Math.sin(t * 0.3) * 14);
-      // Passagem da nave pela curva, sempre olhando para onde vai e inclinando na curva.
       const fase = (t % CICLO) / DURA;
       if (fase <= 1) {
         const f = fase * 0.55 + 0.45 * fase * fase * (3 - 2 * fase);
@@ -425,9 +392,7 @@
         nave.rotateZ(-0.55 * Math.sin(fase * Math.PI) + inclina * 0.5);
         nave.visible = true;
         nave.userData.atualizar(t, 1);
-        // Solta faíscas dos bocais.
         nave.updateMatrixWorld(); frente.set(0, 0, 1).transformDirection(nave.matrixWorld);
-        // Faíscas espalhadas entre a posição do quadro anterior e a atual: o rastro sai contínuo, sem pontilhado.
         nave.userData.bocais.forEach((b, n) => {
           tmp.copy(b); nave.localToWorld(tmp);
           fitas[n].empurrar(tmp, camera.position, dt);
@@ -471,7 +436,6 @@
     tamanho(); ligar(true);
     canvas.classList.add('pronta');
   }
-  // Resultado: a nave gira (arrastar gira com o dedo) com as estrelas ganhas em órbita.
   function naveResultado(canvas, estrelas) {
     if (medalhaAtual) { medalhaAtual(); medalhaAtual = null; }
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -522,9 +486,8 @@
       if (!THREE) return;
       try { cenaEspaco(document.getElementById('cena-3d')); } catch (e) { html.dataset.cena3d = 'off'; return; }
       document.addEventListener('ct:medalha', e => {
-        try { naveResultado(document.getElementById('medalha-3d'), e.detail.estrelas); } catch (erro) { /* fica o resultado sem 3D */ }
+        try { naveResultado(document.getElementById('medalha-3d'), e.detail.estrelas); } catch (erro) {  }
       });
-      // Ao sair do resultado, a cena 3D do resultado é desmontada (libera a memória do celular).
       new MutationObserver(() => { if (html.dataset.tela !== 'tela-fase' && medalhaAtual) { medalhaAtual(); medalhaAtual = null; } })
         .observe(html, { attributes: true, attributeFilter: ['data-tela'] });
     }

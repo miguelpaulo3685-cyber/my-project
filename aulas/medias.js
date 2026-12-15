@@ -3,7 +3,6 @@ aulasMM.aulas['medias'] = raiz => {
   const br = aulasMM.br;
   const num = v => br(v, Number.isInteger(v) ? 0 : 1);
 
-  // ---------- notas do simulado ----------
   const NOMES = ['Ana', 'Bia', 'Caio', 'Davi', 'Eva'];
   const notas = [4, 6, 6, 7, 9];
   $('sliders').innerHTML = NOMES.map((n, k) => `<div class="au-controle"><label for="au-n${k}">${n}</label>
@@ -27,7 +26,6 @@ aulasMM.aulas['medias'] = raiz => {
   NOMES.forEach((_, k) => $('n' + k).addEventListener('input', medidas));
   medidas();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const barra = (p, x, h, cor = '#62a8ea') => { const el = ator(p, '', x, 82, 'au-barra-vert'); el.style.transform = 'translate(-50%, -100%)'; el.style.height = h + '%'; el.style.background = cor; return el; };

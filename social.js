@@ -1,27 +1,18 @@
-// Seguir pessoas e notificações: o que faz o aluno voltar ao site.
-//
-// As notificações ficam numa tabela simples. Quem gera é cada parte do
-// site (resposta a comentário, comentário útil, novo seguidor, publicação de
-// quem você segue, reel aprovado) chamando notificar().
 
 const imagens = require('./imagens');
 
 const DIAS_GUARDADAS = 60;
 
-// Ninguém é notificado das próprias ações, e a mesma notificação não se
-// repete enquanto não for lida (curtir e descurtir dez vezes vira uma só).
 async function notificar(pool, { usuarioId, atorId = null, tipo, alvoTipo = null, alvoId = null, texto = null }) {
   if (!usuarioId || usuarioId === atorId) return;
   try {
     const r = await pool.query(
-      // Tipos explícitos: no INSERT ... SELECT o Postgres não deduz sozinho.
       `INSERT INTO notificacoes (usuario_id, ator_id, tipo, alvo_tipo, alvo_id, texto)
        SELECT $1::int, $2::int, $3::varchar, $4::varchar, $5::int, $6::varchar
         WHERE NOT EXISTS (SELECT 1 FROM notificacoes WHERE usuario_id = $1 AND ator_id IS NOT DISTINCT FROM $2
                             AND tipo = $3 AND alvo_tipo IS NOT DISTINCT FROM $4 AND alvo_id IS NOT DISTINCT FROM $5 AND NOT lida)`,
       [usuarioId, atorId, tipo, alvoTipo, alvoId, texto ? String(texto).slice(0, 200) : null]
     );
-    // Também no celular, para quem ativou os avisos (sem esperar o envio).
     if (r.rowCount) require('./avisos').avisarNotificacao(pool, { usuarioId, atorId, tipo, alvoTipo, alvoId, texto });
   } catch (erro) {
     // Notificação nunca pode atrapalhar a ação principal.
@@ -29,7 +20,6 @@ async function notificar(pool, { usuarioId, atorId = null, tipo, alvoTipo = null
   }
 }
 
-// Avisa todos os seguidores de alguém (por exemplo, publicação nova).
 async function notificarSeguidores(pool, { atorId, tipo, alvoTipo, alvoId, texto }) {
   try {
     await pool.query(
@@ -46,7 +36,6 @@ function registrarSocial(app, { pool, auth, limitar, exigirLogin }) {
   const freioSeguir = limitar(auth.criarFreio(60, 60 * 60 * 1000), 'Calma! Muitas ações de seguir em pouco tempo.', req => `u${req.usuario.id}`);
   const idValido = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
 
-  // Seguir funciona como interruptor: chamar de novo deixa de seguir.
   app.post('/api/perfil/:id/seguir', exigirLogin, freioSeguir, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id || id === req.usuario.id) return res.status(400).json({ error: 'Não dá para seguir esse perfil.' });
@@ -70,7 +59,6 @@ function registrarSocial(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Lista de quem segue ou é seguido (só para quem tem conta, como os perfis).
   app.get('/api/perfil/:id/:lista(seguidores|seguindo)', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Perfil não encontrado.' });
@@ -106,7 +94,6 @@ function registrarSocial(app, { pool, auth, limitar, exigirLogin }) {
     }
   });
 
-  // Só a contagem, para o sino do topo (consulta leve).
   app.get('/api/notificacoes/contagem', exigirLogin, async (req, res) => {
     try {
       const { rows } = await pool.query('SELECT COUNT(*)::int AS n FROM notificacoes WHERE usuario_id = $1 AND NOT lida', [req.usuario.id]);

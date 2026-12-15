@@ -9,7 +9,7 @@ aulasMM.aulas['impulso'] = raiz => {
     if (tipo === 'gruda') { const u = m1 * v / (m1 + m2); return { m1, m2, v, u1: u, u2: u }; }
     return { m1, m2, v, u1: (m1 - m2) / (m1 + m2) * v, u2: 2 * m1 / (m1 + m2) * v };
   }
-  function cena(t) { // t em segundos de simulação; batida em t = 1
+  function cena(t) {
     const { m1, m2, v, u1, u2 } = depois();
     const l1 = 18 + m1 * 4, l2 = 18 + m2 * 4, ESC = 12;
     const xBatida = 150;
@@ -44,7 +44,6 @@ aulasMM.aulas['impulso'] = raiz => {
   $('bater').addEventListener('click', bater);
   resumo(); cena(0);
 
-  // ---------- filminho: o airbag ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

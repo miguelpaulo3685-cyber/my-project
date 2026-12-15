@@ -13,14 +13,14 @@ window.TESTES_MM['lin2'] = [
   "Elas exigem inferência."
  ],
  [
-  "Em uma questão de interpretação, a alternativa que fala apenas de um detalhe do texto, ignorando a ideia principal, geralmente:",
+  "Em um anúncio, o uso do verbo no imperativo (\"Experimente!\", \"Venha!\") indica o predomínio da função:",
   [
-   "reduz o sentido do texto e deve ser evitada",
-   "é a correta",
-   "extrapola o texto"
+   "apelativa (conativa)",
+   "referencial",
+   "poética"
   ],
   0,
-  "Ela não dá conta da ideia central."
+  "O texto se dirige ao leitor para levá-lo a agir."
  ],
  [
   "A ironia consiste em:",
@@ -73,14 +73,14 @@ window.TESTES_MM['lin2'] = [
   "A catáfora aponta para algo que vem depois."
  ],
  [
-  "Em \"Pedro estudou muito. Passou no vestibular.\", o sujeito da segunda frase foi omitido. Trata-se de:",
+  "Um texto que defende uma ideia citando a opinião de um especialista usa o argumento:",
   [
-   "elipse",
-   "catáfora",
-   "ironia"
+   "de autoridade",
+   "por generalização",
+   "de ataque pessoal"
   ],
   0,
-  "O termo fica subentendido."
+  "A credibilidade vem de quem é citado."
  ],
  [
   "A metáfora é uma figura de linguagem que:",

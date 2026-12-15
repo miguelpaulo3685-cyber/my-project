@@ -2,7 +2,6 @@ aulasMM.aulas['quimica-ambiental'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
 
-  // ---------- escala de pH da chuva ----------
   const COR_PH = ['#d7263d', '#e8492f', '#f06a2a', '#f59b2b', '#f4c430', '#c9d23a', '#7fc04a', '#3fae6a', '#2f9e9e', '#3f87c9', '#4f6fc9', '#5f58b9', '#6f45a9', '#7a3594', '#6a2a7a'];
   function chuva() {
     const pol = Number($('pol').value), ph = Math.round((5.6 - pol * 0.18) * 10) / 10;
@@ -20,7 +19,6 @@ aulasMM.aulas['quimica-ambiental'] = raiz => {
   $('pol').addEventListener('input', chuva);
   chuva();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const mol = (t, c) => `<span class="au-molecula" style="background:${c}">${t}</span>`;

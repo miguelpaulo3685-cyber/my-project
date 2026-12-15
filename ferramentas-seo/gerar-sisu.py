@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
-# Monta sisu/dados.json a partir do arquivo de dados abertos do SISU (MEC),
-# "base_tratada_*_AAAA_E.csv". Guarda SÓ números por curso (pesos, notas mínimas,
 # bônus e modalidades). Nomes de candidatos nunca saem daqui: o arquivo original
-# não vai para o repositório (é público).
 # Uso: python3 -I ferramentas-seo/gerar-sisu.py caminho/base_tratada_LE_2023_1.csv
 import csv, json, re, sys, unicodedata, os
 
-# Entram todas as instituições federais do arquivo: universidades federais, institutos federais,
-# CEFETs e o Colégio Pedro II. Estaduais e municipais ficam de fora.
 def tipo_da_ies(nome):
     n = sem_acento(nome)
     if re.search(r'INSTITUTO FEDERAL|CENTRO FEDERAL|COLEGIO PEDRO II', n):
@@ -19,7 +14,6 @@ def tipo_da_ies(nome):
 def sem_acento(t):
     return ''.join(c for c in unicodedata.normalize('NFD', t.upper()) if unicodedata.category(c) != 'Mn').strip()
 
-# Curso do site (Rumo ao curso) -> nomes do SISU que contam como ele.
 CURSOS = {
     'medicina': ['MEDICINA'], 'odontologia': ['ODONTOLOGIA'], 'veterinaria': ['MEDICINA VETERINARIA'],
     'direito': ['DIREITO'], 'relacoes-internacionais': ['RELACOES INTERNACIONAIS'], 'psicologia': ['PSICOLOGIA'],
@@ -32,7 +26,7 @@ CURSOS = {
     'administracao': ['ADMINISTRACAO'], 'sistemas': ['SISTEMAS DE INFORMACAO'], 'contabeis': ['CIENCIAS CONTABEIS'],
     'biologia': ['CIENCIAS BIOLOGICAS'], 'agronomia': ['AGRONOMIA', 'ENGENHARIA AGRONOMICA'],
     'educacao-fisica': ['EDUCACAO FISICA'], 'historia': ['HISTORIA'], 'quimica': ['QUIMICA'],
-    'letras': None,  # qualquer curso que comece com LETRAS
+    'letras': None,
     'fisica': ['FISICA'], 'matematica': ['MATEMATICA'], 'geografia': ['GEOGRAFIA'], 'pedagogia': ['PEDAGOGIA'],
 }
 
@@ -53,7 +47,7 @@ def numero(t):
 
 def minima(t):
     n = numero(t)
-    return n if n >= 1 else 0  # 0,01 = só "não zerar", não é nota mínima de verdade
+    return n if n >= 1 else 0
 
 def titulo(t):
     pequenas = {'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o'}
@@ -69,7 +63,7 @@ def main(arquivo):
             tipo = tipo_da_ies(r['NOME_IES'])
             if not tipo:
                 continue
-            cid = curso_do_site(r['NOME_CURSO'])  # None = curso fora dos 33 do Rumo ao curso (entra igual)
+            cid = curso_do_site(r['NOME_CURSO'])
             chave = f"{sigla}-{r['CODIGO_CAMPUS']}-{r['CODIGO_CURSO']}-{r['TURNO']}"
             if chave not in ofertas:
                 minimos = [minima(r[c]) for c in ['NOTA_MINIMA_R', 'NOTA_MINIMA_L', 'NOTA_MINIMA_CH', 'NOTA_MINIMA_CN', 'NOTA_MINIMA_M', 'MEDIA_MINIMA']]
@@ -105,8 +99,6 @@ def main(arquivo):
             if bonus:
                 o['bonus'] = max(o.get('bonus', 0), bonus)
     lista = sorted(ofertas.values(), key=lambda o: (o['uf'], o['ies'], o['nome_curso'], o['campus'], o['turno']))
-    # Dois cursos com o mesmo rótulo (mesma cidade e turno): se pesos e mínimas forem iguais, é o mesmo curso
-    # com dois códigos no MEC e vira uma opção só; se não, o rótulo ganha o nome do campus ou o código.
     rotulo = lambda o: (o['ies'], o['nome_curso'], o['campus'], o['turno'])
     unicas, por_rotulo = [], {}
     for o in lista:

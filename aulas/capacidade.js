@@ -1,7 +1,6 @@
 aulasMM.aulas['capacidade'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
-  // Largura (raio relativo) do recipiente na altura y (0 a 1) e volume acumulado até y
   const FORMAS = {
     cilindro: [y => 1, 'Cilindro: a largura é sempre a mesma, então a altura sobe sempre igual. O gráfico é uma reta.'],
     cone: [y => Math.max(0.02, y), 'Ponta para baixo: no começo o fundo é estreito e a água sobe rápido; depois o cone alarga e ela sobe cada vez mais devagar. A curva vai "deitando".'],
@@ -10,7 +9,7 @@ aulasMM.aulas['capacidade'] = raiz => {
   };
   let forma = 'cone';
   const N = 200;
-  function curva() { // altura em função do tempo (tempo total = 1)
+  function curva() {
     const larg = FORMAS[forma][0], vol = [0];
     for (let i = 1; i <= N; i++) { const y = (i - 0.5) / N; vol.push(vol[i - 1] + larg(y) ** 2 / N); }
     const total = vol[N];
@@ -19,14 +18,12 @@ aulasMM.aulas['capacidade'] = raiz => {
   function desenhar() {
     const t = Number($('t').value) / 100, h = curva(), larg = FORMAS[forma][0];
     $('o').textContent = br(t * 100, 0) + '%';
-    // Recipiente (esquerda): contorno e água até a altura h(t)
     const x0 = 70, base = 160, H = 130, R = 45;
     let esq = '', dir = '', agua = '';
     const nivel = h(t);
     for (let i = 0; i <= 40; i++) { const y = i / 40, w = larg(y) * R; esq += `${i ? 'L' : 'M'}${x0 - w} ${base - y * H}`; dir = `L${x0 + w} ${base - y * H}` + dir; }
     for (let i = 0; i <= 40; i++) { const y = nivel * i / 40, w = larg(y) * R; agua += `${i ? 'L' : 'M'}${x0 - w} ${base - y * H}`; }
     for (let i = 40; i >= 0; i--) { const y = nivel * i / 40, w = larg(y) * R; agua += `L${x0 + w} ${base - y * H}`; }
-    // Gráfico (direita): altura × tempo
     const gx = 160, gy = 160, gw = 150, gh = 130;
     let g = '';
     for (let i = 0; i <= 60; i++) { const tt = i / 60; g += `${i ? 'L' : 'M'}${gx + tt * gw} ${gy - h(tt) * gh}`; }
@@ -42,7 +39,6 @@ aulasMM.aulas['capacidade'] = raiz => {
   $('t').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: o tronco de cone ----------
   const { ator, por } = aulasMM;
   const ROTEIROS = {
     tronco: {

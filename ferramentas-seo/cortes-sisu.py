@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-# Notas de corte oficiais publicadas pelas próprias federais -> sisu/dados.json.
-# Rodar DEPOIS de gerar-sisu.py (e de cortes-ufmg.py). Cada federal tem um leitor:
-#   pdftotext -layout <pdf> <txt>
-#   python3 -I ferramentas-seo/cortes-sisu.py ufc   ufc-2025.txt
-#   python3 -I ferramentas-seo/cortes-sisu.py utfpr utfpr-cr-2026.txt
-# Fontes:
-#   UFC:   https://sisu.ufc.br/wp-content/uploads/2025/12/notas-de-corte-sisu-ufc-2025.pdf
-#          ("nota do último candidato convocado na Chamada Regular", SISU 2025; o de 2026 ainda não saiu)
-#   UTFPR: https://www.utfpr.edu.br/cursos/estudenautfpr/sisu/edicoes/sisu-2026-1/estatisticas/maiores_menores_notas.pdf/@@download/file
-#          ("Maiores e menores notas, 1ª chamada (Chamada Regular)", SISU 2026-1: a menor nota é o corte)
-# O curso só ganha corte quando casa com uma oferta que já existe (com os pesos do SISU 2023).
 import json, os, re, sys, unicodedata
 
 DESTINO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sisu', 'dados.json')
@@ -18,15 +7,13 @@ COTAS = set(ORDEM[1:])
 
 def chave(t):
     t = ''.join(c for c in unicodedata.normalize('NFD', t.upper()) if unicodedata.category(c) != 'Mn')
-    return re.sub(r'[^A-Z0-9]', '', t)  # sem espaços: o PDF às vezes quebra palavras ("COMPUTAÇÃ O")
+    return re.sub(r'[^A-Z0-9]', '', t)
 
 def nota(t):
     return float(t.replace(',', '.'))
 
-# ---------- leitores: devolvem [(codigo_curso|None, campus|None, nome|None, turno, modalidade, corte)] ----------
 
 def ler_ufc(arquivo):
-    # Quando o nome da faculdade é longo, o PDF quebra a linha: o código do curso vai para a linha de baixo.
     linha = re.compile(r'^\s+(?:(\d{4,8})\s)?.*?\s(Integral|Matutino|Vespertino|Noturno|Diurno)\s+(AC|L[BI]_[A-Z]+)\s+(\d{3},\d{2})\s*$')
     linhas = open(arquivo, encoding='utf-8').read().split('\n')
     out = []
@@ -55,7 +42,7 @@ def ler_utfpr(arquivo):
         m = linha.match(l)
         if m and campus:
             mod = 'ampla' if m.group(4) == 'AC' else m.group(4)
-            out.append((None, campus, m.group(1), m.group(2), mod, nota(m.group(6))))  # menor nota = corte
+            out.append((None, campus, m.group(1), m.group(2), mod, nota(m.group(6))))
     return out, 'SISU 2026, chamada regular (UTFPR)'
 
 LEITORES = {'ufc': ('UFC', ler_ufc), 'utfpr': ('UTFPR', ler_utfpr)}
@@ -88,7 +75,7 @@ def main(qual, arquivo):
             continue
         anterior = cortes.setdefault(o['id'], {}).get(mod)
         if anterior is not None and anterior != corte:
-            conflito.add(o['id'])  # duas linhas do PDF caíram no mesmo curso: não dá para saber qual é
+            conflito.add(o['id'])
         cortes[o['id']][mod] = corte
     for oid in conflito:
         cortes.pop(oid, None)

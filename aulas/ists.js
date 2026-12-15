@@ -1,7 +1,6 @@
 aulasMM.aulas['ists'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [nome, causador, cura, vacina?, teste rápido?, texto]
   const ISTS = {
     hiv: ['HIV', 'vírus', 'não; o tratamento controla', false, true, 'Passa por relação sem camisinha, sangue (seringas) e da mãe para o bebê. O tratamento é gratuito; com carga viral indetectável, a pessoa não transmite o HIV por via sexual. O SUS também oferece a PrEP e a PEP, remédios que previnem a infecção.'],
     hpv: ['HPV', 'vírus', 'em geral o corpo elimina', true, false, 'Muito comum. Pode causar verrugas e é a principal causa do câncer do colo do útero. A vacina é gratuita para meninas e meninos de 9 a 14 anos, e o exame preventivo descobre lesões cedo.'],
@@ -28,7 +27,6 @@ aulasMM.aulas['ists'] = raiz => {
   raiz.querySelectorAll('[data-ist]').forEach(b => b.addEventListener('click', () => { ist = b.dataset.ist; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: o HIV e o tratamento ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const CEL = '<span style="display:block;width:30px;height:30px;border-radius:50%;background:#b06ab3"></span>';

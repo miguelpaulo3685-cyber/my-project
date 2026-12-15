@@ -1,4 +1,4 @@
-// Teste do módulo his7 (História: Século XX): [enunciado, alternativas, índice da certa, explicação].
+// Teste do módulo his7 (História: Imperialismo e século XX): [enunciado, alternativas, índice da certa, explicação].
 // Gerado por ferramentas-aulas/gerar-aulas.py. Baixado só quando o aluno começa o teste.
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['his7'] = [
@@ -33,14 +33,14 @@ window.TESTES_MM['his7'] = [
   "O desemprego em massa e o ressentimento com Versalhes favoreceram discursos autoritários."
  ],
  [
-  "O ministro Goebbels, na Alemanha nazista, era responsável:",
+  "O imperialismo europeu do século XIX estava ligado à Segunda Revolução Industrial porque as potências buscavam:",
   [
-   "pela propaganda do regime",
-   "pela economia de guerra",
-   "pela Liga das Nações"
+   "matérias-primas, mercados consumidores e lugares para investir capital",
+   "apenas espalhar o cristianismo",
+   "mão de obra para as fábricas europeias"
   ],
   0,
-  "Goebbels controlava a imprensa, o rádio e o cinema para espalhar a ideologia nazista."
+  "A indústria era o motor da expansão colonial."
  ],
  [
   "O regime de Stálin na URSS também é considerado totalitário porque tinha:",
@@ -93,13 +93,13 @@ window.TESTES_MM['his7'] = [
   "Os EUA deram ajuda econômica à Europa ocidental para fortalecer o bloco capitalista."
  ],
  [
-  "A Conferência de Bandung (1955) reuniu países da Ásia e da África que defendiam:",
+  "A Conferência de Berlim (1884–1885) é lembrada porque:",
   [
-   "não se alinhar a nenhum dos blocos da Guerra Fria",
-   "a volta das colônias europeias",
-   "a entrada imediata na OTAN"
+   "as potências europeias dividiram a África sem a participação de africanos",
+   "criou a ONU",
+   "pôs fim à escravidão no mundo"
   ],
   0,
-  "Os países recém-independentes buscavam um caminho próprio, sem aderir aos EUA ou à URSS."
+  "As fronteiras artificiais traçadas ali geraram conflitos duradouros."
  ]
 ];

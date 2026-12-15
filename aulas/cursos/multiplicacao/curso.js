@@ -1,4 +1,3 @@
-// Curso de Multiplicação (Matemática · Módulo 1). Conteúdo próprio do M&M Estudos.
 (() => {
   const { por, N, COR, barra, largura, grade, pinta, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);

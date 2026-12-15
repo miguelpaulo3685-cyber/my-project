@@ -13,7 +13,7 @@ test('mensagem nova é avisada na hora a quem está com as mensagens abertas', (
   const res = { write: t => recebidos.push(t) };
   ouvintes.set(7, new Set([res]));
   avisarNovaMensagem(7, 3);
-  avisarNovaMensagem(8, 3); // ninguém ouvindo: não quebra
+  avisarNovaMensagem(8, 3);
   ouvintes.delete(7);
   assert.deepEqual(recebidos, ['data: {"de":3}\n\n']);
 });

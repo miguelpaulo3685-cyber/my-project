@@ -1,7 +1,6 @@
 aulasMM.aulas['tabela-periodica'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
-  // [símbolo, nome, período, coluna na tabela compacta (1, 2, 13..18 → 1..8), raio (pm), eletronegatividade, família]
   const EL = [
     ['H', 'Hidrogênio', 1, 1, 53, 2.20, 'não metal'], ['He', 'Hélio', 1, 8, 31, null, 'gás nobre'],
     ['Li', 'Lítio', 2, 1, 167, 0.98, 'metal alcalino'], ['Be', 'Berílio', 2, 2, 112, 1.57, 'alcalinoterroso'], ['B', 'Boro', 2, 3, 87, 2.04, 'semimetal'], ['C', 'Carbono', 2, 4, 67, 2.55, 'não metal'],
@@ -39,7 +38,6 @@ aulasMM.aulas['tabela-periodica'] = raiz => {
   raiz.querySelectorAll('[data-prop]').forEach(b => b.addEventListener('click', () => { prop = b.dataset.prop; tabela(); }));
   tabela();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const grade = (cor = () => '') => `<div class="au-grade-tab">${Array.from({ length: 32 }, (_, k) => `<i style="${cor(Math.floor(k / 8), k % 8)}"></i>`).join('')}</div>`;

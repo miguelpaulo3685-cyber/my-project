@@ -1,6 +1,5 @@
 aulasMM.aulas['filogenia'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // Pontas (animais de hoje) e nós (ancestrais), com a posição no desenho
   const BICHOS = {
     tubarao: { nome: 'tubarão', em: '🦈', x: 30 }, sapo: { nome: 'sapo', em: '🐸', x: 82 },
     lagarto: { nome: 'lagarto', em: '🦎', x: 134 }, passaro: { nome: 'pássaro', em: '🐦', x: 186 },
@@ -16,13 +15,12 @@ aulasMM.aulas['filogenia'] = raiz => {
   const PAI = { tubarao: 'R', sapo: 'A', lagarto: 'C', passaro: 'C', rato: 'D', humano: 'D', C: 'B', D: 'B', B: 'A', A: 'R', R: null };
   const pos = id => NOS[id] || { x: BICHOS[id].x, y: 40 };
   const subir = id => { const c = []; for (let n = id; n; n = PAI[n]) c.push(n); return c; };
-  // Onde fica a etiqueta de cada novidade (no ramo que chega ao nó)
   const ETIQUETA = { R: [88, 202, 'middle'], A: [122, 180, 'start'], B: [186, 148, 'start'], C: [178, 112, 'end'], D: [246, 112, 'start'] };
   let sel = ['lagarto', 'passaro'];
 
   function desenhar() {
     const [a, b] = sel, ca = subir(a), cb = subir(b), lca = ca.find(n => cb.includes(n));
-    const caminho = new Set([...ca.slice(0, ca.indexOf(lca)), ...cb.slice(0, cb.indexOf(lca))]); // ramos acesos: filho → pai
+    const caminho = new Set([...ca.slice(0, ca.indexOf(lca)), ...cb.slice(0, cb.indexOf(lca))]);
     let s = '';
     Object.keys(PAI).forEach(f => {
       const p = PAI[f]; if (!p) return;
@@ -56,7 +54,6 @@ aulasMM.aulas['filogenia'] = raiz => {
   }));
   desenhar();
 
-  // ---------- filminho: primos, não avô e neto ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

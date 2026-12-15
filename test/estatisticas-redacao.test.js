@@ -17,7 +17,6 @@ test('estatísticas da redação: as chances somam 100% e só usam os anos anter
     assert.ok(Math.abs(c.reduce((s, r) => s + r.chance, 0) - 1) < 1e-9);
     assert.ok(c.every(r => r.chance > 0), 'nenhum eixo com chance zero');
   }
-  // Até 2019 a saúde só tinha aparecido como eixo secundário: não pode estar na frente.
   assert.ok(e.chances(2020, 'frequencia').findIndex(r => r.eixo === 'saude') >= 5);
 });
 

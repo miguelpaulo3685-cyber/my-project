@@ -1,7 +1,3 @@
-// Pergunte à comunidade: o aluno posta uma dúvida, os colegas respondem e
-// quem perguntou marca a melhor resposta. Quem ajuda ganha XP e selos.
-//
-// Tudo só para quem tem conta, como os perfis.
 
 const imagens = require('./imagens');
 const { notificar } = require('./social');
@@ -77,7 +73,6 @@ function registrarPerguntas(app, { pool, auth, limitar, exigirLogin, exigirModer
         uteis: r.uteis, achei_util: r.achei_util, denunciei: r.denunciei, melhor: r.id === p.melhor_resposta_id,
         minha: r.autor_id === eu.id, pode_apagar: r.autor_id === eu.id || admin, ...(admin ? { oculto: r.oculto } : {})
       }));
-      // A melhor primeiro; depois as mais úteis; empate, a mais antiga.
       respostas.sort((a, b) => (b.melhor - a.melhor) || (b.uteis - a.uteis) || (a.id - b.id));
       res.json({
         pergunta: {
@@ -130,8 +125,6 @@ function registrarPerguntas(app, { pool, auth, limitar, exigirLogin, exigirModer
     }
   });
 
-  // Só quem perguntou escolhe a melhor (e pode trocar). A própria resposta
-  // não vale: senão era um jeito fácil de ganhar XP.
   app.post('/api/perguntas/:id(\\d+)/melhor', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
     const respostaId = idValido(req.body?.resposta_id);
@@ -204,8 +197,6 @@ function registrarPerguntas(app, { pool, auth, limitar, exigirLogin, exigirModer
     }
   });
 
-  // Denúncia de pergunta ou resposta: com 3 pessoas diferentes, sai do ar até
-  // um administrador revisar.
   const TABELA = { pergunta: 'perguntas', resposta: 'perguntas_respostas' };
   app.post('/api/perguntas/:tipo(pergunta|resposta)/:id(\\d+)/denunciar', exigirLogin, freioDenunciar, async (req, res) => {
     const { tipo } = req.params;

@@ -73,14 +73,14 @@ window.TESTES_MM['lin7'] = [
   "Mostra a desigualdade de gênero no esporte."
  ],
  [
-  "O sedentarismo é um problema de saúde porque:",
+  "Em espanhol, \"embarazada\" significa:",
   [
-   "aumenta o risco de doenças como diabetes, obesidade e hipertensão",
-   "melhora o condicionamento físico",
-   "não tem relação com a saúde"
+   "grávida",
+   "envergonhada",
+   "embaraçada"
   ],
   0,
-  "A atividade física regular ajuda na prevenção."
+  "Envergonhada é \"avergonzada\". É um falso amigo clássico."
  ],
  [
   "Em inglês, \"actually\" significa:",

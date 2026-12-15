@@ -1,7 +1,6 @@
 aulasMM.aulas['funcoes'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
-  // Temperatura: mínimo de 18 °C às 5 h, máximo de 32 °C às 15 h (curva suave, emendada em três trechos).
   const temp = h => { if (h <= 5) return 25 - 7 * Math.cos(Math.PI * (h + 9) / 14 + Math.PI); if (h <= 15) return 25 - 7 * Math.cos(Math.PI * (h - 5) / 10); return 25 + 7 * Math.cos(Math.PI * (h - 15) / 14); };
   function grafico() {
     const h = Number($('hora').value), t = temp(h);
@@ -25,7 +24,6 @@ aulasMM.aulas['funcoes'] = raiz => {
   $('hora').addEventListener('input', grafico);
   grafico();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

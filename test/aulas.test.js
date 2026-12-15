@@ -6,7 +6,6 @@ const path = require('node:path');
 const raiz = path.join(__dirname, '..');
 const pagina = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
 const lista = pagina.match(/const AULAS = \[([\s\S]*?)\];/)[1];
-// Aulas soltas (AULAS no index.html) e as aulas prontas das trilhas (trilhas/indice.js).
 global.window = {};
 require(path.join(raiz, 'trilhas', 'indice.js'));
 const trilhas = global.window.TRILHAS_MM;
@@ -34,7 +33,7 @@ test('aulas: cada aula da lista tem os dois arquivos e se registra com o mesmo n
     const js = fs.readFileSync(path.join(raiz, 'aulas', `${id}.js`), 'utf8');
     assert.ok(js.includes(`aulasMM.aulas['${id}'] = raiz =>`), `${id}.js não registra a aula`);
     assert.match(html, /<h1>/);
-    assert.match(html, /data-treinar="(linguagens|humanas|natureza|matematica)"/, `${id}: falta o botão de treinar`);
+    assert.match(html, /data-treinar="(linguagens|humanas|natureza|matematica|redacao)"/, `${id}: falta o botão de treinar`);
   }
 });
 

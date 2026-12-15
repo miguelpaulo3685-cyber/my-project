@@ -1,0 +1,71 @@
+<header>
+  <div class="au-trilha">Física · Módulo 2 · Aula 4</div>
+  <h1>Alavancas e torque</h1>
+  <p class="au-abre">Com uma alavanca comprida, uma criança levanta um adulto. O segredo é o torque: força vezes distância até o apoio. Equilibre a gangorra.</p>
+</header>
+
+<section class="au-cena" aria-label="Equilibre a gangorra">
+  <div class="au-loja">Equilibre a gangorra <small>mexa nos pesos e nas distâncias</small></div>
+  <div class="au-painel">
+    <svg viewBox="0 0 320 140" id="au-graf" role="img"></svg>
+    <div class="au-controle"><label for="au-m1">Peso à esquerda</label><input id="au-m1" type="range" min="10" max="80" step="5" value="60"><output id="au-o-m1"></output></div>
+    <div class="au-controle"><label for="au-d1">Distância à esquerda</label><input id="au-d1" type="range" min="0.5" max="3" step="0.5" value="1"><output id="au-o-d1"></output></div>
+    <div class="au-controle"><label for="au-m2">Peso à direita</label><input id="au-m2" type="range" min="10" max="80" step="5" value="30"><output id="au-o-m2"></output></div>
+    <div class="au-controle"><label for="au-d2">Distância à direita</label><input id="au-d2" type="range" min="0.5" max="3" step="0.5" value="1"><output id="au-o-d2"></output></div>
+    <div class="au-leituras" id="au-leituras"></div>
+    <div class="au-recado" id="au-recado" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="au-bloco">
+  <h2>Torque (momento de uma força)</h2>
+  <p>O <b>torque</b> mede a capacidade de uma força de fazer algo girar: <b>M = F · d</b>, em que <b>d</b> é a distância do ponto de apoio até a linha da força. Quanto mais longe do apoio, maior o efeito. Por isso a maçaneta fica longe da dobradiça e a chave de roda tem cabo comprido.</p>
+  <p>Uma alavanca está em <b>equilíbrio</b> quando os torques dos dois lados se cancelam: <b>F₁ · d₁ = F₂ · d₂</b>.</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Os três tipos de alavanca</h2>
+  <p><b>Interfixa</b>: o apoio fica no meio (gangorra, tesoura, alicate). <b>Inter-resistente</b>: a resistência fica no meio (carrinho de mão, quebra-nozes, abridor de garrafa). <b>Interpotente</b>: a força fica no meio (pinça, vara de pescar, o antebraço levantando um peso).</p>
+  <p>As inter-resistentes poupam força. As interpotentes gastam mais força, mas ganham em velocidade e precisão.</p>
+  <div class="au-filme" data-filme="alavanca" aria-label="Animação: o antebraço como alavanca"></div>
+</section>
+
+<section class="au-bloco">
+  <h2>Equilíbrio dos corpos</h2>
+  <p>Um corpo fica em equilíbrio estático quando a soma das forças e a soma dos torques são zero. É assim que se calcula a força em cada apoio de uma ponte ou de uma prateleira. O centro de gravidade baixo e a base larga deixam um objeto mais estável (por isso caminhões altos tombam mais fácil nas curvas).</p>
+</section>
+
+<section class="au-bloco">
+  <h2>Onde o ENEM pega</h2>
+  <ul class="au-pegadinhas">
+    <li><b>M = F · d</b>: o que importa é a força e a distância ao apoio.</li>
+    <li>Equilíbrio: <b>F₁ · d₁ = F₂ · d₂</b>.</li>
+    <li>Interfixa (tesoura), inter-resistente (carrinho de mão), interpotente (pinça, antebraço).</li>
+    <li>Cabo mais longo = menos força para o mesmo torque.</li>
+  </ul>
+</section>
+
+<section class="au-bloco">
+  <h2>Teste rápido</h2>
+  <div class="au-pergunta" data-certa="1" data-porque="30 × 2 = 60 × d, então d = 1 m.">
+    <p>Numa gangorra, uma criança de 30 kg está a 2 m do apoio. Para equilibrar, um adulto de 60 kg deve sentar a:</p>
+    <button type="button" class="au-alt">4 m do apoio</button>
+    <button type="button" class="au-alt">1 m do apoio</button>
+    <button type="button" class="au-alt">2 m do apoio</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+  <div class="au-pergunta" data-certa="1" data-porque="A carga fica entre a roda (apoio) e as mãos (força).">
+    <p>O carrinho de mão é uma alavanca:</p>
+    <button type="button" class="au-alt">interfixa</button>
+    <button type="button" class="au-alt">inter-resistente</button>
+    <button type="button" class="au-alt">interpotente</button>
+    <div class="au-retorno" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="au-bloco">
+  <p class="au-fim">
+    <button type="button" class="au-seguir" data-concluir="alavancas-torque">✓ Terminei a aula</button>
+    <button type="button" class="au-seguir au-seguir-leve" data-treinar="natureza">Treinar questões de Ciências da Natureza →</button>
+  </p>
+</section>

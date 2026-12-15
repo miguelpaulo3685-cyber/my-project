@@ -1,5 +1,3 @@
-// Modo Jarvis (teste): sólido 3D em holograma na frente da câmera, controlado com gestos da mão.
-// Mão: MediaPipe Hand Landmarker (Google, roda no próprio aparelho; nada sai do celular). 3D: three.js r128.
 import { FilesetResolver, HandLandmarker } from './aulas/vendor/mediapipe/vision_bundle.mjs';
 
 const $ = id => document.getElementById(id);
@@ -7,8 +5,6 @@ const T = window.THREE;
 const PI = 3.14;
 const br = (n, c = 1) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: c });
 
-// ---------- sólidos (medidas em cm) ----------
-// larg: o que a pinça muda (raio ou lado); alt: o que a mão aberta muda (altura). null = não tem.
 const SOLIDOS = {
   cone: { nome: 'Cone', larg: ['r', 'Raio', 1, 6], alt: ['h', 'Altura', 2, 12], vol: m => PI * m.r ** 2 * m.h / 3, formula: 'V = π · r² · h ÷ 3', compara: true },
   cilindro: { nome: 'Cilindro', larg: ['r', 'Raio', 1, 6], alt: ['h', 'Altura', 2, 12], vol: m => PI * m.r ** 2 * m.h, formula: 'V = π · r² · h' },
@@ -19,7 +15,6 @@ const SOLIDOS = {
 const INICIAIS = { r: 3, h: 6, a: 5 };
 let tipo = 'cone', m = { ...INICIAIS }, cheio = 0, yaw = 0.6;
 
-// ---------- cena 3D em holograma ----------
 const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio));
 renderer.domElement.id = 'tela3d';
@@ -65,7 +60,6 @@ function montar() {
     const x = R + 0.25; medida([x, 0, 0], [x, h, 0], `h = ${br(m.h)} cm`);
     grupo.add(linha([[x - .08, 0, 0], [x + .08, 0, 0]])); grupo.add(linha([[x - .08, h, 0], [x + .08, h, 0]]));
   }
-  // Cone e pirâmide: o cilindro/prisma de mesma base e altura, para encher com água.
   if (S.compara) {
     const fan = tipo === 'cone' ? new T.CylinderGeometry(R, R, h, 48, 1, true) : new T.BoxGeometry(m.a * ESC, h, m.a * ESC);
     const f = new T.Mesh(fan, matFantasma); f.position.y = h / 2; grupo.add(f);
@@ -80,10 +74,9 @@ function montar() {
   painel();
 }
 
-// Afasta a câmera conforme o tamanho do sólido, para ele caber entre o placar de cima e os botões de baixo.
 function enquadrar(R, h) {
   const tam = Math.max(2 * R + 0.6, h), alvoY = h / 2 + 0.2;
-  const piso = camera.aspect > 1.2 ? 4.6 : 6.5; // telas largas (notebook, celular deitado): chega mais perto
+  const piso = camera.aspect > 1.2 ? 4.6 : 6.5;
   const dist = Math.max(piso, tam * 3.1 / Math.min(1, camera.aspect * 1.6));
   camera.position.set(0, alvoY + dist * 0.18, dist); camera.lookAt(0, alvoY - tam * 0.12, 0);
 }
@@ -94,7 +87,6 @@ function painel() {
   $('volume').textContent = `${br(v)} cm³`;
   $('formula').textContent = S.compara ? `${S.formula} · água: ${Math.min(cheio, 3)}/3` : S.formula;
   $('ajuda').innerHTML = `🤏 Pinça: <b>${S.larg[1].toLowerCase()}</b>` + (S.alt ? ` · ✋ subir/descer: <b>altura</b>` : '') + ' · ✋ para os lados: <b>girar</b>' + (S.compara ? ' · ✊ fechar: <b>despejar água</b>' : '');
-  // Controles na tela (para quem não quiser usar a mão).
   const ctl = [S.larg, S.alt].filter(Boolean);
   $('controles-tela').innerHTML = ctl.map(([k, nome, mi, ma]) => `<label>${nome}<input type="range" data-k="${k}" min="${mi}" max="${ma}" step="0.5" value="${m[k]}"><span>${br(m[k])} cm</span></label>`).join('')
     + (S.compara ? '<button type="button" id="b-despejar">💧 Despejar</button>' : '');
@@ -111,7 +103,6 @@ $('solidos').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click
 }));
 $('b-tela').addEventListener('click', () => { const ab = $('controles-tela').classList.toggle('aberto'); $('b-tela').setAttribute('aria-pressed', String(ab)); });
 
-// ---------- desenho a cada quadro ----------
 const vec = new T.Vector3();
 function redimensionar() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); maos.width = w * devicePixelRatio; maos.height = h * devicePixelRatio; montar(); }
 addEventListener('resize', redimensionar);
@@ -125,7 +116,6 @@ function desenharRotulos() {
   $('rotulos').innerHTML = html;
 }
 
-// ---------- mão: leitura dos gestos ----------
 const maos = $('maos'), ctx = maos.getContext('2d');
 const LIGACOES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
 const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, (a.z - b.z) * 0.5);
@@ -159,7 +149,6 @@ function lerGesto(L) {
     }
     const lado = cx - 0.5; if (Math.abs(lado) > 0.12) yaw += lado * 0.06;
   } else suave.alt = null;
-  // Punho fechado por um instante = despejar uma vez (abre a mão para despejar de novo).
   const agora = performance.now();
   if (modo === 'punho') { if (modoAnterior !== 'punho') { inicioPunho = agora; punhoUsado = false; } if (!punhoUsado && agora - inicioPunho > 350) { punhoUsado = true; despejar(); } }
   modoAnterior = modo;
@@ -180,16 +169,13 @@ function desenharMao(L) {
   L.forEach((p, i) => { const [x, y] = P(p); ctx.beginPath(); ctx.arc(x, y, (i === 4 || i === 8 ? 6 : 3.5) * devicePixelRatio, 0, 7); ctx.fill(); });
 }
 
-// ---------- câmera e laço principal ----------
 let detector = null, fluxo = null, frente = false, ultimoTempo = -1, espelhoManual = null;
-// Espelha quando a câmera é a da frente (celular) ou uma webcam de notebook/computador, que não informa o lado:
-// assim a mão na tela se move para o mesmo lado da mão de verdade. Só a câmera de trás (celular) fica sem espelho.
 function espelharAgora(lado) { espelho = espelhoManual !== null ? espelhoManual : lado !== 'environment'; $('video').classList.toggle('espelho', espelho); maos.classList.toggle('espelho', espelho); $('b-espelho').setAttribute('aria-pressed', String(espelho)); }
 async function abrirCamera() {
   if (fluxo) fluxo.getTracks().forEach(t => t.stop());
   fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: frente ? 'user' : 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
   const v = $('video'); v.srcObject = fluxo; await v.play();
-  const lado = (fluxo.getVideoTracks()[0].getSettings() || {}).facingMode; // 'user', 'environment' ou nada (webcam de computador)
+  const lado = (fluxo.getVideoTracks()[0].getSettings() || {}).facingMode;
   espelharAgora(lado); window.__ladoCamera = lado || 'nenhum';
 }
 async function criarDetector() {
@@ -203,7 +189,7 @@ function quadro() {
   if (detector && v.readyState >= 2 && v.currentTime !== ultimoTempo) {
     ultimoTempo = v.currentTime;
     let L = null;
-    try { const r = detector.detectForVideo(v, performance.now()); L = r.landmarks && r.landmarks[0]; } catch (e) { /* quadro perdido */ }
+    try { const r = detector.detectForVideo(v, performance.now()); L = r.landmarks && r.landmarks[0]; } catch (e) {  }
     if (L) lerGesto(L); else $('gesto').innerHTML = performance.now() < recadoAte ? recado : 'Mostre a mão para a câmera ✋';
     desenharMao(L);
   }

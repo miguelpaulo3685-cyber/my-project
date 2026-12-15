@@ -22,7 +22,6 @@ aulasMM.aulas['funcao-quadratica'] = raiz => {
   for (const id of ['a', 'b', 'c']) $(id).addEventListener('input', grafico);
   grafico();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

@@ -1,4 +1,3 @@
-# Para cada questão: palavras da região no PDF (fora das figuras) que não aparecem no texto extraído.
 import json, sys, re, subprocess, html, unicodedata
 from collections import Counter
 pdf, ext = sys.argv[1], sys.argv[2]

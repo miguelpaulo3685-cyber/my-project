@@ -3,8 +3,6 @@ aulasMM.aulas['sistemas'] = raiz => {
   const br = aulasMM.br;
   const num = v => br(v, Number.isInteger(v) ? 0 : 2);
 
-  // ---------- duas retas ----------
-  // x + y = A e 2x + y = B → x = B − A, y = 2A − B.
   function grafico() {
     const A = Number($('p1').value), B = Number($('p2').value);
     $('o-p1').textContent = 'R$ ' + A; $('o-p2').textContent = 'R$ ' + B;
@@ -24,7 +22,6 @@ aulasMM.aulas['sistemas'] = raiz => {
   for (const id of ['p1', 'p2']) $(id).addEventListener('input', grafico);
   grafico();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

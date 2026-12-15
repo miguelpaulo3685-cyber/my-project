@@ -1,7 +1,6 @@
 aulasMM.aulas['graficos'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- vendas da cantina ----------
   const MESES = ['fev', 'mar', 'abr', 'mai', 'jun'], VENDAS = [96, 99, 101, 98, 104];
   let tipo = 'barras', eixo = 0;
   function grafico() {
@@ -27,7 +26,6 @@ aulasMM.aulas['graficos'] = raiz => {
   raiz.querySelectorAll('[data-eixo]').forEach(b => b.addEventListener('click', () => { eixo = Number(b.dataset.eixo); grafico(); }));
   grafico();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const svg = html => `<svg viewBox="0 0 300 170" style="width:min(300px,82vw);margin:0">${html}</svg>`;

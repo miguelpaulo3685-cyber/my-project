@@ -7,7 +7,6 @@ aulasMM.aulas['digestorio'] = raiz => {
   ];
   const ESOFAGO = ['ondas do músculo', 'bolo alimentar', 'O esôfago não digere nada: ele empurra o bolo alimentar com ondas de contração (peristaltismo).'];
   const GROSSO = 'O que não foi digerido, como as fibras, chega ao intestino grosso, que absorve a água e forma as fezes.';
-  // Para cada alimento: [quem age, como está, explicação] em cada órgão
   const COMIDAS = {
     pao: { nome: 'Pão', em: '🍞', o: 'amido', etapas: [
       ['amilase da saliva', 'amido em pedaços', 'Os dentes trituram e a amilase da saliva começa a quebrar o amido. Mastigue um pão por bastante tempo: ele fica docinho!'],
@@ -59,7 +58,6 @@ aulasMM.aulas['digestorio'] = raiz => {
   $('volta').addEventListener('click', () => { etapa = 0; desenhar(); });
   desenhar();
 
-  // ---------- filminho: enzima e substrato ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

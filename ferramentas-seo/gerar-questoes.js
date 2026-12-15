@@ -1,9 +1,3 @@
-#!/usr/bin/env node
-// Gera uma página estática por questão comentada (questoes/<ano>-<numero>.html),
-// para o Google achar o site quando alguém busca "questão 97 enem 2024".
-// Fonte: resolucoes.json + enunciados de questoes-inep/ (2024 e 2025) e de
-// ferramentas-seo/questoes-antigas.json (anos anteriores, copiados da api.enem.dev).
-// Rodar: node ferramentas-seo/gerar-questoes.js  (reescreve questoes/ e o sitemap)
 const fs = require('fs');
 const path = require('path');
 
@@ -19,7 +13,6 @@ const AREAS = {
 const DA_API = { linguagens: 'linguagens', 'ciencias-humanas': 'humanas', 'ciencias-natureza': 'natureza', matematica: 'matematica' };
 const LINGUA = { ingles: 'Inglês', espanhol: 'Espanhol' };
 
-// Enunciados que citam figura, gráfico ou quadro que não temos em texto: ficam de fora até ganharem a imagem.
 const PRECISAM_DE_FIGURA = /(figura|gr[aá]fico|imagem|ilustra|\bmapa|charge|tirinha|quadro|esquema)/i;
 
 function areaPeloNumero(ano, numero) {
@@ -31,8 +24,6 @@ function areaPeloNumero(ano, numero) {
 
 const escapar = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Markdown simples (o que aparece nos enunciados e resoluções): parágrafos, **negrito**, *itálico*,
-// listas, tabelas com |, imagens ![](url) e quebras de linha com dois espaços.
 function linha(t) {
   return escapar(t)
     .replace(/!\[([^\]]*)\]\(((?:https:\/\/|\/)[^\s)]+)\)/g, (_, alt, url) => `<img src="${url}" alt="${alt || 'Figura da questão'}" loading="lazy">`)

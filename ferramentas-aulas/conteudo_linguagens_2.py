@@ -1,4 +1,3 @@
-# Linguagens, Módulos 4 (Literatura: das origens ao Romantismo) e 5 (Do Realismo ao Pré-Modernismo). Ver gerar-aulas.py.
 MATERIA = 'Linguagens'
 CHAVE = 'linguagens'
 ICONE = '📖'

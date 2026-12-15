@@ -2,12 +2,10 @@ aulasMM.aulas['radiciacao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
 
-  // ---------- piso quadrado ----------
   function piso() {
     const A = Number($('area').value), lado = Math.sqrt(A), inteiro = Number.isInteger(lado);
     $('o-area').textContent = A + ' m²';
     const baixo = Math.floor(lado), cima = Math.ceil(lado), max = 12;
-    // O quadrado cresce na proporção do lado; com lado inteiro mostra os quadradinhos de 1 m².
     $('quadrado').innerHTML = `<div class="au-piso" style="width:${Math.max(14, lado / max * 160)}px;--n:${Math.max(1, Math.round(lado))}" data-inteiro="${inteiro}"><span>${inteiro ? lado : br(lado, 2)} m</span></div>`;
     $('quadrado').setAttribute('aria-label', `Quadrado de ${A} metros quadrados, lado ${br(lado, 2)} metros`);
     $('conta').innerHTML = inteiro ? `√${A} = <b>${lado}</b>, porque ${lado} × ${lado} = ${A}` : `√${A} ≈ <b>${br(lado, 2)}</b> (entre ${baixo} e ${cima})`;
@@ -18,7 +16,6 @@ aulasMM.aulas['radiciacao'] = raiz => {
   $('area').addEventListener('input', piso);
   piso();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const xReta = (v, de, ate) => 8 + (v - de) / (ate - de) * 84;

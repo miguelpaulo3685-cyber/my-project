@@ -1,21 +1,11 @@
-// "Nas notícias": o que a agência de notícias do governo federal (Agência
-// Brasil, da EBC) anda publicando, contado por eixo temático da redação.
-//
-// De hora em hora o servidor lê o feed público das últimas notícias (sem
-// chave), classifica cada título por palavras-chave e guarda só o título, o
-// link e o eixo. Aparece ao lado do ranking das Estatísticas como um sinal a
-// mais: não entra na conta das chances, porque não dá para testar no passado.
-// (Instagram e gov.br não deixam um robô ler; a Agência Brasil publica os
-// mesmos assuntos e tem feed aberto.)
 
 const axios = require('axios');
 
 const FEED = 'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml';
 const DIAS_GUARDADOS = 120;
 const DIAS_DO_RESUMO = 30;
-const MINIMO_PARA_MOSTRAR = 40; // notícias classificadas; antes disso é cedo para dizer algo
+const MINIMO_PARA_MOSTRAR = 40;
 
-// Palavras sem acento e em minúsculas; valem como palavra inteira (ou começo de expressão).
 const PALAVRAS = {
   direitos: ['indigena', 'indigenas', 'quilombola', 'quilombolas', 'racismo', 'racial', 'lgbt', 'lgbtqia', 'pessoas com deficiencia', 'pessoa com deficiencia',
     'idoso', 'idosos', 'idosas', 'refugiado', 'refugiados', 'imigrantes', 'migrantes', 'direitos humanos', 'igualdade', 'inclusao', 'situacao de rua',
@@ -40,7 +30,6 @@ const normalizar = t => String(t || '').toLowerCase().normalize('NFD').replace(/
 const PADROES = Object.fromEntries(Object.entries(PALAVRAS).map(([eixo, lista]) =>
   [eixo, lista.map(p => new RegExp(`(^| )${normalizar(p)}( |$)`))]));
 
-// O eixo com mais palavras-chave no texto; sem nenhuma (ou empatado), não classifica.
 function classificar(texto) {
   const limpo = normalizar(texto);
   const pontos = Object.entries(PADROES).map(([eixo, padroes]) => [eixo, padroes.filter(p => p.test(limpo)).length]).sort((a, b) => b[1] - a[1]);
@@ -52,7 +41,6 @@ const ENTIDADES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39
 const semEntidades = t => String(t || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(amp|lt|gt|quot|apos|#39);/g, m => ENTIDADES[m]).trim();
 const campo = (item, nome) => semEntidades((item.match(new RegExp(`<${nome}>([\\s\\S]*?)</${nome}>`)) || [])[1]);
 
-// Lê um feed RSS: título, link e data de cada notícia.
 function lerFeed(xml) {
   return [...String(xml || '').matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => {
     const data = new Date(campo(m[1], 'pubDate'));
@@ -60,8 +48,6 @@ function lerFeed(xml) {
   }).filter(n => n.titulo && /^https:\/\/agenciabrasil\.ebc\.com\.br\//.test(n.link));
 }
 
-// A Agência Brasil às vezes demora: tenta de novo uma vez antes de desistir, para uma lentidão
-// pontual do site deles não virar alerta de erro (e e-mail) para os administradores.
 async function baixarFeed(http, espera = 30000) {
   const pedir = () => http.get(FEED, { timeout: 20000, responseType: 'text', headers: { 'User-Agent': 'mmestudos.com.br (leitor do feed de noticias)' } });
   try { return await pedir(); }
@@ -81,7 +67,6 @@ async function atualizarNoticias(pool, http = axios, espera = 30000) {
   return novas;
 }
 
-// Parte de cada eixo nas notícias classificadas dos últimos 30 dias, com a manchete mais recente.
 function resumir(linhas, eixos) {
   const total = linhas.reduce((s, l) => s + l.n, 0);
   if (total < MINIMO_PARA_MOSTRAR) return null;

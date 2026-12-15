@@ -1,4 +1,3 @@
-// Curso de Radiciação (Matemática · Módulo 1). Conteúdo próprio do M&M Estudos.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);

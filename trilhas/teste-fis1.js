@@ -1,4 +1,3 @@
-// Teste do módulo fis1 (movimento): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['fis1'] = [
   ['Um ônibus percorre 300 km em 4 h. A velocidade média dele é:', ['75 km/h', '1 200 km/h', '80 km/h'], 0, 'v = distância ÷ tempo = 300 ÷ 4 = 75 km/h.'],

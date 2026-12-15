@@ -1,4 +1,3 @@
-// Teste do módulo fis6 (ondas e óptica): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['fis6'] = [
   ['Uma rádio FM transmite em 100 MHz (100 000 000 Hz). Com as ondas a 300 000 000 m/s, o comprimento de onda é:', ['3 m', '0,3 m', '30 m'], 0, 'λ = v ÷ f = 300 000 000 ÷ 100 000 000 = 3 m.'],

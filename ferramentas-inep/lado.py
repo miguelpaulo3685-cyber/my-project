@@ -1,4 +1,3 @@
-# Junta as imagens de algumas questões lado a lado (para revisar de uma vez).
 import sys
 from PIL import Image
 saida, *arqs = sys.argv[1:]

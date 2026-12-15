@@ -36,7 +36,6 @@ aulasMM.aulas['unidades'] = raiz => {
   $('valor').addEventListener('input', escada);
   escada();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

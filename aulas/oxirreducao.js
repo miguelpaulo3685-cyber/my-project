@@ -1,7 +1,6 @@
 aulasMM.aulas['oxirreducao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [nome, emoji, equação, [quem oxida, Nox antes, depois], [quem reduz, antes, depois], elétrons, explicação]
   const REACOES = {
     zinco: ['Zinco no cobre', '🔩', 'Zn + Cu²⁺ → Zn²⁺ + Cu', ['Zn', '0', '+2'], ['Cu', '+2', '0'], 2, 'Uma placa de zinco numa solução azul de sulfato de cobre: o zinco se desgasta e um pó avermelhado de cobre aparece. A cor azul vai sumindo.'],
     ferrugem: ['Ferrugem', '🧲', '4 Fe + 3 O₂ → 2 Fe₂O₃', ['Fe', '0', '+3'], ['O', '0', '−2'], 12, 'O ferro perde elétrons para o oxigênio do ar (com ajuda da umidade) e vira óxido de ferro: a ferrugem.'],
@@ -29,7 +28,6 @@ aulasMM.aulas['oxirreducao'] = raiz => {
   raiz.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { r = b.dataset.r; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: zinco e cobre ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const at = (c, t) => `<span style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:${c};font:800 12px var(--fonte);color:#10130f">${t}</span>`;

@@ -35,9 +35,9 @@ test('redação: a terceira correção faz média com a mais próxima', () => {
 test('prova de corretor: perto da nota é a mesma regra da 3ª correção', () => {
   const { pertoDaNota } = require('../redacoes');
   assert.equal(pertoDaNota([160, 120, 120, 160, 120], [160, 120, 120, 160, 120]), true);
-  assert.equal(pertoDaNota([160, 120, 200, 160, 120], [160, 120, 120, 160, 120]), true);  // 80 numa competência: ainda passa
-  assert.equal(pertoDaNota([40, 40, 40, 40, 40], [160, 120, 120, 160, 120]), false);      // longe no total
-  assert.equal(pertoDaNota([200, 120, 120, 160, 120], [100, 120, 120, 160, 120]), false); // 100 numa competência
+  assert.equal(pertoDaNota([160, 120, 200, 160, 120], [160, 120, 120, 160, 120]), true);
+  assert.equal(pertoDaNota([40, 40, 40, 40, 40], [160, 120, 120, 160, 120]), false);
+  assert.equal(pertoDaNota([200, 120, 120, 160, 120], [100, 120, 120, 160, 120]), false);
 });
 
 test('professor: a correção dele fecha a nota sozinha', () => {

@@ -1,5 +1,3 @@
-# Extrai uma prova inteira de um caderno do INEP (duas colunas) para revisão:
-# texto em parágrafos, alternativas A-E, figuras recortadas e imagem de cada
 # questão. Uso: extrair.py caderno.pdf ano dia pasta_saida pasta_figuras
 import re, sys, os, json, html, subprocess
 from PIL import Image, ImageChops, ImageDraw
@@ -16,7 +14,6 @@ SUB = str.maketrans('0123456789+-−–=()naehijklmoprstuvx', '₀₁₂₃₄�
 SUP = str.maketrans('0123456789+-−–=()n', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻⁼⁽⁾ⁿ')
 
 def texto_de(ws):
-    # junta os trechos de uma linha; índice gruda no anterior; sinais de operação ganham espaço
     t = ''; ant = None
     for r in ws:
         txt = r['t']
@@ -29,19 +26,15 @@ def texto_de(ws):
         ant = r
     t = re.sub(r'\s+', ' ', t).strip()
     t = re.sub(r'(?<=[\w)⁺⁻₀-₉⁰-⁹])\+(?=[\w(])', ' + ', t)
-    # carga com número: "Ca2 + (aq)" -> "Ca²⁺ (aq)"
     t = re.sub(r'(?<=[A-Z])([a-z]?)(\d) ?([+−-]) ?(?=\((aq|g|s|l)\))', lambda m: m.group(1) + m.group(2).translate(SUP) + ('⁺' if m.group(3) == '+' else '⁻') + ' ', t)
-    # carga de íon que veio do tamanho do texto: "H + (aq)", "COO −(aq)", "8 e−"
     t = re.sub(r'(?<=[A-Za-z₀-₉]) ?([+−-])(?= ?\((aq|g|s|l)\))', lambda m: '⁺' if m.group(1) == '+' else '⁻', t)
     t = re.sub(r'(?<=\d e)[−-](?=$|[\s,.;])', '⁻', t)
     t = re.sub(r'(H₂O|[A-Z][a-z]?[₀-₉]+[A-Za-z₀-₉]*) ?\(I\)', r'\1 (l)', t)
-    # variável de uma letra em itálico (f, x, N): sem itálico, colada no índice
     t = re.sub(r'(?<![A-Za-z0-9*])_([A-Za-z])_(?![A-Za-z0-9*])', r'\1', t)
     t = re.sub(r'(?<=[₀-₉ₐ-ₜᵢ-ᵥⱼ⁰-⁹⁺⁻]) +(?=[.,;:])', '', t)
     return t
 
 def ler():
-    # Tamanho de cada página em pontos (bbox) e texto com estilo (pdftohtml -xml).
     bb = subprocess.run(['pdftotext', '-bbox-layout', pdf, '-'], capture_output=True, text=True).stdout
     tamanhos = [(float(a), float(b)) for a, b in re.findall(r'<page width="([\d.]+)" height="([\d.]+)">', bb)]
     xml = subprocess.run(['pdftohtml', '-xml', '-i', '-stdout', pdf], capture_output=True, text=True).stdout
@@ -67,8 +60,6 @@ def ler():
             t = html.unescape(re.sub(r'<[^>]+>', '', t))
             if not t.strip() or re.fullmatch(r'\s*(ENEM\d{4})+\S*\s*', t) or re.search(r'(ENEM\d{4}){2,}', t): continue
             runs.append(dict(x0=left / z, y0=top / z, x1=(left + wd) / z, y1=(top + ht) / z, t=t, tam=tam, fam=familias.get(f, '')))
-        # junta os trechos em linhas: mesma base, mesma coluna, um depois do outro.
-        # Trecho pequeno e curto (2, +, −) colado em outro vira índice: subscrito ou sobrescrito.
         INDICE = re.compile(r'(?=.*[0-9+\-−–])[0-9+\-−–=()n]{1,4}|[→←↔⇌⇄]|[a-z]{1,2}')
         limpo = lambda t: re.sub(r'\*\*|_', '', t).strip()
         normais = [r for r in runs if not INDICE.fullmatch(limpo(r['t']))]
@@ -133,7 +124,6 @@ def ler():
     return paginas
 
 pgs = ler()
-# margens úteis: cabeçalho/rodapé da página ficam de fora
 TOPO, BASE = 62, None
 
 def coluna(pg, x):
@@ -147,14 +137,12 @@ for i, pg in enumerate(pgs):
 cabs.sort(key=lambda c: (c['pag'], c['col'], c['y']))
 
 def rodape(pg):
-    # rodapé: a linha "... • 1º DIA • CADERNO 1 • AZUL •" perto do fim da página
     ys = [l['y0'] for l in pg['linhas'] if re.search(r'CADERNO\s+\d|P1_|\d{2}/\d{2}/\d{4}', l['t'])]
     return min(ys) - 4 if ys else pg['h'] - 50
 
 SECAO = re.compile(r'Questões de \d+ a \d+|PROPOSTA DE REDAÇÃO|INSTRUÇÕES PARA A REDAÇÃO|RASCUNHO', re.I)
 
 def largura_inteira(c):
-    # questão que ocupa a página toda: logo abaixo do título há linhas que cruzam o meio da página
     pg = pgs[c['pag']]; meio = pg['w'] / 2
     if c['col'] != 0: return False
     abaixo = [x['y'] for x in cabs if x['pag'] == c['pag'] and x['col'] == 0 and x['y'] > c['y'] + 5]
@@ -164,7 +152,6 @@ def largura_inteira(c):
 for c in cabs: c['inteira'] = largura_inteira(c)
 
 def proximo_na_pagina(pag, y, col):
-    # o que encerra a região: título seguinte na mesma coluna ou uma questão de largura inteira abaixo
     ys = [c['y'] for c in cabs if c['pag'] == pag and c['y'] > y + 5 and (c['col'] == col or c['inteira'] or col == 2)]
     return min(ys) - 3 if ys else None
 
@@ -205,7 +192,6 @@ def render(p, dpi=DPI):
     return Image.open(base + '.png').convert('RGB')
 
 def faixas_de_figura(p, linhas, minimo=3):
-    # Tinta que não é texto: pinta de branco a caixa de cada linha e olha o que sobra.
     im = render(p).convert('L')
     d = ImageDraw.Draw(im)
     for l in linhas:
@@ -235,27 +221,23 @@ def faixas_de_figura(p, linhas, minimo=3):
     return faixas
 
 def limites(p):
-    # largura útil para recortar: do começo do texto da coluna até o fim (sem tarjas nem faixas)
     cols = pgs[p['pag']]['recorte']
     a, b = (cols[0][0], cols[1][1]) if p['col'] == 2 else cols[p['col']]
     return max(p['x0'], a - 10), min(p['x1'], b + 10)
 
 def _marcador():
-    # fonte dos círculos das alternativas: a mais comum entre letras A-E sozinhas
     from collections import Counter
     c = Counter(w.get('fam', '') for pg in pgs for l in pg['linhas'] for w in l['ws'] if len(w['t']) == 1 and w['t'] in 'ABCDE')
     return c.most_common(1)[0][0] if c else ''
 MARCADOR = None
 
 def alternativas(linhas_todas):
-    # Letras A-E sozinhas (o círculo da alternativa) numa coluna, de cima para baixo.
     letras = []
     for pi, ls in linhas_todas:
         for l in ls:
             w = l['ws'][0]
             if w['t'] in 'ABCDE' and len(w['t']) == 1 and (not MARCADOR or w.get('fam', '') == MARCADOR):
                 letras.append(dict(pi=pi, l=l, w=w, letra=w['t']))
-    # procura a última sequência A,B,C,D,E em ordem
     for i in range(len(letras) - 4):
         cand = letras[i:i + 5]
         if [c['letra'] for c in cand] == list('ABCDE') and max(c['w']['x0'] for c in cand) - min(c['w']['x0'] for c in cand) < 6:
@@ -266,7 +248,6 @@ def alternativas(linhas_todas):
     return None
 
 def para_texto(ls, x_esq):
-    # junta linhas em parágrafos: recuo, espaço maior, letra menor (fonte) ou item de lista
     if not ls: return ''
     tams = sorted(l['tam'] for l in ls); tam = tams[len(tams) // 2]
     alturas = sorted(l['y1'] - l['y0'] for l in ls); h = alturas[len(alturas) // 2]
@@ -274,7 +255,6 @@ def para_texto(ls, x_esq):
     passo = passos[len(passos) // 2] if passos else h * 1.2
     out = ''; ant = None
     x_dir = max(l['x1'] for l in ls)
-    # verso: 3 ou mais linhas seguidas que não chegam à margem direita (prosa é justificada)
     solta = [l['x1'] < x_dir - 6 and l['tam'] >= TAM_CORPO - 1 for l in ls]
     em_verso = [False] * len(ls)
     i = 0
@@ -304,7 +284,6 @@ def para_texto(ls, x_esq):
         elif out.endswith('-') and t[:1].islower(): out = out[:-1] + t
         else: out += ' ' + t
         ant = l
-    # itálico/negrito que continua na linha seguinte vira um trecho só
     out = re.sub(r'_ _', ' ', out); out = re.sub(r'\*\* \*\*', ' ', out)
     out = re.sub(r'(_|\*\*) ([.,;:!?)])', r'\1\2', out)
     out = re.sub(r'([“(]) +', r'\1', out); out = re.sub(r' +([”)])', r'\1', out)
@@ -329,7 +308,6 @@ for k, c in enumerate(cabs):
     for i, ls in todas:
         p = peds[i]
         faixas = faixas_de_figura(p, linhas_em(p))
-        # parte do enunciado (antes das alternativas)
         y_lim = lim[1] if i == lim[0] else (p['y1'] if i < lim[0] else p['y0'])
         corpo = [l for l in ls if l['y0'] < y_lim]
         tams = sorted(l['tam'] for l in ls) or [10]; tam_corpo = tams[len(tams) // 2]
@@ -351,7 +329,6 @@ for k, c in enumerate(cabs):
             itens.append((a, '{' + nome + '}'))
             corpo = [l for l in corpo if l not in dentro]
         x_esq = min([l['x0'] for l in corpo] or [p['x0']])
-        # texto em blocos separados pelas figuras
         cortes = sorted(itens)
         blocos = []; atual = []
         for l in corpo:
@@ -377,26 +354,22 @@ for k, c in enumerate(cabs):
                 if ws: palavras.append(texto_de(ws))
             alts[j] = re.sub(r'\s+', ' ', ' '.join(palavras)).strip()
             if j == 4: fim_e = fim
-            # alternativa com desenho: tinta fora do texto na faixa da alternativa
             sub = dict(p, y0=ini, y1=fim, x0=s['w']['x1'] + 6)
             sub['x0'] = max(sub['x0'], p['x0'])
             fx = faixas_de_figura(sub, [l for l in linhas_em(sub)], minimo=14)
             desenho = any(b - a >= 24 for a, b in fx)
             letras = sum(ch.isalpha() for ch in alts[j]); digitos = sum(ch.isdigit() for ch in alts[j])
             if not alts[j] or desenho and (len(alts[j]) < 40 or digitos > letras):
-                # desenho fica centrado na letra: corta no meio do caminho entre as letras
                 cy = lambda q: (q['w']['y0'] + q['w']['y1']) / 2
                 mesmo = lambda q: q['pi'] == s['pi']
                 acima = (cy(seq[j - 1]) + cy(s)) / 2 if j and mesmo(seq[j - 1]) else max(p['y0'], cy(s) - (cy(seq[j + 1]) - cy(s)) / 2 if j < 4 and mesmo(seq[j + 1]) else ini)
                 abaixo = (cy(s) + cy(seq[j + 1])) / 2 if j < 4 and mesmo(seq[j + 1]) else min(p['y1'], cy(s) + (cy(s) - cy(seq[j - 1])) / 2 if j and mesmo(seq[j - 1]) else fim)
                 alt_img[j] = dict(pag=p['pag'], x0=s['w']['x1'] + 3, x1=limites(p)[1], y0=acima, y1=abaixo)
-    # imagem da questão para revisão
     ims = [render(p, 80) for p in peds]
     W = max(i.width for i in ims); H = sum(i.height for i in ims)
     junta = Image.new('RGB', (W, H), 'white'); y = 0
     for i in ims: junta.paste(i, (0, y)); y += i.height
     junta.save(f'{saida}/{chave}.png')
-    # alternativas em desenho: separa os desenhos pela tinta e dá cada um à letra mais próxima
     if seq and any(alt_img) and len({x['pi'] for x in seq}) == 1:
         p = peds[seq[0]['pi']]
         cy = [(x['w']['y0'] + x['w']['y1']) / 2 for x in seq]

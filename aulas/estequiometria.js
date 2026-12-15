@@ -32,7 +32,6 @@ aulasMM.aulas['estequiometria'] = raiz => {
   $('o').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: Lavoisier ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero">${t}</span>`;
   const ROTEIROS = {

@@ -1,16 +1,10 @@
-// Perfil do aluno: foto, bio, números de estudo e publicações em galeria
-// (cartões com capa opcional, como a galeria do Notion).
-//
-// Perfis, publicações e fotos aparecem só para quem tem conta e está logado:
-// muita gente aqui é menor de idade. Valem as regras do feed: denúncias
-// escondem a publicação e administradores revisam.
 
 const imagens = require('./imagens');
 const { notificar, notificarSeguidores } = require('./social');
 const { lerEscola, lerCidade } = require('./acolhimento');
 
 const DENUNCIAS_PARA_ESCONDER = 3;
-const MAXIMO_DE_PUBLICACOES = 60; // por pessoa: o banco grátis tem pouco espaço
+const MAXIMO_DE_PUBLICACOES = 60;
 const TAMANHO = { titulo: 80, texto: 2000, bio: 300 };
 const FOTOS_POR_PAGINA = 12;
 
@@ -31,13 +25,8 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
     return { id: rows[0].id };
   }
 
-  // Foto trocada ou removida não é usada por mais ninguém: sai do banco.
   const apagarImagem = id => (id ? pool.query('DELETE FROM imagens WHERE id = $1', [id]) : null);
 
-  // ---------- imagens ----------
-  // Só com link assinado (veja imagens.urlAssinada). O id muda a cada foto
-  // nova, então dá para guardar em cache até o link vencer; "private" evita
-  // que proxies no caminho guardem a foto.
   app.get('/api/imagens/:id', async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).end();
@@ -48,7 +37,7 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
       res.set({
         'Content-Type': 'image/jpeg',
         'Cache-Control': `private, max-age=${Math.max(0, Number(req.query.ate) - Math.floor(Date.now() / 1000))}`,
-        'Cross-Origin-Resource-Policy': 'cross-origin', // o site (GitHub Pages) está em outro endereço
+        'Cross-Origin-Resource-Policy': 'cross-origin',
         'Content-Security-Policy': "default-src 'none'"
       });
       res.send(rows[0].dados);
@@ -58,7 +47,6 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
     }
   });
 
-  // ---------- perfil ----------
   app.get('/api/perfil/:id', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Perfil não encontrado.' });
@@ -88,7 +76,6 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
         [id, eu ? eu.id : null, dono || admin]
       );
 
-      // Reels que a pessoa enviou: os aprovados para todos; os que esperam aprovação, só para ela.
       const seusReels = await pool.query(
         `SELECT id, youtube_id, COALESCE(plataforma, 'youtube') AS plataforma, titulo, status
            FROM reels WHERE autor_id = $1 AND (status = 'aprovado' OR $2) ORDER BY id DESC LIMIT 60`,
@@ -120,7 +107,6 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
     }
   });
 
-  // Bio e foto. "foto": undefined mantém, null remove, data URL troca.
   app.put('/api/perfil', exigirLogin, freioFotos, async (req, res) => {
     const { bio, foto } = req.body || {};
     if (bio !== undefined && (typeof bio !== 'string' || bio.length > TAMANHO.bio)) {
@@ -155,7 +141,6 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
     }
   });
 
-  // ---------- publicações ----------
   function lerCampos(corpo, exigirTitulo) {
     const titulo = typeof corpo.titulo === 'string' ? corpo.titulo.trim() : undefined;
     const texto = typeof corpo.texto === 'string' ? corpo.texto.trim() : undefined;
@@ -200,7 +185,6 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
     }
   });
 
-  // Só o autor edita. "capa": undefined mantém, null remove, data URL troca.
   app.put('/api/publicacoes/:id', exigirLogin, freioFotos, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Publicação não encontrada.' });
@@ -276,10 +260,6 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
     }
   });
 
-  // ---------- fotos da comunidade ----------
-  // As publicações de todos (ou só de quem eu sigo), da mais nova para a mais
-  // velha, no lugar do antigo "O que está rolando". Nada de nota: só o que a
-  // pessoa escolheu postar no perfil. Quem bloqueou ou foi bloqueado não aparece.
   app.get('/api/comunidade/fotos', exigirLogin, async (req, res) => {
     const eu = req.usuario;
     const seguindo = req.query.filtro === 'seguindo';
@@ -317,7 +297,6 @@ module.exports = function registrarPerfis(app, { pool, auth, limitar, exigirLogi
     }
   });
 
-  // Curtir e descurtir (o mesmo botão). O autor é avisado uma vez só.
   app.post('/api/publicacoes/:id/curtir', exigirLogin, freioCurtir, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Publicação não encontrada.' });

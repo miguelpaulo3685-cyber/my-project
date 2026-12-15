@@ -1,7 +1,6 @@
 aulasMM.aulas['cadeias-alimentares'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- teia do campo ----------
   const SP = {
     capim: { nome: 'Capim', e: '🌾', x: 160, y: 205, papel: 'produtor' },
     gafanhoto: { nome: 'Gafanhoto', e: '🦗', x: 70, y: 150, papel: 'consumidor primário' },
@@ -11,9 +10,7 @@ aulasMM.aulas['cadeias-alimentares'] = raiz => {
     gaviao: { nome: 'Gavião', e: '🦅', x: 250, y: 25, papel: 'consumidor do topo' },
     fungos: { nome: 'Fungos e bactérias', e: '🍄', x: 25, y: 205, papel: 'decompositores' }
   };
-  // [quem é comido, quem come]
   const SETAS = [['capim', 'gafanhoto'], ['capim', 'rato'], ['gafanhoto', 'sapo'], ['sapo', 'cobra'], ['rato', 'cobra'], ['rato', 'gaviao'], ['cobra', 'gaviao']];
-  // O que acontece ao tirar cada espécie: [sobem, descem, explicação]
   const EFEITO = {
     capim: [[], ['gafanhoto', 'rato', 'sapo', 'cobra', 'gaviao'], 'Sem o produtor, nenhuma energia do Sol entra na teia. Todos os consumidores perdem a base e a teia desaba.'],
     gafanhoto: [['capim'], ['sapo'], 'Os sapos perdem o alimento e diminuem. O capim, com menos quem o coma, cresce mais. A cobra passa a depender mais do rato.'],
@@ -51,7 +48,6 @@ aulasMM.aulas['cadeias-alimentares'] = raiz => {
   $('especies').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b) { tirado = b.dataset.sp || null; teia(); } });
   teia();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const E = (e, tam = 30) => `<span style="font-size:${tam}px">${e}</span>`;

@@ -1,6 +1,5 @@
 aulasMM.aulas['engenho-acucar'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // Partes do engenho: tocar mostra quem trabalhava ali e o que acontecia.
   const PARTES = [
     ['canavial', '🌾', 'Canavial', 'Grandes plantações de cana, em terras de massapê. Escravizados plantavam, limpavam e cortavam a cana, em jornadas longas e sob vigilância do <b>feitor</b>.'],
     ['moenda', '⚙️', 'Moenda', 'A cana era esmagada entre cilindros movidos por <b>água</b>, por bois ou por gente, para tirar o caldo. Era um trabalho perigoso: acidentes com mãos e braços eram comuns.'],
@@ -20,7 +19,6 @@ aulasMM.aulas['engenho-acucar'] = raiz => {
   }
   mostrar();
 
-  // ---------- filminho: o caminho do açúcar ----------
   const { ator, por } = aulasMM;
   const T = (t, cls = 'au-pequeno') => `<span class="au-numero ${cls}">${t}</span>`;
   const E = (e, px = 30) => `<span style="font-size:${px}px">${e}</span>`;

@@ -8,7 +8,6 @@ aulasMM.aulas['velocidade-media'] = raiz => {
     const v1 = Number($('v1').value), v2 = Number($('v2').value);
     $('o1').textContent = v1 + ' km/h'; $('o2').textContent = v2 + ' km/h';
     const t1 = 60 / v1, t2 = 60 / v2, t = t1 + t2, vm = 120 / t, simples = (v1 + v2) / 2;
-    // Barra do caminho (igual para os dois trechos) e barra do tempo (cada trecho do seu tamanho)
     const L = 280, x0 = 20, tmax = 6;
     $('graf').innerHTML = `<text x="${x0}" y="16">caminho</text>
       <rect x="${x0}" y="22" width="${L / 2}" height="18" rx="4" fill="#62a8ea"/><rect x="${x0 + L / 2}" y="22" width="${L / 2}" height="18" rx="4" fill="#e9b949"/>
@@ -25,7 +24,6 @@ aulasMM.aulas['velocidade-media'] = raiz => {
   $('v1').addEventListener('input', desenhar); $('v2').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: km/h para m/s ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

@@ -2,7 +2,6 @@ aulasMM.aulas['calorimetria'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // 100 g de água, em kcal: gelo −20→0 (c=0,5): 1; fusão: 8; água 0→100: 10; vaporização: 54; vapor 100→120 (c=0,5): 1
   const ETAPAS = [
     [1, -20, 0, 'gelo esquentando', 'O gelo esquenta: c do gelo = 0,5 cal/g·°C. Q = m · c · ΔT.'],
     [8, 0, 0, 'gelo derretendo', 'Fusão a 0 °C: o calor vai todo para derreter o gelo e a temperatura fica parada. Q = m · L = 100 × 80 = 8 000 cal.'],
@@ -34,7 +33,6 @@ aulasMM.aulas['calorimetria'] = raiz => {
   $('q').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: o patamar da ebulição ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero">${t}</span>`;
   const ROTEIROS = {

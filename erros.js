@@ -1,13 +1,4 @@
-// Aviso automático de erros.
-//
-// Tudo que o servidor já manda para o log com console.error, e os erros que
-// acontecem no navegador de quem usa o site, ficam numa tabela agrupados por
-// tipo (com quantas vezes e quando foi a última). Quando aparece um erro novo,
-// ou muitos de uma vez, os administradores recebem e-mail e aviso no celular,
-// no máximo um a cada 3 horas.
-//
 // Nada de dado pessoal: e-mails, códigos longos (tokens) e o que vem depois
-// do "?" nos endereços são apagados antes de guardar.
 
 const crypto = require('crypto');
 
@@ -17,8 +8,6 @@ const HORAS_ENTRE_ALERTAS = 3;
 const MUITOS_DE_UMA_VEZ = 30;
 const MAX_NO_BUFFER = 200;
 
-// Barulho que não é defeito do site: extensão do navegador, internet caindo,
-// aviso inofensivo do próprio navegador.
 const IGNORAR = [
   /^Script error\.?(\s|$)/i, /ResizeObserver loop/i, /Failed to fetch/i, /Load failed/i, /NetworkError/i,
   /The (operation|request) was aborted/i, /AbortError/i, /network connection was lost/i, /cancelad[oa]/i
@@ -34,7 +23,6 @@ function limpar(texto) {
     .slice(0, TAMANHO);
 }
 
-// Erros iguais com números diferentes (id 12, id 13) contam como o mesmo.
 function chaveDo(origem, mensagem, onde) {
   const base = `${origem}|${mensagem.replace(/\d+/g, 'N')}|${(onde || '').replace(/:\d+(:\d+)?$/, '')}`;
   return crypto.createHash('sha1').update(base).digest('hex').slice(0, 32);
@@ -43,13 +31,12 @@ function chaveDo(origem, mensagem, onde) {
 const deveIgnorar = (mensagem, onde) =>
   !mensagem || IGNORAR.some(r => r.test(mensagem)) || /^(chrome|moz|safari|safari-web)-extension:/.test(onde || '');
 
-// Junta os argumentos de um console.error numa linha só.
 function textoDoLog(args) {
   return args.map(a => (a instanceof Error ? a.message : typeof a === 'object' ? (a && a.message) || JSON.stringify(a) : String(a))).join(' ');
 }
 
 function criarVigia(pool, { avisarAdmins, logOriginal = console.error } = {}) {
-  const buffer = new Map(); // chave -> { origem, mensagem, onde, vezes }
+  const buffer = new Map();
   let ultimoAlerta = 0;
 
   function registrar(origem, mensagem, onde) {
@@ -63,8 +50,6 @@ function criarVigia(pool, { avisarAdmins, logOriginal = console.error } = {}) {
     return true;
   }
 
-  // Grava o que juntou no último minuto. Se o banco estiver fora, descarta:
-  // erro do vigia não pode virar mais erro no log (nem um laço infinito).
   async function gravar() {
     if (!buffer.size) return { novos: [], total: 0 };
     const itens = [...buffer.entries()];
@@ -90,7 +75,6 @@ function criarVigia(pool, { avisarAdmins, logOriginal = console.error } = {}) {
   async function alertar(novos, total, todos) {
     const agora = Date.now();
     if (agora - ultimoAlerta < HORAS_ENTRE_ALERTAS * 3600 * 1000) return;
-    // Guardado no banco também: o servidor reiniciando não pode mandar um alerta a cada volta.
     const r = await pool.query(
       `INSERT INTO configuracoes (chave, valor) VALUES ('alerta_erros_em', $1)
        ON CONFLICT (chave) DO UPDATE SET valor = EXCLUDED.valor
@@ -105,7 +89,6 @@ function criarVigia(pool, { avisarAdmins, logOriginal = console.error } = {}) {
     });
   }
 
-  // Passa a copiar para a tabela tudo que o servidor manda para o log de erro.
   function vigiarConsole() {
     console.error = (...args) => {
       logOriginal(...args);
@@ -118,8 +101,6 @@ function criarVigia(pool, { avisarAdmins, logOriginal = console.error } = {}) {
 }
 
 function registrarRotasDeErros(app, { pool, vigia, limitar, auth, exigirModerador }) {
-  // O site manda os erros do navegador. Sem login (erro também acontece antes
-  // de entrar) e com freio por endereço.
   const freio = limitar(auth.criarFreio(20, 10 * 60 * 1000), 'Erros demais.');
   app.post('/api/erros', freio, (req, res) => {
     const { mensagem, onde, tela } = req.body || {};
@@ -138,7 +119,6 @@ function registrarRotasDeErros(app, { pool, vigia, limitar, auth, exigirModerado
     }
   });
 
-  // Resolvido: some da lista. Se voltar a acontecer, aparece de novo como novo.
   app.delete('/api/admin/erros', exigirModerador, async (req, res) => {
     try {
       await pool.query('DELETE FROM erros_site');

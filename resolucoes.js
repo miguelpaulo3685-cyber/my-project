@@ -1,14 +1,7 @@
-// Resolução comentada: o passo a passo de uma questão, escrito pela equipe.
-//
-// O aluno vê depois de responder. Administradores escrevem pelo próprio site
-// (na questão respondida ou na lista "Mais erradas" da Administração). O
-// arquivo resolucoes.json ("2024-150": "texto") também é gravado a cada início,
-// sem passar por cima do que já foi escrito pelo site.
 
 const TAMANHO_MAXIMO = 6000;
 const idValido = v => { const n = Number(v); return Number.isInteger(n) && n > 0 ? n : null; };
 
-// "2024-150" ou "2023-3-ingles" -> { ano, numero, lingua }
 function lerChave(chave) {
   const m = String(chave).match(/^(\d{4})-(\d{1,3})(?:-(ingles|espanhol))?$/);
   return m ? { ano: Number(m[1]), numero: Number(m[2]), lingua: m[3] || null } : null;
@@ -62,7 +55,6 @@ function registrarResolucoes(app, { pool, exigirModerador }) {
     }
   });
 
-  // As que mais erram (com ao menos 10 respostas): é por elas que vale começar.
   app.get('/api/admin/mais-erradas', exigirModerador, async (req, res) => {
     try {
       const { rows } = await pool.query(

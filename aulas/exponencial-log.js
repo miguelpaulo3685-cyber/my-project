@@ -23,7 +23,6 @@ aulasMM.aulas['exponencial-log'] = raiz => {
   for (const id of ['h', 'base']) $(id).addEventListener('input', grafico);
   grafico();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const col = n => `<span class="au-colonia">${'<i></i>'.repeat(n)}</span>`;

@@ -1,11 +1,8 @@
-// Curso de Regra de três (Matemática · Módulo 2). Conteúdo próprio do M&M Estudos.
-// Questões reais do ENEM: provas do INEP (2009 a 2025), resoluções nossas.
 (() => {
   const K = cursoMM.kit();
   const { ator, por, N, COR, barra, largura, texto, br } = K;
   const $ = (raiz, id) => raiz.querySelector('#' + id);
 
-  // ---------- simulações ----------
   const capitulos = {
     c1(raiz) {
       let modo = 'direta';
@@ -56,7 +53,6 @@
     }
   };
 
-  // ---------- filminhos ----------
   const filmes = {
     setas: {
       montar(p) { return { l1: texto(p, '3 kg  ·  R$ 108', 50, 26), l2: texto(p, '5 kg  ·  x', 50, 46), s: texto(p, '', 50, 66), t: texto(p, '', 50, 88, 'au-medio') }; },
@@ -129,7 +125,6 @@
     }
   };
 
-  // ---------- questões ----------
   const basico = [
     { t: '4 cadernos custam R$ 34. Quanto custam 10?', a: ['R$ 85', 'R$ 136', 'R$ 70', 'R$ 340'], c: 0, r: ['Um caderno: 34 ÷ 4 = 8,50.', '10 × 8,50 = <b>R$ 85</b>.'] },
     { t: '10 operários fazem um serviço em 12 dias. 15 operários fazem em:', a: ['18 dias', '8 dias', '10 dias', '6 dias'], c: 1, r: ['Inversa: 10 × 12 = 15 × x.', 'x = 120 ÷ 15 = <b>8 dias</b>.'] },

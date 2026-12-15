@@ -1,10 +1,6 @@
-// Progresso da trilha "O que cai no ENEM": aulas concluídas e melhor nota em
-// cada teste de módulo. Um registro por conta (JSON pequeno). O servidor junta
-// o que chega com o que já tem: aula feita continua feita e a nota só sobe,
-// então dois aparelhos ao mesmo tempo não apagam o progresso um do outro.
 
 const ID_VALIDO = /^[a-z0-9-]{1,40}$/;
-const MAXIMO_DE_ITENS = 3000; // cada assunto que vira curso guarda também as etapas (<id>--<etapa>)
+const MAXIMO_DE_ITENS = 3000;
 
 function limpar(dados) {
   const aulas = {}, testes = {};

@@ -13,7 +13,7 @@ const base = { anulada: false, motivo_anulacao: '', geral: 'Bom texto, falta det
 test('IA: lê as 5 notas e arredonda para os níveis do ENEM', async () => {
   const cli = clienteFalso(resposta(base));
   const c = await ia.corrigirComIa({ tema: 'Tema', texto: 'Texto da redação' }, cli);
-  assert.deepEqual(c.notas, [160, 120, 120, 200, 80]); // 140 vira 120 (nível mais próximo, empate fica no menor)
+  assert.deepEqual(c.notas, [160, 120, 120, 200, 80]);
   assert.equal(c.anulada, null);
   assert.equal(c.comentarios.length, 5);
 });

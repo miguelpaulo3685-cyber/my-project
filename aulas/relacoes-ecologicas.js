@@ -1,9 +1,7 @@
 aulasMM.aulas['relacoes-ecologicas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- classifique a relação ----------
   const SINAIS = [['mm', '+ / +'], ['m0', '+ / 0'], ['mn', '+ / −'], ['nn', '− / −']];
-  // [emoji 1, ser 1, emoji 2, ser 2, situação, sinais, nome, por quê]
   const CASOS = [
     ['🐄', 'Boi', '🐦', 'Anu', 'O anu pousa no boi e come os carrapatos dele.', 'mm', 'Protocooperação', 'Os dois ganham: o anu se alimenta e o boi fica livre dos carrapatos. Mas cada um consegue viver sem o outro.'],
     ['🦈', 'Tubarão', '🐟', 'Rêmora', 'A rêmora acompanha o tubarão e come os restos das caçadas dele.', 'm0', 'Comensalismo', 'A rêmora ganha comida; o tubarão nem ganha nem perde.'],
@@ -41,7 +39,6 @@ aulasMM.aulas['relacoes-ecologicas'] = raiz => {
   $('proximo').addEventListener('click', () => { i = (i + 1) % CASOS.length; if (i === 0) ordem = ordem.sort(() => Math.random() - .5); caso(); });
   caso();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const linha = (sinal, emojis, nome, y, cor) => `<div class="au-linha-relacao" style="--c:${cor}"><b>${sinal}</b><span>${emojis}</span><em>${nome}</em></div>`;

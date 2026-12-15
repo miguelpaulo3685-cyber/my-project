@@ -1,10 +1,9 @@
 aulasMM.aulas['movimento-circular'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
-  const RODA = 0.35; // raio da roda em metros (aro 26, mais ou menos)
+  const RODA = 0.35;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   let quadro = null, giro = 0, antes = 0;
-  // Engrenagem com z dentes e raio r (px), girada de "ang" graus
   function dentes(cx, cy, r, z, ang, cor) {
     let d = '';
     for (let k = 0; k < z; k++) {
@@ -16,8 +15,8 @@ aulasMM.aulas['movimento-circular'] = raiz => {
   }
   function valores() {
     const z1 = Number($('z1').value), z2 = Number($('z2').value), rpm = Number($('f').value);
-    const roda = rpm * z1 / z2; // voltas da roda por minuto
-    const v = 2 * Math.PI * RODA * roda / 60; // m/s
+    const roda = rpm * z1 / z2;
+    const v = 2 * Math.PI * RODA * roda / 60;
     return { z1, z2, rpm, roda, v };
   }
   function desenhar() {
@@ -54,7 +53,6 @@ aulasMM.aulas['movimento-circular'] = raiz => {
   }, { threshold: .3 }) : null;
   if (olho) olho.observe(cenaEl);
 
-  // ---------- filminho: engrenagens ----------
   const { ator, por } = aulasMM;
   const eng = (r, z, cor) => `<svg viewBox="${-r - 8} ${-r - 8} ${2 * r + 16} ${2 * r + 16}" style="width:${2 * r + 16}px;margin:0;transition:transform 2.6s linear">${dentes(0, 0, r, z, -90, cor)}</svg>`;
   const ROTEIROS = {

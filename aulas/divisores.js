@@ -8,7 +8,6 @@ aulasMM.aulas['divisores'] = raiz => {
     return Object.entries(f).map(([p, e]) => p + (e > 1 ? SOBRE[e] : '')).join(' × ') || '1';
   }
 
-  // ---------- terminal ----------
   function terminal() {
     const a = Number($('a').value), b = Number($('b').value), m = a * b / mdc(a, b), d = mdc(a, b);
     $('o-a').textContent = `a cada ${a} min`; $('o-b').textContent = `a cada ${b} min`;
@@ -28,7 +27,6 @@ aulasMM.aulas['divisores'] = raiz => {
   for (const id of ['a', 'b']) $(id).addEventListener('input', terminal);
   terminal();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

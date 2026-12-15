@@ -1,6 +1,5 @@
 aulasMM.aulas['combustiveis'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // [ícone, nome, origem, renovável?, emissões (0-10 de CO₂ fóssil), enxofre?, produtos]
   const C = [
     ['⛽', 'Gasolina', 'refino do petróleo', false, 8, 'pouco', 'CO₂ + H₂O (e CO, se a queima for incompleta)'],
     ['🚛', 'Diesel', 'refino do petróleo', false, 9, 'sim (menos no S10)', 'CO₂ + H₂O + SO₂ + fuligem'],
@@ -27,7 +26,6 @@ aulasMM.aulas['combustiveis'] = raiz => {
   $('comb').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { i = Number(b.dataset.i); ficha(); } });
   ficha();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

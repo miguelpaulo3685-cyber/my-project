@@ -1,9 +1,7 @@
-// Histórico de simulados na conta: o aluno vê os que fez em qualquer
-// aparelho. Sem conta, o site guarda o histórico só no navegador.
 
 const AREAS = ['linguagens', 'humanas', 'natureza', 'matematica'];
 const MAXIMO_NO_HISTORICO = 100;
-const TAMANHO_DA_REDACAO = 6000; // 30 linhas cabem com folga
+const TAMANHO_DA_REDACAO = 6000;
 
 module.exports = function registrarSimulados(app, { pool, auth, limitar, exigirLogin }) {
   const freio = limitar(auth.criarFreio(30, 60 * 60 * 1000), 'Muitos simulados enviados agora. Espere um pouco.', req => `u${req.usuario.id}`);
@@ -33,7 +31,6 @@ module.exports = function registrarSimulados(app, { pool, auth, limitar, exigirL
     if (!inteiro(c.total, 90) || !inteiro(c.acertos, c.total) || !Array.isArray(c.areas) || c.areas.length > 2) {
       return res.status(400).json({ error: 'Resultado inválido.' });
     }
-    // Só os campos esperados de cada área, com tipos conferidos.
     const areas = [];
     for (const a of c.areas) {
       if (!AREAS.includes(a?.area) || !inteiro(a.total, 45) || !inteiro(a.acertos, a.total) || !inteiro(a.brancas ?? 0, a.total)) {

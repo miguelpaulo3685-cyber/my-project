@@ -3,7 +3,7 @@ aulasMM.aulas['circuitos'] = raiz => {
   const br = aulasMM.br;
   const num = v => br(v, Number.isInteger(Math.round(v * 100) / 100) ? 0 : 2);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  const R = 6; // cada lâmpada: 6 Ω
+  const R = 6;
   let lig = 'serie', queimada = false;
   const lampada = (x, y, brilho, rot) => `<circle cx="${x}" cy="${y}" r="${12 + brilho * 10}" fill="#ffd54a" opacity="${brilho * 0.45}"/>
     <circle cx="${x}" cy="${y}" r="11" fill="${brilho > 0.02 ? '#ffd54a' : 'color-mix(in srgb, currentColor 20%, transparent)'}" stroke="currentColor"/>
@@ -14,7 +14,7 @@ aulasMM.aulas['circuitos'] = raiz => {
     let i1, i2, it;
     if (lig === 'serie') { it = queimada ? 0 : U / (2 * R); i1 = i2 = it; }
     else { i1 = queimada ? 0 : U / R; i2 = U / R; it = i1 + i2; }
-    const brilho = i => Math.min(1, (i * i * R) / 24); // potência relativa
+    const brilho = i => Math.min(1, (i * i * R) / 24);
     const fio = 'stroke="currentColor" stroke-width="2.5" fill="none"';
     const pilha = `<rect x="22" y="70" width="26" height="40" rx="4" fill="#62a8ea"/><text x="35" y="95" text-anchor="middle" style="fill:#10130f;font-weight:800">${U}V</text>`;
     let circ;
@@ -40,7 +40,6 @@ aulasMM.aulas['circuitos'] = raiz => {
   $('u').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: o disjuntor ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

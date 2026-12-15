@@ -1,4 +1,3 @@
-// Teste do módulo mat7 (sequências e trigonometria): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['mat7'] = [
   ['Numa PA, o 1º termo é 4 e a razão é 5. O 15º termo é:', ['74', '79', '75'], 0, 'a₁₅ = a₁ + 14 · r = 4 + 14 × 5 = 74.'],

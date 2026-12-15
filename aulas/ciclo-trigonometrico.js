@@ -1,13 +1,11 @@
 aulasMM.aulas['ciclo-trigonometrico'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br, rad = g => g * Math.PI / 180;
-  const A = 20, B = 18; // centro a 20 m, raio 18 m
+  const A = 20, B = 18;
   function desenhar() {
     const g = Number($('a').value), x = rad(g), h = A + B * Math.sin(x);
     $('o').textContent = g + '°';
-    // Roda (esquerda)
     const cx = 62, cy = 85, R = 54, px = cx + R * Math.cos(x), py = cy - R * Math.sin(x);
-    // Gráfico (direita): altura × giro, 0 a 720°
     const gx = 135, gw = 178, Y = hh => 150 - hh / 40 * 130, X = gg => gx + gg / 720 * gw;
     let onda = '';
     for (let k = 0; k <= g; k += 5) onda += `${k ? 'L' : 'M'}${X(k)} ${Y(A + B * Math.sin(rad(k)))}`;
@@ -30,7 +28,6 @@ aulasMM.aulas['ciclo-trigonometrico'] = raiz => {
   $('a').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: a maré ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   let onda = '';

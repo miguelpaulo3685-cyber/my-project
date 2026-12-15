@@ -2,7 +2,6 @@ aulasMM.aulas['sangue-heranca'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const pct = n => `${aulasMM.br(n * 100)}%`;
   const barra = (rotulo, n, total) => `<div class="au-gen-barra"><b>${rotulo}</b><span><i style="width:${n / total * 100}%"></i></span><em>${pct(n / total)}</em></div>`;
-  // Cada genótipo: [rótulo do botão, alelo 1, alelo 2]
   const MODOS = {
     abo: {
       mae: [['A (IᴬIᴬ)', 'Iᴬ', 'Iᴬ'], ['A (Iᴬi)', 'Iᴬ', 'i'], ['B (IᴮIᴮ)', 'Iᴮ', 'Iᴮ'], ['B (Iᴮi)', 'Iᴮ', 'i'], ['AB (IᴬIᴮ)', 'Iᴬ', 'Iᴮ'], ['O (ii)', 'i', 'i']],
@@ -28,7 +27,7 @@ aulasMM.aulas['sangue-heranca'] = raiz => {
       ordem: ['menina normal', 'menina portadora', 'menina daltônica', 'menino normal', 'menino daltônico']
     }
   };
-  let modo = 'abo', mae = 1, pai = 3; // A (Iᴬi) × B (Iᴮi)
+  let modo = 'abo', mae = 1, pai = 3;
   function desenhar() {
     const M = MODOS[modo], listaPai = M.pai || M.mae;
     raiz.querySelectorAll('[data-modo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));

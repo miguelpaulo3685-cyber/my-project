@@ -2,7 +2,6 @@ aulasMM.aulas['empuxo'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // densidades em g/cm³
   const OBJETOS = { isopor: ['⬜ Isopor', 0.03, '#f2f2f2'], madeira: ['🪵 Madeira', 0.6, '#b98a52'], gelo: ['🧊 Gelo', 0.92, '#bfe3ff'], ovo: ['🥚 Ovo', 1.03, '#f3e3c3'], aco: ['🔩 Aço', 7.8, '#9aa3ad'] };
   const LIQUIDOS = { alcool: ['Álcool', 0.79, '#d8e8ff'], agua: ['Água', 1.0, '#2f7bd8'], mar: ['Água salgada', 1.2, '#1f6aa8'] };
   let obj = 'madeira', liq = 'agua';
@@ -12,7 +11,7 @@ aulasMM.aulas['empuxo'] = raiz => {
     const [no, d, cor] = OBJETOS[obj], [nl, dl, corl] = LIQUIDOS[liq];
     const boia = d < dl, frac = boia ? d / dl : 1, nome = no.split(' ').slice(1).join(' ');
     const nivel = 70, L = 50, x = 135;
-    const topo = boia ? nivel - L * (1 - frac) : 170 - 6 - L; // boiando: parte acima do nível; afundado: no fundo
+    const topo = boia ? nivel - L * (1 - frac) : 170 - 6 - L;
     $('graf').innerHTML = `<rect x="20" y="${nivel}" width="280" height="${170 - nivel}" fill="${corl}" opacity=".45"/>
       <line x1="20" y1="${nivel}" x2="300" y2="${nivel}" stroke="${corl}" stroke-width="2"/>
       <rect x="${x}" y="${topo}" width="${L}" height="${L}" rx="4" fill="${cor}" stroke="currentColor" stroke-opacity=".4"/>
@@ -33,7 +32,6 @@ aulasMM.aulas['empuxo'] = raiz => {
   });
   desenhar();
 
-  // ---------- filminho: o aço que boia ----------
   const { ator, por } = aulasMM;
   const ROTEIROS = {
     navio: {

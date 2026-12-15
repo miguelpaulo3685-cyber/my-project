@@ -2,16 +2,13 @@ aulasMM.aulas['teorias-evolutivas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // Cada girafa tem um pescoço (em "palmos", de 1 a 12). Na seca, quem tem pescoço curto come menos.
   let pop, geracao, sorteio = 7;
   const aleatorio = () => { sorteio = (sorteio * 9301 + 49297) % 233280; return sorteio / 233280; };
   const normal = () => { let s = 0; for (let k = 0; k < 6; k++) s += aleatorio(); return s - 3; };
   function reiniciar() { sorteio = 7; geracao = 0; pop = Array.from({ length: 60 }, () => Math.min(12, Math.max(1, Math.round(5 + normal() * 1.6)))); desenhar(); }
   function proxima() {
-    // Sobrevivência: quanto maior o pescoço, maior a chance (a seca deixa só folhas altas)
     const vivos = pop.filter(p => aleatorio() < Math.min(0.95, 0.15 + (p - 2) * 0.1));
     const pais = vivos.length ? vivos : pop;
-    // Os filhos parecem com os pais, com um pouco de variação
     pop = Array.from({ length: 60 }, () => Math.min(12, Math.max(1, Math.round(pais[Math.floor(aleatorio() * pais.length)] + normal() * 0.7))));
     geracao++;
     desenhar();
@@ -34,7 +31,6 @@ aulasMM.aulas['teorias-evolutivas'] = raiz => {
   $('reiniciar').addEventListener('click', reiniciar);
   reiniciar();
 
-  // ---------- filminho: as mariposas da Inglaterra ----------
   const { ator, por } = aulasMM;
   const mar = c => `<span style="font-size:22px;filter:${c === 'escura' ? 'brightness(.35)' : 'none'}">🦋</span>`;
   const ROTEIROS = {

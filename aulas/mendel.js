@@ -3,7 +3,7 @@ aulasMM.aulas['mendel'] = raiz => {
   const GENOTIPOS = ['AA', 'Aa', 'aa'];
   let p1 = 'Aa', p2 = 'Aa';
   const ervilha = g => `<i class="au-gen-ervilha ${g.includes('A') ? 'au-gen-amarela' : 'au-gen-verde'}"></i>`;
-  const ordenar = (x, y) => (x === 'A' || y === 'a') ? x + y : y + x; // a maiúscula vem primeiro
+  const ordenar = (x, y) => (x === 'A' || y === 'a') ? x + y : y + x;
   const pct = n => `${aulasMM.br(n * 100, n * 100 % 1 ? 1 : 0)}%`;
   const barra = (rotulo, n, total) => `<div class="au-gen-barra"><b>${rotulo}</b><span><i style="width:${n / total * 100}%"></i></span><em>${pct(n / total)}</em></div>`;
   function filhos() {
@@ -48,7 +48,6 @@ aulasMM.aulas['mendel'] = raiz => {
   });
   desenhar();
 
-  // ---------- filminho: gerações ----------
   const { ator, por } = aulasMM;
   const E = cor => `<i class="au-gen-ervilha au-gen-${cor}" style="width:22px;height:22px"></i>`;
   const T = t => `<span class="au-numero au-pequeno">${t}</span>`;

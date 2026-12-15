@@ -1,4 +1,3 @@
-// Teste do módulo qui7 (química ambiental e tópicos especiais): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['qui7'] = [
   ['A chuva ácida é causada principalmente por quais gases?', ['Óxidos de enxofre e de nitrogênio (SO₂ e NOₓ)', 'CFCs', 'Gás oxigênio'], 0, 'SO₂ e NOₓ reagem com a água do ar formando ácido sulfúrico e ácido nítrico.'],

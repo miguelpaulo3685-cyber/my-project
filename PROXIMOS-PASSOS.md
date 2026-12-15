@@ -15,6 +15,9 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - Testes: `npm test`. O GitHub roda os testes a cada envio para o master.
 
 ## Regras combinadas
+- **Comentários no código (15/12):** só os essenciais: segurança, regras do tipo "nunca faça X", diferenças entre navegadores
+  e marcadores de ferramentas ("Gerado por ... Edite lá", <gerado:...>). Nada de narrar o que o código faz nem "pedido de fulano"
+  (isso vai na mensagem do commit).
 - **Skills (Matheus, 04/12):** só usar skills quando Miguel ou Matheus pedirem, e sempre perguntar quais skills querem usar.
 
 - Desenvolver num branch e **publicar no master só com o "sim" explícito** de Miguel ou Matheus.
@@ -25,6 +28,45 @@ Arquivo de passagem entre conversas com o Claude. Numa conversa nova, comece com
 - Respostas em português, simples e diretas.
 - **Divulgação (Miguel, 18/11):** nunca falar de quem criou o site ("dois estudantes/amigos que criaram..."),
   nem em legenda, bio ou vídeo. O foco é o site e a comunidade.
+
+## 14/12/2026 — PENDENTE: TRILHAS NOVAS (no ramo claude/trilhas-novas-aulas, falta o "pode publicar")
+- Pronto e testado (177 testes, todas as aulas abertas no navegador), **ainda não publicado**:
+  - Barra de matérias das Trilhas: a escolhida vai para o meio e as pontas esmaecem (só 3 de 9 apareciam no celular).
+  - **Redação** (matéria nova, 5 módulos, 16 aulas): prova e correção, ler o tema/tangenciamento, temas 2015–2024,
+    introdução, desenvolvimento, conclusão (volta ao repertório opcional), norma culta, **todas as regras da vírgula**,
+    outros sinais de pontuação, repertório (coringa), argumentação, coesão, **repetição de palavras**,
+    **banco de conectivos**, proposta de intervenção, revisão. Botão final "Escrever uma redação" abre a tela de Redação.
+    Conferir com a Cartilha do Participante: dois corretores, terceiro corretor, o que zera.
+  - História: Grandes Navegações (his6), Imperialismo (his7), módulo novo his8 "América e África" (5 aulas).
+  - Química: separação de misturas, funções inorgânicas, coligativas. Biologia: mitose/meiose, reprodução e embriologia.
+    Física: alavancas e torque, eletrostática. Linguagens: Inglês e Espanhol separados, Propaganda e argumentação.
+  - Gerador (ferramentas-aulas/gerar-aulas.py) aceita TREINAR_TEXTO; base.js ganhou "classificar" e a rolagem até a explicação.
+- Total: 264 aulas em 10 matérias. Publicar com: merge de claude/trilhas-novas-aulas no master (pedir nome + "pode publicar").
+
+### Combinado para depois (conversa de 14/12, ainda não decidido)
+1. Duas aulas que faltam: **ondas eletromagnéticas e radiações** (Física) e **tecnologias da informação** (Linguagens).
+2. Consultar no banco quais aulas os alunos mais usam e em que assuntos mais erram, **antes** de aprofundar.
+3. Aprofundar só ~25 assuntos de cálculo em curso completo (Física: circuitos, cinemática, Newton, energia, calorimetria,
+   ondas; Química: estequiometria, mol, concentração, pH, termoquímica; Biologia: genética e ecologia).
+4. Humanas e Linguagens: em vez de curso, um bloco "5 questões do ENEM sobre isso" no fim de cada aula.
+5. Plano de estudos automático (proposta de 11/12) e a entrada do site mais curta (animação + login + boas-vindas).
+6. **Emojis (decisão de 14/12):** passam ar infantil/desleixado. Trocar por ícones desenhados (SVG, um estilo só):
+   primeiro a interface (botões, menus, filtros, títulos, avisos; 363 no index.html), depois os ícones das aulas e da trilha.
+   Emoji só onde for conteúdo (ex.: reações que o próprio aluno escolhe).
+
+## IDEIAS GUARDADAS (não fazer sem pedido)
+
+### Selo de professor por e-mail institucional (Matheus, 11/12: "deixa essa opção guardada")
+- Hoje: a coluna `usuarios.professor` já existe; só administradores ligam (painel de Redação, por e-mail, rota
+  `POST /api/admin/professores`). Vale só na Redação (fila da escola, correção com selo que fecha a nota).
+- Ideia: botão "Sou professor" → a pessoa informa o e-mail institucional → o site manda um código → selo na hora.
+  Só aceitar domínios **exclusivos de professor**, conferindo rede por rede antes de ligar. Ex.: rede estadual de SP,
+  professor `@professor.educacao.sp.gov.br` e aluno `@al.educacao.sp.gov.br` (aluno nunca pode ganhar o selo).
+- Escola particular ou cursinho: o domínio costuma ser o mesmo para aluno e professor, então não dá para ser automático.
+- Outras ideias da mesma conversa (ainda não decididas): professor verificado confirma colega da mesma escola
+  (se confirmar errado, os dois perdem o selo); fila rápida de um toque para o resto; selo suspenso automaticamente
+  com denúncias; selo no perfil, comentários, Comunidade e Reels. Motivo da cautela: muitos alunos são menores e o
+  selo passa confiança.
 
 ## 04/12/2026 — CONTA TURBO: 4 VISUAIS PARA ESCOLHER (no ramo, falta escolher e o "pode publicar")
 - O mesmo jogo com 4 visuais, por `data-tema` no `<html>` (`?tema=a|b|c|mistura` na URL; padrão `a`, ou `window.TEMA_PADRAO`):

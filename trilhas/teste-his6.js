@@ -13,14 +13,14 @@ window.TESTES_MM['his6'] = [
   "Livros mais baratos permitiram que as ideias de humanistas e reformadores circulassem muito mais rápido."
  ],
  [
-  "A doutrina da predestinação, que via no trabalho e no sucesso sinais de salvação, é associada a:",
+  "Portugal foi pioneiro nas Grandes Navegações principalmente porque:",
   [
-   "João Calvino",
-   "Henrique VIII",
-   "Inácio de Loyola"
+   "tinha um Estado centralizado, burguesia mercantil e posição voltada para o Atlântico",
+   "controlava o comércio do Mediterrâneo",
+   "tinha colônias na América desde o século XIV"
   ],
   0,
-  "O calvinismo valorizava o trabalho e a prosperidade, o que agradou à burguesia."
+  "A Revolução de Avis aproximou a Coroa da burguesia mercantil."
  ],
  [
   "O Concílio de Trento (1545–1563) fez parte:",
@@ -93,13 +93,13 @@ window.TESTES_MM['his6'] = [
   "Capital do comércio, recursos minerais e trabalhadores vindos do campo foram decisivos."
  ],
  [
-  "O cartismo, na Inglaterra do século XIX, foi um movimento que:",
+  "Uma consequência das Grandes Navegações foi:",
   [
-   "reivindicava direitos políticos, como o voto para todos os homens",
-   "destruía as máquinas das fábricas",
-   "defendia o trabalho infantil"
+   "o deslocamento do centro do comércio europeu do Mediterrâneo para o Atlântico",
+   "o fim do comércio de especiarias",
+   "o isolamento da América"
   ],
   0,
-  "A Carta do Povo pedia sufrágio universal masculino e outras reformas políticas."
+  "Lisboa, Sevilha e depois Amsterdã e Londres ganharam importância."
  ]
 ];

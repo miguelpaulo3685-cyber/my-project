@@ -1,9 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 
-// Arquivos ITENS_PROVA_<ano>.csv dos microdados do ENEM (INEP). Cada linha é
-// uma questão dentro de um caderno: posição, gabarito e os parâmetros da TRI
-// (A = discriminação, B = dificuldade, C = acerto ao acaso).
 const PASTA = path.join(__dirname, 'TRI');
 
 const SIGLA_DA_DISCIPLINA = {
@@ -15,7 +12,6 @@ const SIGLA_DA_DISCIPLINA = {
 const LINGUA_DO_INEP = { '0': 'ingles', '1': 'espanhol' };
 const LETRAS = 'ABCDE';
 
-// Abaixo disso o "melhor caderno" pode ter vencido por acaso: não usamos.
 const CONCORDANCIA_MINIMA = 0.7;
 
 function numero(texto) {
@@ -24,7 +20,6 @@ function numero(texto) {
 }
 
 function lerArquivo(arquivo) {
-  // O INEP grava em latin-1; ler como UTF-8 estragaria os acentos.
   const linhas = fs.readFileSync(arquivo).toString('latin1').split(/\r?\n/).filter(Boolean);
   const cab = linhas[0].split(';').map(c => c.trim());
   const col = nome => cab.indexOf(nome);
@@ -63,9 +58,6 @@ function carregar(pasta = PASTA) {
   return porAno;
 }
 
-// Cortes por área, porque cada área tem a sua própria escala: uma questão
-// "média" de Matemática vale bem mais pontos que uma "média" de Linguagens.
-// Nível 1 = 25% mais fáceis; 2 = até 60%; 3 = até 85%; 4 (Desafio) = 15% mais difíceis.
 function calcularCortes(porAno) {
   const porArea = {};
   for (const itens of porAno.values()) {
@@ -83,8 +75,6 @@ function calcularCortes(porAno) {
   return cortes;
 }
 
-// Faixa do parâmetro b (dificuldade do INEP) de cada nível, para buscar no banco:
-// { min, max } com min exclusivo e max inclusivo; null = sem limite. O inverso de nivelPelaTri.
 function faixaDoNivel(cortes, disciplina, nivel) {
   const c = cortes[SIGLA_DA_DISCIPLINA[disciplina]];
   if (!c || ![1, 2, 3, 4].includes(nivel)) return null;
@@ -100,11 +90,6 @@ function nivelPelaTri(cortes, disciplina, b) {
   return 4;
 }
 
-// Cada ano do INEP numera de um jeito: em 2009 Natureza vem antes de Humanas,
-// a partir de 2016 Linguagens vem primeiro, em 2017 cada área vai de 1 a 45 e
-// o espanhol tem posições próprias. A api.enem.dev numera de 1 a 180 e às vezes
-// põe a questão na área errada. Por isso o casamento não confia nem na
-// numeração nem na área: testa cada caderno com cada deslocamento possível.
 const DESLOCAMENTOS = [];
 for (let blocos = -4; blocos <= 4; blocos++) {
   for (const ajuste of [-5, 0, 5]) DESLOCAMENTOS.push(blocos * 45 + ajuste);
@@ -115,32 +100,21 @@ const SIGLA_PARA_DISCIPLINA = Object.fromEntries(
   Object.entries(SIGLA_DA_DISCIPLINA).map(([disc, sigla]) => [sigla, disc])
 );
 
-// Linhas do caderno que servem para a questão: se sabemos o idioma, só a
-// versão dele; se não, qualquer uma.
 function candidatas(posicoes, posicao, q) {
   const linhas = posicoes.get(posicao) || [];
   return q.lingua ? linhas.filter(l => !l.lingua || l.lingua === q.lingua) : linhas;
 }
 
-// O item do INEP que corresponde à questão, ou null se não dá para ter certeza.
 function itemDaQuestao(posicoes, posicao, q) {
   const linhas = candidatas(posicoes, posicao, q);
   const certas = linhas.filter(l => l.gab === LETRAS[q.correta]);
   const itens = new Map(certas.map(l => [l.item, l]));
-  // Duas versões (inglês e espanhol) com o mesmo gabarito: não dá para saber qual.
   if (itens.size !== 1) return null;
   const it = [...itens.values()][0];
-  // Questão de idioma sem saber o idioma, num caderno em que a outra versão
-  // fica em outra posição (2017): poderia ser a versão errada.
   if (!q.lingua && it.lingua && !linhas.some(l => l.lingua && l.lingua !== it.lingua)) return null;
   return it.b === null ? null : it;
 }
 
-// questoes: [{ id, ano, disciplina, numero, lingua, correta }]
-// Para cada ano, escolhe repetidamente o par (caderno, deslocamento) que mais
-// acerta gabaritos entre as questões ainda sem par. Num par errado a
-// concordância fica perto de 20% (chute entre 5 letras); só aceitamos com
-// pelo menos 70% e 5 acertos. Cada questão casada leva a área do INEP.
 function casar(questoes, porAno) {
   const porAnoQ = new Map();
   for (const q of questoes) {
@@ -188,8 +162,6 @@ function casar(questoes, porAno) {
       linha.cadernos.push(`${cad.area} ${cad.cor || '?'} (${cad.prova}) desl ${desl}: ${melhor.acertos}/${melhor.cobertas}`);
       const restantes = [];
       for (const q of pendentes) {
-        // Toda questão que cai na faixa deste caderno é explicada por ele,
-        // casando ou não; assim ela não sobra para um par errado depois.
         if (candidatas(cad.posicoes, q.numero + desl, q).length === 0) { restantes.push(q); continue; }
         const it = itemDaQuestao(cad.posicoes, q.numero + desl, q);
         if (!it) continue;
@@ -204,19 +176,10 @@ function casar(questoes, porAno) {
   return { casadas, relatorio };
 }
 
-// ================== NOTA DO ALUNO ==================
-// Modelo de 3 parâmetros, o mesmo do ENEM: a chance de acertar sobe com a
-// proficiência (theta), a partir do piso C (chute), com inclinação A, e
-// passa da metade do caminho em theta = B. Os parâmetros do INEP já estão na
-// métrica logística, então não há fator D.
 function chanceDeAcertar(theta, { a, b, c }) {
   return c + (1 - c) / (1 + Math.exp(-a * (theta - b)));
 }
 
-// Estimativa EAP (média da distribuição a posteriori), como o INEP faz, com
-// a mesma referência: normal(0, 1) na escala em que nota = 500 + 100 * theta.
-// Com poucas questões a nota fica perto de 500 e a margem é grande; cada
-// resposta puxa para cima ou para baixo conforme a dificuldade da questão.
 const PASSO = 0.02;
 const GRADE = Array.from({ length: Math.round(9 / PASSO) + 1 }, (_, i) => -4 + i * PASSO);
 const MINIMO_PARA_NOTA = 5;
@@ -242,8 +205,6 @@ function estimarNota(respostas) {
   };
 }
 
-// respostas: [{ disciplina, a, b, c, acertou }] -> { matematica: {...}, ... }
-// usando as chaves curtas do site (linguagens, humanas, natureza, matematica).
 function notasPorArea(respostas, areaDaDisciplina) {
   const grupos = {};
   for (const r of respostas) {

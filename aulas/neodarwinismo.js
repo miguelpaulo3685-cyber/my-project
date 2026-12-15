@@ -25,7 +25,6 @@ aulasMM.aulas['neodarwinismo'] = raiz => {
   $('reiniciar').addEventListener('click', reiniciar);
   reiniciar();
 
-  // ---------- filminho: o inseticida ----------
   const { ator, por } = aulasMM;
   const inseto = r => `<span style="font-size:20px;filter:${r ? 'hue-rotate(140deg) saturate(3)' : 'none'}">🦗</span>`;
   const ROTEIROS = {

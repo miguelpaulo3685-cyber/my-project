@@ -1,12 +1,3 @@
-// Arena: questões do ENEM ao vivo, todo mundo respondendo ao mesmo tempo.
-//
-// As salas ficam na memória do servidor (o Render roda um processo só) e
-// cada celular recebe o estado da sala por um fluxo de eventos (SSE). No fim
-// da partida grava o resultado: as respostas contam no progresso de verdade
-// (estatísticas, TRI, dias seguidos), dá XP com limite diário, abre um baú
-// com um emblema, e as questões erradas voltam dias depois.
-//
-// Todo dia às 19h30 (Brasília) abre a Arena da noite, aberta a todos.
 
 const crypto = require('crypto');
 const tri = require('./tri');
@@ -14,7 +5,6 @@ const imagens = require('./imagens');
 const { registrarAtividade, hojeEmBrasilia } = require('./comunidade');
 const { questaoCompletaSql } = require('./provas');
 
-// ---------- regras ----------
 const AREAS = {
   linguagens: { nome: 'Linguagens', minimo: 30 },
   'ciencias-humanas': { nome: 'Humanas', minimo: 30 },
@@ -32,9 +22,6 @@ const XP_ARENA = { participar: 10, acerto: 3, podio: [20, 12, 6], limite_dia: 80
 const BAUS_POR_DIA = 3;
 const REVANCHE_DIAS = 2;
 
-// Tempo para responder: o mínimo da área (Matemática precisa de conta), o
-// tempo de ler o texto e as alternativas, o peso do nível e o ritmo da sala.
-// Fica entre 20 s e 3 min, em múltiplos de 5.
 function tempoDaQuestao({ disciplina, contexto, alternativas, nivel }, ritmo = 'normal') {
   const area = AREAS[disciplina] || { minimo: 40 };
   const leitura = (String(contexto || '').length + (alternativas || []).join('').length) / 40;
@@ -42,11 +29,8 @@ function tempoDaQuestao({ disciplina, contexto, alternativas, nivel }, ritmo = '
   return Math.min(180, Math.max(20, Math.round(s / 5) * 5));
 }
 
-// Leitura antes de liberar as alternativas: ninguém sai na frente só por ler rápido.
 const tempoDeLeitura = contexto => Math.min(15, Math.max(5, Math.round(String(contexto || '').length / 30)));
 
-// Acertar vale mais que ser rápido: 600 garantidos e até 400 pela rapidez,
-// mais 100 por acerto seguido a partir do segundo (até 500).
 function pontosDoAcerto(segundos, tempo, seguidas) {
   const rapidez = Math.max(0, 1 - segundos / tempo);
   return Math.round(600 + 400 * rapidez) + Math.min(500, 100 * Math.max(0, seguidas - 1));
@@ -60,7 +44,6 @@ function xpDaPartida({ respondeu, acertos, posicao, jogadores }, xpHoje) {
   return Math.max(0, Math.min(xp, XP_ARENA.limite_dia - xpHoje));
 }
 
-// Emblemas do baú: só visuais, nada que se compre ou valha alguma coisa.
 const ITENS = [
   ['caderno', '📘', 'Caderno', 'comum'], ['lapis', '✏️', 'Lápis', 'comum'], ['tubo', '🧪', 'Tubo de ensaio', 'comum'],
   ['esquadro', '📐', 'Esquadro', 'comum'], ['globo', '🌎', 'Globo', 'comum'], ['livros', '📚', 'Pilha de livros', 'comum'],
@@ -70,17 +53,14 @@ const ITENS = [
   ['coroa', '👑', 'Coroa', 'epico'], ['dragao', '🐉', 'Dragão', 'epico'], ['galaxia', '🌌', 'Galáxia', 'epico'], ['diamante', '💎', 'Diamante', 'epico'],
   // Só por convite (crescimento.js): nunca saem do baú.
   ['convite', '🤝', 'Chamou um amigo', 'convite'], ['turma', '📣', 'Trouxe a turma', 'convite'],
-  // Só pelo Rumo ao curso (rumo.js): marcos do caminho e pódio da semana.
   ['rumo_inicio', '👣', 'Primeiro passo', 'rumo'], ['rumo_200', '🗺️', 'Na estrada', 'rumo'],
   ['rumo_100', '🧭', 'Na rota', 'rumo'], ['rumo_50', '🔥', 'Reta final', 'rumo'], ['rumo_20', '🏁', 'Quase lá', 'rumo'],
   ['rumo_passou', '🎓', 'Hoje eu passaria', 'rumo'], ['rumo_podio', '🏅', 'Pódio da semana', 'rumo'], ['rumo_campeao', '🏆', 'Campeão da semana', 'rumo'],
-  // Só pelo Conta Turbo (jogo.html, regras em jogo.js).
   ...require('./jogo').EMBLEMAS.map(e => [e.id, e.emoji, e.nome, 'jogo', e.regra])
 ].map(([id, emoji, nome, raridade, regra]) => (regra ? { id, emoji, nome, raridade, regra } : { id, emoji, nome, raridade }));
 const ITEM_POR_ID = new Map(ITENS.map(i => [i.id, i]));
 const PESO_RARIDADE = { comum: 70, raro: 25, epico: 5 };
 
-// Sorteia a raridade pelo peso e, dentro dela, prefere o que a pessoa ainda não tem.
 function sortearItem(tem = new Set(), aleatorio = Math.random) {
   let r = aleatorio() * 100, raridade = 'comum';
   for (const [nome, peso] of Object.entries(PESO_RARIDADE)) { if (r < peso) { raridade = nome; break; } r -= peso; }
@@ -90,12 +70,10 @@ function sortearItem(tem = new Set(), aleatorio = Math.random) {
   return lista[Math.floor(aleatorio() * lista.length)];
 }
 
-// Destaques da partida: o que vale contar para a sala inteira.
 function destaquesDaPartida(jogadores, rodadas) {
   const d = [];
   const invictos = jogadores.filter(j => rodadas.length && j.acertos === rodadas.length);
   for (const j of invictos) d.push({ tipo: 'invicto', usuario_id: j.id, texto: `${j.nome} acertou todas` });
-  // Jogada da partida: o acerto mais rápido na questão em que a sala mais errou.
   let jogada = null;
   rodadas.forEach((r, i) => {
     const certos = jogadores.filter(j => j.respostas[i] && j.respostas[i].acertou);
@@ -110,14 +88,12 @@ function destaquesDaPartida(jogadores, rodadas) {
     d.push({ tipo: 'jogada', usuario_id: jogada.usuario_id,
       texto: `Jogada da partida: ${jogada.nome} acertou a questão ${jogada.rodada + 1} em ${Math.max(1, Math.round(jogada.segundos))} s, quando só ${Math.round(jogada.taxa * 100)}% da sala acertou` });
   }
-  // Virada: quem mais subiu entre a primeira rodada e o fim.
   const virada = jogadores.filter(j => j.posicaoInicial).map(j => ({ j, subiu: j.posicaoInicial - j.posicao }))
     .sort((a, b) => b.subiu - a.subiu)[0];
   if (virada && virada.subiu >= 2) d.push({ tipo: 'virada', usuario_id: virada.j.id, texto: `Virada: ${virada.j.nome} subiu ${virada.subiu} posições` });
   return d;
 }
 
-// Vitórias pessoais: todo mundo sai com alguma coisa, não só o pódio.
 function vitoriasPessoais(j, { anterior, total, jogadores }) {
   const v = [];
   if (j.posicao === 1 && jogadores >= 2) v.push(anterior.vitorias ? `${anterior.vitorias + 1}ª vitória na Arena 🏆` : 'Sua primeira vitória na Arena! 🏆');
@@ -133,8 +109,6 @@ function vitoriasPessoais(j, { anterior, total, jogadores }) {
   return v;
 }
 
-// Sorteia as questões da sala: sem língua estrangeira, sem figura (difícil
-// de ler no celular), sem as incompletas da fonte, com nível da TRI e, se forem todas as áreas, uma de cada vez.
 async function sortearQuestoes(pool, cortes, { nivel, area, quantidade }) {
   const niveis = NIVEIS_DA_SALA[nivel] || NIVEIS_DA_SALA.normal;
   const { rows } = await pool.query(
@@ -156,8 +130,7 @@ async function sortearQuestoes(pool, cortes, { nivel, area, quantidade }) {
   return escolhidas;
 }
 
-// ---------- salas na memória ----------
-const salas = new Map(); // codigo -> sala
+const salas = new Map();
 
 function novoCodigo() {
   for (;;) {
@@ -166,10 +139,8 @@ function novoCodigo() {
   }
 }
 
-const enviar = (res, dados) => { try { res.write(`data: ${JSON.stringify(dados)}\n\n`); } catch (e) { /* conexão caiu */ } };
+const enviar = (res, dados) => { try { res.write(`data: ${JSON.stringify(dados)}\n\n`); } catch (e) {  } };
 const conectados = sala => [...sala.jogadores.values()].filter(j => j.conexoes.size > 0);
-// Desempate: mais acertos; depois menos tempo somado nas questões que acertou;
-// por último, quem entrou primeiro na sala.
 const acertosDe = j => Object.values(j.respostas).filter(r => r.acertou).length;
 const tempoDosAcertos = j => Object.values(j.respostas).reduce((t, r) => t + (r.acertou ? r.segundos : 0), 0);
 const compararJogadores = (a, b) => b.pontos - a.pontos || acertosDe(b) - acertosDe(a)
@@ -300,7 +271,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
       mudarFase(sala, 'placar', DURACAO.placar, () => proximaRodada(sala)));
   }
 
-  // Grava tudo e monta o fim de cada jogador. Um erro aqui não pode travar a sala.
   async function encerrar(sala) {
     clearTimeout(sala.relogio);
     const lista = ordenar(sala);
@@ -331,7 +301,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
             `INSERT INTO arena_resultados (partida_id, usuario_id, posicao, pontos, acertos, total, melhor_sequencia, xp)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT DO NOTHING`,
             [partida, j.id, j.posicao, j.pontos, j.acertos, total, j.melhorSequencia, meu.xp]);
-          // As respostas contam no progresso, na TRI e nos dias seguidos, como no treino.
           for (let i = 0; i < total; i++) {
             const r = j.respostas[i];
             if (!r) continue;
@@ -359,7 +328,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     mudarFase(sala, 'fim', null);
   }
 
-  // Um baú por partida, até 3 por dia (com 2 jogadores ou mais).
   async function abrirBau(usuarioId) {
     const hoje = (await pool.query(
       `SELECT COUNT(*)::int AS n FROM arena_baus WHERE usuario_id = $1 AND created_at >= date_trunc('day', NOW() - INTERVAL '3 hours') + INTERVAL '3 hours'`,
@@ -404,7 +372,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     res.json({ codigo: sala.codigo });
   });
 
-  // Fluxo de eventos: manda o estado da sala na hora e a cada mudança.
   app.get('/api/arena/salas/:codigo/eventos', exigirLogin, (req, res) => {
     const sala = salaOuErro(req, res); if (!sala) return;
     const id = req.usuario.id;
@@ -417,7 +384,7 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     conexoes.add(res);
     enviar(res, estadoPara(sala, id));
     if (j && conexoes.size === 1) transmitir(sala);
-    const batida = setInterval(() => { try { res.write(': ok\n\n'); } catch (e) { /* caiu */ } }, 20000);
+    const batida = setInterval(() => { try { res.write(': ok\n\n'); } catch (e) {  } }, 20000);
     req.on('close', () => {
       clearInterval(batida);
       conexoes.delete(res);
@@ -450,7 +417,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     const q = sala.questoes[sala.rodada];
     j.respostas[sala.rodada] = { alternativa, acertou: alternativa === q.correta, segundos: (Date.now() - sala.inicioResposta) / 1000, ganhou: 0 };
     res.json({ ok: true });
-    // Todos que estão conectados já responderam: não precisa esperar o relógio.
     const faltam = conectados(sala).filter(x => !x.respostas[sala.rodada]);
     if (!faltam.length) setTimeout(() => fecharRodada(sala), 700);
     transmitir(sala);
@@ -463,7 +429,7 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     if (alvo === req.usuario.id) return res.status(400).json({ error: 'Você não pode remover a si mesmo.' });
     const j = sala.jogadores.get(alvo);
     if (j) {
-      for (const c of j.conexoes) { enviar(c, { removido: true }); try { c.end(); } catch (e) { /* já fechou */ } }
+      for (const c of j.conexoes) { enviar(c, { removido: true }); try { c.end(); } catch (e) {  } }
       sala.jogadores.delete(alvo);
       sala.removidos.add(alvo);
       transmitir(sala);
@@ -474,25 +440,21 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
   app.post('/api/arena/salas/:codigo/sair', exigirLogin, (req, res) => {
     const sala = salaOuErro(req, res); if (!sala) return;
     const j = sala.jogadores.get(req.usuario.id);
-    // Durante a partida, quem sai fica no placar com o que já fez.
     if (j && ['espera', 'fim'].includes(sala.estado)) {
-      for (const c of j.conexoes) try { c.end(); } catch (e) { /* já fechou */ }
+      for (const c of j.conexoes) try { c.end(); } catch (e) {  }
       sala.jogadores.delete(req.usuario.id);
       transmitir(sala);
     }
     res.json({ ok: true });
   });
 
-  // ---------- Arena da noite ----------
-  // ARENA_HORA (ex.: "19:30", horário de Brasília) muda o horário; serve para testar.
   const [hora, minuto] = /^\d{1,2}:\d{2}$/.test(process.env.ARENA_HORA || '') ? process.env.ARENA_HORA.split(':').map(Number) : [19, 30];
   const HORA_DA_NOITE = { hora, minuto };
   const ABRE_ANTES = 10 * 60 * 1000;
   const ESPERA_MAXIMA = 15 * 60 * 1000;
-  let daNoite = null; // { dia, codigo }
+  let daNoite = null;
 
   function horarioDaNoite(dia = hojeEmBrasilia()) {
-    // Brasília é UTC-3 (sem horário de verão desde 2019).
     return Date.parse(`${dia}T00:00:00Z`) + ((HORA_DA_NOITE.hora + 3) * 60 + HORA_DA_NOITE.minuto) * 60000;
   }
 
@@ -511,7 +473,7 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     if (sala.jogadores.size >= 2) {
       await comecar(sala).catch(erro => console.error('Erro ao começar a Arena da noite:', erro.message));
     } else if (agora >= comeca + ESPERA_MAXIMA) {
-      for (const j of sala.jogadores.values()) for (const c of j.conexoes) { enviar(c, { cancelada: true }); try { c.end(); } catch (e) { /* já fechou */ } }
+      for (const j of sala.jogadores.values()) for (const c of j.conexoes) { enviar(c, { cancelada: true }); try { c.end(); } catch (e) {  } }
       salas.delete(sala.codigo);
     } else if (!sala.avisouEspera) {
       sala.avisouEspera = true;
@@ -543,7 +505,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     res.json({ codigo: sala.codigo });
   });
 
-  // Aviso no celular 5 minutos antes, para quem não desligou.
   async function lembrarArena() {
     if (!enviarPush) return;
     const { rows } = await pool.query(
@@ -553,7 +514,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     }
   }
 
-  // ---------- coleção, emblema e revanche ----------
   app.get('/api/arena/eu', exigirLogin, async (req, res) => {
     const eu = req.usuario.id;
     try {
@@ -603,7 +563,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     }
   });
 
-  // Acertou: sai da lista. Errou de novo: volta em 3 dias.
   app.post('/api/arena/revanche/:id', exigirLogin, async (req, res) => {
     const id = Number(req.params.id);
     const alternativa = Number(req.body?.alternativa);
@@ -624,7 +583,6 @@ function registrarArena(app, { pool, auth, limitar, exigirLogin, cortes, enviarP
     }
   });
 
-  // Faxina: sala parada some da memória.
   const faxina = setInterval(() => {
     const agora = Date.now();
     for (const [codigo, sala] of salas) {

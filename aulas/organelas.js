@@ -1,6 +1,5 @@
 aulasMM.aulas['organelas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  // [id, nome, na fábrica, função, x %, y %, classe]
   const ORG = [
     ['nucleo', 'Núcleo', 'a diretoria', 'Guarda o DNA, com todas as receitas da célula, e manda cópias (RNA) para a produção.', 50, 48, 'au-o-nucleo'],
     ['ribossomo', 'Ribossomos', 'a linha de montagem', 'Leem o RNA e montam as proteínas, aminoácido por aminoácido. Existem em todas as células, até nas bactérias.', 26, 28, 'au-o-ribo'],
@@ -20,7 +19,6 @@ aulasMM.aulas['organelas'] = raiz => {
   $('celula').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) { sel = b.dataset.o; desenhar(); } });
   desenhar();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

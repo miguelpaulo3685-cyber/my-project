@@ -3,8 +3,6 @@ aulasMM.aulas['regra-de-tres'] = raiz => {
   const br = aulasMM.br;
   const num = v => br(v, Number.isInteger(v) ? 0 : 2);
 
-  // ---------- montar a regra de três ----------
-  // [enunciado, nome A, nome B, a1, b1, a2, inversa, unidade de A, unidade de B, pergunta de sentido]
   const PROBS = [
     ['3 kg de carne custam R$ 84. Quanto custam 5 kg?', 'Carne (kg)', 'Preço (R$)', 3, 84, 5, false, 'kg', 'reais', 'Mais carne, mais caro.'],
     ['Com 5 litros, um carro roda 60 km. Quantos km roda com 18 litros?', 'Combustível (litros)', 'Distância (km)', 5, 60, 18, false, 'litros', 'km', 'Mais combustível, mais distância.'],
@@ -36,7 +34,6 @@ aulasMM.aulas['regra-de-tres'] = raiz => {
   raiz.querySelectorAll('[data-prob]').forEach(b => b.addEventListener('click', () => { prob = Number(b.dataset.prob); passo = 0; desenhar(); }));
   desenhar();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

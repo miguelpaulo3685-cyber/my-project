@@ -1,4 +1,3 @@
-# História, Módulos 3 (República) e 4 (Ditadura e redemocratização). Ver gerar-aulas.py.
 MATERIA = 'História'
 
 MODULOS = [{

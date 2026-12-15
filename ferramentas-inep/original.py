@@ -1,4 +1,3 @@
-# Para questões com fórmula difícil: enunciado e alternativas recortados do caderno (fiel ao original).
 # Uso: original.py extraido.json caderno.pdf pasta_figuras saida.json chave...
 import json, re, sys, subprocess
 from PIL import Image, ImageChops
@@ -18,7 +17,6 @@ def cortar(pag, x0, x1, y0, y1, nome):
     return f'![]({IMG}/{nome}.jpg)'
 _palavras = {}
 def palavras(pag):
-    # (x0, x1, y0, y1) de cada palavra da página, em pontos
     if pag not in _palavras:
         xml = subprocess.run(['pdftotext', '-bbox', '-f', str(pag + 1), '-l', str(pag + 1), pdf, '-'],
                              capture_output=True, text=True, check=True).stdout
@@ -30,9 +28,6 @@ out = {}
 for k in chaves:
     q = d[k]; L = q['letras']; P = q['pedacos']
     lim_pi, lim_y = L[0]['pi'], L[0]['y0'] - 3
-    # largura útil: a mesma das figuras (sem tarjas da página)
-    # largura útil: das palavras e figuras do pedaço. A margem fixa de antes
-    # (40 pontos de um lado, 8 do outro) cortava letras da borda em várias questões.
     def xs(p):
         f = [x for x in q['figuras'] if x['pag'] == p['pag'] and p['x0'] - 1 <= x['x0'] and x['x1'] <= p['x1'] + 1]
         w = [(a, b) for a, b, y0, y1 in palavras(p['pag'])
@@ -40,7 +35,6 @@ for k in chaves:
         borda = [(x['x0'], x['x1']) for x in f] + w
         if not borda: return (p['x0'] + (40 if p['col'] in (0, 2) else 8)), (p['x1'] - (8 if p['col'] == 0 else 40))
         return max(p['x0'], min(a for a, _ in borda) - 3), min(p['x1'], max(b for _, b in borda) + 3)
-    # faixas de cada alternativa pela tinta (fração passa acima e abaixo da letra)
     faixa = [None] * 5
     if len({l['pi'] for l in L}) == 1:
         p = P[L[0]['pi']]; x0, x1 = xs(p)
@@ -50,7 +44,6 @@ for k in chaves:
         subprocess.run(['pdftoppm', '-f', str(p['pag'] + 1), '-l', str(p['pag'] + 1), '-r', '100', '-gray', '-singlefile', '-x', str(int((L[0]['x1'] - 3) * r)),
                         '-y', str(int(topo * r)), '-W', str(int((x1 - L[0]['x1'] + 3) * r)), '-H', str(int((base - topo) * r)), pdf, f'{dest}/_z'], check=True)
         z = Image.open(f'{dest}/_z.pgm'); px = z.load(); W, H = z.size
-        # fio vertical (borda de coluna ou de tabela) tem 1-2 pontos por linha: não conta como tinta
         tinta = [sum(1 for xx in range(W) if px[xx, yy] < 200) >= 3 for yy in range(H)] + [False]
         ini = None; grupos = []
         for yy, t in enumerate(tinta):
@@ -61,7 +54,6 @@ for k in chaves:
             meio = (a0 + a1) / 2
             j = atravessa[0] if atravessa else max([j for j in range(5) if cy[j] - 6 <= meio] or [0])
             if a0 > cy[4] + 3 and j == 4:
-                # depois da E só entra o que vem colado (a segunda linha), não o fio do fim da questão
                 if faixa[4] is None or a0 - faixa[4][1] > 6 or a1 - a0 < 4: continue
             faixa[j] = (a0, a1) if faixa[j] is None else (min(faixa[j][0], a0), max(faixa[j][1], a1))
         if faixa[0]: lim_y = min(lim_y, faixa[0][0] - 3)
@@ -71,8 +63,6 @@ for k in chaves:
         y1 = lim_y if i == lim_pi else p['y1']
         x0, x1 = xs(p)
         if i == lim_pi:
-            # a linha que começa antes do limite vai inteira (antes saía cortada embaixo)
-            # (só linha do enunciado: começa na margem, à esquerda de onde fica o texto da alternativa A)
             corta = [w for w in palavras(p['pag']) if x0 - 1 <= w[0] and w[1] <= x1 + 1 and y0 <= w[2] < y1 < w[3] <= y1 + 14]
             margem = [w for w in corta if w[0] < L[0]['x1'] - 1]
             if margem:

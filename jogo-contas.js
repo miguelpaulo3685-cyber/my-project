@@ -1,10 +1,3 @@
-// Conta Turbo (jogo.html): guarda o recorde da Corrida infinita, as estrelas das pistas
-// (coluna pistas, JSON) de quem tem conta e entrega os emblemas do jogo no baú (arena_itens, raridade 'jogo'). As regras (níveis, emblemas, o que
-// vale como partida) moram em jogo.js, o mesmo arquivo que roda na página.
-//
-// O jogo roda no aparelho, então o servidor não tem como provar a partida: só recusa
-// números impossíveis e segura o ritmo de envio. Por isso as recompensas são só visuais
-// e não há ranking público.
 
 const { partidaValida, emblemasDaPartida, EMBLEMAS, MAX_ACERTOS, limparProgresso, juntarProgresso } = require('./jogo');
 
@@ -16,7 +9,6 @@ async function estado(pool, usuarioId) {
   return { recorde: r ? r.recorde : 0, partidas: r ? r.partidas : 0, tem, pistas: limparProgresso(r && r.pistas) };
 }
 
-// Estrelas das pistas: junta o que veio do aparelho com o que já estava salvo (fica a melhor nota de cada fase).
 async function salvarPistas(pool, usuarioId, pistas) {
   const r = (await pool.query('SELECT pistas FROM jogo_contas WHERE usuario_id = $1', [usuarioId])).rows[0];
   const juntas = juntarProgresso(r && r.pistas, pistas);
@@ -27,7 +19,6 @@ async function salvarPistas(pool, usuarioId, pistas) {
   return juntas;
 }
 
-// Grava a partida: soma uma partida, sobe o recorde se for o caso e entrega os emblemas novos.
 async function registrarPartida(pool, usuarioId, partida) {
   const antes = (await pool.query('SELECT recorde FROM jogo_contas WHERE usuario_id = $1', [usuarioId])).rows[0];
   await pool.query(
@@ -46,7 +37,6 @@ async function registrarPartida(pool, usuarioId, partida) {
 }
 
 function registrarJogoContas(app, { pool, auth, limitar, exigirLogin }) {
-  // Partidas que acabam rápido levam uns 20 s: mais de 120 envios por hora não é gente jogando.
   const freio = limitar(auth.criarFreio(120, 60 * 60 * 1000), 'Muitas partidas seguidas. Descanse um pouco.', req => `u${req.usuario.id}`);
 
   app.get('/api/jogo-contas', exigirLogin, async (req, res) => {

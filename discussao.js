@@ -1,9 +1,3 @@
-// Discussão de cada questão: os alunos explicam como resolveram, tiram
-// dúvidas e marcam as explicações mais úteis. O site só mostra a discussão
-// depois que a pessoa responde, para não entregar o gabarito.
-//
-// Comentário pode ter respostas (um nível, como no YouTube). Os mais úteis
-// sobem; administradores fixam uma explicação no topo.
 
 const imagens = require('./imagens');
 const { notificar } = require('./social');
@@ -18,7 +12,6 @@ function registrarDiscussao(app, { pool, auth, limitar, exigirLogin, exigirModer
   const freioDenunciar = limitar(auth.criarFreio(20, 60 * 60 * 1000), 'Você fez muitas denúncias. Espere um pouco.', porConta);
   const idValido = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
 
-  // Quantos comentários cada questão tem (para o botão "Discussão (N)").
   app.get('/api/discussao/contagem', async (req, res) => {
     const ids = String(req.query.questoes || '').split(',').map(Number).filter(n => Number.isInteger(n) && n > 0).slice(0, 100);
     if (!ids.length) return res.json({ contagem: {} });
@@ -65,7 +58,6 @@ function registrarDiscussao(app, { pool, auth, limitar, exigirLogin, exigirModer
         if (!c.resposta_a) principais.push(item);
       }
       for (const c of rows) if (c.resposta_a && porId.has(c.resposta_a)) porId.get(c.resposta_a).respostas.push(porId.get(c.id));
-      // Fixado primeiro; depois os mais úteis; empate, o mais antigo.
       principais.sort((a, b) => (b.fixado - a.fixado) || (b.uteis - a.uteis) || (a.id - b.id));
       res.json({ comentarios: principais, total: rows.filter(c => !c.oculto).length, moderador: admin });
     } catch (erro) {
@@ -84,7 +76,6 @@ function registrarDiscussao(app, { pool, auth, limitar, exigirLogin, exigirModer
     try {
       let paiAutor = null;
       if (respostaA) {
-        // Resposta sempre fica no comentário principal (um nível só).
         const pai = await pool.query('SELECT usuario_id, resposta_a FROM questoes_comentarios WHERE id = $1 AND questao_id = $2', [respostaA, id]);
         if (!pai.rows[0]) return res.status(404).json({ error: 'Comentário não encontrado.' });
         if (pai.rows[0].resposta_a) return res.status(400).json({ error: 'Responda ao comentário principal.' });
@@ -120,7 +111,6 @@ function registrarDiscussao(app, { pool, auth, limitar, exigirLogin, exigirModer
     }
   });
 
-  // "Útil" é interruptor e avisa o autor (uma vez, até ele ver).
   app.post('/api/discussao/:id/util', exigirLogin, freioVotar, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Comentário não encontrado.' });
@@ -141,7 +131,6 @@ function registrarDiscussao(app, { pool, auth, limitar, exigirLogin, exigirModer
     }
   });
 
-  // Administrador fixa a melhor explicação no topo (só uma por questão).
   app.post('/api/discussao/:id/fixar', exigirModerador, async (req, res) => {
     const id = idValido(req.params.id);
     if (!id) return res.status(404).json({ error: 'Comentário não encontrado.' });

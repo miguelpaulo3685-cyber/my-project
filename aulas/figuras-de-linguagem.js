@@ -29,7 +29,6 @@ aulasMM.aulas['figuras-de-linguagem'] = raiz => {
     ['Uns riem, outros choram; uns chegam, outros partem.', 'Antítese', 'Rir e chorar, chegar e partir: ideias opostas lado a lado.']
   ];
 
-  // ---------- laboratório ----------
   const lista = $('figuras');
   lista.innerHTML = FIGURAS.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="false">${f.nome}</button>`).join('');
   function mostrar(i) {
@@ -41,7 +40,6 @@ aulasMM.aulas['figuras-de-linguagem'] = raiz => {
   }
   lista.addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostrar(Number(b.dataset.i)); });
 
-  // ---------- jogo ----------
   let atual = 0, acertos = 0, respondida = false;
   const opcoes = $('opcoes');
   opcoes.innerHTML = FIGURAS.map(f => `<button type="button" class="au-alt">${f.nome}</button>`).join('');

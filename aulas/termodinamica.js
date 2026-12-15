@@ -23,7 +23,6 @@ aulasMM.aulas['termodinamica'] = raiz => {
   ['tq', 'tf'].forEach(id => $(id).addEventListener('input', desenhar));
   desenhar();
 
-  // ---------- filminho: a geladeira ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

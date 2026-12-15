@@ -3,7 +3,6 @@ aulasMM.aulas['diluicao'] = raiz => {
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   const C1 = 120, V1 = 100, GRAOS = 12;
-  // Copo: volume em mL (até 600) vira altura; os grãos se espalham pelo líquido
   function copo(x, vol, conc, rot) {
     const alto = 12 + vol / 600 * 112, topo = 136 - alto;
     let s = `<path d="M${x} 10 L${x + 6} 136 H${x + 76} L${x + 82} 10" fill="none" stroke="currentColor" stroke-width="3" opacity=".6"/>
@@ -24,7 +23,6 @@ aulasMM.aulas['diluicao'] = raiz => {
   $('a').addEventListener('input', desenhar);
   desenhar();
 
-  // ---------- filminho: o soluto se espalha ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const PONTO = '<span style="display:block;width:10px;height:10px;border-radius:50%;background:#ff8a3d"></span>';

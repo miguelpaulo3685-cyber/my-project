@@ -1,4 +1,3 @@
-# Geografia, Módulo 7: Mundo globalizado. Ver gerar-aulas.py.
 MATERIA = 'Geografia'
 CHAVE = 'geografia'
 ICONE = '🌎'

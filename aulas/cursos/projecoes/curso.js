@@ -1,4 +1,3 @@
-// Curso de Posição, vistas e projeções (Matemática · Módulo 6). Conteúdo próprio do M&M Estudos.
 (() => {
   const { por, N, COR, barra, largura, texto, br } = cursoMM.kit();
   const $ = (raiz, id) => raiz.querySelector('#' + id);
@@ -51,7 +50,7 @@
 
   const sims = {
     c1(raiz) {
-      const h = [2, 1, 0, 3, 1, 1, 1, 0, 2]; // 3x3: linhas de trás (0) para frente (2), colunas da esquerda para direita
+      const h = [2, 1, 0, 3, 1, 1, 1, 0, 2];
       const box = $(raiz, 'v1-ctl');
       box.innerHTML = h.map((v, i) => `<label style="font-size:.75rem;text-align:center">${['trás', 'trás', 'trás', 'meio', 'meio', 'meio', 'frente', 'frente', 'frente'][i]}<input type="number" min="0" max="4" value="${v}" data-i="${i}" style="width:100%;text-align:center"></label>`).join('');
       const grade = (cols, rows, cheio) => `<div style="display:grid;grid-template-columns:repeat(${cols},18px);gap:1px">${Array.from({ length: rows * cols }, (_, k) => `<i style="height:18px;background:${cheio(Math.floor(k / cols), k % cols) ? COR.azul : 'var(--superficie-2)'}"></i>`).join('')}</div>`;
@@ -79,7 +78,6 @@
       v.addEventListener('input', des); des();
     },
     c3(raiz) {
-      // cubo: vértices em projeção cavaleira
       const V = { A: [0, 0, 0], B: [1, 0, 0], C: [1, 1, 0], D: [0, 1, 0], E: [0, 0, 1], F: [1, 0, 1], G: [1, 1, 1], H: [0, 1, 1] };
       const ar = ['AB', 'BC', 'CD', 'DA', 'EF', 'FG', 'GH', 'HE', 'AE', 'BF', 'CG', 'DH'];
       const pr = ([x, y, z]) => [10 + 60 * x + 30 * y, 90 - 60 * z - 25 * y];

@@ -10,7 +10,7 @@ aulasMM.aulas['angulos-tales'] = raiz => {
     $('o').textContent = a + '°';
     const P = t => [160 + t * c, 110 - t * s];
     const [x1, y1] = P(-110 / s), [x2, y2] = P(110 / s);
-    const cruz = [P(40 / s), P(-40 / s)]; // cruzamentos com y = 70 e y = 150
+    const cruz = [P(40 / s), P(-40 / s)];
     const marcas = cruz.map(([x, y]) => [[a / 2, a], [(a + 180) / 2, 180 - a], [180 + a / 2, a], [270 + a / 2, 180 - a]]
       .map(([dir, v]) => rotulo(x + 24 * Math.cos(rad(dir)), y - 24 * Math.sin(rad(dir)), v + '°', v === a ? VERDE : AMARELO)).join('')).join('');
     $('graf').innerHTML = `<line x1="10" y1="70" x2="310" y2="70" stroke="#62a8ea" stroke-width="3"/><line x1="10" y1="150" x2="310" y2="150" stroke="#62a8ea" stroke-width="3"/>
@@ -24,10 +24,9 @@ aulasMM.aulas['angulos-tales'] = raiz => {
   function tales() {
     const ym = Number($('v').value);
     $('o').textContent = '';
-    // Transversal r passa por (50,15) e (120,205); s passa por (190,15) e (300,205). Ruas em y = 30, ym e 190.
     const xr = y => 50 + (y - 15) * 70 / 190, xs = y => 190 + (y - 15) * 110 / 190;
-    const kr = Math.hypot(70, 190) / 190, ks = Math.hypot(110, 190) / 190; // comprimento por unidade de altura
-    const esc = 1 / 16; // 16 px = 1 m
+    const kr = Math.hypot(70, 190) / 190, ks = Math.hypot(110, 190) / 190;
+    const esc = 1 / 16;
     const a = (ym - 30) * kr * esc, b = (190 - ym) * kr * esc, c = (ym - 30) * ks * esc, d = (190 - ym) * ks * esc;
     const rua = y => `<line x1="10" y1="${y}" x2="315" y2="${y}" stroke="#62a8ea" stroke-width="3"/>`;
     const pt = (x, y) => `<circle cx="${x}" cy="${y}" r="3.5" fill="currentColor"/>`;
@@ -51,11 +50,8 @@ aulasMM.aulas['angulos-tales'] = raiz => {
   $('v').addEventListener('input', desenhar);
   trocar('paralelas');
 
-  // ---------- filminho: a soma dos ângulos do triângulo ----------
   const { ator, por } = aulasMM;
-  // Setor de círculo de t1 a t2 graus (0° = direita, sentido anti-horário), centro (cx, cy).
   const setor = (cx, cy, r, t1, t2, cor) => `<path d="M${cx} ${cy} L${cx + r * Math.cos(rad(t1))} ${cy - r * Math.sin(rad(t1))} A${r} ${r} 0 0 0 ${cx + r * Math.cos(rad(t2))} ${cy - r * Math.sin(rad(t2))} Z" fill="${cor}"/>`;
-  // Triângulo A(10,120) B(150,120) C(70,15): ângulos ≈ 60° em A, 53° em B, 67° em C.
   const A = 60.3, B = 52.7, C = 180 - A - B;
   const triangulo = `<svg viewBox="0 0 160 130" style="width:min(220px,58vw);margin:0">${setor(10, 120, 22, 0, A, '#62a8ea')}${setor(150, 120, 22, 180 - B, 180, '#e9b949')}
     ${setor(70, 15, 22, 180 + A, 360 - B, 'var(--certo)')}<path d="M10 120 L150 120 L70 15 Z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;

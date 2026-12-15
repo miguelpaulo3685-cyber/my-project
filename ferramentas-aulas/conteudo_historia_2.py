@@ -1,4 +1,3 @@
-# História, Módulo 2: Brasil Império. Conteúdo das aulas e do teste (ver gerar-aulas.py).
 MATERIA = 'História'
 
 MODULOS = [{

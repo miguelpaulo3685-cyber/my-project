@@ -5,9 +5,7 @@ aulasMM.aulas['contas-fracoes'] = raiz => {
   const NOMES = { 2: 'meios', 3: 'terços', 4: 'quartos', 5: 'quintos', 6: 'sextos', 8: 'oitavos', 12: 'doze avos' };
   const fr = (a, b) => `<span class="au-fr au-fr-p"><b>${a}</b><i></i><b>${b}</b></span>`;
 
-  // ---------- bancada ----------
   let conta = [1, 3, '+', 1, 2], cortado = false;
-  // Uma barra inteira (ou mais) cortada em n partes, com as partes pintadas em cada cor.
   const barra = (n, pintas) => {
     const total = pintas.reduce((s, [q]) => s + q, 0), inteiros = Math.max(1, Math.ceil(total / n));
     let k = 0;
@@ -47,7 +45,6 @@ aulasMM.aulas['contas-fracoes'] = raiz => {
   $('cortar').addEventListener('click', () => { cortado = !cortado; bancada(); });
   bancada();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const barraAtor = (p, n, y, larg = 76) => { const el = ator(p, `<div class="au-barra-fr au-barra-filme-fr" style="--au-n:${n}">${'<i></i>'.repeat(n)}</div>`, 50, y); el.style.width = larg + '%'; return el; };

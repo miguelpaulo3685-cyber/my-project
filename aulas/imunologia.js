@@ -1,7 +1,6 @@
 aulasMM.aulas['imunologia'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // Nível de anticorpos (0 a 110) por dia, no 1º e no 2º contato
   const prim = t => t < 4 ? 0 : t < 14 ? 40 * ((t - 4) / 10) ** 2 : 3 + 37 * Math.exp(-(t - 14) / 7);
   const sec = s => s < 1 ? 0 : s < 6 ? 100 * ((s - 1) / 5) ** 0.7 : 50 + 50 * Math.exp(-(s - 6) / 12);
   const X = d => 30 + d * 4.6, Y = v => 145 - v * 1.2;
@@ -32,7 +31,6 @@ aulasMM.aulas['imunologia'] = raiz => {
   $('volta').addEventListener('click', () => { contatos = 0; desenhar(); });
   desenhar();
 
-  // ---------- filminho: fagocitose ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

@@ -1,8 +1,3 @@
-// Medição das páginas de entrada (questões comentadas, SISU, Conta Turbo).
-// Faz o mesmo que o site principal faz na chegada: anota UMA vez por dia, em
-// cada aparelho, que esta página foi aberta e de onde a visita veio (uma
-// palavra da lista: instagram, tiktok, busca...). Nada do endereço completo,
-// nada de nome. O código do aparelho é o mesmo sorteado pelo site principal.
 (function () {
   'use strict';
   const PARTE = (document.currentScript && document.currentScript.dataset.parte) || '';
@@ -24,9 +19,7 @@
       : pela('tiktok') ? 'tiktok' : pela('insta') ? 'instagram' : (pela('whatsapp') || marca === 'wa') ? 'whatsapp'
       : (pela('youtube') || ref === 'youtu.be') ? 'youtube' : /(^|\.)(google|bing|duckduckgo|yahoo)\./.test(ref) ? 'busca'
       : (marca || ref) ? 'outro' : 'direto';
-    // Veio de outra página do próprio site: conta o uso, mas não é uma chegada nova.
     if (!marca && !ref && document.referrer) origem = null;
-    // Se a pessoa criar conta depois, a origem dela é a de fora (Google, Instagram...), não "questão".
     if (origem && !ler('mm_origem')) guardar('mm_origem', JSON.stringify({ origem, convite: null }));
   } catch (e) {}
 

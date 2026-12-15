@@ -3,8 +3,8 @@ aulasMM.aulas['queda-livre'] = raiz => {
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   let g = 10, quadro = null, inicio = 0;
-  const TOPO = 20, CHAO = 220, XB = 120; // y do alto da régua e do chão; x da bola
-  const escala = h => (CHAO - TOPO) / 80; // 80 m cabem na régua
+  const TOPO = 20, CHAO = 220, XB = 120;
+  const escala = h => (CHAO - TOPO) / 80;
   function cena(tempo) {
     const h = Number($('h').value), k = escala(h), tq = Math.sqrt(2 * h / g);
     const t = Math.min(tempo, tq), caiu = g * t * t / 2;
@@ -47,7 +47,6 @@ aulasMM.aulas['queda-livre'] = raiz => {
   raiz.querySelector('[data-g="10"]').setAttribute('aria-pressed', 'true');
   resumo(); cena(0);
 
-  // ---------- filminho: solta e lançada chegam juntas ----------
   const { ator, por } = aulasMM;
   const bola = cor => `<i style="width:16px;height:16px;border-radius:50%;background:${cor}"></i>`;
   const ROTEIROS = {

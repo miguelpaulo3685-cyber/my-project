@@ -1,4 +1,3 @@
-// Teste do módulo mat5 (geometria plana): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['mat5'] = [
   ['Dois ângulos são suplementares e um deles mede 130°. O outro mede:', ['50°', '40°', '230°'], 0, 'Suplementares somam 180°: 180 − 130 = 50°.'],

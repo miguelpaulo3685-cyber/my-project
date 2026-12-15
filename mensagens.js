@@ -1,12 +1,3 @@
-// Mensagens diretas entre perfis.
-//
-// Muita gente aqui é menor de idade, então a conversa vem com freios:
-// - cada pessoa escolhe quem pode mandar mensagem (todos, quem eu sigo, ninguém);
-//   o padrão é só quem eu sigo;
-// - bloquear corta a conversa nos dois sentidos;
-// - links não passam (é o caminho mais comum para levar alguém para fora do site);
-// - limite de mensagens e de conversas novas por dia;
-// - denúncia leva a mensagem para a administração ler.
 
 const imagens = require('./imagens');
 const { OPCOES_NOTAS } = require('./privacidade-notas');
@@ -19,13 +10,11 @@ const TEM_LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|br|me|io|gg|app|
 
 const idValido = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
 
-// Quem está com as mensagens abertas fica com uma conexão aberta (fluxo de
-// eventos); mensagem nova é avisada na hora, em vez de esperar a próxima consulta.
 const MAX_CONEXOES_POR_PESSOA = 5;
-const ouvintes = new Map(); // usuarioId -> Set de respostas abertas
+const ouvintes = new Map();
 function avisarNovaMensagem(paraId, deId) {
   for (const res of ouvintes.get(paraId) || []) {
-    try { res.write(`data: ${JSON.stringify({ de: deId })}\n\n`); } catch (e) { /* conexão caiu */ }
+    try { res.write(`data: ${JSON.stringify({ de: deId })}\n\n`); } catch (e) {  }
   }
 }
 
@@ -36,7 +25,6 @@ function registrarMensagens(app, { pool, auth, limitar, exigirLogin, exigirModer
   const bloqueado = async (a, b) => (await pool.query(
     'SELECT 1 FROM bloqueios WHERE (usuario_id = $1 AND bloqueado_id = $2) OR (usuario_id = $2 AND bloqueado_id = $1) LIMIT 1', [a, b])).rowCount > 0;
 
-  // Lista de conversas: a última mensagem de cada uma e quantas não lidas.
   app.get('/api/mensagens', exigirLogin, async (req, res) => {
     try {
       const { rows } = await pool.query(
@@ -99,8 +87,6 @@ function registrarMensagens(app, { pool, auth, limitar, exigirLogin, exigirModer
     }
   });
 
-  // Fluxo de eventos: avisa "chegou mensagem de X" enquanto a tela está aberta.
-  // Fica antes de /api/mensagens/:id para "eventos" não virar um id.
   app.get('/api/mensagens/eventos', exigirLogin, (req, res) => {
     const id = req.usuario.id;
     const minhas = ouvintes.get(id) || ouvintes.set(id, new Set()).get(id);
@@ -109,7 +95,7 @@ function registrarMensagens(app, { pool, auth, limitar, exigirLogin, exigirModer
     res.flushHeaders();
     res.write(': ok\n\n');
     minhas.add(res);
-    const batida = setInterval(() => { try { res.write(': ok\n\n'); } catch (e) { /* caiu */ } }, 20000);
+    const batida = setInterval(() => { try { res.write(': ok\n\n'); } catch (e) {  } }, 20000);
     req.on('close', () => {
       clearInterval(batida);
       minhas.delete(res);
@@ -117,7 +103,6 @@ function registrarMensagens(app, { pool, auth, limitar, exigirLogin, exigirModer
     });
   });
 
-  // Uma conversa (as últimas 200) e marca como lidas as que chegaram.
   app.get('/api/mensagens/:id', exigirLogin, async (req, res) => {
     const outro = idValido(req.params.id);
     if (!outro || outro === req.usuario.id) return res.status(404).json({ error: 'Conversa não encontrada.' });
@@ -180,7 +165,6 @@ function registrarMensagens(app, { pool, auth, limitar, exigirLogin, exigirModer
     }
   });
 
-  // Bloquear funciona como interruptor.
   app.post('/api/mensagens/:id/bloquear', exigirLogin, async (req, res) => {
     const outro = idValido(req.params.id);
     if (!outro || outro === req.usuario.id) return res.status(400).json({ error: 'Perfil inválido.' });
@@ -207,7 +191,6 @@ function registrarMensagens(app, { pool, auth, limitar, exigirLogin, exigirModer
     }
   });
 
-  // Administração: só as mensagens denunciadas, com a conversa em volta.
   app.get('/api/admin/mensagens-denunciadas', exigirModerador, async (req, res) => {
     try {
       const { rows } = await pool.query(

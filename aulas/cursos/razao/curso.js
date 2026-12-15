@@ -1,5 +1,3 @@
-// Curso de Razão e escala (Matemática · Módulo 2). Conteúdo próprio do M&M Estudos.
-// Questões reais do ENEM: provas do INEP (2010 a 2025), resoluções nossas.
 (() => {
   const K = cursoMM.kit();
   const { ator, por, N, COR, barra, largura, grade, pinta, texto, some, br } = K;
@@ -7,7 +5,6 @@
   const mdc = (a, b) => (b ? mdc(b, a % b) : a);
   const reais = n => 'R$ ' + br(n, 2);
 
-  // ---------- simulações ----------
   const capitulos = {
     c1(raiz) {
       const a = $(raiz, 'r1-a'), b = $(raiz, 'r1-b');
@@ -64,7 +61,6 @@
     }
   };
 
-  // ---------- filminhos ----------
   const filmes = {
     equivalentes: {
       montar(p) { return { a: barra(p, '12 meninas', 6, 30, 52, COR.roxo), b: barra(p, '8 meninos', 6, 54, 35, COR.azul), t: texto(p, '12 : 8', 50, 82) }; },
@@ -139,7 +135,6 @@
     }
   };
 
-  // ---------- questões ----------
   const basico = [
     { t: 'Num grupo há 15 meninas e 10 meninos. Qual a razão entre meninas e meninos?', a: ['2 : 3', '3 : 2', '3 : 5', '5 : 3'], c: 1, r: ['15 : 10, dividindo os dois por 5.', '<b>3 : 2</b>.'] },
     { t: 'Qual a razão entre 30 minutos e 2 horas?', a: ['15 : 1', '1 : 4', '1 : 15', '4 : 1'], c: 1, r: ['Mesma unidade: 2 h = 120 min.', '30 : 120 = <b>1 : 4</b>.'], armadilha: 'Dividir 30 por 2 sem converter as horas.' },

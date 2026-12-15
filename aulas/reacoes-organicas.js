@@ -2,7 +2,6 @@ aulasMM.aulas['reacoes-organicas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   const D = t => `<tspan style="fill:#e9b949">${t}</tspan>`;
-  // [rótulo, reagentes, condição, produtos, o que acontece, onde se usa, explicação]
   const TIPOS = {
     subst: ['Substituição', `CH₄ + ${D('Cl₂')}`, 'luz', `CH₃${D('Cl')} + HCl`, 'um H sai, um Cl entra', 'solventes, PVC', 'Num alcano, a luz quebra o Cl₂ e um átomo de cloro toma o lugar de um hidrogênio. O H que saiu forma HCl.'],
     adicao: ['Adição', `CH₂=CH₂ + ${D('H₂')}`, 'catalisador', `CH₂${D('H')}–CH₂${D('H')}`, 'a dupla abre e recebe átomos', 'margarina, etanol industrial', 'A ligação dupla do eteno "abre" e cada carbono recebe um H. Com água no lugar de H₂, sai etanol.'],
@@ -26,7 +25,6 @@ aulasMM.aulas['reacoes-organicas'] = raiz => {
   raiz.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { t = b.dataset.t; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: o sabão ----------
   const { ator, por } = aulasMM;
   const N = x => `<span class="au-numero au-pequeno">${x}</span>`;
   const sab = r => `<span style="display:inline-flex;align-items:center;transform:rotate(${r}deg)"><span style="width:26px;height:3px;background:#e9b949"></span><span style="width:10px;height:10px;border-radius:50%;background:#6c8cff"></span></span>`;

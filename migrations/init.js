@@ -1,15 +1,12 @@
 require('dotenv').config();
 const { Pool } = require('pg');
 
-// Sem DATABASE_URL o pg tenta um banco em localhost e falha com um
-// ECONNREFUSED que não diz qual é o problema real.
 if (!process.env.DATABASE_URL) {
   console.error('❌ DATABASE_URL não está configurada. No Render: Environment > adicione DATABASE_URL com a URL do Neon.');
   process.exit(1);
 }
 
 const pool = new Pool({
-  // Igual ao server.js: sslmode explícito, sem o aviso do pg.
   connectionString: (process.env.DATABASE_URL || '').replace(/([?&]sslmode=)(prefer|require|verify-ca)\b/, '$1verify-full'),
 });
 
@@ -17,7 +14,6 @@ async function runMigrations() {
   try {
     console.log('🔄 Iniciando migrações no Neon...');
 
-    // Tabela de questões
     await pool.query(`
       CREATE TABLE IF NOT EXISTS questoes (
         id SERIAL PRIMARY KEY,
@@ -52,7 +48,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela questoes criada');
 
-    // Tabela de posts
     await pool.query(`
       CREATE TABLE IF NOT EXISTS posts (
         id SERIAL PRIMARY KEY,
@@ -67,7 +62,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela posts criada');
 
-    // Tabela de usuários
     await pool.query(`
       CREATE TABLE IF NOT EXISTS usuarios (
         id SERIAL PRIMARY KEY,
@@ -105,7 +99,6 @@ async function runMigrations() {
     console.log('✅ Tabela usuarios criada');
 
     // Sessões: guardamos o hash do token, não o token. Assim, quem ler o banco
-    // não consegue se passar por ninguém.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS sessoes (
         token_hash TEXT PRIMARY KEY,
@@ -134,9 +127,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela tokens_email criada');
 
-    // Cada resposta dada no site. É daqui que sai o nível de dificuldade:
-    // a fonte das questões não informa se são fáceis ou difíceis, então
-    // medimos pela proporção de quem acerta.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS respostas (
         id SERIAL PRIMARY KEY,
@@ -152,7 +142,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela respostas criada');
 
-    // Uma denúncia por pessoa por post: denunciar várias vezes não esconde o post.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS denuncias (
         post_id INT NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
@@ -164,8 +153,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela denuncias criada');
 
-    // Perfil: fotos enviadas pelos alunos e publicações em galeria. A foto
-    // fica no banco (bytea), já reduzida e sem metadados; some junto com a conta.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS imagens (
         id SERIAL PRIMARY KEY,
@@ -217,8 +204,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabelas do perfil criadas');
 
-    // Simulados entregues, para o aluno ver o histórico em qualquer aparelho.
-    // A redação fica junto: some quando a conta é excluída.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS simulados (
         id SERIAL PRIMARY KEY,
@@ -236,8 +221,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela simulados criada');
 
-    // Reels: vídeos curtos do YouTube (resoluções e dicas), publicados só por
-    // administradores. O vídeo fica no YouTube; aqui só o código dele.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS reels (
         id SERIAL PRIMARY KEY,
@@ -289,7 +272,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabelas dos reels criadas');
 
-    // ---------- Rede social de estudos ----------
     await pool.query(`
       -- Discussão de cada questão: aparece depois que o aluno responde.
       CREATE TABLE IF NOT EXISTS questoes_comentarios (
@@ -378,7 +360,6 @@ async function runMigrations() {
       ALTER TABLE reels ADD COLUMN IF NOT EXISTS status VARCHAR(10) NOT NULL DEFAULT 'aprovado';
       CREATE INDEX IF NOT EXISTS idx_reels_status ON reels(status);
     `);
-    // Grupos por objetivo, abertos para qualquer um entrar.
     await pool.query(`
       INSERT INTO grupos (nome, descricao, tipo)
       SELECT v.nome, v.descricao, 'objetivo' FROM (VALUES
@@ -394,7 +375,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabelas da rede social criadas');
 
-    // ---------- Comunidade viva ----------
     await pool.query(`
       -- Quem está no site agora (e em qual sala de estudo). Um sinal por minuto.
       CREATE TABLE IF NOT EXISTS presenca (
@@ -493,7 +473,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabelas da comunidade criadas');
 
-    // ---------- App e avisos ----------
     await pool.query(`
       -- Configurações que o próprio servidor cria e guarda (as chaves dos avisos).
       CREATE TABLE IF NOT EXISTS configuracoes (
@@ -517,7 +496,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabelas dos avisos criadas');
 
-    // ---------- Correção de redação pela comunidade ----------
     await pool.query(`
       CREATE TABLE IF NOT EXISTS redacoes (
         id SERIAL PRIMARY KEY,
@@ -552,7 +530,6 @@ async function runMigrations() {
         PRIMARY KEY (alvo_tipo, alvo_id, usuario_id)
       );
     `);
-    // Correção por IA (opcional): fica na própria redação, separada das da comunidade.
     await pool.query(`
       ALTER TABLE redacoes ADD COLUMN IF NOT EXISTS ia_status VARCHAR(12);
       ALTER TABLE redacoes ADD COLUMN IF NOT EXISTS ia_notas SMALLINT[];
@@ -561,8 +538,6 @@ async function runMigrations() {
       ALTER TABLE redacoes ADD COLUMN IF NOT EXISTS ia_anulada VARCHAR(200);
       ALTER TABLE redacoes ADD COLUMN IF NOT EXISTS ia_em TIMESTAMP;
     `);
-    // Prova de corretor: antes de corrigir, a pessoa corrige redações que já têm nota
-    // fechada pela comunidade e precisa chegar perto dela. Quem já corrigia fica aprovado.
     await pool.query(`
       ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS corretor_aprovado BOOLEAN NOT NULL DEFAULT FALSE;
       CREATE TABLE IF NOT EXISTS redacoes_provas (
@@ -575,7 +550,6 @@ async function runMigrations() {
       );
       CREATE INDEX IF NOT EXISTS idx_redacoes_provas_usuario ON redacoes_provas(usuario_id, id DESC);
     `);
-    // Ferramenta do professor: a equipe marca a conta; a correção dele leva o selo e fecha a nota.
     await pool.query(`
       ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS professor BOOLEAN NOT NULL DEFAULT FALSE;
       ALTER TABLE redacoes_correcoes ADD COLUMN IF NOT EXISTS professor BOOLEAN NOT NULL DEFAULT FALSE;
@@ -586,7 +560,6 @@ async function runMigrations() {
       await pool.query(`INSERT INTO configuracoes (chave, valor) VALUES ('corretores_aprovados_v1', '"ok"') ON CONFLICT DO NOTHING`);
     }
 
-    // "Por que errei?": explicação da IA, gerada uma vez por questão e reaproveitada.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS explicacoes_ia (
         questao_id INT PRIMARY KEY REFERENCES questoes(id) ON DELETE CASCADE,
@@ -598,8 +571,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabelas das redações criadas');
 
-    // Imagens das questões cadastradas à mão pela Administração (as que a
-    // api.enem.dev não tem). São públicas, como as da prova.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS imagens_questoes (
         id SERIAL PRIMARY KEY,
@@ -609,9 +580,6 @@ async function runMigrations() {
       );
     `);
 
-    // Arena: partidas ao vivo (as salas ficam na memória do servidor; aqui
-    // fica só o resultado), emblemas ganhos no baú e as questões erradas que
-    // voltam dias depois ("revanche contra a questão").
     await pool.query(`
       CREATE TABLE IF NOT EXISTS arena_partidas (
         id SERIAL PRIMARY KEY,
@@ -657,7 +625,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabelas da Arena criadas');
 
-    // Mensagens diretas entre perfis, com bloqueio e denúncia.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS mensagens (
         id SERIAL PRIMARY KEY,
@@ -682,8 +649,6 @@ async function runMigrations() {
       -- Quem vê minhas notas (TRI na comunidade, ranking do Desafio): todos, amigos ou eu.
       ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS quem_ve_notas VARCHAR(10) DEFAULT 'amigos';
     `);
-    // Uma vez só: quem ganhou 'todos' no período de teste passa para 'seguindo'
-    // (desconhecido não puxa conversa com menor). Depois, vale o que cada um escolher.
     const jaMudou = await pool.query(`SELECT 1 FROM configuracoes WHERE chave = 'mensagens_so_seguindo'`);
     if (!jaMudou.rowCount) {
       await pool.query(`UPDATE usuarios SET quem_mensagem = 'seguindo' WHERE quem_mensagem IS NULL OR quem_mensagem = 'todos'`);
@@ -691,8 +656,6 @@ async function runMigrations() {
     }
     console.log('✅ Tabelas de mensagens criadas');
 
-    // De onde veio cada conta (palavra de uma lista fechada) e quem convidou,
-    // para o painel de crescimento e o emblema de convite.
     await pool.query(`
       ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS origem VARCHAR(20);
       ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS convidado_por INT REFERENCES usuarios(id) ON DELETE SET NULL;
@@ -701,7 +664,6 @@ async function runMigrations() {
     `);
     console.log('✅ Origem das contas e convites');
 
-    // Aviso automático de erros (erros.js): um registro por tipo de erro.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS erros_site (
         id SERIAL PRIMARY KEY,
@@ -716,7 +678,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela de erros do site');
 
-    // Feedback (feedback.js): mensagens para a equipe; quem apaga a conta some do registro.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS feedback (
         id SERIAL PRIMARY KEY,
@@ -730,7 +691,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela de feedback');
 
-    // Acolhimento (acolhimento.js): escola no perfil e boas-vindas para quem chega.
     await pool.query(`
       ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS escola VARCHAR(80);
       ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS escola_chave VARCHAR(80);
@@ -747,7 +707,6 @@ async function runMigrations() {
       );
     `);
 
-    // Dupla de estudo e recordes de TRI que viram conquista (duplas.js).
     await pool.query(`
       CREATE TABLE IF NOT EXISTS duplas (
         id SERIAL PRIMARY KEY,
@@ -769,7 +728,6 @@ async function runMigrations() {
       );
     `);
 
-    // Notícias da Agência Brasil por eixo da redação (noticias-redacao.js): só título, link e eixo.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS noticias_redacao (
         link VARCHAR(500) PRIMARY KEY,
@@ -779,7 +737,6 @@ async function runMigrations() {
       );
       CREATE INDEX IF NOT EXISTS idx_noticias_redacao_data ON noticias_redacao (publicada_em);
     `);
-    // Canais do YouTube que o servidor confere sozinho atrás de Shorts novos (canais.js).
     await pool.query(`
       CREATE TABLE IF NOT EXISTS reels_canais (
         id SERIAL PRIMARY KEY,
@@ -795,7 +752,6 @@ async function runMigrations() {
       );
     `);
 
-    // Reels em série: episódios numerados e o que cada pessoa já assistiu.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS reels_series (
         id SERIAL PRIMARY KEY,
@@ -818,11 +774,9 @@ async function runMigrations() {
     `);
     console.log('✅ Séries de reels');
 
-    // Questões extraídas dos cadernos do INEP que ainda não foram conferidas.
     await pool.query(`ALTER TABLE questoes ADD COLUMN IF NOT EXISTS em_revisao BOOLEAN NOT NULL DEFAULT FALSE`);
     console.log('✅ Questões em revisão');
 
-    // Resolução comentada de cada questão (resolucoes.js).
     await pool.query(`
       CREATE TABLE IF NOT EXISTS resolucoes (
         questao_id INT PRIMARY KEY REFERENCES questoes(id) ON DELETE CASCADE,
@@ -833,7 +787,6 @@ async function runMigrations() {
     `);
     console.log('✅ Resoluções comentadas');
 
-    // Tabela de histórico de cache
     await pool.query(`
       CREATE TABLE IF NOT EXISTS cache_log (
         id SERIAL PRIMARY KEY,
@@ -848,8 +801,6 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela cache_log criada');
 
-    // Uso de cada parte do site: uma linha por pessoa, parte e dia (só para somar no painel).
-    // "quem" é u<id> para contas e v<hash> para visitantes sem conta; nada de nome, e-mail ou IP.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS uso_partes (
         dia DATE NOT NULL,
@@ -864,14 +815,11 @@ async function runMigrations() {
     `);
     console.log('✅ Tabela uso_partes criada');
 
-    // Respostas sem conta levam um resumo do código do aparelho, para irem junto quando a
-    // pessoa cria a conta (crescimento.juntarRespostasDoVisitante). Depois disso ele é apagado.
     await pool.query(`
       ALTER TABLE respostas ADD COLUMN IF NOT EXISTS visitante VARCHAR(32);
       CREATE INDEX IF NOT EXISTS idx_respostas_visitante ON respostas(visitante) WHERE visitante IS NOT NULL;
     `);
 
-    // Rumo ao curso (rumo.js): meta de curso, nota de cada dia (para a subida da semana) e pódio semanal.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS rumo_metas (
         usuario_id INT PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
@@ -897,7 +845,6 @@ async function runMigrations() {
       );
     `);
 
-    // Conta Turbo (jogo-contas.js): recorde de contas certas em 60 s. Os emblemas ficam em arena_itens.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS jogo_contas (
         usuario_id INT PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
@@ -912,7 +859,6 @@ async function runMigrations() {
 
     console.log('✅ Todas as tabelas criadas com sucesso!');
 
-    // Verificar dados
     const check = await pool.query('SELECT COUNT(*) FROM questoes');
     console.log(`📊 Total de questões em cache: ${check.rows[0].count}`);
 

@@ -2,7 +2,6 @@ aulasMM.aulas['probabilidade'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
 
-  // ---------- mesa de dados ----------
   const EVENTOS = {
     sete: ['soma 7', (a, b) => a + b === 7],
     doze: ['soma 12', (a, b) => a + b === 12],
@@ -37,7 +36,6 @@ aulasMM.aulas['probabilidade'] = raiz => {
   }));
   mesa();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

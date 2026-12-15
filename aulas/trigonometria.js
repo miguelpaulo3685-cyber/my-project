@@ -24,7 +24,6 @@ aulasMM.aulas['trigonometria'] = raiz => {
   raiz.querySelectorAll('[data-ang]').forEach(b => b.addEventListener('click', () => { $('ang').value = b.dataset.ang; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: a altura do prédio ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

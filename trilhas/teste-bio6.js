@@ -1,4 +1,3 @@
-// Teste do módulo bio6 (saúde, imunologia e microbiologia): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['bio6'] = [
   ['Um médico não receita antibiótico para uma pessoa com gripe porque:', ['a gripe é causada por vírus, e antibióticos agem contra bactérias', 'o antibiótico piora a febre', 'a gripe é causada por um protozoário'], 0, 'Antibióticos atacam estruturas das bactérias, como a parede celular. Os vírus não têm essas estruturas.'],

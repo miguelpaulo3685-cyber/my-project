@@ -1,6 +1,3 @@
-// Simulador do SISU (sisu.html). Cálculo puro em cima, tela embaixo.
-// Os dados ficam em sisu/dados.json: pesos, notas mínimas e notas de corte de
-// cada curso e modalidade, sempre de uma edição passada ("referência").
 (function (raiz) {
   'use strict';
 
@@ -12,7 +9,6 @@
     { id: 'mat', nome: 'Matemática', treino: 'matematica' }
   ];
 
-  // Nota válida do ENEM: número de 0 a 1000. Aceita vírgula ("712,4").
   function lerNota(texto) {
     if (texto === null || texto === undefined) return null;
     const t = String(texto).trim().replace(',', '.');
@@ -21,14 +17,12 @@
     return n >= 0 && n <= 1000 ? n : null;
   }
 
-  // Média ponderada do SISU: soma(nota × peso) / soma(pesos), com 2 casas.
   function mediaPonderada(notas, pesos) {
     let soma = 0, somaPesos = 0;
     for (let i = 0; i < 5; i++) { soma += notas[i] * pesos[i]; somaPesos += pesos[i]; }
     return somaPesos ? Math.round((soma / somaPesos) * 100) / 100 : 0;
   }
 
-  // Notas mínimas exigidas pela faculdade (por área e/ou média simples). Devolve a lista do que faltou.
   function faltasNosMinimos(notas, minimos) {
     if (!minimos) return [];
     const faltas = [];
@@ -43,7 +37,6 @@
     return faltas;
   }
 
-  // Quanto a média deste curso sobe a cada +10 pontos em cada área: é aí que vale mais estudar.
   function ondeRendeMais(notas, pesos) {
     const somaPesos = pesos.reduce((s, p) => s + p, 0);
     return AREAS.map((a, i) => ({
@@ -55,11 +48,8 @@
     })).sort((x, y) => y.por10 - x.por10);
   }
 
-  // Nota "alta": perto do máximo, subir mais é difícil (redação vai até 1000; nas provas objetivas a TRI raramente passa de 900).
   const perto = (id, nota) => nota >= (id === 'red' ? 960 : 900);
 
-  // Por onde começar: a área que mais sobe a média neste curso, sem contar as que já estão perto do máximo.
-  // Empate (ou todas com o mesmo peso): a de nota mais baixa, que tem mais espaço para subir.
   function recomendacao(notas, pesos) {
     const areas = ondeRendeMais(notas, pesos).map(x => {
       const i = AREAS.findIndex(a => a.nome === x.area);
@@ -72,7 +62,6 @@
     return { areas, alvo: melhor, pesoIgual, empate: !pesoIgual && lista.filter(x => x.por10 === melhor.por10).length > 1 };
   }
 
-  // Quantos pontos a mais, só numa área, para chegar ao corte (null se nem com 1000 dá).
   function pontosQueFaltam(notas, pesos, corte) {
     const somaPesos = pesos.reduce((s, p) => s + p, 0);
     const media = mediaPonderada(notas, pesos);
@@ -83,7 +72,6 @@
     }).filter(x => x.possivel).sort((x, y) => x.precisa - y.precisa);
   }
 
-  // Nota bruta: a média simples das 5 notas, sem peso nenhum.
   const mediaSimples = notas => Math.round((notas.reduce((x, y) => x + y, 0) / 5) * 100) / 100;
 
   function avaliar(notas, oferta, modalidade) {
@@ -101,8 +89,6 @@
     };
   }
 
-  // Todos os cursos de um estado (ou do Brasil) em que a pessoa entraria, do corte mais alto (o mais disputado
-  // que ela alcança, com menos folga) para o mais baixo.
   function ondePassaria(notas, ofertas, modalidade, uf) {
     return ofertas
       .filter(o => (!uf || o.uf === uf) && (o.cortes || {})[modalidade] != null)
@@ -111,7 +97,6 @@
       .sort((a, b) => b.oferta.cortes[modalidade] - a.oferta.cortes[modalidade]);
   }
 
-  // Simulados feitos sem conta (guardados no navegador, o mais novo primeiro): a nota de cada área no mais recente que a tem.
   const AREA_DO_SIMULADO = { linguagens: 'lin', humanas: 'hum', natureza: 'nat', matematica: 'mat' };
   function notasDosSimuladosLocais(lista) {
     const notas = { red: null, lin: null, hum: null, nat: null, mat: null };
@@ -131,7 +116,6 @@
   const calculo = { AREAS, lerNota, mediaSimples, recomendacao, notasDosSimuladosLocais, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
   if (typeof module !== 'undefined' && module.exports) { module.exports = calculo; return; }
 
-  // ---------------- Tela ----------------
   const $ = id => document.getElementById(id);
   const escapar = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let dados = null;
@@ -141,7 +125,6 @@
 
   function lerLocal(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
 
-  // null = sem conta neste aparelho; { erro: true } = tem conta, mas o servidor não respondeu.
   async function notasDaConta() {
     const token = lerLocal('mm_token');
     if (!token) return null;
@@ -152,9 +135,8 @@
   }
 
   const vazia = notas => !notas || AREAS.every(a => notas[a.id] == null);
-  let pedidoAtual = 0; // cada clique ou digitação invalida a resposta que ainda estiver a caminho
+  let pedidoAtual = 0;
 
-  // Preenche os campos com as notas do site. O que faltar fica vazio, com o caminho para conseguir.
   async function usarNotasDoSite(fonte) {
     const aviso = $('aviso-fonte');
     const pedido = ++pedidoAtual;
@@ -162,10 +144,9 @@
     if (fonte === 'digitar') { aviso.textContent = ''; return; }
     aviso.textContent = 'Buscando suas notas…';
     const daConta = await notasDaConta();
-    if (pedido !== pedidoAtual) return; // a pessoa já digitou ou escolheu outra coisa
+    if (pedido !== pedidoAtual) return;
     let notas = daConta && !daConta.erro ? daConta[fonte] : null;
     if (fonte === 'simulado') {
-      // Simulado salvo só no aparelho (feito sem conta ou sem rede) completa o que a conta não tem.
       let locais;
       try { locais = notasDosSimuladosLocais(JSON.parse(lerLocal('mm_simulados_feitos') || '[]')); } catch (e) { locais = notasDosSimuladosLocais([]); }
       const daNuvem = notas || {};
@@ -180,7 +161,6 @@
             : 'Para usar as notas do treino, <a href="/?origem=sisu">entre na sua conta</a> e faça um bloco de cada área.';
       return;
     }
-    // Os campos passam a mostrar só esta fonte: o que ela não tem fica vazio, para não misturar notas.
     AREAS.forEach(a => { $(`nota-${a.id}`).value = notas[a.id] != null ? String(notas[a.id]) : ''; });
     const faltam = AREAS.filter(a => notas[a.id] == null);
     const caminho = fonte === 'simulado'
@@ -202,7 +182,6 @@
     return notas.every(n => n !== null) ? notas : null;
   }
 
-  // Remontar um <select> com milhares de opções trava o celular: só remonta quando a lista mudou.
   function opcoes(sel, lista, vazio, desativado = false) {
     const chave = vazio + '\u0001' + lista.map(([v]) => v).join('\u0001');
     sel.disabled = desativado;
@@ -219,25 +198,20 @@
     opcoes($('f-uf'), unicos(dados.ofertas, o => o.uf, o => o.uf), 'Estado');
     const doEstado = dados.ofertas.filter(o => !uf || o.uf === uf);
     opcoes($('f-ies'), unicos(doEstado, o => o.ies, o => `${o.ies} – ${o.nome_ies}`), 'Faculdade');
-    // Lista de cursos só depois de escolher a faculdade (o Brasil todo são quase 5 mil cursos).
     const daIes = ies ? doEstado.filter(o => o.ies === ies) : [];
     opcoes($('f-curso'), unicos(daIes, o => o.id, o => `${o.nome_curso} (${o.campus}, ${o.turno})`), ies ? 'Curso' : 'Escolha a faculdade primeiro', !ies);
     const oferta = dados.ofertas.find(o => o.id === $('f-curso').value);
     const mods = oferta ? (oferta.modalidades || Object.keys(oferta.cortes)) : ['ampla'];
     opcoes($('f-mod'), mods.map(m => [m, dados.modalidades[m] || m]), 'Modalidade');
-    // Sem modalidade escolhida: ampla, ou a primeira que o curso tiver (alguns não têm ampla na lista).
     if (!$('f-mod').value && mods.length) $('f-mod').value = mods.includes('ampla') ? 'ampla' : mods[0];
   }
 
-  // Um curso da lista "Onde você entraria": nome, faculdade e a folga sobre o corte.
   const itemDaLista = x => `<li><b>${escapar(x.oferta.nome_curso)}</b> – ${escapar(x.oferta.ies)}, ${escapar(x.oferta.campus)} (${escapar(x.oferta.turno)})<span>média ${formatar(x.media)} · corte ${formatar(x.corte)} · folga de ${formatar(x.diferenca)}</span></li>`;
-  let listaAberta = false; // "Ver todos" continua aberto quando a pessoa muda uma nota
+  let listaAberta = false;
   const semAcento = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-  // Siglas das faculdades que já têm nota de corte.
   const comCorte = () => [...new Set(dados.ofertas.filter(o => o.cortes && Object.keys(o.cortes).length).map(o => o.ies))];
 
-  // Digitar nota não mexe nos filtros: só recalcula o resultado (e espera a pessoa parar de digitar).
   let espera = null;
   const agendarDesenho = () => { clearTimeout(espera); espera = setTimeout(() => desenhar(false), 150); };
 
@@ -289,7 +263,6 @@
       </section>`;
     }
     const uf = $('f-uf').value;
-    // Só faculdades que já têm nota de corte. Se a modalidade escolhida não existir nelas, usa a ampla.
     const doLugar = dados.ofertas.filter(o => (!uf || o.uf === uf) && o.cortes && Object.keys(o.cortes).length);
     if (!doLugar.length) { saida.innerHTML = html; return; }
     const modLista = doLugar.some(o => o.cortes[mod] != null) ? mod : 'ampla';
@@ -322,7 +295,6 @@
       if (Array.isArray(salvas) && salvas.length === 5) AREAS.forEach((a, i) => { $(`nota-${a.id}`).value = String(salvas[i]).replace('.', ','); });
     } catch (e) {}
     document.querySelectorAll('.fonte button').forEach(b => b.addEventListener('click', () => usarNotasDoSite(b.dataset.fonte)));
-    // Lista completa: procurar dentro dela e lembrar se está aberta.
     $('resultado').addEventListener('input', e => {
       if (!e.target.classList.contains('filtro-lista')) return;
       const termo = semAcento(e.target.value.trim());

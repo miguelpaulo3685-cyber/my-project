@@ -1,4 +1,3 @@
-# História, Módulo 5: Antiguidade e Idade Média. Ver gerar-aulas.py.
 MATERIA = 'História'
 
 MODULOS = [{

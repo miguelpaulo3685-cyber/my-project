@@ -2,11 +2,9 @@ aulasMM.aulas['fracoes'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const mdc = (a, b) => (b ? mdc(b, a % b) : a);
-  // Pizza de n fatias com k pintadas: fundo em cone e as linhas de corte por cima.
   const pizza = (n, k) => `repeating-conic-gradient(from 0deg, transparent 0 calc(${360 / n}deg - 1.6deg), rgba(40,26,12,.9) calc(${360 / n}deg - 1.6deg) ${360 / n}deg),
     conic-gradient(#e9b949 0 ${360 * k / n}deg, #7a5a36 ${360 * k / n}deg 360deg)`;
 
-  // ---------- pizzaria ----------
   function pizzaria() {
     const n = Number($('partes').value);
     $('pegar').max = n;
@@ -27,7 +25,6 @@ aulasMM.aulas['fracoes'] = raiz => {
   for (const id of ['partes', 'pegar']) $(id).addEventListener('input', pizzaria);
   pizzaria();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const fr = (a, b, cls = '') => `<span class="au-fr au-fr-filme ${cls}"><b>${a}</b><i></i><b>${b}</b></span>`;

@@ -1,4 +1,3 @@
-# Geografia, Módulos 3 (Clima e água) e 4 (Biomas e meio ambiente). Ver gerar-aulas.py.
 MATERIA = 'Geografia'
 CHAVE = 'geografia'
 ICONE = '🌎'

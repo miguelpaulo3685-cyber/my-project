@@ -2,7 +2,6 @@ aulasMM.aulas['respiratorio-circulatorio'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   const VEN = '#6c8cff', ART = '#ff6b6b';
-  // Cada etapa: [id da peça, nome, sangue (v/a), x e y da gota, explicação]
   const ETAPAS = [
     ['corpo', 'Células do corpo', 'v', 192, 199, 'Nas células do corpo, o sangue entrega oxigênio e recolhe CO₂. Fica pobre em oxigênio: é o sangue venoso.'],
     ['cava', 'Veias cavas', 'v', 60, 150, 'As veias cavas trazem o sangue venoso do corpo de volta ao coração.'],
@@ -41,7 +40,6 @@ aulasMM.aulas['respiratorio-circulatorio'] = raiz => {
   $('volta').addEventListener('click', () => { etapa = 0; desenhar(); });
   desenhar();
 
-  // ---------- filminho: o diafragma ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

@@ -1,4 +1,3 @@
-// Teste do módulo qui5 (química orgânica I): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['qui5'] = [
   ['O carbono forma uma enorme variedade de compostos principalmente porque:', ['faz 4 ligações e forma cadeias com outros carbonos', 'é o elemento mais abundante do universo', 'só se liga ao hidrogênio'], 0, 'Tetravalente e capaz de formar cadeias longas, ramificadas e cíclicas: daí os milhões de compostos.'],

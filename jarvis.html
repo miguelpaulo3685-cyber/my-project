@@ -36,13 +36,11 @@
     .ajuda b { color: #eaf8ff; }
     #capa { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(90% 70% at 50% 40%, #0c2532, var(--fundo)); text-align: center; z-index: 5; }
     #capa[hidden] { display: none; }
-    /* Telas largas (computador): a barra de baixo e o placar ficam centralizados e a imagem não estica demais. */
     @media (min-width: 900px) {
       .base { max-width: 720px; margin: 0 auto; border-radius: 18px 18px 0 0; background: linear-gradient(transparent, rgba(5,9,13,.8) 25%); }
       .hud { max-width: 980px; margin: 0 auto; }
       .gesto { max-width: 38%; }
     }
-    /* Celular deitado ou janela baixa: tudo mais compacto e a ajuda sai, para sobrar espaço ao sólido. */
     @media (max-height: 520px) {
       .ajuda { display: none; }
       .hud { padding-top: calc(6px + env(safe-area-inset-top)); }

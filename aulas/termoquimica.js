@@ -2,7 +2,6 @@ aulasMM.aulas['termoquimica'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // [nome, emoji, reagentes, produtos, ΔH em kJ/mol, explicação]
   const REACOES = {
     metano: ['Gás de cozinha', '🔥', 'CH₄ + 2 O₂', 'CO₂ + 2 H₂O', -890, 'A queima do gás libera muito calor: é ele que cozinha a comida. Toda combustão é exotérmica.'],
     etanol: ['Etanol', '🚗', 'C₂H₅OH + 3 O₂', '2 CO₂ + 3 H₂O', -1368, 'A queima do etanol no motor libera energia que move o carro.'],
@@ -34,7 +33,6 @@ aulasMM.aulas['termoquimica'] = raiz => {
   raiz.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { r = b.dataset.r; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: quebrar e formar ligações ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const bola = (c, t = 26) => `<span style="display:block;width:${t}px;height:${t}px;border-radius:50%;background:${c}"></span>`;

@@ -4,8 +4,8 @@ aulasMM.aulas['magnetismo'] = raiz => {
   const NOMES = ['parado', 'bem devagar', 'devagar', 'médio', 'rápido', 'muito rápido'];
   function desenhar() {
     const vel = Number($('vel').value);
-    const pos = Math.sin(fase), veloc = Math.cos(fase) * vel; // posição e velocidade do ímã
-    const tensao = veloc; // proporcional à rapidez da variação
+    const pos = Math.sin(fase), veloc = Math.cos(fase) * vel;
+    const tensao = veloc;
     const brilho = Math.min(1, Math.abs(tensao) / 4);
     const xi = 150 + pos * 55;
     const espiras = Array.from({ length: 8 }, (_, k) => `<ellipse cx="${120 + k * 9}" cy="70" rx="5" ry="26" fill="none" stroke="#c87533" stroke-width="2.5"/>`).join('');
@@ -39,7 +39,6 @@ aulasMM.aulas['magnetismo'] = raiz => {
   }, { threshold: .3 }) : null;
   if (olho) olho.observe(raiz.querySelector('.au-cena'));
 
-  // ---------- filminho: o transformador ----------
   const { ator, por } = aulasMM;
   const bob = (n, cor) => `<span style="display:flex;flex-direction:column;gap:2px">${('<i style="width:30px;height:4px;border-radius:2px;background:' + cor + '"></i>').repeat(n)}</span>`;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;

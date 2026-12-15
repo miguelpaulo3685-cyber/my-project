@@ -1,7 +1,6 @@
 aulasMM.aulas['vacinas-soros'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  // Anticorpos (0 a 110) por dia
   const vac = t => t < 5 ? 0 : t < 14 ? 40 * ((t - 5) / 9) ** 1.5 : 30 + 10 * Math.exp(-(t - 14) / 10);
   const mem = s => s < 1 ? 0 : s < 6 ? 75 * ((s - 1) / 5) ** 0.7 : 40 + 35 * Math.exp(-(s - 6) / 12);
   const soro = t => 95 * Math.exp(-t / 8);
@@ -40,7 +39,6 @@ aulasMM.aulas['vacinas-soros'] = raiz => {
   raiz.querySelectorAll('[data-trat]').forEach(b => b.addEventListener('click', () => { trat = b.dataset.trat; desenhar(); }));
   desenhar();
 
-  // ---------- filminho: como se faz o soro ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const E = (e, t = 34) => `<span style="font-size:${t}px">${e}</span>`;

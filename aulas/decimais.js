@@ -1,7 +1,6 @@
 aulasMM.aulas['decimais'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- cofrinho (em centavos) ----------
   let centavos = 235, trocou = '';
   function cofre() {
     const r = Math.floor(centavos / 100), d = Math.floor(centavos / 10) % 10, c = centavos % 10;
@@ -21,7 +20,6 @@ aulasMM.aulas['decimais'] = raiz => {
   }));
   cofre();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const grade100 = (n, cor = 'au-on') => `<div class="au-grade-filme" style="grid-template-columns:repeat(10, var(--au-cel));--au-cel:9px;gap:2px">${Array.from({ length: 100 }, (_, k) => `<b class="${k < n ? cor : ''}"></b>`).join('')}</div>`;

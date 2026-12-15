@@ -1,6 +1,6 @@
 aulasMM.aulas['ouro-minas'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
-  const META = 100; // arrobas por ano exigidas a partir de 1750
+  const META = 100;
   function calcular() {
     const total = Number($('ouro').value), quinto = Math.round(total * .2), falta = Math.max(0, META - quinto);
     $('o-ouro').textContent = total; $('l-total').textContent = total + ' arrobas';
@@ -15,7 +15,6 @@ aulasMM.aulas['ouro-minas'] = raiz => {
   $('ouro').addEventListener('input', calcular);
   calcular();
 
-  // ---------- filminho: o caminho do ouro ----------
   const { ator, por } = aulasMM;
   const T = (t, cls = 'au-pequeno') => `<span class="au-numero ${cls}">${t}</span>`;
   const E = (e, px = 30) => `<span style="font-size:${px}px">${e}</span>`;

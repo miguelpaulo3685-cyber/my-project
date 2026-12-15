@@ -1,7 +1,6 @@
 aulasMM.aulas['projecoes'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const C = '#62a8ea', T = 'stroke="currentColor" stroke-width="2"';
-  // Cada sólido: desenho em perspectiva e as três vistas (centro em 0,0; tamanho ~ 40)
   const SOLIDOS = {
     cubo: ['🧊 Cubo', `<path d="M-25 -5 h40 v40 h-40 z M-25 -5 l15 -15 h40 l-15 15 M15 35 l15 -15 v-40" fill="${C}" fill-opacity=".25" ${T}/>`,
       '<rect x="-20" y="-20" width="40" height="40"/>', '<rect x="-20" y="-20" width="40" height="40"/>', '<rect x="-20" y="-20" width="40" height="40"/>',
@@ -32,7 +31,6 @@ aulasMM.aulas['projecoes'] = raiz => {
   raiz.addEventListener('click', e => { const b = e.target.closest('[data-sol]'); if (b) { sol = b.dataset.sol; desenhar(); } });
   desenhar();
 
-  // ---------- filminho: a sombra ao meio-dia ----------
   const { ator, por } = aulasMM;
   const ROTEIROS = {
     sombra: {

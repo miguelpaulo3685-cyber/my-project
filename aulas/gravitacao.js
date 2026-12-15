@@ -2,7 +2,7 @@ aulasMM.aulas['gravitacao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
-  const GM = 3.986e14, R = 6371e3; // Terra
+  const GM = 3.986e14, R = 6371e3;
   let altura = 400, quadro = null, fase = 0, antes = 0;
   const tempo = s => s < 3600 * 2 ? `${br(s / 60, 0)} min` : s < 86400 * 2 ? `${br(s / 3600, 1)} h` : `${br(s / 86400, 1)} dias`;
   function dados() {
@@ -11,7 +11,6 @@ aulasMM.aulas['gravitacao'] = raiz => {
   }
   function desenhar() {
     const { r } = dados(); // eslint: r só para quem chama
-    // Escala logarítmica para caber da Estação até a Lua
     const raioTerra = 34, raioOrb = raioTerra + 14 + 52 * Math.log10(1 + altura / 400) / Math.log10(1 + 384400 / 400);
     const cx = 160, cy = 110, a = fase;
     const sx = cx + raioOrb * Math.cos(a), sy = cy - raioOrb * Math.sin(a);
@@ -36,7 +35,6 @@ aulasMM.aulas['gravitacao'] = raiz => {
   }
   function animar(agora) {
     const { T } = dados();
-    // Tempo comprimido: a Estação dá uma volta em ~4 s; as outras proporcionalmente (com limite)
     if (antes) fase += (agora - antes) / 1000 * 2 * Math.PI / Math.min(40, 4 * T / 5550);
     antes = agora;
     desenhar();
@@ -50,7 +48,6 @@ aulasMM.aulas['gravitacao'] = raiz => {
   }, { threshold: .3 }) : null;
   if (olho) olho.observe(raiz.querySelector('.au-cena'));
 
-  // ---------- filminho: o canhão de Newton ----------
   const { ator, por } = aulasMM;
   const terra = '<svg viewBox="0 0 200 200" style="width:min(170px,44vw);margin:0"><circle cx="100" cy="100" r="62" fill="#2f7bd8"/><path d="M100 30 l-10 10 h20 z" fill="#8a7a68"/></svg>';
   const trajeto = (d, cor) => `<svg viewBox="0 0 200 200" style="width:min(170px,44vw);margin:0"><path d="${d}" fill="none" stroke="${cor}" stroke-width="3" stroke-dasharray="5 4"/></svg>`;

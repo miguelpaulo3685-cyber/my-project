@@ -22,7 +22,6 @@ aulasMM.aulas['nervoso'] = raiz => {
   $('calma').addEventListener('click', () => { susto = false; desenhar(); });
   desenhar();
 
-  // ---------- filminho: o arco reflexo ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const ROTEIROS = {

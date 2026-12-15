@@ -1,7 +1,6 @@
 aulasMM.aulas['divisao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- repartir as balas ----------
   function repartir() {
     const n = Number($('balas').value), k = Number($('amigos').value), q = Math.floor(n / k), r = n % k;
     $('o-balas').textContent = n; $('o-amigos').textContent = k;
@@ -16,7 +15,6 @@ aulasMM.aulas['divisao'] = raiz => {
   for (const id of ['balas', 'amigos']) $(id).addEventListener('input', repartir);
   repartir();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const bala = '<i class="au-bala"></i>';

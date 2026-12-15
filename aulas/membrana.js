@@ -18,7 +18,6 @@ aulasMM.aulas['membrana'] = raiz => {
   raiz.querySelectorAll('[data-meio]').forEach(b => b.addEventListener('click', () => { meio = b.dataset.meio; osmose(); }));
   osmose();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

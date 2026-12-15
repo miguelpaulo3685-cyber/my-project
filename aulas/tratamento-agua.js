@@ -1,8 +1,6 @@
 aulasMM.aulas['tratamento-agua'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
 
-  // ---------- estação de tratamento ----------
-  // [ícone, nome, tipo, turbidez 0-1, lixo grande?, flocos?, microrganismos?, explicação]
   const ETAPAS = [
     ['🏞️', 'Captação', '', 1, true, false, true, 'A água chega do rio ou da represa: com galhos e lixo, turva por causa da argila e com microrganismos.'],
     ['🚧', 'Grades', 'física', 1, false, false, true, 'Grades seguram galhos, folhas e lixo grande. A água continua turva e com microrganismos.'],
@@ -31,7 +29,6 @@ aulasMM.aulas['tratamento-agua'] = raiz => {
   $('volta').addEventListener('click', () => { if (k > 0) { k--; eta(); } });
   eta();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const ROTEIROS = {

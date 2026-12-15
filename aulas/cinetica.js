@@ -3,14 +3,12 @@ aulasMM.aulas['cinetica'] = raiz => {
   const br = aulasMM.br;
   const leitura = (rot, val) => `<div class="au-leitura"><small>${rot}</small><strong>${val}</strong></div>`;
   let po = false, cat = false;
-  // Velocidade relativa à referência (20 °C, concentração 2, comprimido inteiro, sem catalisador)
   const vel = (T, c, p, k) => 2 ** ((T - 20) / 10) * (c / 2) * (p ? 4 : 1) * (k ? 5 : 1);
   const X = t => 140 + t / 180 * 170, Y = f => 130 - f * 110;
   const curva = v => { const pts = []; for (let t = 0; t <= 180; t += 3) pts.push(`${X(t)},${Y(1 - Math.exp(-Math.LN2 / 60 * v * t))}`); return pts.join(' '); };
   function desenhar() {
     const T = Number($('t').value), c = Number($('c').value), v = vel(T, c, po, cat), meia = 60 / v;
     $('to').textContent = `${T} °C`; $('co').textContent = ['', 'baixa', 'média', 'alta', 'muito alta'][c];
-    // Caixa com partículas: rastro maior = mais rápidas
     let s = `<rect x="8" y="10" width="120" height="120" rx="10" fill="#2f7bd8" opacity=".15"/>`;
     const rastro = 4 + 3 * 2 ** ((T - 20) / 10);
     for (let k = 0; k < c * 5; k++) {
@@ -38,7 +36,6 @@ aulasMM.aulas['cinetica'] = raiz => {
   $('cat').addEventListener('click', () => { cat = !cat; desenhar(); });
   desenhar();
 
-  // ---------- filminho: o catalisador ----------
   const { ator, por } = aulasMM;
   const N = t => `<span class="au-numero au-pequeno">${t}</span>`;
   const morro = (h, cor) => `<span style="display:block;width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-bottom:${h}px solid ${cor}"></span>`;

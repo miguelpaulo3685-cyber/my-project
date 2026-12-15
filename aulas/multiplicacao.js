@@ -2,7 +2,6 @@ aulasMM.aulas['multiplicacao'] = raiz => {
   const $ = id => raiz.querySelector('#au-' + id);
   const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-  // ---------- plateia: linhas × colunas ----------
   let quebrado = false;
   function plateia() {
     const l = Number($('linhas').value), c = Number($('colunas').value), total = l * c;
@@ -28,7 +27,6 @@ aulasMM.aulas['multiplicacao'] = raiz => {
   });
   plateia();
 
-  // ---------- filminhos ----------
   const { ator, por } = aulasMM;
   const N = (t, cls = '') => `<span class="au-numero ${cls}">${t}</span>`;
   const grade = (linhas, colunas, cel, cor = c => 'au-on') => `<div class="au-grade-filme" style="grid-template-columns:repeat(${colunas}, var(--au-cel));--au-cel:${cel}px">${

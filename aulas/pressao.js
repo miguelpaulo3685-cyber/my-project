@@ -43,7 +43,6 @@ aulasMM.aulas['pressao'] = raiz => {
   $('v').addEventListener('input', desenhar);
   trocar('mergulho');
 
-  // ---------- filminho: a garrafa furada ----------
   const { ator, por } = aulasMM;
   const jato = (comp, y) => `<svg viewBox="0 0 ${comp + 10} 60" style="width:${comp + 10}px;margin:0"><path d="M0 4 q${comp * 0.6} 0 ${comp} 50" fill="none" stroke="#62a8ea" stroke-width="4"/></svg>`;
   const ROTEIROS = {

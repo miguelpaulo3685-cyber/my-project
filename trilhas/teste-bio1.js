@@ -1,4 +1,3 @@
-// Teste do módulo bio1 (Ecologia): [enunciado, alternativas, índice da certa, explicação]. Baixado só quando o aluno começa o teste.
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['bio1'] = [
   ['Na cadeia alimentar milho → rato → cobra → gavião, quem ocupa o nível de consumidor secundário?', ['O rato', 'A cobra', 'O gavião'], 1, 'Milho é produtor, rato é consumidor primário, cobra é secundário e gavião é terciário.'],

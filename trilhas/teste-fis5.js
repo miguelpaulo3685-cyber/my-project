@@ -1,4 +1,3 @@
-// Teste do módulo fis5 (calor e termodinâmica): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['fis5'] = [
   ['Ao colocar um termômetro em água quente, a leitura sobe até parar. Nesse momento:', ['termômetro e água atingiram o equilíbrio térmico', 'a água perdeu todo o seu calor', 'o termômetro ficou mais quente que a água'], 0, 'O calor passa da água para o termômetro até as temperaturas ficarem iguais.'],

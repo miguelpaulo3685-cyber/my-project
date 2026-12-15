@@ -1,4 +1,3 @@
-// Teste do módulo fis4 (hidrostática): [enunciado, alternativas, índice da certa, explicação].
 window.TESTES_MM = window.TESTES_MM || {};
 window.TESTES_MM['fis4'] = [
   ['Uma força de 50 N age sobre uma área de 0,01 m². A pressão é:', ['5 000 Pa', '0,5 Pa', '50 Pa'], 0, 'p = F ÷ A = 50 ÷ 0,01 = 5 000 Pa.'],
