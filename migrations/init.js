@@ -99,6 +99,7 @@ async function runMigrations() {
     console.log('✅ Tabela usuarios criada');
 
     // Sessões: guardamos o hash do token, não o token. Assim, quem ler o banco
+    // não consegue se passar por ninguém.
     await pool.query(`
       CREATE TABLE IF NOT EXISTS sessoes (
         token_hash TEXT PRIMARY KEY,

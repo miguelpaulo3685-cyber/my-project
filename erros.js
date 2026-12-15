@@ -1,4 +1,13 @@
+// Aviso automático de erros.
+//
+// Tudo que o servidor já manda para o log com console.error, e os erros que
+// acontecem no navegador de quem usa o site, ficam numa tabela agrupados por
+// tipo (com quantas vezes e quando foi a última). Quando aparece um erro novo,
+// ou muitos de uma vez, os administradores recebem e-mail e aviso no celular,
+// no máximo um a cada 3 horas.
+//
 // Nada de dado pessoal: e-mails, códigos longos (tokens) e o que vem depois
+// do "?" nos endereços são apagados antes de guardar.
 
 const crypto = require('crypto');
 

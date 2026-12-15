@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
+# Monta sisu/dados.json a partir do arquivo de dados abertos do SISU (MEC),
+# "base_tratada_*_AAAA_E.csv". Guarda SÓ números por curso (pesos, notas mínimas,
 # bônus e modalidades). Nomes de candidatos nunca saem daqui: o arquivo original
+# não vai para o repositório (é público).
 # Uso: python3 -I ferramentas-seo/gerar-sisu.py caminho/base_tratada_LE_2023_1.csv
 import csv, json, re, sys, unicodedata, os
 

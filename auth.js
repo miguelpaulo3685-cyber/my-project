@@ -7,6 +7,7 @@ const scrypt = promisify(crypto.scrypt);
 const DIAS_DE_SESSAO = 30;
 const TAMANHO_MINIMO_SENHA = 8;
 // Limite de cima: sem ele, alguém mandaria senhas enormes só para ocupar o
+// servidor calculando hash.
 const TAMANHO_MAXIMO_SENHA = 128;
 const TAMANHO_MAXIMO_EMAIL = 254;
 
@@ -39,6 +40,7 @@ async function senhaConfere(senha, guardado) {
 
 // ============ TOKENS DE SESSÃO ============
 // O token vai para o navegador; no banco fica só o hash dele. Assim, quem
+// conseguir ler a tabela de sessões não consegue entrar na conta de ninguém.
 
 function criarToken() {
   const token = crypto.randomBytes(32).toString('hex');
@@ -141,9 +143,11 @@ function criarFreio(limite, janelaMs) {
 // Sem isso, dá para testar milhares de senhas.
 const freioDeSenha = criarFreio(5, 15 * 60 * 1000);
 
+// ============ LOGIN COM GOOGLE ============
 // O botão do Google entrega ao navegador um "ID token" assinado. Quem confere
 // a assinatura é o próprio Google (rota tokeninfo); aqui conferimos que o
 // token foi emitido para o NOSSO site, que não venceu e que o e-mail foi
+// verificado pelo Google. Devolve { email, nome } ou null.
 const EMISSORES_GOOGLE = new Set(['accounts.google.com', 'https://accounts.google.com']);
 
 async function conferirTokenGoogle(credencial, clientId, buscar = fetch) {

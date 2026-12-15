@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# Notas de corte da UFMG no simulador do SISU (sisu/dados.json).
+# Fonte: "Pontuações mínimas e máximas (Chamada Regular)" do SISU/UFMG 2026,
+# https://www.ufmg.br/sisu/wp-content/uploads/2026/02/Notas-maximas-e-minimas.pdf
+# A nota MÍNIMA de cada curso e modalidade na chamada regular é a nota de corte.
+# Uso (depois de gerar-sisu.py):
+#   pdftotext -layout Notas-maximas-e-minimas.pdf ufmg.txt
+#   python3 -I ferramentas-seo/cortes-ufmg.py ufmg.txt
+# Troca os cursos da UFMG de dados.json pelos da lista de 2026 (todos, não só os 33).
+# Pesos: a UFMG usou peso 1 em todas as notas nos 90 cursos do SISU 2023 (dados do MEC).
 import json, os, re, sys, unicodedata
 
 REFERENCIA = 'SISU 2026, chamada regular (UFMG)'

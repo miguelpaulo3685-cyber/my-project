@@ -1,3 +1,4 @@
+# Para questões com fórmula difícil: enunciado e alternativas recortados do caderno (fiel ao original).
 # Uso: original.py extraido.json caderno.pdf pasta_figuras saida.json chave...
 import json, re, sys, subprocess
 from PIL import Image, ImageChops

@@ -221,6 +221,8 @@
   const MEDALHAS = ['', 'bronze', 'prata', 'ouro'];
   const DESTINOS = { soma: 'à Lua', subtracao: 'a Marte', multiplicacao: 'a Júpiter', divisao: 'a Saturno', misturadas: 'a Netuno' };
   // Planetas do visual espaço, desenhados em SVG: superfície com textura (ruído e faixas que ondulam),
+  // sombra do lado da noite, brilho da atmosfera na borda e anéis que passam por trás e pela frente.
+  // k é um prefixo para os ids não se repetirem na página (cada planeta aparece uma vez por prefixo).
   function svgPlaneta(id, k) {
     const y = lat => (50 - 40 * Math.sin(lat * Math.PI / 180)).toFixed(1);
     const faixas = lista => lista.map(([de, ate, cor]) => `<rect x="-15" y="${y(ate)}" width="130" height="${(y(de) - y(ate) + 0.8).toFixed(1)}" fill="${cor}"/>`).join('');
@@ -269,6 +271,7 @@
       ${P.anel ? `<g${g}>${aneis('f')}</g>` : ''}</svg>`;
   }
   // Vira <img>: o navegador desenha o planeta uma vez e guarda; SVG com filtros solto na página é redesenhado
+  // sempre que algo anima por perto (era isso que deixava a tela travando).
   const imgPlaneta = (id, k) => `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgPlaneta(id, k))}" alt="" decoding="async" draggable="false">`;
   function pode3D() {
     try {

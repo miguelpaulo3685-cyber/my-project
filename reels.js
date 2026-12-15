@@ -1,4 +1,16 @@
+// Reels: vídeos curtos de resolução de questões e dicas, no estilo TikTok.
+// O vídeo fica no YouTube ou no TikTok (de qualquer canal); o site guarda só
+// o código dele e mostra tudo num feed vertical, com o nome do canal como
+// crédito. Administradores publicam direto; alunos enviam e o reel só
+// aparece depois que um administrador aprovar.
+//
+// Séries: um administrador junta reels em episódios numerados (1, 2, 3...).
+// Quem tem conta vê "continuar assistindo" com o próximo episódio. Série com
+// o selo "Original M&M" é a que vocês mesmos gravaram. Vídeo de outro canal
 // continua só incorporado do YouTube ou do TikTok, nunca baixado.
+//
+// A coluna youtube_id guarda o código do vídeo nas duas plataformas (o nome
+// ficou da primeira versão); a coluna plataforma diz de onde ele é.
 
 const fs = require('fs');
 const path = require('path');
@@ -215,6 +227,7 @@ function registrarReels(app, { pool, auth, limitar, exigirLogin, exigirModerador
     }
   });
 
+  // Só quem enviou o reel apaga (sai do site e do perfil dele). Administradores
   // também podem, para tirar do ar vídeo impróprio: o site tem muitos alunos menores.
   app.delete('/api/reels/:id', exigirLogin, async (req, res) => {
     const id = idValido(req.params.id);
