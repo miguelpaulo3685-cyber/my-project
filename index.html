@@ -5076,6 +5076,8 @@ async function abrirCurso(id) {
   }
 }
 async function abrirAula(id) {
+  // O id entra em atributos onclick: só letras minúsculas, números e hífen.
+  if (!/^[a-z0-9-]+$/.test(String(id))) return;
   const solta = AULAS.some(a => a.id === id);
   if (!solta && !PRONTAS.has(id)) { if (!TRILHAS) return indiceTrilhas().then(() => { if (PRONTAS.has(id)) abrirAula(id); }); return; }
   const noCurso = !solta && cursoNaBase === id;
