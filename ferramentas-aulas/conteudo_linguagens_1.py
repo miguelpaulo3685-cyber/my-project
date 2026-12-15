@@ -4,7 +4,7 @@ ICONE = '📖'
 TREINAR = ('linguagens', 'Linguagens')
 
 MODULOS = [{
-    'id': 'lin1', 'numero': 1, 'nome': 'Língua e comunicação', 'sobre': 'Funções da linguagem, variação linguística e gêneros textuais.',
+    'id': 'lin1', 'numero': 1, 'nome': 'Língua e comunicação', 'sobre': 'Funções da linguagem, variação linguística, gêneros textuais e tecnologias da informação.',
     'aulas': [
         {
             'id': 'funcoes-linguagem', 'icone': '📡',
@@ -110,6 +110,45 @@ MODULOS = [{
                 ['Uma receita de bolo é um gênero em que predomina o tipo:', ['injuntivo', 'narrativo', 'dissertativo'], 0, 'Ela orienta o leitor com verbos no imperativo.'],
                 ['A crônica é um gênero que geralmente:', ['parte de um fato do cotidiano, com tom leve ou reflexivo', 'apresenta dados científicos', 'ensina a montar um aparelho'], 0, 'É um texto curto sobre o dia a dia.']],
         },
+        {
+            'id': 'tecnologias-informacao', 'icone': '🌐',
+            'titulo': 'Tecnologias da informação e comunicação',
+            'abre': 'Celular, redes sociais, algoritmos, fake news, inteligência artificial: o ENEM tem uma competência inteira sobre como as tecnologias mudam a forma de ler, escrever e conviver. Toque em cada tema.',
+            'cena': {'tipo': 'partes', 'titulo': 'O que o ENEM cobra sobre tecnologia', 'itens': [
+                ['hipertexto', '🔗', 'Hipertexto', 'Texto com <b>links</b> que levam a outros textos. A leitura deixa de ser linear: cada leitor escolhe o próprio caminho.'],
+                ['multimodal', '🎞️', 'Texto multimodal', 'Junta palavra, imagem, som, vídeo e emoji. Memes, posts e infográficos só fazem sentido lendo <b>todas as linguagens juntas</b>.'],
+                ['internetes', '💬', 'Linguagem da internet', 'Abreviações ("vc", "tb"), emojis e risadas escritas ("kkk") são uma <b>variedade adequada</b> ao contexto digital, não um "erro". O problema é usá-las onde se exige a norma-padrão.'],
+                ['algoritmo', '🤖', 'Algoritmos e bolhas', 'As plataformas escolhem o que você vê a partir do que você já curtiu. Isso cria <b>bolhas</b> (câmaras de eco), em que a pessoa só encontra opiniões parecidas com a sua.'],
+                ['fake', '🚩', 'Fake news e desinformação', 'Notícia falsa com cara de verdadeira: título alarmante, sem fonte, apelo à emoção, pedido de "compartilhe já". Checar a fonte, a data e outros veículos é o antídoto.'],
+                ['exclusao', '📵', 'Exclusão digital', 'Nem todo mundo tem internet boa, aparelho ou saber usar as ferramentas. A desigualdade de acesso vira desigualdade de oportunidades (estudo, trabalho, serviços públicos).'],
+                ['dados', '🔒', 'Privacidade e dados', 'Tudo o que fazemos on-line gera dados, que têm valor comercial. A <b>LGPD</b> (Lei Geral de Proteção de Dados) regula como empresas podem coletar e usar essas informações.'],
+                ['ia', '🧠', 'Inteligência artificial', 'Programas que geram textos, imagens e vozes. Trazem ganhos, mas também <b>deepfakes</b>, dúvidas sobre autoria e a necessidade de checar o que é produzido.']]},
+            'blocos': [
+                ['Tecnologia muda a linguagem', [
+                    'Cada nova tecnologia cria <b>novos gêneros</b> e novas formas de ler e escrever: a carta virou e-mail, o bilhete virou mensagem de áudio, o diário virou story. O ENEM quer que você reconheça essas mudanças e a <b>função social</b> de cada gênero digital.',
+                    'Na leitura de textos digitais, observe o <b>suporte</b> (rede social, site, aplicativo), o <b>público</b> e os <b>recursos multimodais</b>: muitas vezes a resposta está na relação entre a imagem, o texto e o contexto em que ele circula.']],
+                ['Olhar crítico', [
+                    'As questões quase nunca pedem que você seja "contra" ou "a favor" da tecnologia. Elas cobram um <b>olhar crítico</b>: reconhecer benefícios (acesso à informação, participação, comunicação rápida) e riscos (desinformação, bolhas, vício, exposição de dados, discurso de ódio).',
+                    'Desconfie de alternativas extremas, como "a internet acabou com a leitura" ou "a tecnologia resolve todos os problemas". A resposta certa costuma reconhecer os dois lados.']],
+                ['Como checar uma informação', [
+                    'Antes de acreditar ou compartilhar: <b>quem</b> publicou? Há <b>fonte</b> e data? <b>Outros veículos</b> confiáveis dizem o mesmo? O título bate com o texto? A imagem é antiga ou foi tirada de contexto? Agências de checagem ajudam nessa tarefa.']],
+            ],
+            'filme': {'no_bloco': 1, 'rotulo': 'Animação: como uma notícia falsa se espalha', 'passos': [
+                [2600, 'Alguém cria um título alarmante, sem fonte.', '🚩', 'criação'],
+                [2600, 'O texto mexe com o medo ou a raiva de quem lê.', '😡', 'emoção'],
+                [2800, 'O algoritmo entrega para quem já pensa parecido.', '🤖', 'bolha'],
+                [2800, 'Cada compartilhamento dá a impressão de que é verdade.', '🔁', 'viralização']],
+                'fecho': 'desinformação'},
+            'enem': [
+                '<b>Hipertexto</b>: leitura não linear, por links.',
+                'Texto <b>multimodal</b>: leia palavra, imagem e som juntos.',
+                'Internetês é <b>adequado</b> ao contexto digital, não "erro".',
+                'Algoritmos criam <b>bolhas</b>; fake news usam emoção e não têm fonte.',
+                'Prefira alternativas que mostram <b>benefícios e riscos</b>, sem extremos.'],
+            'perguntas': [
+                ['Um texto digital com links que levam o leitor a outros conteúdos, permitindo uma leitura não linear, é chamado de:', ['hipertexto', 'texto injuntivo', 'paráfrase'], 0, 'Os links fazem cada leitor seguir o próprio caminho.'],
+                ['Uma pessoa que só recebe nas redes notícias que confirmam o que ela já pensa está dentro de:', ['uma bolha criada pelos algoritmos', 'uma variação regional', 'um texto metalinguístico'], 0, 'O algoritmo mostra o que se parece com o que ela já curtiu.']],
+        },
     ],
     'teste': [
         ['Um texto em que o eu lírico expressa sua tristeza, em 1ª pessoa e com exclamações, tem predomínio da função:', ['emotiva', 'referencial', 'fática'], 0, 'O foco está no emissor e em seus sentimentos.'],
@@ -121,7 +160,7 @@ MODULOS = [{
         ['A redação do ENEM exige um texto do tipo:', ['dissertativo-argumentativo', 'narrativo', 'injuntivo'], 0, 'É preciso defender um ponto de vista com argumentos.'],
         ['A diferença entre tipo e gênero textual é que:', ['o tipo é a forma de organização do texto, e o gênero é o texto como circula na sociedade', 'são a mesma coisa', 'o gênero é sempre narrativo'], 0, 'Há poucos tipos e muitos gêneros.'],
         ['Uma charge geralmente tem como objetivo:', ['criticar um fato ou comportamento com humor', 'ensinar uma receita', 'definir uma palavra'], 0, 'Ela combina imagem, humor e crítica.'],
-        ['Um manual de instruções é um gênero em que predomina o tipo:', ['injuntivo', 'descritivo', 'narrativo'], 0, 'Orienta o leitor a realizar uma tarefa.'],
+        ['Uma postagem que viraliza com título alarmante, sem fonte e pedindo "compartilhe antes que apaguem" apresenta características de:', ['desinformação (fake news)', 'texto científico', 'linguagem metalinguística'], 0, 'Emoção, urgência e ausência de fonte são sinais de notícia falsa.'],
     ],
 }, {
     'id': 'lin2', 'numero': 2, 'nome': 'Leitura e sentido', 'sobre': 'Interpretação de texto, coesão e coerência, figuras de linguagem e textos que tentam convencer.',

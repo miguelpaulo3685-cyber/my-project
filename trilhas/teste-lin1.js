@@ -93,13 +93,13 @@ window.TESTES_MM['lin1'] = [
   "Ela combina imagem, humor e crítica."
  ],
  [
-  "Um manual de instruções é um gênero em que predomina o tipo:",
+  "Uma postagem que viraliza com título alarmante, sem fonte e pedindo \"compartilhe antes que apaguem\" apresenta características de:",
   [
-   "injuntivo",
-   "descritivo",
-   "narrativo"
+   "desinformação (fake news)",
+   "texto científico",
+   "linguagem metalinguística"
   ],
   0,
-  "Orienta o leitor a realizar uma tarefa."
+  "Emoção, urgência e ausência de fonte são sinais de notícia falsa."
  ]
 ];

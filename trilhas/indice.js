@@ -32,7 +32,7 @@ window.TRILHAS_MM = {
     'republica-velha', 'era-vargas', 'republica-1945-1964', 'golpe-64', 'ditadura-repressao', 'redemocratizacao',
     'grecia', 'roma', 'feudalismo', 'igreja-medieval', 'renascimento-reforma', 'absolutismo-iluminismo',
     'revolucao-francesa', 'revolucao-industrial', 'primeira-guerra', 'totalitarismos', 'segunda-guerra', 'guerra-fria',
-    'separacao-misturas', 'funcoes-inorganicas', 'propriedades-coligativas', 'divisao-celular', 'reproducao-embriologia', 'alavancas-torque', 'eletrostatica',
+    'separacao-misturas', 'funcoes-inorganicas', 'propriedades-coligativas', 'divisao-celular', 'reproducao-embriologia', 'alavancas-torque', 'eletrostatica', 'ondas-eletromagneticas',
     'grandes-navegacoes', 'imperialismo', 'america-pre-colombiana', 'colonizacao-america', 'independencias-america', 'africa-reinos', 'descolonizacao',
     'escala-mapas', 'coordenadas-fusos', 'projecoes-cartograficas', 'sensoriamento', 'estrutura-terra', 'relevo-brasileiro', 'solos-erosao', 'recursos-minerais',
     'clima-fatores', 'climas-brasil', 'fenomenos-climaticos', 'hidrografia', 'biomas-brasil', 'desmatamento', 'aquecimento-global', 'sustentabilidade', 'populacao-brasil', 'migracoes', 'urbanizacao', 'problemas-urbanos', 'espaco-agrario', 'industria-brasil', 'energia', 'transportes', 'globalizacao', 'blocos-economicos', 'geopolitica', 'desigualdade-mundial',
@@ -43,7 +43,8 @@ window.TRILHAS_MM = {
     'redacao-enem', 'ler-tema', 'temas-anteriores', 'introducao', 'desenvolvimento', 'conclusao', 'norma-culta', 'repertorio', 'argumentacao-redacao', 'coesao-redacao', 'proposta-intervencao', 'revisao-redacao',
     'repeticao-palavras', 'banco-conectivos',
     'virgula',
-    'pontuacao-redacao'],
+    'pontuacao-redacao',
+    'tecnologias-informacao'],
   fundo: [],
   cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 8, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8 },
   materias: {
@@ -129,8 +130,8 @@ window.TRILHAS_MM = {
       { id: 'fis5', nome: 'Calor e termodinâmica', sobre: 'Temperatura, trocas de calor e máquinas térmicas.', teste: true, aulas: [
         ['calor-temperatura', 'Calor, temperatura e propagação', '🌡️'], ['calorimetria', 'Calorimetria e mudanças de estado', '🧊'],
         ['termodinamica', 'Gases e máquinas térmicas', '🚂']] },
-      { id: 'fis6', nome: 'Ondas e óptica', sobre: 'Som, luz, espelhos, lentes e a visão.', teste: true, aulas: [
-        ['ondas-som', 'Ondas e som', '🔊'], ['luz-espelhos', 'Luz, reflexão e espelhos', '🪞'], ['lentes-visao', 'Refração, lentes e visão', '👓']] },
+      { id: 'fis6', nome: 'Ondas e óptica', sobre: 'Som, ondas eletromagnéticas, luz, espelhos, lentes e a visão.', teste: true, aulas: [
+        ['ondas-som', 'Ondas e som', '🔊'], ['ondas-eletromagneticas', 'Ondas eletromagnéticas', '📶'], ['luz-espelhos', 'Luz, reflexão e espelhos', '🪞'], ['lentes-visao', 'Refração, lentes e visão', '👓']] },
       { id: 'fis7', nome: 'Eletricidade e magnetismo', sobre: 'O tema de Física que mais cai: circuitos, consumo e geradores.', teste: true, aulas: [
         ['circuitos', 'Corrente, resistência e circuitos', '🔌'], ['consumo-energia', 'Potência elétrica e conta de luz', '🧾'],
         ['magnetismo', 'Magnetismo e geradores', '🧲'], ['eletrostatica', 'Eletrostática, raios e para-raios', '⚡']] }
@@ -196,7 +197,7 @@ window.TRILHAS_MM = {
     // </gerado:sociologia>,
     // <gerado:linguagens> (ferramentas-aulas/gerar-aulas.py: não edite à mão)
     linguagens: { nome: 'Linguagens', icone: '📖', modulos: [
-      { id: 'lin1', nome: 'Língua e comunicação', sobre: 'Funções da linguagem, variação linguística e gêneros textuais.', teste: true, aulas: [['funcoes-linguagem', 'Funções da linguagem', '📡'], ['variacao-linguistica', 'Variação linguística', '🗣️'], ['generos-textuais', 'Gêneros e tipos textuais', '📝']] },
+      { id: 'lin1', nome: 'Língua e comunicação', sobre: 'Funções da linguagem, variação linguística, gêneros textuais e tecnologias da informação.', teste: true, aulas: [['funcoes-linguagem', 'Funções da linguagem', '📡'], ['variacao-linguistica', 'Variação linguística', '🗣️'], ['generos-textuais', 'Gêneros e tipos textuais', '📝'], ['tecnologias-informacao', 'Tecnologias da informação e comunicação', '🌐']] },
       { id: 'lin2', nome: 'Leitura e sentido', sobre: 'Interpretação de texto, coesão e coerência, figuras de linguagem e textos que tentam convencer.', teste: true, aulas: [['interpretacao-texto', 'Interpretação de texto', '🔍'], ['coesao-coerencia', 'Coesão e coerência', '🧩'], ['figuras-de-linguagem', 'Figuras de linguagem', '💬'], ['propaganda-argumentacao', 'Propaganda e argumentação', '📣']] },
       { id: 'lin3', nome: 'Gramática no texto', sobre: 'Pronomes e referência, conectivos e pontuação: a gramática que o ENEM cobra.', teste: true, aulas: [['pronomes-referencia', 'Pronomes e referência', '👆'], ['conectivos', 'Conectivos e relações de sentido', '🔀'], ['pontuacao', 'Pontuação e sentido', '❗']] },
       { id: 'lin4', nome: 'Literatura: das origens ao Romantismo', sobre: 'Quinhentismo, Barroco, Arcadismo e Romantismo.', teste: true, aulas: [['quinhentismo-barroco', 'Quinhentismo e Barroco', '⛪'], ['arcadismo', 'Arcadismo', '🐑'], ['romantismo', 'Romantismo', '🌹']] },
