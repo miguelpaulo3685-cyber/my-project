@@ -78,10 +78,11 @@
   function criarSequencia(semente) {
     const fluxos = {};
     return function proxima(nivel) {
-      const f = fluxos[nivel] || (fluxos[nivel] = { r: aleatorioCom((semente ^ Math.imul(nivel, 0x9E3779B1)) >>> 0), ultima: null });
+      const f = fluxos[nivel] || (fluxos[nivel] = { r: aleatorioCom((semente ^ Math.imul(nivel, 0x9E3779B1)) >>> 0), recentes: [] });
       let conta = NIVEIS[nivel - 1].gerar(f.r);
-      for (let i = 0; i < 5 && conta[0] === f.ultima; i++) conta = NIVEIS[nivel - 1].gerar(f.r);
-      f.ultima = conta[0];
+      for (let i = 0; i < 30 && f.recentes.includes(conta[0]); i++) conta = NIVEIS[nivel - 1].gerar(f.r);
+      f.recentes.push(conta[0]);
+      if (f.recentes.length > 12) f.recentes.shift();
       return conta;
     };
   }
@@ -119,11 +120,14 @@
   const FATOR_DO_RITMO = { normal: 1, turbo: 0.6 };
 
   const teto = f => Math.round(5 * Math.pow(1.122, f));
+  const FAIXAS_MULT = [
+    [1, 2, 3, 2, 9], [2, 3, 5, 2, 9], [3, 4, 6, 3, 9], [4, 5, 7, 3, 9], [5, 6, 8, 3, 9], [6, 7, 9, 3, 9],
+    [7, 3, 9, 4, 9], [8, 6, 9, 6, 9], [11, 10, 12, 2, 9], [16, 11, 15, 2, 5], [21, 13, 20, 3, 6],
+    [26, 15, 30, 3, 9], [31, 20, 50, 3, 9], [36, 11, 20, 11, 15], [41, 15, 40, 11, 20], [46, 20, 91, 11, 31]];
   function faixaMult(f) {
-    if (f <= 8) return [2, f + 1, 2, 10];
-    if (f <= 16) return [2, 12, 2, 12];
-    if (f <= 30) return [11, 9 + (f - 16) * 3, 3, 9];
-    return [12, 51 + (f - 30) * 2, 11, 11 + (f - 30)];
+    let faixa = FAIXAS_MULT[0];
+    for (const x of FAIXAS_MULT) if (f >= x[0]) faixa = x;
+    return faixa.slice(1);
   }
 
   const PISTAS = [
@@ -164,6 +168,19 @@
   ];
   const PISTA_POR_ID = Object.fromEntries(PISTAS.map(p => [p.id, p]));
 
+  const chaveDaConta = texto => (/^\d+ × \d+$/.test(texto) ? texto.split(' × ').sort().join(' × ') : texto);
+  function contasDaFase(id, f, r, evitar) {
+    const gerar = PISTA_POR_ID[id].gerar, usadas = new Set(), lista = [];
+    const fora = evitar instanceof Set ? evitar : new Set();
+    while (lista.length < CONTAS_POR_FASE) {
+      let c = gerar(r, f);
+      for (let i = 0; i < 40 && (usadas.has(chaveDaConta(c[0])) || (i < 20 && fora.has(chaveDaConta(c[0])))); i++) c = gerar(r, f);
+      usadas.add(chaveDaConta(c[0]));
+      lista.push(c);
+    }
+    return lista;
+  }
+
   function tempoNaPista(id, f, ritmo) {
     if (!FATOR_DO_RITMO[ritmo]) return null;
     const base = { soma: 6 + f * 0.14, subtracao: 6 + f * 0.14, multiplicacao: 7 + f * 0.2, divisao: 7 + f * 0.2, misturadas: 10 + f * 0.2 }[id];
@@ -203,7 +220,7 @@
 
   const api = {
     POR_NIVEL, VIDAS, TEMPO_POR_NIVEL, tempoDaConta, MAX_ACERTOS, NIVEIS, nivelDe, aleatorioCom, criarSequencia, EMBLEMAS, emblemasDaPartida, partidaValida, lerDesafio, linkDoDesafio,
-    FASES, CONTAS_POR_FASE, PARA_PASSAR, RITMOS, PISTAS, faixaMult, tempoNaPista, estrelasDaFase, limparProgresso, juntarProgresso, fasesPassadas, faseLiberada, estrelasDaPista, totalDeEstrelas
+    FASES, CONTAS_POR_FASE, PARA_PASSAR, RITMOS, PISTAS, faixaMult, contasDaFase, chaveDaConta, tempoNaPista, estrelasDaFase, limparProgresso, juntarProgresso, fasesPassadas, faseLiberada, estrelasDaPista, totalDeEstrelas
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
@@ -301,7 +318,7 @@
   let conta = null;
   const j = {
     modo: 'corrida', fase: 'inicio', semente: 0, proxima: null, acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS,
-    pista: null, nFase: 1, ritmo: 'normal', r: null, feitas: 0, certas: 0, marcas: [], tempoAtivo: 0, contaDesde: 0,
+    pista: null, nFase: 1, ritmo: 'normal', lista: [], jogadas: {}, feitas: 0, certas: 0, marcas: [], tempoAtivo: 0, contaDesde: 0,
     texto: '', resposta: 0, digitado: '', fimEm: 0, duracao: 0, quadro: 0, limpar: 0
   };
   j.ritmo = RITMOS.includes(lerLocal().ritmo) ? lerLocal().ritmo : 'normal';
@@ -446,7 +463,10 @@
   }
 
   function comecarFase(id, n) {
-    Object.assign(j, { modo: 'pista', fase: 'contagem', pista: id, nFase: n, r: aleatorioCom(novaSemente()), feitas: 0, certas: 0, marcas: [], erros: 0, digitado: '', ultima: null, tempoAtivo: 0 });
+    Object.assign(j, { modo: 'pista', fase: 'contagem', pista: id, nFase: n, feitas: 0, certas: 0, marcas: [], erros: 0, digitado: '', tempoAtivo: 0 });
+    const anterior = j.jogadas[`${id}-${n}`] || new Set();
+    j.lista = contasDaFase(id, n, aleatorioCom(novaSemente()), anterior);
+    j.jogadas[`${id}-${n}`] = new Set(j.lista.map(c => chaveDaConta(c[0])));
     prepararTela();
     $('nivel').textContent = `${PISTA_POR_ID[id].nome}, fase ${n}`;
     $('segundos').textContent = tempoNaPista(id, n, j.ritmo) || '';
@@ -456,10 +476,7 @@
 
   function proximaConta() {
     if (j.modo === 'pista') {
-      let c = PISTA_POR_ID[j.pista].gerar(j.r, j.nFase);
-      for (let i = 0; i < 5 && c[0] === j.ultima; i++) c = PISTA_POR_ID[j.pista].gerar(j.r, j.nFase);
-      [j.texto, j.resposta] = c;
-      j.ultima = j.texto;
+      [j.texto, j.resposta] = j.lista[j.feitas];
       const s = tempoNaPista(j.pista, j.nFase, j.ritmo);
       j.duracao = s ? s * 1000 : 0;
     } else {

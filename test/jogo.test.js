@@ -197,3 +197,26 @@ test('pistas: o servidor junta o progresso do aparelho com o da conta', async ()
   assert.deepStrictEqual(r, { soma: { estrelas: [3, 2, 2] } });
   assert.deepStrictEqual(salvo, r);
 });
+
+test('pistas: as 10 contas de uma fase não se repetem e mudam quando a pessoa repete a fase', () => {
+  for (const p of j.PISTAS) {
+    for (let f = 1; f <= j.FASES; f++) {
+      const lista = j.contasDaFase(p.id, f, j.aleatorioCom(f * 17 + 3));
+      assert.strictEqual(lista.length, j.CONTAS_POR_FASE);
+      assert.strictEqual(new Set(lista.map(c => j.chaveDaConta(c[0]))).size, j.CONTAS_POR_FASE, `${p.id} f${f}: ${lista.map(c => c[0])}`);
+    }
+  }
+  const primeira = j.contasDaFase('multiplicacao', 3, j.aleatorioCom(1));
+  const segunda = j.contasDaFase('multiplicacao', 3, j.aleatorioCom(2), new Set(primeira.map(c => j.chaveDaConta(c[0]))));
+  const iguais = segunda.filter(c => primeira.some(x => j.chaveDaConta(x[0]) === j.chaveDaConta(c[0]))).length;
+  assert.ok(iguais <= 3, `repetiu ${iguais}`);
+});
+
+test('pistas: a multiplicação sobe aos poucos, sem 1 × 1 e sem fator de 3 algarismos', () => {
+  for (let f = 1; f <= j.FASES; f++) {
+    const [a1, a2, b1, b2] = j.faixaMult(f);
+    assert.ok(a1 >= 2 && b1 >= 2 && a2 < 100 && b2 < 100, `f${f}`);
+  }
+  assert.ok(j.faixaMult(2)[1] <= 5 && j.faixaMult(10)[1] <= 12, 'começo leve');
+  assert.deepStrictEqual(j.faixaMult(50), [20, 91, 11, 31]);
+});
