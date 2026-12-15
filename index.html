@@ -10120,7 +10120,12 @@ function desenharRumo() {
   const alvo = document.getElementById('tela-rumo');
   const cabecalho = `<div class="cabecalho-secao"><h1>🎯 Rumo ao curso</h1>
     <p>Sua nota contra a nota de corte do curso que você quer. Cada treino, simulado e redação mexe na barra.</p></div>`;
-  if (!rumo.meta || editandoRumo) { alvo.innerHTML = cabecalho + htmlEscolherRumo(); return; }
+  if (!rumo.meta || editandoRumo) {
+    alvo.innerHTML = cabecalho + htmlEscolherRumo();
+    const f = alvo.querySelector('.form-rumo');
+    if (f && f.curso.value) preencherOfertasRumo(f);
+    return;
+  }
   const r = rumo;
   const partes = (r.partes_detalhe || []).map(p => {
     const [nome, areaFront] = PARTES_RUMO[p.parte] || [p.parte, null];
@@ -10174,12 +10179,15 @@ function htmlEscolherRumo() {
         <option value="">Escolha…</option>
         ${cursos.map(c => `<option value="${c.id}" data-corte="${c.corte}"${c.id === m.curso ? ' selected' : ''}>${escapar(c.nome)}</option>`).join('')}
       </select></label>
+    <label>Universidade e campus (opcional)
+      <select name="oferta" onchange="escolherOfertaRumo(this.form)" disabled><option value="">Escolha o curso primeiro</option></select></label>
+    <label>Modalidade
+      <select name="modalidade" onchange="escolherOfertaRumo(this.form, true)" disabled><option value="ampla">Ampla concorrência</option></select></label>
     <label>Faculdade (opcional)
       <input name="faculdade" maxlength="60" placeholder="Ex.: UFMG, USP, UFPE" value="${escapar(m.faculdade || '')}"></label>
     <label>Nota de corte
       <input name="nota_corte" type="number" min="300" max="1000" required value="${m.nota_corte || (atual ? atual.corte : '')}"></label>
-    <p class="pista" style="margin:0">A nota da lista é uma média aproximada das federais no SISU (ampla concorrência).
-      Se souber a da sua faculdade, troque aqui.</p>
+    <p class="pista" style="margin:0" id="pista-corte-rumo">Escolha a universidade para usar a nota de corte real do SISU. Sem universidade, a nota é uma média aproximada das federais (ampla concorrência).</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="acao" type="submit">Salvar meta</button>
       ${rumo.meta ? `<button class="acao discreta" type="button" onclick="editandoRumo = false; desenharRumo()">Cancelar</button>
@@ -10190,6 +10198,64 @@ function htmlEscolherRumo() {
 function sugerirCorteRumo(sel) {
   const corte = sel.selectedOptions[0] && sel.selectedOptions[0].dataset.corte;
   if (corte) sel.form.nota_corte.value = corte;
+  preencherOfertasRumo(sel.form);
+}
+
+// Notas de corte reais do SISU (o mesmo arquivo do simulador), baixadas só quando o aluno escolhe o curso.
+let sisuRumo = null;
+async function dadosSisuRumo() {
+  if (!sisuRumo) sisuRumo = fetch('sisu/dados.json').then(r => r.json()).then(d => {
+    for (const o of d.ofertas) {
+      if (!o.m) continue;
+      o.modalidades = o.m.map(x => x[0]); o.cortes = {}; o.antes = {};
+      for (const [mod, corte, antes] of o.m) { if (corte) o.cortes[mod] = corte; if (antes) o.antes[mod] = antes; }
+    }
+    return d;
+  }).catch(e => { sisuRumo = null; throw e; });
+  return sisuRumo;
+}
+
+const NOME_CURTO_MODALIDADE = {
+  ampla: 'Ampla concorrência', LI_EP: 'Escola pública', LB_EP: 'Escola pública, baixa renda',
+  LI_PPI: 'Escola pública, pretos, pardos ou indígenas', LB_PPI: 'Escola pública, baixa renda, pretos, pardos ou indígenas',
+  LI_PP: 'Escola pública, pretos ou pardos', LB_PP: 'Escola pública, baixa renda, pretos ou pardos',
+  LI_I: 'Escola pública, indígenas', LB_I: 'Escola pública, baixa renda, indígenas',
+  LI_Q: 'Escola pública, quilombolas', LB_Q: 'Escola pública, baixa renda, quilombolas',
+  LI_PCD: 'Escola pública, pessoa com deficiência', LB_PCD: 'Escola pública, baixa renda, pessoa com deficiência'
+};
+const nomeModalidadeRumo = (d, mod) => NOME_CURTO_MODALIDADE[mod] || ((d.modalidades[mod] || mod).slice(0, 70) + ((d.modalidades[mod] || '').length > 70 ? '…' : ''));
+
+async function preencherOfertasRumo(form) {
+  const sel = form.oferta;
+  sel.disabled = true; form.modalidade.disabled = true;
+  if (!form.curso.value) { sel.innerHTML = '<option value="">Escolha o curso primeiro</option>'; return; }
+  sel.innerHTML = '<option value="">Carregando…</option>';
+  let d;
+  try { d = await dadosSisuRumo(); } catch (e) { sel.innerHTML = '<option value="">Não consegui carregar agora</option>'; return; }
+  const lista = d.ofertas.filter(o => o.curso === form.curso.value && Object.keys(o.cortes).length)
+    .sort((a, b) => a.uf.localeCompare(b.uf) || a.ies.localeCompare(b.ies) || a.campus.localeCompare(b.campus, 'pt-BR'));
+  const porUf = {};
+  for (const o of lista) (porUf[o.uf] = porUf[o.uf] || []).push(o);
+  sel.innerHTML = `<option value="">Nenhuma (usar a média aproximada)</option>` + Object.entries(porUf).map(([uf, os]) =>
+    `<optgroup label="${escapar(uf)}">${os.map(o => `<option value="${escapar(o.id)}">${escapar(`${o.ies} – ${o.campus} (${o.turno})${o.cortes.ampla ? ` · corte ${o.cortes.ampla}` : ''}`)}</option>`).join('')}</optgroup>`).join('');
+  sel.disabled = !lista.length;
+}
+
+async function escolherOfertaRumo(form, mudouModalidade) {
+  const d = await dadosSisuRumo().catch(() => null);
+  const o = d && d.ofertas.find(x => x.id === form.oferta.value);
+  const pista = document.getElementById('pista-corte-rumo');
+  if (!o) { form.modalidade.disabled = true; pista.textContent = 'Sem universidade, a nota é uma média aproximada das federais (ampla concorrência).'; return; }
+  if (!mudouModalidade) {
+    const mods = o.modalidades.filter(m => o.cortes[m]);
+    form.modalidade.innerHTML = mods.map(m => `<option value="${escapar(m)}">${escapar(nomeModalidadeRumo(d, m))}</option>`).join('');
+    form.modalidade.value = mods.includes('ampla') ? 'ampla' : mods[0];
+    form.modalidade.disabled = mods.length < 2;
+  }
+  const mod = form.modalidade.value, corte = o.cortes[mod], antes = o.antes[mod];
+  form.nota_corte.value = Math.round(corte);
+  form.faculdade.value = `${o.ies} - ${o.campus} (${o.turno})`.replace(/[^\p{L}\p{N} .,'()&/-]/gu, '').slice(0, 60);
+  pista.innerHTML = `Nota de corte do ${escapar(d.referencia)}: <b>${String(corte).replace('.', ',')}</b>${antes ? ` (no SISU ${d.ano_anterior}: ${String(antes).replace('.', ',')}${corte > antes ? ', subiu' : corte < antes ? ', desceu' : ''})` : ''}. Muda todo ano: use como referência, não como garantia.`;
 }
 
 async function salvarRumo(ev) {

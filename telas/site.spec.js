@@ -135,3 +135,18 @@ test('telas sem conta abrem sem erro', async ({ page }) => {
   await expect(page.locator('#tela-arena')).toBeVisible();
   expect(erros).toEqual([]);
 });
+
+test('simulador do SISU: nota de corte de 2026, comparação com 2025 e concorrência', async ({ page }) => {
+  const erros = await preparar(page);
+  await page.goto('/sisu.html');
+  for (const [id, v] of [['red', '820'], ['lin', '700'], ['hum', '710'], ['nat', '690'], ['mat', '760']]) await page.fill(`#nota-${id}`, v);
+  await page.selectOption('#f-uf', 'CE');
+  await page.selectOption('#f-ies', 'UFC');
+  const curso = await page.$$eval('#f-curso option', os => os.find(o => o.textContent.startsWith('Ciência da Computação (Fortaleza'))?.value);
+  await page.selectOption('#f-curso', curso);
+  const cartao = page.locator('#resultado .cartao.destaque');
+  await expect(cartao).toContainText('775,58');
+  await expect(cartao).toContainText('765,82');
+  await expect(cartao).toContainText('2.009 inscritos');
+  expect(erros).toEqual([]);
+});

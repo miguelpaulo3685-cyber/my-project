@@ -109,11 +109,29 @@
     return notas;
   }
 
+  // dados.json vem compacto (m = [[modalidade, corte, corte do ano anterior, vagas, inscritos], ...]).
+  function expandir(d) {
+    for (const o of d.ofertas) {
+      if (!o.m) continue;
+      o.nome_ies = (d.ies || {})[o.ies] || o.ies;
+      o.modalidades = o.m.map(x => x[0]);
+      o.cortes = {}; o.antes = {}; o.vagas = {}; o.inscritos = {};
+      for (const [mod, corte, antes, vagas, inscritos] of o.m) {
+        if (corte) o.cortes[mod] = corte;
+        if (antes) o.antes[mod] = antes;
+        if (vagas) o.vagas[mod] = vagas;
+        if (inscritos) o.inscritos[mod] = inscritos;
+      }
+      delete o.m;
+    }
+    return d;
+  }
+
   function formatar(n) {
     return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: n % 1 ? 1 : 0, maximumFractionDigits: 2 });
   }
 
-  const calculo = { AREAS, lerNota, mediaSimples, recomendacao, notasDosSimuladosLocais, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
+  const calculo = { expandir, AREAS, lerNota, mediaSimples, recomendacao, notasDosSimuladosLocais, mediaPonderada, faltasNosMinimos, ondeRendeMais, pontosQueFaltam, avaliar, ondePassaria, formatar };
   if (typeof module !== 'undefined' && module.exports) { module.exports = calculo; return; }
 
   const $ = id => document.getElementById(id);
@@ -210,8 +228,6 @@
   let listaAberta = false;
   const semAcento = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-  const comCorte = () => [...new Set(dados.ofertas.filter(o => o.cortes && Object.keys(o.cortes).length).map(o => o.ies))];
-
   let espera = null;
   const agendarDesenho = () => { clearTimeout(espera); espera = setTimeout(() => desenhar(false), 150); };
 
@@ -227,17 +243,25 @@
     if (oferta) {
       const r = avaliar(notas, oferta, mod);
       const nomeMod = dados.modalidades[mod] || mod;
+      const antes = (oferta.antes || {})[mod], vagas = (oferta.vagas || {})[mod], inscritos = (oferta.inscritos || {})[mod];
+      const mudou = r.corte != null && antes ? Math.round((r.corte - antes) * 100) / 100 : null;
+      const pesosDe = oferta.pesos_ref === 'sem pesos publicados'
+        ? 'Os pesos deste curso ainda não foram publicados: a conta usa peso igual nas 5 áreas.'
+        : `Pesos e notas mínimas do ${escapar(oferta.pesos_ref || `SISU ${dados.pesos_ano || ''}`)}; podem mudar um pouco no próximo SISU.`;
       html += `<section class="cartao destaque ${r.corte == null ? '' : r.passaria ? 'bom' : 'ruim'}">
         <h2>${escapar(oferta.nome_curso)} – ${escapar(oferta.ies)} (${escapar(oferta.campus)})</h2>
         <p class="pequeno">${escapar(nomeMod)}${oferta.bonus ? ` · esta faculdade tem bônus de até ${formatar(oferta.bonus)}% para alguns candidatos` : ''} · pesos ${AREAS.map((a, i) => `${a.nome.split(' ').pop()} ${oferta.pesos[i]}`).join(', ')}</p>
         <div class="numeros">
           <div><span>Nota bruta (média simples)</span><b>${formatar(r.bruta)}</b><small>as 5 notas somadas ÷ 5</small></div>
           <div class="principal"><span>Com os pesos deste curso</span><b>${formatar(r.media)}</b><small>é esta que o SISU usa</small></div>
-          <div><span>Nota de corte</span><b>${r.corte == null ? '—' : formatar(r.corte)}</b>${r.corte == null ? '' : `<small>${escapar(oferta.corte_ref || dados.referencia)}</small>`}</div>
+          <div><span>Nota de corte</span><b>${r.corte == null ? '—' : formatar(r.corte)}</b>${r.corte == null ? '' : `<small>${escapar(oferta.corte_ref || dados.referencia)}, chamada regular</small>`}</div>
         </div>
         <p class="pequeno">${r.media === r.bruta ? 'Neste curso todas as notas pesam igual: as duas médias são iguais.'
           : `Os pesos deste curso ${r.media > r.bruta ? 'sobem' : 'descem'} a sua nota em <b>${formatar(Math.abs(Math.round((r.media - r.bruta) * 100) / 100))} pontos</b>.`}</p>
-        ${r.corte == null ? `<p>Ainda não temos a nota de corte ${Object.keys(oferta.cortes || {}).length ? 'desta modalidade' : 'desta faculdade'}. ${comCorte().length ? `Por enquanto ela está disponível para: ${comCorte().map(escapar).join(', ')}.` : ''} As outras entram em janeiro, com o SISU 2027.</p>`
+        ${mudou != null ? `<p class="pequeno">No SISU ${dados.ano_anterior} a nota de corte foi ${formatar(antes)}: ${mudou > 0 ? `<b>subiu ${formatar(mudou)} pontos</b>. Mire um pouco acima da última nota.` : mudou < 0 ? `desceu ${formatar(-mudou)} pontos.` : 'ficou igual.'}</p>` : ''}
+        ${vagas && inscritos ? `<p class="pequeno">Concorrência no SISU ${dados.ano || ''}: ${formatar(inscritos)} inscritos para ${formatar(vagas)} ${vagas === 1 ? 'vaga' : 'vagas'} nesta modalidade (${formatar(Math.round(inscritos / vagas * 10) / 10)} por vaga).</p>` : ''}
+        <p class="pequeno">${pesosDe} A nota de corte muda todo ano: use como referência, não como garantia.</p>
+        ${r.corte == null ? `<p>Esta modalidade não teve nota de corte no SISU ${dados.ano || ''} (menos inscritos que vagas, ou nenhum classificado). Escolha outra modalidade ou compare com a ampla concorrência.</p>`
           : r.passaria ? `<p class="veredito">Com essas notas você entraria, com ${formatar(r.diferenca)} pontos de folga.</p>`
           : `<p class="veredito">Faltariam ${formatar(Math.max(0, -r.diferenca))} pontos na média.</p>`}
         ${r.faltas.length ? `<p class="aviso">Atenção: a faculdade exige ${r.faltas.map(escapar).join('; ')}.</p>` : ''}
@@ -268,7 +292,7 @@
     const modLista = doLugar.some(o => o.cortes[mod] != null) ? mod : 'ampla';
     const lista = ondePassaria(notas, dados.ofertas, modLista, uf);
     html += `<section class="cartao"><h2>Onde você entraria ${uf ? `em ${escapar(uf)}` : ''}</h2>
-      <p class="pequeno">${escapar(dados.modalidades[modLista] || modLista)}. Só faculdades com nota de corte: ${[...new Set(doLugar.map(o => o.ies))].map(escapar).join(', ')}. Do mais disputado (folga pequena: arriscado, o corte muda todo ano) ao mais tranquilo.</p>
+      <p class="pequeno">${escapar(dados.modalidades[modLista] || modLista)}. ${[...new Set(doLugar.map(o => o.ies))].length} instituições com nota de corte do ${escapar(dados.referencia)}. Do mais disputado (folga pequena: arriscado, o corte muda todo ano) ao mais tranquilo.</p>
       ${lista.length ? `<ul class="lista">${lista.slice(0, 5).map(itemDaLista).join('')}</ul>${lista.length > 5 ? `
       <details class="ver-todos"${listaAberta ? ' open' : ''}>
         <summary>Ver todos os ${lista.length} cursos</summary>
@@ -283,7 +307,7 @@
 
   async function iniciar() {
     try {
-      dados = await (await fetch('sisu/dados.json', { cache: 'no-cache' })).json();
+      dados = expandir(await (await fetch('sisu/dados.json', { cache: 'no-cache' })).json());
     } catch (e) {
       $('resultado').innerHTML = '<p class="aviso">Não consegui carregar os dados agora. Recarregue a página.</p>';
       return;
