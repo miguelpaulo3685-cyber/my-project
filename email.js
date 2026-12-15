@@ -1,6 +1,7 @@
 const nodemailer = require('nodemailer');
 const axios = require('axios');
 
+// Endereço onde o site está publicado. Os links dos e-mails apontam para cá,
 // e nunca para um endereço vindo do navegador: senão alguém poderia pedir a
 // redefinição da senha de outra pessoa com um link para um site falso.
 const SITE_URL = (process.env.SITE_URL || 'https://mmestudos.com.br/').replace(/\/?$/, '/');
@@ -10,6 +11,9 @@ const emProducao = process.env.NODE_ENV === 'production' || Boolean(process.env.
 const remetente = process.env.EMAIL_REMETENTE ||
   (String(process.env.SMTP_USER || '').includes('@') ? `M&M Estudos <${process.env.SMTP_USER}>` : '');
 
+// Dois jeitos de enviar:
+// - Brevo, pela API HTTPS. O plano grátis do Render bloqueia as portas de
+//   SMTP, mas não HTTPS. Tem prioridade quando BREVO_API_KEY existe.
 // - SMTP genérico (Gmail com senha de app, Resend etc.).
 const usaBrevo = Boolean(process.env.BREVO_API_KEY);
 const usaSmtp = !usaBrevo && Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);

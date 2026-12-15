@@ -78,6 +78,7 @@ app.use((req, res, next) => {
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
   });
   // Respostas da API podem ter token de sessão ou dados da conta: nada de
+  // guardar em cache do navegador ou de proxies no caminho.
   if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
   next();
 });
@@ -128,6 +129,7 @@ function exigirAdmin(req, res, next) {
 
 
 // Le o token do cabecalho e descobre quem esta falando. Nao bloqueia:
+// as rotas que exigem login usam exigirLogin.
 const SQL_ULTIMO_ACESSO = `UPDATE usuarios SET ultimo_acesso = NOW()
   WHERE id = $1 AND (ultimo_acesso IS NULL OR ultimo_acesso < NOW() - INTERVAL '15 minutes')`;
 
@@ -246,6 +248,7 @@ app.post('/api/auth/login', async (req, res) => {
     const usuario = rows[0];
 
     // Mesma resposta para e-mail inexistente e senha errada: dizer qual dos
+    // dois falhou entregaria para um estranho quais e-mails tem conta aqui.
     const ok = usuario
       ? await auth.senhaConfere(String(senha || ''), usuario.senha_hash)
       : await auth.gastarTempoDeConferencia(String(senha || ''));
@@ -267,7 +270,9 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
+// Entrar com Google. Se o e-mail ainda não tem conta, ela é criada na hora,
 // sem senha (dá para criar uma depois em "Esqueci minha senha"). O e-mail já
+// vem verificado pelo Google. Fica desligado sem GOOGLE_CLIENT_ID.
 app.post('/api/auth/google', freioGoogle, async (req, res) => {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   if (!clientId) return res.status(503).json({ error: 'O login com Google ainda não está ativado.' });
@@ -281,6 +286,7 @@ app.post('/api/auth/google', freioGoogle, async (req, res) => {
     if (id) {
       await pool.query('UPDATE usuarios SET email_verificado = TRUE WHERE id = $1', [id]);
     } else {
+      // Quem cria a conta pelo botão vê, logo abaixo dele, que está aceitando
       // os Termos e a Política de Privacidade.
       const { rows } = await pool.query(
         `INSERT INTO usuarios (username, email, email_verificado, termos_aceitos_em)
@@ -309,6 +315,7 @@ app.post('/api/auth/google', freioGoogle, async (req, res) => {
 });
 
 // O site chama esta rota ao abrir: se o token guardado ainda vale, a pessoa
+// volta já logada.
 app.get('/api/auth/eu', (req, res) => {
   if (!req.usuario) return res.status(401).json({ error: 'Sessão expirada ou inexistente.' });
   const { foto_id, ...usuario } = req.usuario;
@@ -337,6 +344,7 @@ async function criarTokenEmail(usuarioId, tipo, horas) {
 }
 
 // Gasta o token numa única operação: dois cliques no mesmo link não
+// conseguem usá-lo duas vezes.
 async function gastarTokenEmail(token, tipo) {
   const { rows } = await pool.query(
     `UPDATE tokens_email SET usado_em = NOW()
@@ -388,6 +396,7 @@ app.post('/api/auth/redefinir', freioLinkIp, async (req, res) => {
       return res.status(400).json({ error: 'Esse link expirou ou já foi usado. Peça um novo em "Esqueci minha senha".' });
     }
 
+    // Quem chegou aqui provou que lê esse e-mail, então ele fica confirmado.
     // As outras sessões caem: se alguém tinha a senha antiga, perde o acesso.
     const { rows } = await pool.query(
       `UPDATE usuarios SET senha_hash = $1, email_verificado = TRUE WHERE id = $2
@@ -433,6 +442,8 @@ app.post('/api/auth/reenviar-confirmacao', exigirLogin, freioReenvio, async (req
 
 // Exclusão pedida pela própria pessoa (direito garantido pela LGPD). Pede a
 // senha de novo: um celular esquecido aberto não pode apagar a conta de alguém.
+// As respostas ficam, mas sem dono (usuario_id vira NULL): anônimas, seguem
+// servindo para medir a dificuldade das questões.
 app.delete('/api/conta', exigirLogin, async (req, res) => {
   const chaveDoFreio = `${req.ip}:${req.usuario.email}`;
   if (auth.freioDeSenha.bloqueado(chaveDoFreio)) {
@@ -459,12 +470,18 @@ app.delete('/api/conta', exigirLogin, async (req, res) => {
   }
 });
 
+// Configurações públicas que o site precisa saber ao abrir. O client ID do
 // Google não é segredo: ele aparece na página de qualquer site com o botão.
 app.get('/api/config', (req, res) => {
   res.json({ google_client_id: process.env.GOOGLE_CLIENT_ID || null, ia_redacao: require('./correcao-ia').ligada(), ia_explicacao: require('./explicacao-ia').ligada() });
 });
 
+// ================== HEALTH CHECK ==================
+// Responde 200 mesmo sem banco: o Render usa esta rota para saber se o
+// servico esta de pe, e derrubar o site inteiro por causa do banco e pior.
+// Só consulta o banco com ?banco=1 (o site pede isso ao abrir). O Render e o
 // UptimeRobot chamam sem o parâmetro: se consultassem, o Neon nunca hibernaria
+// e a cota mensal de computação do plano grátis acabaria.
 app.get('/api/health', async (req, res) => {
   if (req.query.banco !== '1') return res.json({ status: 'ok' });
   try {
@@ -1088,6 +1105,8 @@ app.post('/api/posts', exigirLogin, freioPosts, async (req, res) => {
       if (!acesso.postar) return res.status(403).json({ error: 'Entre no grupo para publicar nele.' });
     }
     // O autor vem da sessão, nunca do que o navegador mandou: senão qualquer
+    // um poderia publicar no nome de outra pessoa. usuario_id guarda o nome
+    // exibido; autor_id liga o post à conta, para ele sumir junto com ela.
     const result = await pool.query(
       `INSERT INTO posts (usuario_id, autor_id, conteudo, grupo_id, created_at)
        VALUES ($1, $2, $3, $4, NOW())

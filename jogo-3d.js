@@ -72,6 +72,7 @@
     const ponta = new THREE.CylinderGeometry(0.255, 0.39, 0.14, 40, 1, true); ponta.rotateX(Math.PI / 2);
     add(ponta, laranja, 0, 0, 1.3, 0.8);
     const cab = add(new THREE.SphereGeometry(0.3, 28, 18), vidro, 0, 0.27, 0.72); cab.scale.set(0.72, 0.58, 1.9);
+    // Asas delta (extrudadas com chanfro) e a ponteira laranja.
     // Cada asa é desenhada já do seu lado (espelhar com escala inverteria a luz de uma delas).
     const geoDaAsa = lado => {
       const a = new THREE.Shape(); a.moveTo(lado * 0.3, 0.75); a.lineTo(lado * 2.05, -1.05); a.lineTo(lado * 2.1, -1.42); a.lineTo(lado * 0.3, -1.5); a.closePath();
@@ -267,6 +268,8 @@
     });
   }
   // ---- 4. Bloom (brilho que "estoura"): a cena é desenhada numa imagem com cores acima de 1, só o que passa de 1
+  // (fogo, luzes, centro das estrelas) é borrado em meia e em um quarto da resolução e somado de volta.
+  // Só em notebook/PC (mouse e tela larga) com WebGL2; ?bloom=0 ou ?bloom=1 força.
   const querBloom = (() => {
     const pedido = new URLSearchParams(location.search).get('bloom');
     if (pedido === '0' || pedido === '1') return pedido === '1';

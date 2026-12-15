@@ -3038,6 +3038,7 @@
   </style>
   <script>
     // Decide antes de desenhar a página se a tela de entrada aparece. Depois
+    // seria tarde: quem já tem conta veria a tela piscar ao abrir o site.
     try {
       const p = new URLSearchParams(location.search);
       let semConta = sessionStorage.getItem('mm_sem_conta');
@@ -4004,6 +4005,7 @@ const API_URL = ['localhost', '127.0.0.1'].includes(location.hostname)
 const SEM_SERVIDOR = 'Não consegui falar com o servidor. Ele pode estar acordando (leva até 1 minuto) ou fora do ar. Tente de novo daqui a pouco.';
 
 // Ícones desenhados em SVG: emoji muda de desenho em cada sistema e
+// destoa do resto da interface.
 const svg = (miolo) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${miolo}</svg>`;
 
@@ -4340,7 +4342,9 @@ function desenharAparencia() {
     </button>`).join('');
 }
 
+// ===================== IMAGEM DE FUNDO =====================
 // Enviada: reduzida e guardada só no navegador (nunca vai ao servidor).
+// Link: só endereços https, testados antes de usar.
 const CHAVE_IMAGEM = 'mm_fundo_img';
 const CHAVE_VEU = 'mm_fundo_veu';
 const CHAVE_ENQUADRE = 'mm_fundo_enquadre';
@@ -4604,6 +4608,8 @@ function removerImagemFundo() {
   recadoImagem('Imagem removida.');
 }
 
+// ===================== ESTILO =====================
+// "Serra" deixa o site com o visual da tela de entrada. A serra é a mesma
 // desenhada lá: copiamos o desenho para uma camada fixa atrás do site.
 const CHAVE_ESTILO = 'mm_estilo';
 
@@ -5368,6 +5374,7 @@ function girarFiguras(card) {
   const figuras = [...card.querySelectorAll('.figuras img')];
   if (figuras.length < 2) return;
   let relogio = null;
+  // Só a figura da vez vem logo; as outras baixam quando o mouse passa em cima
   // (no celular não tem mouse, e elas nunca são baixadas).
   const carregar = () => figuras.forEach(f => { if (f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; } });
   const proxima = () => {
@@ -5625,7 +5632,11 @@ function desenharQuestao() {
   bloco.inicioQuestao = Date.now();
 }
 
+// ---------- grifar o texto, como na prova de papel ----------
+// ---------- marca-texto e alternativas riscadas (Treinar, Simulado e Desafio) ----------
 // Arrastar no texto da questão (mouse ou dedo) marca o trecho; só texto, nunca
+// as imagens. Tocar numa marcação apaga. As marcações e os riscos ficam
+// guardados por questão: trocar de questão ou escolher uma alternativa não apaga.
 const grifosPorQuestao = {};
 const riscadasPorQuestao = {};
 const enunciadoComGrifos = q => grifosPorQuestao[q.id] || formatarEnunciado(q.contexto);
@@ -6108,7 +6119,9 @@ async function mostrarNotaTriDoBloco() {
     <small>Vira uma imagem para os stories, com o seu link de convite. Seu nome não aparece.</small></div>`;
 }
 
+// ---------- cartão da nota TRI para os stories ----------
 // Imagem 1080x1920 sem nome nem foto (muitos alunos são menores). O link leva o convite de quem
+// compartilhou, então quem entrar por ele conta como indicação (e libera o emblema de convite).
 let ultimaNotaBloco = null;
 
 async function desenharCartaoNota(d) {
@@ -6237,6 +6250,7 @@ function cliqueNoPerfil() {
 }
 
 // Entrar, criar conta, esqueci e nova senha aparecem na tela de entrada, por
+// cima do site. Já logado, a conta e as configurações têm uma página só delas.
 function abrirConta(modo, mostrar = true) {
   if (modo === 'logado') {
     prepararConta();
@@ -6295,7 +6309,9 @@ function abrirFormularioConta(modo, mostrar) {
 }
 
 const pc3d = (() => {
+  // Celular: metade das partículas, para não pesar.
   // Versão leve (3.000 pontos desenhados sem a placa de vídeo) para aparelho
+  // fraco ou com economia de dados; também entra sozinha se a completa travar.
   const conexao = navigator.connection || {};
   let leve = /[?&]entrada=leve/.test(location.search) || conexao.saveData === true
     || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
@@ -7042,7 +7058,11 @@ function mostrarSenha(mostrar) {
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 }
 
+// ===================== LIVRO EM PONTOS =====================
 // Um livro aberto desenhado num canvas escondido e redesenhado como uma
+// grade de quadradinhos, cada um com o brilho do pedaço que cobre. Na borda
+// voltada para o formulário os pontos se espalham e somem no vidro, e uma
+// faixa de luz passa devagar pelo livro.
 const livroEmPontos = (() => {
   const CELULA = 6;
   let canvas, ctx, celulas = [], largura = 0, altura = 0, quadro = null, ultimo = 0;
@@ -7298,6 +7318,7 @@ async function carregarGoogle() {
     const area = document.getElementById('area-google');
     area.classList.toggle('escondido', !['entrar', 'criar'].includes(modoConta));
     // Redesenha quando a área aparece ou muda de largura (tela de login aberta,
+    // celular girado): assim o botão acompanha a largura dos campos.
     new ResizeObserver(desenharBotaoGoogle).observe(area);
   };
   document.head.appendChild(script);
@@ -7361,6 +7382,7 @@ function avisoTopo(texto, tipo) {
 }
 
 // Links dos e-mails chegam como ?redefinir=... ou ?confirmar=... O token sai
+// da barra de endereço na hora, para não ficar no histórico nem ser copiado.
 async function tratarLinkDoEmail(sessaoRestaurada) {
   const params = new URLSearchParams(location.search);
   const redefinir = params.get('redefinir');
@@ -8361,7 +8383,11 @@ document.addEventListener('keydown', e => {
   if (i >= 0 && i < quantas && !sim.entregue) { e.preventDefault(); escolherSim(i); }
 });
 
+// ===================== REELS =====================
+// Vídeos curtos de resolução de questões e dicas, num feed vertical como o
 // do TikTok. Os vídeos ficam no YouTube (modo de privacidade aprimorada) ou
+// no TikTok (player oficial de incorporação). Só o reel que está na tela carrega o player; os
+// outros mostram só a capa, para o celular não baixar vários vídeos de uma vez.
 const FILTROS_REELS = [
   { id: 'todos', nome: 'Todos' }, { id: 'series', nome: '📺 Séries' }, { id: 'resolucao', nome: 'Resoluções', tipo: 'resolucao' }, { id: 'dica', nome: 'Dicas', tipo: 'dica' },
   { id: 'linguagens', nome: 'Linguagens', area: 'linguagens' }, { id: 'humanas', nome: 'Humanas', area: 'humanas' },
@@ -8558,7 +8584,9 @@ function tocarReel(id) {
   if (!somReels && r.plataforma !== 'tiktok') quadro.insertAdjacentHTML('beforeend', '<button class="reel-som" onclick="ligarSomReels()">🔇 Ativar som</button>');
 }
 
+// Toque no vídeo: o primeiro liga o som; depois, pausa e continua.
 // Pausado, a capa cobre o vídeo (no iPhone o YouTube põe os próprios botões
+// por cima do vídeo parado) e fica só o ▶ no meio.
 let reelPausado = false;
 let estadoReel = null;
 function toqueNoReel(id) {
@@ -8575,7 +8603,9 @@ function toqueNoReel(id) {
   else setTimeout(() => reelAtivo === id && avaliarPlayer(), 1200);
 }
 
+// O player do YouTube avisa quando toca ou para. Se ele parou sem a pessoa ter
 // pausado (o iPhone não deixa começar com som sozinho), a camada de toque sai
+// da frente e o toque vai direto para o ▶ do próprio YouTube.
 function escutarPlayer(iframe) {
   const pedir = () => { try { iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: reelAtivo, channel: 'widget' }), '*'); } catch (e) {} };
   iframe.addEventListener('load', () => { pedir(); setTimeout(pedir, 600); setTimeout(pedir, 2000); });
@@ -12809,7 +12839,9 @@ async function buscarAno(ano, botao) {
   desenharPainelAdmin();
 }
 
+// ===================== APP E AVISOS =====================
 // O site pode ser instalado como app (Android, computador e, no iPhone, pelo
+// "Adicionar à Tela de Início") e mandar avisos no aparelho.
 const CHAVE_CONVITE_APP = 'mm_convite_app';
 const CHAVE_PEDIU_AVISOS = 'mm_pediu_avisos';
 let pedidoInstalar = null;

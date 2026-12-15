@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
+# Gera as aulas de Humanas no padrão das aulas do site (aulas/<id>.html + aulas/<id>.js)
+# e o teste de cada módulo (trilhas/teste-<id>.js) a partir do conteúdo em ferramentas-aulas/conteudo_*.py.
 # Uso: python3 -I ferramentas-aulas/gerar-aulas.py historia
+# Cada aula tem: abertura, uma parte interativa (linha do tempo, "toque em cada parte" ou
+# "mito ou verdade"), um filminho de causa e consequência, o texto, "Onde o ENEM pega",
+# um teste rápido de 2 questões e o botão de treinar. As peças interativas ficam em aulas/base.js.
 import glob, html, importlib.util, json, os, sys
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')

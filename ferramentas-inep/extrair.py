@@ -1,3 +1,5 @@
+# Extrai uma prova inteira de um caderno do INEP (duas colunas) para revisão:
+# texto em parágrafos, alternativas A-E, figuras recortadas e imagem de cada
 # questão. Uso: extrair.py caderno.pdf ano dia pasta_saida pasta_figuras
 import re, sys, os, json, html, subprocess
 from PIL import Image, ImageChops, ImageDraw

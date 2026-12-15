@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+# Notas de corte oficiais publicadas pelas próprias federais -> sisu/dados.json.
+# Rodar DEPOIS de gerar-sisu.py (e de cortes-ufmg.py). Cada federal tem um leitor:
+#   pdftotext -layout <pdf> <txt>
+#   python3 -I ferramentas-seo/cortes-sisu.py ufc   ufc-2025.txt
+#   python3 -I ferramentas-seo/cortes-sisu.py utfpr utfpr-cr-2026.txt
+# Fontes:
+#   UFC:   https://sisu.ufc.br/wp-content/uploads/2025/12/notas-de-corte-sisu-ufc-2025.pdf
+#          ("nota do último candidato convocado na Chamada Regular", SISU 2025; o de 2026 ainda não saiu)
+#   UTFPR: https://www.utfpr.edu.br/cursos/estudenautfpr/sisu/edicoes/sisu-2026-1/estatisticas/maiores_menores_notas.pdf/@@download/file
+#          ("Maiores e menores notas, 1ª chamada (Chamada Regular)", SISU 2026-1: a menor nota é o corte)
+# O curso só ganha corte quando casa com uma oferta que já existe (com os pesos do SISU 2023).
 import json, os, re, sys, unicodedata
 
 DESTINO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sisu', 'dados.json')

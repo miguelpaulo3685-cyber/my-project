@@ -1,4 +1,8 @@
+// Crescimento: de onde vêm as contas, quem volta e os convites.
+//
 // O painel só mostra números somados, nunca quem é quem. A origem é uma
+// palavra de uma lista fechada (nada de endereço de página ou texto livre),
+// e quem convidou quem só serve para dar o emblema de convite.
 
 const { notificar } = require('./social');
 
@@ -76,6 +80,7 @@ const SQL_CONTAS_7 = `SELECT COALESCE(origem, 'sem_registro') AS origem, COUNT(*
 const lerOrigem = valor => (ORIGENS.includes(valor) ? valor : null);
 const lerConvite = valor => { const n = Number(valor); return Number.isInteger(n) && n > 0 ? n : null; };
 
+// Grava de onde veio a conta nova e, se veio por convite, dá o emblema a quem
 // convidou. Nunca atrapalha o cadastro: qualquer erro só vai para o log.
 async function registrarOrigem(pool, novoId, { origem, convite } = {}) {
   try {

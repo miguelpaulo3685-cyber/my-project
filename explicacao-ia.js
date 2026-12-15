@@ -185,6 +185,7 @@ function registrarExplicacoes(app, { pool, auth, exigirModerador, espera = ESPER
   const recusadaHoje = id => recusadas.has(id) && Date.now() - recusadas.get(id) < 24 * 60 * 60 * 1000;
   const feitasHoje = async () => (await pool.query(`SELECT COUNT(*)::int AS n FROM explicacoes_ia WHERE created_at > NOW() - INTERVAL '1 day'`)).rows[0].n;
 
+  // Gera e guarda a explicação de uma questão. Quem pedir a mesma questão enquanto isso pega a mesma geração.
   // Nunca rejeita: devolve { texto } ou { erro }, porque pode terminar depois de o aluno já ter recebido "demorando".
   function gerar(id) {
     if (!emAndamento.has(id)) {

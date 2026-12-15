@@ -3,7 +3,13 @@ const crypto = require('crypto');
 
 const TAMANHO_MAXIMO = 450 * 1024;
 
+// ---------- links assinados ----------
+// Perfis e fotos são só para quem tem conta, mas o navegador carrega uma
+// <img> sem mandar o login. Então o servidor só entrega a foto se o link
+// tiver uma assinatura dele, que vence em algumas horas: quem está logado
+// recebe links válidos, e um link copiado para fora para de funcionar.
 // Sem SEGREDO_IMAGENS, o segredo muda a cada reinício e os links antigos
+// vencem junto; o site pede links novos ao abrir o perfil.
 const SEGREDO = process.env.SEGREDO_IMAGENS || crypto.randomBytes(32).toString('hex');
 const HORA = 3600;
 const VALIDADE_HORAS = 6;
