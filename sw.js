@@ -1,6 +1,6 @@
 
-const CACHE = 'mm-estudos-v1';
-const CASCA = ['./', './index.html', './manifest.webmanifest', './img/icone-192.png', './img/icone-512.png', './img/favicon-32.png'];
+const CACHE = 'mm-estudos-v2';
+const CASCA = ['./', './index.html', './app.js?v=1', './estilo.css?v=1', './manifest.webmanifest', './img/icone-192.png', './img/icone-512.png', './img/favicon-32.png'];
 
 self.addEventListener('install', evento => {
   evento.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCA)).then(() => self.skipWaiting()));
@@ -32,6 +32,18 @@ self.addEventListener('fetch', evento => {
           return resposta;
         })
         .catch(async () => (await caches.match(pedido)) || caches.match('./index.html'))
+    );
+    return;
+  }
+
+  if (/\/(app\.js|estilo\.css)$/.test(url.pathname)) {
+    evento.respondWith(
+      fetch(pedido)
+        .then(resposta => {
+          if (resposta.ok) { const copia = resposta.clone(); caches.open(CACHE).then(c => c.put(pedido, copia)); }
+          return resposta;
+        })
+        .catch(async () => (await caches.match(pedido)) || caches.match(pedido, { ignoreSearch: true }))
     );
     return;
   }

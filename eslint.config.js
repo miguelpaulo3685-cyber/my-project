@@ -33,6 +33,12 @@ module.exports = [
     languageOptions: { globals: { lerTrilha: 'readonly', salvarTrilha: 'readonly', usuarioLogado: 'readonly', cursoNaBase: 'writable', abrirAula: 'readonly', mostrarXp: 'readonly' } }
   },
   {
+    // As funções do app.js são chamadas pelo onclick do index.html, que o ESLint não enxerga.
+    files: ['app.js'],
+    languageOptions: { sourceType: 'script', globals: { ...globals.browser, google: 'readonly', THREE: 'readonly', aulasMM: 'writable', cursoMM: 'writable', TRILHAS_MM: 'readonly' } },
+    rules: { ...comuns, 'no-unused-vars': 'off' }
+  },
+  {
     files: ['**/*.html'],
     plugins: { html },
     languageOptions: { sourceType: 'script', globals: { ...globals.browser, google: 'readonly', THREE: 'readonly', aulasMM: 'writable', cursoMM: 'writable', TRILHAS_MM: 'readonly' } },

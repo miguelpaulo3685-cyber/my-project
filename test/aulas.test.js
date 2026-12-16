@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const raiz = path.join(__dirname, '..');
-const pagina = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+const pagina = fs.readFileSync(path.join(raiz, 'app.js'), 'utf8');
 const lista = pagina.match(/const AULAS = \[([\s\S]*?)\];/)[1];
 global.window = {};
 require(path.join(raiz, 'trilhas', 'indice.js'));

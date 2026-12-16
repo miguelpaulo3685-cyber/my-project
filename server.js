@@ -93,7 +93,7 @@ app.use(morgan('combined'));
 app.use(['/api/perfil', '/api/publicacoes', '/api/admin/questoes-imagens'], express.json({ limit: '700kb' }));
 app.use(express.json({ limit: '20kb' }));
 
-for (const pagina of ['index.html', 'privacidade.html', 'termos.html', 'sw.js', 'manifest.webmanifest', 'textos-motivadores.json']) {
+for (const pagina of ['index.html', 'app.js', 'estilo.css', 'privacidade.html', 'termos.html', 'sw.js', 'manifest.webmanifest', 'textos-motivadores.json']) {
   app.get(pagina === 'index.html' ? ['/', '/index.html'] : `/${pagina}`, (req, res) => {
     res.sendFile(path.join(__dirname, pagina));
   });
