@@ -5,15 +5,16 @@ description: Criar ou aprofundar aulas e cursos das trilhas do M&M Estudos no n�
 
 # Aula completa (nível cursinho)
 
-Objetivo (Miguel, 16/12): as trilhas são um cursinho completo. Cada assunto cobre os mesmos subtópicos e chega ao
-mesmo nível de dificuldade dos livros de referência que o Miguel e o Matheus mandarem. Nada de aula rasa.
+Objetivo (Miguel, 16/12): cada trilha inteira (Física, Química, Matemática...) é um cursinho completo. Cada assunto
+cobre os mesmos subtópicos e chega ao mesmo nível de dificuldade dos livros de referência que o Miguel e o Matheus
+mandarem (meta: 5 ou mais coleções por matéria, como Poliedro, Farias Brito e Ari de Sá). Nada de aula rasa.
 O diferencial do site vem por cima disso: simulações para mexer, um vídeo curto por curso (feito pelo Miguel no
 HyperFrames) e questões reais do ENEM com resolução. Tudo escrito do zero.
 
 ## Livros de cursinho: régua, nunca fonte (regra fixa)
 
-Miguel e Matheus têm acesso aos PDFs do Poliedro e do Farias Brito pela parceria do colégio. Esse acesso é para
-estudo; o conteúdo continua sendo dos cursinhos.
+Miguel e Matheus têm acesso a PDFs de cursinhos (Poliedro, Farias Brito e outros) pela parceria do colégio. Esse
+acesso é para estudo; o conteúdo continua sendo dos cursinhos.
 
 - O PDF serve só para montar uma **lista de conferência**: quais subtópicos o capítulo cobre, até que nível de
   dificuldade vai e que tipos de problema aparecem. Mostrar essa lista antes de escrever.
@@ -22,6 +23,23 @@ estudo; o conteúdo continua sendo dos cursinhos.
 - Escolher de propósito contextos, números e exercícios **diferentes** dos do livro.
 - Os PDFs ficam em `referencias-cursinho/` (está no `.gitignore`) ou fora do repositório. **Nunca** fazer commit de
   PDF nem colocar em pasta compartilhada do Drive: o repositório é público.
+- No repositório, as referências aparecem só por código (R1, R2...). A legenda dos códigos (qual livro é qual) fica
+  em `referencias-cursinho/legenda.md`, que não vai para o Git.
+- PDF grande demais para ler de uma vez: começar pelo sumário e ler os capítulos só quando for a vez daquele tema.
+
+## Trilha inteira: planejar tudo, construir capítulo por capítulo
+
+Nunca fazer a trilha inteira numa leva só (fica rasa e ninguém consegue conferir). O caminho é:
+
+1. **Mapa da trilha, uma vez só.** Com os sumários de todas as referências, montar a lista de todos os assuntos que
+   pelo menos uma cobre, na ordem de ensino. Cruzar com as aulas e cursos que já existem e com o que mais cai no
+   ENEM (questões do banco). Daí sai a lista de cursos, com o que cada um cobre e a ordem de prioridade (mais cai no
+   ENEM e mais erram primeiro). Mostrar o mapa ao Miguel ou ao Matheus antes de começar.
+2. **Acompanhamento** em `trilhas/mapa-<materia>.md`: cada curso do mapa, o que cobre, as referências usadas (por
+   código), situação (a fazer, feito, conferido por quem) e o que foi apontado na conferência. Atualizar a cada curso.
+3. **Um curso por vez**, seguindo o mapa: os capítulos daquele tema em todas as referências viram a lista de
+   conferência; o curso é escrito, testado, conferido com os livros e publicado antes de passar ao próximo.
+4. O que for apontado como raso na conferência de um curso vale também para os próximos.
 
 ## Como ensinar: ciência do aprendizado
 
@@ -55,7 +73,9 @@ Os cursos ficam em `aulas/cursos/<id>/curso.js` e são registrados com `cursoMM.
    o vídeo existir, ele entra na etapa "Base" do curso.
 
 A régua é a lista de conferência: se a referência cobre um subtópico ou um tipo de problema, o curso também cobre,
-no mesmo nível ou acima.
+no mesmo nível ou acima. Os números de exercícios acima são o mínimo; tema grande ou com muitos tipos de problema
+leva mais. Questões de outros vestibulares não podem ser copiadas, então o volume vem de exercícios próprios e do
+Treinar (questões reais do ENEM com nota TRI).
 
 Assunto grande demais para um curso vira dois cursos. A aula curta da trilha (`aulas/<id>.html` + `.js`) continua
 sendo a porta de entrada; o curso é o aprofundamento.
