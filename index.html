@@ -4938,7 +4938,7 @@ function desenharTesteTrilha() {
   if (testeTrilha.i >= total) {
     const passou = testeTrilha.acertos >= NOTA_PARA_PASSAR, prox = mods[k + 1];
     alvo.innerHTML = `<div class="tm-resultado painel">
-      <span class="tm-grande">${passou ? '<svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-repetir"></use></svg>'}</span>
+      <span class="tm-grande">${passou ? '🎉' : '<svg class="ic" aria-hidden="true"><use href="#i-repetir"></use></svg>'}</span>
       <h1>${testeTrilha.acertos} de ${total}</h1>
       <p>${passou ? `Você passou no módulo ${k + 1}!${prox ? ` O <b>módulo ${k + 2}: ${escapar(prox.nome)}</b> está aberto.` : ''}`
         : `Faltaram ${NOTA_PARA_PASSAR - testeTrilha.acertos} para passar. Reveja as aulas do módulo e tente de novo: o teste não tem limite.`}</p>
@@ -5304,7 +5304,7 @@ function desenharFimDaVisita() {
   guardar(CHAVE_VISITA, 'feita');
   soltarConfete();
   alvo.innerHTML = `<div class="painel fim-visita">
-    <b><svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg> Você fez o seu primeiro bloco!</b>
+    <b>🎉 Você fez o seu primeiro bloco!</b>
     <p>A nota TRI acima é uma estimativa. No ENEM ela vai mais ou menos de 300 a 900, e quanto mais questões você
       faz, mais certa ela fica. Cada área tem a sua nota.</p>
     <p><b>O que fazer agora:</b></p>
@@ -5597,7 +5597,7 @@ function desenharQuestao() {
       <span>${DICAS_VISITA[Math.min(bloco.indice, DICAS_VISITA.length - 1)]}</span></div>` : '';
   const desafio = q.surpresa ? `
     <div class="faixa-desafio surpresa" role="status">
-      <span><svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg></span>
+      <span>⚡</span>
       <span><b>Questão surpresa!</b> Apareceu um desafio: uma das questões mais difíceis do ENEM. Capricha!</span>
     </div>` : q.nivel === 4 ? `
     <div class="faixa-desafio">
@@ -5888,11 +5888,11 @@ function responder(escolhida) {
 
   const letra = LETRAS[q.correta] || (q.correta + 1);
   const r = q.surpresa
-    ? (acertou ? { classe: 'bom', cara: '<svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg>', manchete: 'Acertou a surpresa!', linha: 'Era uma questão de desafio, das mais difíceis do ENEM. Você está voando!' }
-      : { classe: 'mau', cara: '<svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg>', manchete: 'Essa era a questão surpresa', linha: 'Uma das mais difíceis do ENEM. Errar aqui não derruba o seu nível.' })
+    ? (acertou ? { classe: 'bom', cara: '⚡', manchete: 'Acertou a surpresa!', linha: 'Era uma questão de desafio, das mais difíceis do ENEM. Você está voando!' }
+      : { classe: 'mau', cara: '⚡', manchete: 'Essa era a questão surpresa', linha: 'Uma das mais difíceis do ENEM. Errar aqui não derruba o seu nível.' })
     : acertou
-      ? { classe: 'bom', cara: '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>', manchete: 'Acertou!', linha: 'Parabéns, mandou muito bem!' }
-      : { classe: 'mau', cara: '<svg class="ic" aria-hidden="true"><use href="#i-repetir"></use></svg>', manchete: 'Errou, que pena!', linha: 'Continue tentando, você chega lá!' };
+      ? { classe: 'bom', cara: '🎉', manchete: 'Acertou!', linha: 'Parabéns, mandou muito bem!' }
+      : { classe: 'mau', cara: '💪', manchete: 'Errou, que pena!', linha: 'Continue tentando, você chega lá!' };
 
   const ultima = bloco.indice === bloco.questoes.length - 1;
 
@@ -6062,8 +6062,8 @@ function mostrarResultado() {
     const nome = NIVEIS[novo].nome, foiBem = acertosNivel >= Math.ceil(contam.length * 0.8);
     const surpresa = bloco.respostas.find(r => r.surpresa);
     const linhaSurpresa = !surpresa ? ''
-      : surpresa.acertou ? '<svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg> Você acertou a <b>questão surpresa</b> de desafio! Poucos acertam essa.<br>'
-      : '<svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg> Teve uma <b>questão surpresa</b> de desafio. Dessa vez não deu, e ela não contou contra o seu nível.<br>';
+      : surpresa.acertou ? '⚡ Você acertou a <b>questão surpresa</b> de desafio! Poucos acertam essa.<br>'
+      : '⚡ Teve uma <b>questão surpresa</b> de desafio. Dessa vez não deu, e ela não contou contra o seu nível.<br>';
     nivelEl.innerHTML = linhaSurpresa + (novo > bloco.nivel
       ? `<svg class="ic" aria-hidden="true"><use href="#i-subir"></use></svg> Você subiu para o nível <b>${nome}</b>: o próximo bloco vem um pouco mais difícil.`
       : novo < bloco.nivel
@@ -6080,7 +6080,7 @@ function mostrarResultado() {
 
   document.getElementById('res-estrelas').innerHTML =
     Array.from({ length: bloco.questoes.length }, (_, i) =>
-      `<i class="${i < acertos ? 'acesa' : ''}">${i < acertos ? '<svg class="ic ic-cheia" aria-hidden="true"><use href="#i-estrela"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-estrela"></use></svg>'}</i>`).join('');
+      `<i class="${i < acertos ? 'acesa' : ''}">${i < acertos ? '⭐' : '☆'}</i>`).join('');
 
   document.getElementById('res-nota').innerHTML =
     `${percentual}%<small class="${percentual >= 50 ? 'subiu' : 'desceu'}">${acertos}/${total}</small>`;
@@ -9959,7 +9959,7 @@ async function desenharAtalhoArena() {
   }
   if (!titulo && matchMedia('(max-width: 700px)').matches) { titulo = 'Arena'; detalhe = 'Partidas rápidas de questões contra amigos e a comunidade.'; }
   if (!titulo) { alvo.innerHTML = ''; return; }
-  alvo.innerHTML = `<button class="atalho-inicio" onclick="abrirArena()"><span class="icone"><svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg></span>
+  alvo.innerHTML = `<button class="atalho-inicio" onclick="abrirArena()"><span class="icone">⚡</span>
     <span><b>${escapar(titulo)}</b><small>${escapar(detalhe)}</small></span></button>`;
 }
 
@@ -10105,7 +10105,7 @@ async function desenharRankingDesafio() {
     if (!r.ok) throw { daApi: dados.error };
     const pos = document.getElementById('minha-posicao');
     if (pos) { pos.textContent = dados.minha ? `${dados.minha.posicao}º` : '—'; document.getElementById('total-ranking').textContent = `de ${dados.total}`; }
-    const medalha = p => ({ 1: '<svg class="ic ic-ouro" aria-hidden="true"><use href="#i-medalha"></use></svg>', 2: '<svg class="ic ic-prata" aria-hidden="true"><use href="#i-medalha"></use></svg>', 3: '<svg class="ic ic-bronze" aria-hidden="true"><use href="#i-medalha"></use></svg>' }[p] || `${p}º`);
+    const medalha = p => ({ 1: '🥇', 2: '🥈', 3: '🥉' }[p] || `${p}º`);
     lista.innerHTML = dados.ranking.length ? `<div class="ranking">${dados.ranking.map(l => `
       <div class="linha-ranking${l.eu ? ' eu' : ''}">
         <span class="pos">${medalha(l.posicao)}</span>
@@ -10341,7 +10341,7 @@ async function desenharRankingRumo() {
     const d = await api(`/api/rumo/ranking?tipo=${rankingRumo}`);
     if (d.sem_escola) { pos.textContent = ''; lista.innerHTML = '<div class="vazio">Coloque a sua escola no perfil para disputar com os colegas.</div>'; return; }
     pos.textContent = d.minha ? `Você está em ${d.minha.posicao}º de ${d.total}.` : (rumo.valida ? '' : 'Libere a sua nota para entrar no ranking.');
-    const medalha = p => ({ 1: '<svg class="ic ic-ouro" aria-hidden="true"><use href="#i-medalha"></use></svg>', 2: '<svg class="ic ic-prata" aria-hidden="true"><use href="#i-medalha"></use></svg>', 3: '<svg class="ic ic-bronze" aria-hidden="true"><use href="#i-medalha"></use></svg>' }[p] || `${p}º`);
+    const medalha = p => ({ 1: '🥇', 2: '🥈', 3: '🥉' }[p] || `${p}º`);
     const valor = l => rankingRumo === 'semana' ? `<b>+${l.subida}</b>`
       : rankingRumo === 'curso' ? (l.passou ? '<b><svg class="ic" aria-hidden="true"><use href="#i-capelo"></use></svg></b>' : `<b>${l.falta}</b><small> faltam</small>`) : `<b>${l.pct}%</b>`;
     const sub = l => rankingRumo === 'curso' ? (l.faculdade ? escapar(l.faculdade) : '') : escapar(l.curso);
@@ -11044,7 +11044,7 @@ async function carregarComemorar() {
   let d;
   try { d = await api('/api/comunidade/comemorar'); } catch (e) { alvo.innerHTML = ''; return; }
   if (!d.conquistas.length) { alvo.innerHTML = ''; return; }
-  alvo.innerHTML = `<section class="painel"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg> Para comemorar</b></div>
+  alvo.innerHTML = `<section class="painel"><div class="titulo-bloco"><b>🎉 Para comemorar</b></div>
     ${d.conquistas.map(a => `<div class="conquista">${bolha(a.autor)}
       <span><button class="autor-link" onclick="abrirPerfil(${a.autor.id})"><b>${escapar(a.autor.nome)}</b></button> ${(TEXTO_ATIVIDADE[a.tipo] || (() => 'mandou bem'))(a)}</span>
       <span class="botoes-conquista">${REACOES.slice(0, 2).map((e, i) => `<button onclick="comemorar(${a.id}, ${i}, this)" aria-label="${NOMES_REACOES[i]}">${e}</button>`).join('')}</span></div>`).join('')}</section>`;
@@ -11055,7 +11055,7 @@ async function comemorar(id, emoji, botao) {
   linha.querySelectorAll('.botoes-conquista button').forEach(b => { b.disabled = true; });
   try {
     await postar(`/api/atividades/${id}/reagir`, { emoji });
-    linha.querySelector('.botoes-conquista').innerHTML = '<span class="pista">Comemorado</span>';
+    linha.querySelector('.botoes-conquista').innerHTML = '<span class="pista">Comemorado 🎉</span>';
   } catch (e) { avisoSim(e.daApi || SEM_SERVIDOR); linha.querySelectorAll('.botoes-conquista button').forEach(b => { b.disabled = false; }); }
 }
 
@@ -11566,7 +11566,7 @@ const TEXTO_ATIVIDADE = {
   pergunta: a => `perguntou: <button class="alvo" onclick="abrirPergunta(${Number(a.alvo_id)})">“${escapar(a.texto)}”</button>`,
   melhor_resposta: a => `teve a melhor resposta em <button class="alvo" onclick="abrirPergunta(${Number(a.alvo_id)})">“${escapar(a.texto)}”</button>`,
   sequencia: a => `chegou a <b>${a.alvo_id} dias seguidos</b> estudando`,
-  arena: a => `venceu ${a.texto ? `<b>${escapar(a.texto)}</b>` : 'uma partida na <b>Arena</b>'} contra ${plural(Math.max(1, Number(a.alvo_id) - 1), 'pessoa', 'pessoas')}`,
+  arena: a => `venceu ${a.texto ? `<b>${escapar(a.texto)}</b>` : 'uma partida na <b>Arena</b>'} contra ${plural(Math.max(1, Number(a.alvo_id) - 1), 'pessoa', 'pessoas')} ⚡`,
   correcoes: a => `já corrigiu <b>${plural(a.alvo_id, 'redação', 'redações')}</b> da comunidade`,
   rumo: a => { const [marco, resto] = String(a.texto || '').split('|');
     if (marco === 'campeao') return `foi o <b>campeão da semana</b> no Rumo ao curso: +${escapar(resto)} pontos`;
@@ -12306,7 +12306,7 @@ function desenharCorrecao() {
   const alvo = alvoRedacao();
   const c = correcaoAtual;
   if (!c) {
-    alvo.innerHTML = `${voltarRedacoes()}<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg></span>Não tem mais redação esperando correção agora. Obrigado por ajudar!</div>`;
+    alvo.innerHTML = `${voltarRedacoes()}<div class="vazio"><span class="cara">🎉</span>Não tem mais redação esperando correção agora. Obrigado por ajudar!</div>`;
     return;
   }
   alvo.innerHTML = `${voltarRedacoes()}
@@ -12423,7 +12423,7 @@ async function desenharFilaDoProfessor() {
         <span><b>${escapar(r.tema)}${r.urgente ? '<span class="selo-urgente">urgente</span>' : ''}</b>
           <small>${escapar(r.aluno)} · ${new Date(r.created_at).toLocaleDateString('pt-BR')} · ${r.correcoes ? plural(r.correcoes, 'correção da comunidade', 'correções da comunidade') : 'ninguém corrigiu ainda'}</small></span>
       </button>`).join('')}</div>`
-      : '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg></span>Nenhuma redação da sua escola esperando correção.</div>'}`;
+      : '<div class="vazio"><span class="cara">🎉</span>Nenhuma redação da sua escola esperando correção.</div>'}`;
 }
 
 async function revisarComoProfessor(id) {
@@ -12502,7 +12502,7 @@ async function enviarProva(c) {
   const total = d.minhas.reduce((t, n) => t + n, 0);
   alvoRedacao().innerHTML = `${voltarRedacoes()}
     <section class="painel resultado-prova" style="margin-top:12px">
-      <b class="titulo-prova">${d.aprovado ? '<svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg> Você agora é corretor!' : d.ok ? '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> Perto da nota!' : '<svg class="ic" aria-hidden="true"><use href="#i-regua"></use></svg> Ficou longe da nota'}</b>
+      <b class="titulo-prova">${d.aprovado ? '🎉 Você agora é corretor!' : d.ok ? '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> Perto da nota!' : '<svg class="ic" aria-hidden="true"><use href="#i-regua"></use></svg> Ficou longe da nota'}</b>
       <p class="pista">${d.aprovado ? 'Agora você pode corrigir as redações dos colegas. Cada correção vale +15 XP e libera mais um envio seu.'
         : d.ok ? 'Mais uma assim e você vira corretor.' : 'Compare com a nota da comunidade abaixo, veja onde mais diferiu e tente de novo.'}</p>
       <div class="tabela-prova">
@@ -13117,7 +13117,7 @@ async function desenharInicioArena() {
   const cabecalho = `<div class="cabecalho-secao"><h1>Arena <button class="botao-ajuda" onclick="abrirAjuda('arena')" aria-label="Como funciona a Arena">?</button></h1>
     <p>Questões do ENEM ao vivo, com os amigos ou com a turma. Todo mundo responde junto e o placar muda a cada rodada.</p></div>`;
   if (!usuarioLogado) {
-    alvo.innerHTML = `${cabecalho}<section class="painel vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg></span>
+    alvo.innerHTML = `${cabecalho}<section class="painel vazio"><span class="cara">⚡</span>
       Entre na sua conta para jogar: o resultado conta no seu progresso.<br><br>
       <button class="acao" onclick="abrirConta('entrar')">Entrar</button></section>`;
     return;
@@ -13559,7 +13559,7 @@ function desenharFimArena(alvo) {
   const m = f.meu;
   if (m && m.posicao === 1 && e.jogadores.length >= 2 && !arena.festejou) { arena.festejou = true; soltarConfete(); }
   alvo.innerHTML = `<div class="cabecalho-secao" style="text-align:center"><h1 style="justify-content:center">Fim de jogo!</h1></div>
-    <div class="podio-arena">${lugar(1, 'p2', '<svg class="ic ic-prata" aria-hidden="true"><use href="#i-medalha"></use></svg>')}${lugar(0, 'p1', '<svg class="ic ic-ouro" aria-hidden="true"><use href="#i-medalha"></use></svg>')}${lugar(2, 'p3', '<svg class="ic ic-bronze" aria-hidden="true"><use href="#i-medalha"></use></svg>')}</div>
+    <div class="podio-arena">${lugar(1, 'p2', '🥈')}${lugar(0, 'p1', '🥇')}${lugar(2, 'p3', '🥉')}</div>
     ${m ? `<section class="painel">
       <b>${m.posicao}º lugar · ${m.acertos} de ${m.total} acertos · ${m.pontos} pontos</b>
       <ul class="vitorias-arena">${m.vitorias.map(v => `<li>${escapar(v)}</li>`).join('')}
