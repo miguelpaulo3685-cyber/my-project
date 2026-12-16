@@ -23,6 +23,17 @@ estudo; o conteúdo continua sendo dos cursinhos.
 - Os PDFs ficam em `referencias-cursinho/` (está no `.gitignore`) ou fora do repositório. **Nunca** fazer commit de
   PDF nem colocar em pasta compartilhada do Drive: o repositório é público.
 
+## Como ensinar: ciência do aprendizado
+
+Ler `ciencia-do-aprendizado.md` (nesta pasta) antes de escrever. Resumo do que é obrigatório:
+- Todo capítulo termina com perguntas sem olhar a teoria, e o seguinte começa revisando o anterior.
+- Exemplo 1 todo resolvido, exemplo 2 com um passo para o aluno, depois exercício sozinho.
+- Níveis 2 e 3 e o teste final misturam os capítulos.
+- Toda simulação tem uma tarefa e pede para prever antes de mexer.
+- Alternativas erradas vêm de erros reais; toda questão explica o porquê.
+- Um passo de cada vez, sem enfeite; fórmula, gráfico e frase juntos.
+- Nunca usar "estilos de aprendizagem" nem estudo baseado em reler e grifar.
+
 ## O padrão de um curso completo
 
 Os cursos ficam em `aulas/cursos/<id>/curso.js` e são registrados com `cursoMM.definir(id, {...})` (ver
