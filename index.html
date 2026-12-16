@@ -6296,6 +6296,7 @@ function abrirFormularioConta(modo, mostrar) {
   document.getElementById('titulo-entrada').textContent = m.titulo;
   document.getElementById('sub-entrada').textContent = m.sub;
   document.getElementById('area-google').classList.toggle('escondido', !googleLigado || !['entrar', 'criar'].includes(modo));
+  if (['entrar', 'criar'].includes(modo) && typeof ligarGoogle === 'function') ligarGoogle();
   document.getElementById('botao-conta').textContent = m.botao;
   document.getElementById('rotulo-senha').textContent = modo === 'redefinir' ? 'Nova senha' : 'Senha';
   document.getElementById('conta-senha').autocomplete = senhaNova ? 'new-password' : 'current-password';
@@ -6802,13 +6803,12 @@ const pc3d = (() => {
     const carregando = el('pc-carregando');
     bufNuvem = subir(nuvem());
     let i = 0;
+    const folga = typeof requestIdleCallback === 'function' ? fn => requestIdleCallback(fn, { timeout: 400 }) : fn => setTimeout(fn, 0);
     const passo = () => {
-      if (i < FORMAS.length) {
-        bufs[i] = subir(FORMAS[i]()); i++;
-        carregando.textContent = `${Math.round(i / FORMAS.length * 100)}%`;
-        return setTimeout(passo, 0);
-      }
-      pronto = true; medir(); carregando.classList.add('pronto');
+      if (i >= FORMAS.length) return;
+      bufs[i] = subir(FORMAS[i]()); i++;
+      if (i === 1) { pronto = true; medir(); carregando.classList.add('pronto'); }
+      folga(passo);
     };
     passo();
   }
@@ -6867,7 +6867,8 @@ const pc3d = (() => {
     rotAtual[0] += (alvoRot[0] * calma - rotAtual[0]) * suave(3.6); rotAtual[1] += (alvoRot[1] * calma - rotAtual[1]) * suave(3.6);
 
     const a = Math.min(ULTIMA, Math.floor(f)), t = f - a;
-    let de = bufs[a], para = bufs[Math.min(ULTIMA, a + 1)], mix = Math.max(0, (t - .55) / .45);
+    const forma = k => { while (k > 0 && !bufs[k]) k--; return bufs[k]; };
+    let de = forma(a), para = forma(Math.min(ULTIMA, a + 1)), mix = Math.max(0, (t - .55) / .45);
     if (intro < 1 && f < .55) { de = bufNuvem; para = bufs[0]; mix = intro; }
     if (a >= ULTIMA) { de = para = bufs[ULTIMA]; mix = 0; }
     if (leve) { desenhar2D(de, para, mix, seg, fora); textos(); return; }
@@ -7310,7 +7311,19 @@ async function carregarGoogle() {
     iaExplicacaoLigada = Boolean(config.ia_explicacao);
   } catch (e) { return; }
   if (!clientId) return;
+  googleClientId = clientId;
+  const form = document.getElementById('entrada-form');
+  if (form && 'IntersectionObserver' in window) {
+    const olho = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { olho.disconnect(); ligarGoogle(); } }, { rootMargin: '400px' });
+    olho.observe(form);
+  }
+}
 
+let googleClientId = null, googlePedido = false;
+function ligarGoogle() {
+  if (googlePedido || !googleClientId) return;
+  googlePedido = true;
+  const clientId = googleClientId;
   const script = document.createElement('script');
   script.src = 'https://accounts.google.com/gsi/client';
   script.async = true;
@@ -8093,7 +8106,7 @@ function desenharBarraProva() {
 }
 
 let textosMotivadores = {};
-fetch('textos-motivadores.json').then(r => r.json()).then(d => { textosMotivadores = d; }).catch(() => {});
+addEventListener('load', () => setTimeout(() => fetch('textos-motivadores.json').then(r => r.json()).then(d => { textosMotivadores = d; }).catch(() => {}), 5000));
 
 const anoDoTema = tema => Object.keys(TEMAS_REDACAO).find(a => TEMAS_REDACAO[a] === tema) || null;
 
