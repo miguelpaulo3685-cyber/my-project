@@ -197,3 +197,46 @@ test('pistas: o servidor junta o progresso do aparelho com o da conta', async ()
   assert.deepStrictEqual(r, { soma: { estrelas: [3, 2, 2] } });
   assert.deepStrictEqual(salvo, r);
 });
+
+test('pistas: as 10 contas de uma fase não se repetem e mudam quando a pessoa repete a fase', () => {
+  for (const p of j.PISTAS) {
+    for (let f = 1; f <= j.FASES; f++) {
+      const lista = j.contasDaFase(p.id, f, j.aleatorioCom(f * 17 + 3));
+      assert.strictEqual(lista.length, j.CONTAS_POR_FASE);
+      assert.strictEqual(new Set(lista.map(c => j.chaveDaConta(c[0]))).size, j.CONTAS_POR_FASE, `${p.id} f${f}: ${lista.map(c => c[0])}`);
+    }
+  }
+  const primeira = j.contasDaFase('multiplicacao', 3, j.aleatorioCom(1));
+  const segunda = j.contasDaFase('multiplicacao', 3, j.aleatorioCom(2), new Set(primeira.map(c => j.chaveDaConta(c[0]))));
+  const iguais = segunda.filter(c => primeira.some(x => j.chaveDaConta(x[0]) === j.chaveDaConta(c[0]))).length;
+  assert.ok(iguais <= 3, `repetiu ${iguais}`);
+});
+
+test('pistas: a multiplicação sobe aos poucos, sem 1 × 1 e sem fator de 3 algarismos', () => {
+  for (let f = 1; f <= j.FASES; f++) {
+    const [a1, a2, b1, b2] = j.faixaMult(f);
+    assert.ok(a1 >= 2 && b1 >= 2 && a2 < 100 && b2 < 100, `f${f}`);
+  }
+  assert.ok(j.faixaMult(2)[1] <= 5 && j.faixaMult(10)[1] <= 12, 'começo leve');
+  assert.deepStrictEqual(j.faixaMult(50), [20, 91, 11, 31]);
+});
+
+test('pistas: subtração e misturadas obedecem à fase', () => {
+  const sub = j.PISTAS.find(p => p.id === 'subtracao'), mis = j.PISTAS.find(p => p.id === 'misturadas');
+  for (let f = 10; f <= j.FASES; f++) {
+    const r = j.aleatorioCom(f);
+    for (let i = 0; i < 50; i++) {
+      const [t, res] = sub.gerar(r, f), [a, b] = t.split(' − ').map(Number);
+      assert.ok(b >= a * 0.15 && res >= a * 0.15, `subtração f${f}: ${t}`);
+    }
+  }
+  for (let f = 1; f <= j.FASES; f++) {
+    const r = j.aleatorioCom(f * 3);
+    for (let i = 0; i < 50; i++) {
+      const t = mis.gerar(r, f)[0];
+      if (f <= 10) assert.match(t, /^[\d +−]+$/, `f${f}: ${t}`);
+      if (f <= 30) assert.ok(!t.includes('('), `f${f}: ${t}`);
+      if (f >= 31) assert.ok(t.includes('(') || /×.*[+−].*×|÷/.test(t), `f${f}: ${t}`);
+    }
+  }
+});

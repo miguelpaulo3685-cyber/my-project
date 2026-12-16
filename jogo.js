@@ -78,10 +78,11 @@
   function criarSequencia(semente) {
     const fluxos = {};
     return function proxima(nivel) {
-      const f = fluxos[nivel] || (fluxos[nivel] = { r: aleatorioCom((semente ^ Math.imul(nivel, 0x9E3779B1)) >>> 0), ultima: null });
+      const f = fluxos[nivel] || (fluxos[nivel] = { r: aleatorioCom((semente ^ Math.imul(nivel, 0x9E3779B1)) >>> 0), recentes: [] });
       let conta = NIVEIS[nivel - 1].gerar(f.r);
-      for (let i = 0; i < 5 && conta[0] === f.ultima; i++) conta = NIVEIS[nivel - 1].gerar(f.r);
-      f.ultima = conta[0];
+      for (let i = 0; i < 30 && f.recentes.includes(conta[0]); i++) conta = NIVEIS[nivel - 1].gerar(f.r);
+      f.recentes.push(conta[0]);
+      if (f.recentes.length > 12) f.recentes.shift();
       return conta;
     };
   }
@@ -119,16 +120,65 @@
   const FATOR_DO_RITMO = { normal: 1, turbo: 0.6 };
 
   const teto = f => Math.round(5 * Math.pow(1.122, f));
+  const FAIXAS_MULT = [
+    [1, 2, 3, 2, 9], [2, 3, 5, 2, 9], [3, 4, 6, 3, 9], [4, 5, 7, 3, 9], [5, 6, 8, 3, 9], [6, 7, 9, 3, 9],
+    [7, 3, 9, 4, 9], [8, 6, 9, 6, 9], [11, 10, 12, 2, 9], [16, 11, 15, 2, 5], [21, 13, 20, 3, 6],
+    [26, 15, 30, 3, 9], [31, 20, 50, 3, 9], [36, 11, 20, 11, 15], [41, 15, 40, 11, 20], [46, 20, 91, 11, 31]];
   function faixaMult(f) {
-    if (f <= 8) return [2, f + 1, 2, 10];
-    if (f <= 16) return [2, 12, 2, 12];
-    if (f <= 30) return [11, 9 + (f - 16) * 3, 3, 9];
-    return [12, 51 + (f - 30) * 2, 11, 11 + (f - 30)];
+    let faixa = FAIXAS_MULT[0];
+    for (const x of FAIXAS_MULT) if (f >= x[0]) faixa = x;
+    return faixa.slice(1);
+  }
+
+  function misturada(r, f) {
+    const n = (a, b) => inteiro(r, a, b);
+    const ordem = (x, y) => (r() < 0.5 ? x : y);
+    if (f <= 5) { const a = n(3, 9 + f), b = n(2, 9), c = n(1, a + b - 1); return [`${a} + ${b} − ${c}`, a + b - c]; }
+    if (f <= 10) { const a = n(10, 20 + f * 3), b = n(5, 10 + f * 2), c = n(5, a + b - 1); return ordem([`${a} + ${b} − ${c}`, a + b - c], [`${a} − ${Math.min(c, a - 1)} + ${b}`, a - Math.min(c, a - 1) + b]); }
+    if (f <= 15) { const a = n(2, 5), b = n(2, 9), c = n(1, 10); return r() < 0.5 ? [`${a} × ${b} + ${c}`, a * b + c] : [`${a} × ${b} − ${Math.min(c, a * b - 1)}`, a * b - Math.min(c, a * b - 1)]; }
+    if (f <= 20) {
+      const b = n(2, 9), q = n(2, 9), c = n(1, 20);
+      if (r() < 0.5) return ordem([`${b * q} ÷ ${b} + ${c}`, q + c], [`${b * q} ÷ ${b} − ${Math.min(c, q - 1)}`, q - Math.min(c, q - 1)]);
+      const a = n(3, 9), d = Math.min(c, a * b - 1);
+      return ordem([`${a} × ${b} + ${c}`, a * b + c], [`${a} × ${b} − ${d}`, a * b - d]);
+    }
+    if (f <= 25) {
+      const t = n(0, 2), a = n(5, 30), b = n(2, 9), c = n(2, 9);
+      if (t === 0) return [`${a} + ${b} × ${c}`, a + b * c];
+      if (t === 1) { const x = b * c + n(1, 30); return [`${x} − ${b} × ${c}`, x - b * c]; }
+      return [`${a} + ${b * c} ÷ ${b}`, a + c];
+    }
+    if (f <= 30) {
+      let a = n(2, 9), b = n(2, 9), c = n(2, 9), d = n(2, 9);
+      if (r() < 0.5) return [`${a} × ${b} + ${c} × ${d}`, a * b + c * d];
+      if (a * b < c * d) [a, b, c, d] = [c, d, a, b];
+      return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d];
+    }
+    if (f <= 35) {
+      const c = n(2, 6);
+      if (r() < 0.5) { const a = n(2, 12), b = n(2, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
+      const b = n(2, 9), a = b + n(1, 9); return [`(${a} − ${b}) × ${c}`, (a - b) * c];
+    }
+    if (f <= 40) {
+      const c = n(3, 9), k = n(4, 12);
+      if (r() < 0.5) { const a = n(Math.ceil(c * k / 4), c * k - 1); return [`(${a} + ${c * k - a}) ÷ ${c}`, k]; }
+      const b = n(2, 30); return [`(${b + c * k} − ${b}) ÷ ${c}`, k];
+    }
+    if (f <= 45) {
+      if (r() < 0.5) { const a = n(10, 40), b = n(10, 40), c = n(2, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
+      let a = n(6, 15), b = n(6, 15), c = n(2, 9), d = n(2, 9);
+      if (a * b < c * d) [a, b, c, d] = [c, d, a, b];
+      return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d];
+    }
+    const t = n(0, 2);
+    if (t === 0) { const a = n(6, 15), b = n(3, 9), d = n(2, 9), q = n(2, 12); return [`${a} × ${b} + ${d * q} ÷ ${d}`, a * b + q]; }
+    if (t === 1) { const c = n(3, 9), k = n(5, 15), b = n(10, 60); return [`(${b + c * k} − ${b}) ÷ ${c}`, k]; }
+    const a = n(11, 25), b = n(11, 25), c = n(3, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c];
   }
 
   const PISTAS = [
     { id: 'soma', nome: 'Soma', op: '+', resumo: 'de 3 + 4 até contas de milhar', gerar: (r, f) => {
-      const M = teto(f), m = Math.max(1, Math.floor(M / 4));
+      const M = teto(f) + (f === 2 ? 2 : 0), m = Math.max(f === 2 ? 2 : 1, Math.floor(M / 4));
       if (f >= 35 && r() < 0.35) {
         const h = Math.floor(M / 2), a = inteiro(r, m, h), b = inteiro(r, m, h), c = inteiro(r, m, h);
         return [`${a} + ${b} + ${c}`, a + b + c];
@@ -136,7 +186,8 @@
       const a = inteiro(r, m, M), b = inteiro(r, m, M); return [`${a} + ${b}`, a + b];
     } },
     { id: 'subtracao', nome: 'Subtração', op: '−', resumo: 'de 8 − 3 até contas de milhar', gerar: (r, f) => {
-      const M = Math.round(teto(f) * 1.3), a = inteiro(r, Math.max(2, Math.floor(M / 3)), M), b = inteiro(r, 1, a - 1);
+      const M = Math.round(teto(f) * 1.3), a = inteiro(r, Math.max(3, Math.floor(M / 3)), M);
+      const b1 = Math.max(1, Math.ceil(a * 0.2)), b2 = Math.max(b1, Math.min(a - 1, Math.floor(a * 0.8))), b = inteiro(r, b1, b2);
       return [`${a} − ${b}`, a - b];
     } },
     { id: 'multiplicacao', nome: 'Multiplicação', op: '×', resumo: 'da tabuada até 91 × 31', gerar: (r, f) => {
@@ -147,22 +198,22 @@
       const [a1, a2, b1, b2] = faixaMult(f), q = inteiro(r, a1, a2), d = inteiro(r, Math.max(2, b1), b2);
       return [`${q * d} ÷ ${d}`, q];
     } },
-    { id: 'misturadas', nome: 'Misturadas', op: '±', resumo: 'as quatro juntas, com parênteses no fim', gerar: (r, f) => {
-      if (f <= 15) return NIVEIS[5].gerar(r);
-      if (f <= 35) return NIVEIS[10].gerar(r);
-      const t = inteiro(r, 0, 3);
-      if (t === 0) { const a = inteiro(r, 10, 40), b = inteiro(r, 10, 40), c = inteiro(r, 2, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
-      if (t === 1) {
-        let a = inteiro(r, 6, 15), b = inteiro(r, 6, 15), c = inteiro(r, 2, 9), d = inteiro(r, 2, 9);
-        if (a * b < c * d) [a, b, c, d] = [c, d, a, b];
-        return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d];
-      }
-      if (t === 2) { const c = inteiro(r, 2, 9), k = inteiro(r, 3, 15), b = inteiro(r, 5, 60); return [`(${b + c * k} − ${b}) ÷ ${c}`, k]; }
-      const a = inteiro(r, 6, 15), b = inteiro(r, 3, 9), d = inteiro(r, 2, 9), q = inteiro(r, 2, 12);
-      return [`${a} × ${b} + ${d * q} ÷ ${d}`, a * b + q];
-    } }
+    { id: 'misturadas', nome: 'Misturadas', op: '±', resumo: 'as quatro juntas, com parênteses no fim', gerar: (r, f) => misturada(r, f) }
   ];
   const PISTA_POR_ID = Object.fromEntries(PISTAS.map(p => [p.id, p]));
+
+  const chaveDaConta = texto => (/^\d+ × \d+$/.test(texto) ? texto.split(' × ').sort().join(' × ') : texto);
+  function contasDaFase(id, f, r, evitar) {
+    const gerar = PISTA_POR_ID[id].gerar, usadas = new Set(), lista = [];
+    const fora = evitar instanceof Set ? evitar : new Set();
+    while (lista.length < CONTAS_POR_FASE) {
+      let c = gerar(r, f);
+      for (let i = 0; i < 40 && (usadas.has(chaveDaConta(c[0])) || (i < 20 && fora.has(chaveDaConta(c[0])))); i++) c = gerar(r, f);
+      usadas.add(chaveDaConta(c[0]));
+      lista.push(c);
+    }
+    return lista;
+  }
 
   function tempoNaPista(id, f, ritmo) {
     if (!FATOR_DO_RITMO[ritmo]) return null;
@@ -203,7 +254,7 @@
 
   const api = {
     POR_NIVEL, VIDAS, TEMPO_POR_NIVEL, tempoDaConta, MAX_ACERTOS, NIVEIS, nivelDe, aleatorioCom, criarSequencia, EMBLEMAS, emblemasDaPartida, partidaValida, lerDesafio, linkDoDesafio,
-    FASES, CONTAS_POR_FASE, PARA_PASSAR, RITMOS, PISTAS, faixaMult, tempoNaPista, estrelasDaFase, limparProgresso, juntarProgresso, fasesPassadas, faseLiberada, estrelasDaPista, totalDeEstrelas
+    FASES, CONTAS_POR_FASE, PARA_PASSAR, RITMOS, PISTAS, faixaMult, contasDaFase, chaveDaConta, tempoNaPista, estrelasDaFase, limparProgresso, juntarProgresso, fasesPassadas, faseLiberada, estrelasDaPista, totalDeEstrelas
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
@@ -301,7 +352,7 @@
   let conta = null;
   const j = {
     modo: 'corrida', fase: 'inicio', semente: 0, proxima: null, acertos: 0, erros: 0, pulos: 0, estouros: 0, vidas: VIDAS,
-    pista: null, nFase: 1, ritmo: 'normal', r: null, feitas: 0, certas: 0, marcas: [], tempoAtivo: 0, contaDesde: 0,
+    pista: null, nFase: 1, ritmo: 'normal', lista: [], jogadas: {}, feitas: 0, certas: 0, marcas: [], tempoAtivo: 0, contaDesde: 0,
     texto: '', resposta: 0, digitado: '', fimEm: 0, duracao: 0, quadro: 0, limpar: 0
   };
   j.ritmo = RITMOS.includes(lerLocal().ritmo) ? lerLocal().ritmo : 'normal';
@@ -446,7 +497,10 @@
   }
 
   function comecarFase(id, n) {
-    Object.assign(j, { modo: 'pista', fase: 'contagem', pista: id, nFase: n, r: aleatorioCom(novaSemente()), feitas: 0, certas: 0, marcas: [], erros: 0, digitado: '', ultima: null, tempoAtivo: 0 });
+    Object.assign(j, { modo: 'pista', fase: 'contagem', pista: id, nFase: n, feitas: 0, certas: 0, marcas: [], erros: 0, digitado: '', tempoAtivo: 0 });
+    const anterior = j.jogadas[`${id}-${n}`] || new Set();
+    j.lista = contasDaFase(id, n, aleatorioCom(novaSemente()), anterior);
+    j.jogadas[`${id}-${n}`] = new Set(j.lista.map(c => chaveDaConta(c[0])));
     prepararTela();
     $('nivel').textContent = `${PISTA_POR_ID[id].nome}, fase ${n}`;
     $('segundos').textContent = tempoNaPista(id, n, j.ritmo) || '';
@@ -456,10 +510,7 @@
 
   function proximaConta() {
     if (j.modo === 'pista') {
-      let c = PISTA_POR_ID[j.pista].gerar(j.r, j.nFase);
-      for (let i = 0; i < 5 && c[0] === j.ultima; i++) c = PISTA_POR_ID[j.pista].gerar(j.r, j.nFase);
-      [j.texto, j.resposta] = c;
-      j.ultima = j.texto;
+      [j.texto, j.resposta] = j.lista[j.feitas];
       const s = tempoNaPista(j.pista, j.nFase, j.ritmo);
       j.duracao = s ? s * 1000 : 0;
     } else {
