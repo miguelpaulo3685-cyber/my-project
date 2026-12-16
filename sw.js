@@ -1,6 +1,6 @@
 
-const CACHE = 'mm-estudos-v2';
-const CASCA = ['./', './index.html', './app.js?v=1', './estilo.css?v=1', './manifest.webmanifest', './img/icone-192.png', './img/icone-512.png', './img/favicon-32.png'];
+const CACHE = 'mm-estudos-v3';
+const CASCA = ['./', './index.html', './estilo.css?v=2', './js/base.js?v=2', './js/aparencia.js?v=2', './js/aulas.js?v=2', './js/treinar.js?v=2', './js/conta.js?v=2', './js/grupos.js?v=2', './js/simulado.js?v=2', './js/reels.js?v=2', './js/perfil.js?v=2', './js/desafio.js?v=2', './js/comunidade.js?v=2', './js/redacao.js?v=2', './js/admin.js?v=2', './js/avisos.js?v=2', './js/arena.js?v=2', './js/inicio.js?v=2', './manifest.webmanifest', './img/icone-192.png', './img/icone-512.png', './img/favicon-32.png'];
 
 self.addEventListener('install', evento => {
   evento.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCA)).then(() => self.skipWaiting()));
@@ -36,7 +36,7 @@ self.addEventListener('fetch', evento => {
     return;
   }
 
-  if (/\/(app\.js|estilo\.css)$/.test(url.pathname)) {
+  if (/\/(js\/[a-z-]+\.js|estilo\.css)$/.test(url.pathname)) {
     evento.respondWith(
       fetch(pedido)
         .then(resposta => {

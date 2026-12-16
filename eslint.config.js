@@ -1,6 +1,16 @@
 const js = require('@eslint/js');
 const globals = require('globals');
 const html = require('eslint-plugin-html');
+const fs = require('fs');
+const espree = require('espree');
+
+const arquivosDoSite = fs.readdirSync('js').filter(n => n.endsWith('.js')).map(n => `js/${n}`);
+const declarados = Object.fromEntries(arquivosDoSite.map(arquivo => {
+  const ast = espree.parse(fs.readFileSync(arquivo, 'utf8'), { ecmaVersion: 'latest', sourceType: 'script' });
+  const nomes = ast.body.flatMap(st => st.type === 'VariableDeclaration' ? st.declarations.map(d => d.id.name).filter(Boolean) : st.id ? [st.id.name] : []);
+  return [arquivo, nomes];
+}));
+const globaisDoSite = arquivo => Object.fromEntries(arquivosDoSite.filter(a => a !== arquivo).flatMap(a => declarados[a]).map(n => [n, 'writable']));
 
 const comuns = {
   ...js.configs.recommended.rules,
@@ -32,12 +42,13 @@ module.exports = [
     files: ['aulas/curso.js'],
     languageOptions: { globals: { lerTrilha: 'readonly', salvarTrilha: 'readonly', usuarioLogado: 'readonly', cursoNaBase: 'writable', abrirAula: 'readonly', mostrarXp: 'readonly' } }
   },
-  {
-    // As funções do app.js são chamadas pelo onclick do index.html, que o ESLint não enxerga.
-    files: ['app.js'],
-    languageOptions: { sourceType: 'script', globals: { ...globals.browser, google: 'readonly', THREE: 'readonly', aulasMM: 'writable', cursoMM: 'writable', TRILHAS_MM: 'readonly' } },
+  // Os arquivos de js/ dividem o mesmo escopo global na página: cada um enxerga o que os outros declaram.
+  ...arquivosDoSite.map(arquivo => ({
+    files: [arquivo],
+    languageOptions: { sourceType: 'script', globals: { ...globals.browser, ...globaisDoSite(arquivo), google: 'readonly', THREE: 'readonly', aulasMM: 'writable', cursoMM: 'writable', TRILHAS_MM: 'readonly' } },
+    // As funções são chamadas pelo onclick do index.html, que o ESLint não enxerga.
     rules: { ...comuns, 'no-unused-vars': 'off' }
-  },
+  })),
   {
     files: ['**/*.html'],
     plugins: { html },

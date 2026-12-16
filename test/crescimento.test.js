@@ -79,7 +79,7 @@ test('uso: só partes da lista; visitante vira resumo sem o código original', (
 });
 
 test('uso: as telas do site só mandam partes que o servidor aceita', () => {
-  const pagina = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app.js'), 'utf8');
+  const pagina = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'js', 'aulas.js'), 'utf8');
   const mapa = pagina.match(/const PARTE_DA_TELA = \{([\s\S]*?)\};/)[1];
   const partes = [...mapa.matchAll(/'([a-z]+)'/g)].map(m => m[1]).concat('aulas');
   for (const p of partes) assert.ok(c.PARTES.includes(p), `parte desconhecida: ${p}`);
