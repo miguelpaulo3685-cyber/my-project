@@ -130,9 +130,55 @@
     return faixa.slice(1);
   }
 
+  function misturada(r, f) {
+    const n = (a, b) => inteiro(r, a, b);
+    const ordem = (x, y) => (r() < 0.5 ? x : y);
+    if (f <= 5) { const a = n(3, 9 + f), b = n(2, 9), c = n(1, a + b - 1); return [`${a} + ${b} − ${c}`, a + b - c]; }
+    if (f <= 10) { const a = n(10, 20 + f * 3), b = n(5, 10 + f * 2), c = n(5, a + b - 1); return ordem([`${a} + ${b} − ${c}`, a + b - c], [`${a} − ${Math.min(c, a - 1)} + ${b}`, a - Math.min(c, a - 1) + b]); }
+    if (f <= 15) { const a = n(2, 5), b = n(2, 9), c = n(1, 10); return r() < 0.5 ? [`${a} × ${b} + ${c}`, a * b + c] : [`${a} × ${b} − ${Math.min(c, a * b - 1)}`, a * b - Math.min(c, a * b - 1)]; }
+    if (f <= 20) {
+      const b = n(2, 9), q = n(2, 9), c = n(1, 20);
+      if (r() < 0.5) return ordem([`${b * q} ÷ ${b} + ${c}`, q + c], [`${b * q} ÷ ${b} − ${Math.min(c, q - 1)}`, q - Math.min(c, q - 1)]);
+      const a = n(3, 9), d = Math.min(c, a * b - 1);
+      return ordem([`${a} × ${b} + ${c}`, a * b + c], [`${a} × ${b} − ${d}`, a * b - d]);
+    }
+    if (f <= 25) {
+      const t = n(0, 2), a = n(5, 30), b = n(2, 9), c = n(2, 9);
+      if (t === 0) return [`${a} + ${b} × ${c}`, a + b * c];
+      if (t === 1) { const x = b * c + n(1, 30); return [`${x} − ${b} × ${c}`, x - b * c]; }
+      return [`${a} + ${b * c} ÷ ${b}`, a + c];
+    }
+    if (f <= 30) {
+      let a = n(2, 9), b = n(2, 9), c = n(2, 9), d = n(2, 9);
+      if (r() < 0.5) return [`${a} × ${b} + ${c} × ${d}`, a * b + c * d];
+      if (a * b < c * d) [a, b, c, d] = [c, d, a, b];
+      return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d];
+    }
+    if (f <= 35) {
+      const c = n(2, 6);
+      if (r() < 0.5) { const a = n(2, 12), b = n(2, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
+      const b = n(2, 9), a = b + n(1, 9); return [`(${a} − ${b}) × ${c}`, (a - b) * c];
+    }
+    if (f <= 40) {
+      const c = n(3, 9), k = n(4, 12);
+      if (r() < 0.5) { const a = n(Math.ceil(c * k / 4), c * k - 1); return [`(${a} + ${c * k - a}) ÷ ${c}`, k]; }
+      const b = n(2, 30); return [`(${b + c * k} − ${b}) ÷ ${c}`, k];
+    }
+    if (f <= 45) {
+      if (r() < 0.5) { const a = n(10, 40), b = n(10, 40), c = n(2, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
+      let a = n(6, 15), b = n(6, 15), c = n(2, 9), d = n(2, 9);
+      if (a * b < c * d) [a, b, c, d] = [c, d, a, b];
+      return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d];
+    }
+    const t = n(0, 2);
+    if (t === 0) { const a = n(6, 15), b = n(3, 9), d = n(2, 9), q = n(2, 12); return [`${a} × ${b} + ${d * q} ÷ ${d}`, a * b + q]; }
+    if (t === 1) { const c = n(3, 9), k = n(5, 15), b = n(10, 60); return [`(${b + c * k} − ${b}) ÷ ${c}`, k]; }
+    const a = n(11, 25), b = n(11, 25), c = n(3, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c];
+  }
+
   const PISTAS = [
     { id: 'soma', nome: 'Soma', op: '+', resumo: 'de 3 + 4 até contas de milhar', gerar: (r, f) => {
-      const M = teto(f), m = Math.max(1, Math.floor(M / 4));
+      const M = teto(f) + (f === 2 ? 2 : 0), m = Math.max(f === 2 ? 2 : 1, Math.floor(M / 4));
       if (f >= 35 && r() < 0.35) {
         const h = Math.floor(M / 2), a = inteiro(r, m, h), b = inteiro(r, m, h), c = inteiro(r, m, h);
         return [`${a} + ${b} + ${c}`, a + b + c];
@@ -140,7 +186,8 @@
       const a = inteiro(r, m, M), b = inteiro(r, m, M); return [`${a} + ${b}`, a + b];
     } },
     { id: 'subtracao', nome: 'Subtração', op: '−', resumo: 'de 8 − 3 até contas de milhar', gerar: (r, f) => {
-      const M = Math.round(teto(f) * 1.3), a = inteiro(r, Math.max(2, Math.floor(M / 3)), M), b = inteiro(r, 1, a - 1);
+      const M = Math.round(teto(f) * 1.3), a = inteiro(r, Math.max(3, Math.floor(M / 3)), M);
+      const b1 = Math.max(1, Math.ceil(a * 0.2)), b2 = Math.max(b1, Math.min(a - 1, Math.floor(a * 0.8))), b = inteiro(r, b1, b2);
       return [`${a} − ${b}`, a - b];
     } },
     { id: 'multiplicacao', nome: 'Multiplicação', op: '×', resumo: 'da tabuada até 91 × 31', gerar: (r, f) => {
@@ -151,20 +198,7 @@
       const [a1, a2, b1, b2] = faixaMult(f), q = inteiro(r, a1, a2), d = inteiro(r, Math.max(2, b1), b2);
       return [`${q * d} ÷ ${d}`, q];
     } },
-    { id: 'misturadas', nome: 'Misturadas', op: '±', resumo: 'as quatro juntas, com parênteses no fim', gerar: (r, f) => {
-      if (f <= 15) return NIVEIS[5].gerar(r);
-      if (f <= 35) return NIVEIS[10].gerar(r);
-      const t = inteiro(r, 0, 3);
-      if (t === 0) { const a = inteiro(r, 10, 40), b = inteiro(r, 10, 40), c = inteiro(r, 2, 9); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; }
-      if (t === 1) {
-        let a = inteiro(r, 6, 15), b = inteiro(r, 6, 15), c = inteiro(r, 2, 9), d = inteiro(r, 2, 9);
-        if (a * b < c * d) [a, b, c, d] = [c, d, a, b];
-        return [`${a} × ${b} − ${c} × ${d}`, a * b - c * d];
-      }
-      if (t === 2) { const c = inteiro(r, 2, 9), k = inteiro(r, 3, 15), b = inteiro(r, 5, 60); return [`(${b + c * k} − ${b}) ÷ ${c}`, k]; }
-      const a = inteiro(r, 6, 15), b = inteiro(r, 3, 9), d = inteiro(r, 2, 9), q = inteiro(r, 2, 12);
-      return [`${a} × ${b} + ${d * q} ÷ ${d}`, a * b + q];
-    } }
+    { id: 'misturadas', nome: 'Misturadas', op: '±', resumo: 'as quatro juntas, com parênteses no fim', gerar: (r, f) => misturada(r, f) }
   ];
   const PISTA_POR_ID = Object.fromEntries(PISTAS.map(p => [p.id, p]));
 

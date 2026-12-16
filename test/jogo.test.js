@@ -220,3 +220,23 @@ test('pistas: a multiplicação sobe aos poucos, sem 1 × 1 e sem fator de 3 alg
   assert.ok(j.faixaMult(2)[1] <= 5 && j.faixaMult(10)[1] <= 12, 'começo leve');
   assert.deepStrictEqual(j.faixaMult(50), [20, 91, 11, 31]);
 });
+
+test('pistas: subtração e misturadas obedecem à fase', () => {
+  const sub = j.PISTAS.find(p => p.id === 'subtracao'), mis = j.PISTAS.find(p => p.id === 'misturadas');
+  for (let f = 10; f <= j.FASES; f++) {
+    const r = j.aleatorioCom(f);
+    for (let i = 0; i < 50; i++) {
+      const [t, res] = sub.gerar(r, f), [a, b] = t.split(' − ').map(Number);
+      assert.ok(b >= a * 0.15 && res >= a * 0.15, `subtração f${f}: ${t}`);
+    }
+  }
+  for (let f = 1; f <= j.FASES; f++) {
+    const r = j.aleatorioCom(f * 3);
+    for (let i = 0; i < 50; i++) {
+      const t = mis.gerar(r, f)[0];
+      if (f <= 10) assert.match(t, /^[\d +−]+$/, `f${f}: ${t}`);
+      if (f <= 30) assert.ok(!t.includes('('), `f${f}: ${t}`);
+      if (f >= 31) assert.ok(t.includes('(') || /×.*[+−].*×|÷/.test(t), `f${f}: ${t}`);
+    }
+  }
+});
