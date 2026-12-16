@@ -5,8 +5,10 @@ description: Criar ou aprofundar aulas e cursos das trilhas do M&M Estudos no n�
 
 # Aula completa (nível cursinho)
 
-Objetivo: cada assunto das trilhas com a profundidade de um bom cursinho, mais o que só o site tem
-(simulações para mexer e questões reais do ENEM com resolução). Tudo escrito do zero.
+Objetivo (Miguel, 16/12): as trilhas são um cursinho completo. Cada assunto cobre os mesmos subtópicos e chega ao
+mesmo nível de dificuldade dos livros de referência que o Miguel e o Matheus mandarem. Nada de aula rasa.
+O diferencial do site vem por cima disso: simulações para mexer, um vídeo curto por curso (feito pelo Miguel no
+HyperFrames) e questões reais do ENEM com resolução. Tudo escrito do zero.
 
 ## Livros de cursinho: régua, nunca fonte (regra fixa)
 
@@ -38,6 +40,11 @@ Os cursos ficam em `aulas/cursos/<id>/curso.js` e são registrados com `cursoMM.
    fonte "ENEM AAAA · Questão N" e resolução própria. Questão do INEP pode; questão de outro vestibular, não.
 4. **`final`**: 8 a 10 questões misturando os níveis.
 5. **`revisao`**: mapa (conceito → o que lembrar), resumo e armadilhas.
+6. **Vídeo**: um roteiro curto (60 a 90 s) da ideia principal do curso, para o Miguel produzir no HyperFrames. Quando
+   o vídeo existir, ele entra na etapa "Base" do curso.
+
+A régua é a lista de conferência: se a referência cobre um subtópico ou um tipo de problema, o curso também cobre,
+no mesmo nível ou acima.
 
 Assunto grande demais para um curso vira dois cursos. A aula curta da trilha (`aulas/<id>.html` + `.js`) continua
 sendo a porta de entrada; o curso é o aprofundamento.
