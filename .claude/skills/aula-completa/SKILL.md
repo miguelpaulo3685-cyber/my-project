@@ -1,0 +1,63 @@
+---
+name: aula-completa
+description: Criar ou aprofundar aulas e cursos das trilhas do M&M Estudos no nível de um cursinho (teoria completa, simulação, exemplos resolvidos, exercícios em 3 níveis, questões reais do ENEM e revisão). Use quando pedirem aula nova, curso completo, "aprofundar a aula", "deixar no nível do cursinho" ou usar livros de cursinho como referência.
+---
+
+# Aula completa (nível cursinho)
+
+Objetivo: cada assunto das trilhas com a profundidade de um bom cursinho, mais o que só o site tem
+(simulações para mexer e questões reais do ENEM com resolução). Tudo escrito do zero.
+
+## Livros de cursinho: régua, nunca fonte (regra fixa)
+
+Miguel e Matheus têm acesso aos PDFs do Poliedro e do Farias Brito pela parceria do colégio. Esse acesso é para
+estudo; o conteúdo continua sendo dos cursinhos.
+
+- O PDF serve só para montar uma **lista de conferência**: quais subtópicos o capítulo cobre, até que nível de
+  dificuldade vai e que tipos de problema aparecem. Mostrar essa lista antes de escrever.
+- **Nunca** copiar, resumir de perto ou reescrever texto, exemplos, exercícios, figuras ou a sequência de explicação
+  do livro. Trocar palavras ou números não basta: isso continua sendo obra derivada.
+- Escolher de propósito contextos, números e exercícios **diferentes** dos do livro.
+- Os PDFs ficam em `referencias-cursinho/` (está no `.gitignore`) ou fora do repositório. **Nunca** fazer commit de
+  PDF nem colocar em pasta compartilhada do Drive: o repositório é público.
+
+## O padrão de um curso completo
+
+Os cursos ficam em `aulas/cursos/<id>/curso.js` e são registrados com `cursoMM.definir(id, {...})` (ver
+`aulas/curso.js` e o curso `funcao-quadratica` como exemplo). Um curso completo tem:
+
+1. **Capítulos (`caps` + `paginas` + `sims`)**: um por subtópico do assunto, sem pular os que o cursinho cobre.
+   Cada capítulo: abertura com situação real, a teoria com o **porquê** (de onde a fórmula vem, não só a fórmula),
+   uma simulação em `sims` sempre que o conceito puder ser mexido, 2 a 3 exemplos resolvidos passo a passo, a
+   "ideia-chave" e 2 perguntas de "Confira se entendeu".
+2. **Exercícios em 3 níveis**, todos com resolução em passos (`r`) e, quando houver, a `armadilha`:
+   - `basico`: 10 a 12, para fixar cada capítulo.
+   - `enem`: 10 a 12, contexto e dificuldade do ENEM.
+   - `dificil`: 8 a 10, o que separa nota alta (nível dos vestibulares mais difíceis).
+3. **`reais`**: questões reais do ENEM sobre o assunto (de preferência 4 ou mais), copiadas do banco do site com a
+   fonte "ENEM AAAA · Questão N" e resolução própria. Questão do INEP pode; questão de outro vestibular, não.
+4. **`final`**: 8 a 10 questões misturando os níveis.
+5. **`revisao`**: mapa (conceito → o que lembrar), resumo e armadilhas.
+
+Assunto grande demais para um curso vira dois cursos. A aula curta da trilha (`aulas/<id>.html` + `.js`) continua
+sendo a porta de entrada; o curso é o aprofundamento.
+
+## Como fazer
+
+1. Ler o curso que já existe (se existir) e listar o que ele cobre.
+2. Se houver PDF de referência, montar a lista de conferência (regra acima) e comparar. Sem PDF, comparar com a
+   Matriz de Referência do ENEM e com as questões do banco sobre o assunto.
+3. Mostrar a lista do que falta e o plano de capítulos antes de escrever.
+4. Escrever, conferir cada conta e cada gabarito (fazer a conta de novo, não confiar no texto).
+5. Rodar `npm test`, `npm run lint` e `npm run test:telas` (o teste de telas abre todas as aulas curtas, não os
+   cursos) e abrir cada etapa do curso no navegador (`cursoMM.abrir(id)` e `cursoMM.etapa(id, etapa)`), mexendo nas
+   simulações, no celular (390 px) e no PC, sem erro no console.
+
+## Regras do projeto que valem aqui
+
+- Português simples; "aulas interativas" ou "com simulação", nunca "aulas que você mexe".
+- Número inventado em exemplo de nota ou estatística leva "EXEMPLO". Física, química e matemática usam valores
+  plausíveis.
+- Muitos alunos são menores: nada de pressão, recompensa só visual.
+- Comentários no código só os essenciais. O nome de quem pediu vai na mensagem do commit, nunca no código.
+- Desenvolver num ramo; publicar no master só com o "pode publicar" do Miguel ou do Matheus.
