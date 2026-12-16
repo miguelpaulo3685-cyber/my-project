@@ -2403,6 +2403,11 @@
     .onde-salva a { color: var(--marca-texto); cursor: pointer; font-weight: 700; }
 
     .vazio { text-align: center; padding: 56px 24px; color: var(--texto-fraco); }
+    .ic { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    .cara .ic, .simbolo .ic { width: 1em; height: 1em; vertical-align: 0; stroke-width: 1.5; color: var(--marca); }
+    .vazio .cara .ic { color: var(--texto-fraco); }
+    .ic-cheia { fill: #f6c21c; stroke: #c99a06; }
+    .ic-ouro { color: #d4a514; } .ic-prata { color: #9aa3ad; } .ic-bronze { color: #b8733a; }
     .vazio .cara { font-size: 2.8rem; display: block; margin-bottom: 14px; }
 
     #tela-arena { max-width: 780px; }
@@ -2761,6 +2766,8 @@
 
     .tr-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .tr-topo h1 { font-size: 1.5rem; margin: 0; }
+    .tr-topo h1 .ic-materia { color: var(--marca); width: 1em; height: 1em; vertical-align: -.12em; }
+    .tm-icone { color: var(--marca-texto, var(--marca)); font-size: .95rem; }
     .tr-conta { font-size: .8rem; font-weight: 700; color: var(--texto-fraco); white-space: nowrap; }
     .tr-heroi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 16px; align-items: center; padding: 18px; margin: 4px 0 22px;
       border-radius: 22px; border: 1px solid var(--borda); background: radial-gradient(120% 140% at 100% 0, var(--marca-suave), transparent 60%), var(--superficie); }
@@ -3080,6 +3087,7 @@
   </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mover" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></symbol><symbol id="i-lampada" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2v.5h5V16c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol><symbol id="i-inseto" viewBox="0 0 24 24"><rect x="7.5" y="8" width="9" height="12" rx="4.5"/><path d="M9.5 8a2.5 2.5 0 0 1 5 0M12 12v8M3.5 13h4M16.5 13h4M4.5 8.5l3 2M19.5 8.5l-3 2M4.5 19l3-2M19.5 19l-3-2"/></symbol><symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol><symbol id="i-imagem" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-4.5-4.5L6 19.5"/></symbol><symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></symbol><symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-subir" viewBox="0 0 24 24"><path d="M3.5 17.5 9.5 11.5l4 4 7-7.5M15 8h5.5v5.5"/></symbol><symbol id="i-livro" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5v13"/></symbol><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9.5 2.5h5"/></symbol><symbol id="i-balao" viewBox="0 0 24 24"><path d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-4.5 3.5v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/></symbol><symbol id="i-paleta" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-.9.7-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.3" r="1.1"/><circle cx="14.5" cy="7.3" r="1.1"/></symbol><symbol id="i-prancheta" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 11l2 2 4-4M8.5 17h7"/></symbol><symbol id="i-festa" viewBox="0 0 24 24"><path d="M4 20 8.5 7.5l8 8z"/><path d="M13.5 6.5c.5-1.5 1.8-2 3-1.5M17.5 10.5c1.5-.5 2.5 0 3 1M14 3.5v.1M20.5 7v.1M10.5 3v.1"/></symbol><symbol id="i-repetir" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 3.5v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20.5v-5h5"/></symbol><symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0zM7.5 6H4.5a3 3 0 0 0 3 3.5M16.5 6h3a3 3 0 0 1-3 3.5M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol><symbol id="i-ampulheta" viewBox="0 0 24 24"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.5 4.5 6 4.5 9s-4.5 4.5-4.5 9M16.5 3c0 4.5-4.5 6-4.5 9s4.5 4.5 4.5 9"/></symbol><symbol id="i-caixa" viewBox="0 0 24 24"><path d="M3 13.5 5.5 5h13l2.5 8.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></symbol><symbol id="i-tomada" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M6.5 7h11v4a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol><symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></symbol><symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.6 2.6-5.3 3.4-8.8 2.6 1.7 3.4 4 3.4 4s1.3-1.3 1.3-4.2c2.6 1.6 5.4 4.9 5.4 9 0 3.6-3.1 6.2-7 6.2z"/></symbol><symbol id="i-robo" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9 13h.01M15 13h.01M9.5 16.5h5M2.5 12.5v2.5M21.5 12.5v2.5"/><circle cx="12" cy="3.6" r=".9"/></symbol><symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/></symbol><symbol id="i-camadas" viewBox="0 0 24 24"><path d="M12 3.5 3 8l9 4.5L21 8zM3 12.5l9 4.5 9-4.5M3 17l9 4.5 9-4.5"/></symbol><symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></symbol><symbol id="i-compartilhar" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4M7 11H5.5v9.5h13V11H17"/></symbol><symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 5 5.5v6c0 4.5 3 7.7 7 9.5 4-1.8 7-5 7-9.5v-6z"/></symbol><symbol id="i-escola" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5V10M19 20.5V10M3 10l9-5.5 9 5.5M10 20.5v-5h4v5"/></symbol><symbol id="i-caneta" viewBox="0 0 24 24"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="m8.5 2.5 3.5 3.5 3.5-3.5M8 21.5h8"/></symbol><symbol id="i-marcador" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol><symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6"/></symbol><symbol id="i-claquete" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="m3.5 9 1.5-4.5 15 0 0 4.5M8.5 4.5 7 9M13.5 4.5 12 9M18.5 4.5 17 9"/></symbol><symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="i-antena" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol><symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-engrenagem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></symbol><symbol id="i-joinha" viewBox="0 0 24 24"><path d="M7.5 10.5v9.5H4.5v-9.5zM7.5 10.5 11 3.5c1.4 0 2.5 1.1 2.5 2.5v3h5a2 2 0 0 1 2 2.3l-1.2 6.8a2 2 0 0 1-2 1.7H7.5"/></symbol><symbol id="i-fixar" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 5 3.5 3.5h-11L10 8.5zM12 12v8.5"/></symbol><symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol><symbol id="i-medalha" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.7 6 3.5h4l2 4.5 2-4.5h4l-2.5 7.2"/></symbol><symbol id="i-capelo" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3.5 2.5 7.5 2.5 11 0v-4.5M21.5 9.5v5"/></symbol><symbol id="i-mao" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3 14.5c-.7-.9-.5-2.1.4-2.6.8-.4 1.8-.2 2.3.5L8 15"/></symbol><symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.5l-1.8-5.9L4.5 10.8 10.2 9zM19 3v3M17.5 4.5h3"/></symbol><symbol id="i-aperto" viewBox="0 0 24 24"><path d="m11 7-2.5-2.5L3 10l2.5 2.5M13 7l2.5-2.5L21 10l-2.5 2.5M5.5 12.5l5 5a1.4 1.4 0 0 0 2-2M8.5 15.5l2.5 2.5a1.4 1.4 0 0 0 2-2l-1-1M18.5 12.5 13 7l-3 3a1.4 1.4 0 0 1-2-2L11 5"/></symbol><symbol id="i-chamar" viewBox="0 0 24 24"><path d="M3.5 10v4h3l8 4.5v-13l-8 4.5zM6.5 14l1.5 5.5h2.5L9.5 14M18 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></symbol><symbol id="i-disquete" viewBox="0 0 24 24"><path d="M4.5 3.5h12l3 3v13a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M8 3.5v5h7.5v-5M7.5 20.5v-6h9v6"/></symbol><symbol id="i-tomate" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><path d="M12 7V4.5M9 7.5 12 9l3-1.5M12 4.5c1 0 2-.5 2.5-1"/></symbol><symbol id="i-fones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.5"/></symbol><symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4.5 9.5h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.5 11h1.5a2.5 2.5 0 0 1 0 5h-1.8M8 3.5v2.5M11 3.5v2.5M14 3.5v2.5"/></symbol><symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 3.5v17M7 20.5h10M5 7.5h14M5 7.5l-2.5 6a3 3 0 0 0 5 0zM19 7.5l-2.5 6a3 3 0 0 0 5 0z"/></symbol><symbol id="i-regua" viewBox="0 0 24 24"><path d="m3.5 15.5 12-12 5 5-12 12z"/><path d="m7.5 11.5 2 2M10.5 8.5l2 2M13.5 5.5l2 2"/></symbol><symbol id="i-presente" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5C10 4 6.5 4.5 7.5 7c.5 1.3 2.5 1.5 4.5 1.5zM12 8.5c2-4.5 5.5-4 4.5-1.5-.5 1.3-2.5 1.5-4.5 1.5z"/></symbol><symbol id="i-tela" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol><symbol id="i-celular" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol><symbol id="i-m-matematica" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol><symbol id="i-m-biologia" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-6 9-8"/></symbol><symbol id="i-m-quimica" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-m-fisica" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></symbol><symbol id="i-m-historia" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M3 10l9-6 9 6z"/></symbol><symbol id="i-m-geografia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol><symbol id="i-m-filosofia" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2V16h5v-.1c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol><symbol id="i-m-sociologia" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c.5-.1 1-.1 1.5-.1 2.5 0 4 1.9 4 4.5"/></symbol><symbol id="i-m-linguagens" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5v13"/></symbol><symbol id="i-m-redacao" viewBox="0 0 24 24"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol></svg>
   <div id="entrada" role="dialog" aria-modal="true" aria-labelledby="titulo-entrada">
     <svg class="entrada-serra" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -3370,8 +3378,8 @@
       <div class="painel-aba" role="tabpanel" id="ap-cores" aria-labelledby="aba-ap-cores" hidden>
         <div class="rotulo-modal">Tema</div>
         <div class="escolha-tema">
-          <button id="tema-escuro" onclick="escolherTema('escuro')">🌙 Escuro</button>
-          <button id="tema-claro" onclick="escolherTema('claro')">☀️ Claro</button>
+          <button id="tema-escuro" onclick="escolherTema('escuro')"><svg class="ic" aria-hidden="true"><use href="#i-lua"></use></svg> Escuro</button>
+          <button id="tema-claro" onclick="escolherTema('claro')"><svg class="ic" aria-hidden="true"><use href="#i-sol"></use></svg> Claro</button>
         </div>
 
         <div class="rotulo-modal">Cor de fundo</div>
@@ -3405,7 +3413,7 @@
         <div class="rotulo-modal">Imagem de fundo</div>
         <p class="pista" style="margin:0 0 10px">A imagem fica por cima da cor de fundo. Se depois você escolher Claro, Escuro, um tema pronto ou outra cor de fundo, a imagem sai.</p>
         <div class="imagem-fundo">
-          <label class="acao secundaria botao-arquivo">📷 Enviar imagem
+          <label class="acao secundaria botao-arquivo"><svg class="ic" aria-hidden="true"><use href="#i-camera"></use></svg> Enviar imagem
             <input type="file" accept="image/*" onchange="enviarImagemFundo(this)" hidden>
           </label>
           <div class="link-imagem">
@@ -3416,7 +3424,7 @@
             <label for="veu-imagem">Visibilidade da imagem</label>
             <input type="range" id="veu-imagem" min="10" max="70" step="5" oninput="ajustarVeu(this.value)">
             <button class="acao discreta pequena" onclick="removerImagemFundo()">Remover imagem</button>
-            <button class="acao secundaria" style="grid-column:1 / -1;margin:4px 0 0" onclick="abrirAjusteFundo()">✋ Ajustar enquadramento</button>
+            <button class="acao secundaria" style="grid-column:1 / -1;margin:4px 0 0" onclick="abrirAjusteFundo()"><svg class="ic" aria-hidden="true"><use href="#i-mover"></use></svg> Ajustar enquadramento</button>
           </div>
           <div class="pista" id="recado-imagem">No Pinterest, clique com o botão direito na imagem → <b>Copiar endereço da imagem</b>.
             Imagens enviadas ficam só neste aparelho.</div>
@@ -3444,9 +3452,9 @@
       </div>
       <p class="pista" style="margin-top:0">Uma ideia, um problema ou um elogio? A gente lê tudo.</p>
       <div class="tipos-feedback" role="radiogroup" aria-label="Tipo">
-        <label><input type="radio" name="tipo-feedback" value="ideia" checked> 💡 Ideia</label>
-        <label><input type="radio" name="tipo-feedback" value="problema"> 🐞 Problema</label>
-        <label><input type="radio" name="tipo-feedback" value="elogio"> 💛 Elogio</label>
+        <label><input type="radio" name="tipo-feedback" value="ideia" checked> <svg class="ic" aria-hidden="true"><use href="#i-lampada"></use></svg> Ideia</label>
+        <label><input type="radio" name="tipo-feedback" value="problema"> <svg class="ic" aria-hidden="true"><use href="#i-inseto"></use></svg> Problema</label>
+        <label><input type="radio" name="tipo-feedback" value="elogio"> <svg class="ic" aria-hidden="true"><use href="#i-coracao"></use></svg> Elogio</label>
       </div>
       <textarea class="caixa-texto" id="texto-feedback" maxlength="1000" placeholder="Escreva aqui…" style="margin:12px 0"></textarea>
       <div id="recado-feedback"></div>
@@ -3594,7 +3602,7 @@
       <div class="rotulo-modal">Capa (opcional)</div>
       <div class="editor-capa escondido" id="editor-capa"><img id="img-capa" alt=""><span>Arraste para posicionar</span></div>
       <div class="botoes-capa">
-        <label class="acao botao-foto" id="botao-capa">🖼️ <span id="texto-botao-capa">Adicionar capa</span>
+        <label class="acao botao-foto" id="botao-capa"><svg class="ic" aria-hidden="true"><use href="#i-imagem"></use></svg> <span id="texto-botao-capa">Adicionar capa</span>
           <input type="file" accept="image/*" hidden onchange="escolherCapa(this)">
         </label>
         <button class="acao discreta pequena escondido" id="remover-capa" onclick="removerCapaEditor()">Remover capa</button>
@@ -3624,7 +3632,7 @@
       <div style="display:flex;align-items:center;gap:16px;margin:10px 0 4px">
         <div class="perfil-foto" id="foto-edicao" style="width:78px;height:78px;font-size:1.8rem"></div>
         <div class="botoes-capa" style="flex-direction:column;align-items:flex-start">
-          <label class="acao botao-foto">📷 Trocar foto<input type="file" accept="image/*" hidden onchange="escolherFotoPerfil(this)"></label>
+          <label class="acao botao-foto"><svg class="ic" aria-hidden="true"><use href="#i-camera"></use></svg> Trocar foto<input type="file" accept="image/*" hidden onchange="escolherFotoPerfil(this)"></label>
           <button class="acao discreta pequena" onclick="removerFotoPerfil()">Remover foto</button>
         </div>
       </div>
@@ -3732,7 +3740,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15.5 6 9.5"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>
           <span class="selo-sino escondido" id="selo-sino"></span>
         </button>
-        <button class="btn-icone" id="btn-aparencia" onclick="abrirAparencia()" title="Aparência e cores" aria-label="Aparência e cores">🎨</button>
+        <button class="btn-icone" id="btn-aparencia" onclick="abrirAparencia()" title="Aparência e cores" aria-label="Aparência e cores"><svg class="ic" aria-hidden="true"><use href="#i-paleta"></use></svg></button>
         <button class="avatar" id="btn-perfil" onclick="cliqueNoPerfil()" title="Meu perfil">?</button>
       </div>
     </div>
@@ -3791,7 +3799,7 @@
 
   <main class="pagina escondido" id="tela-resultado">
     <div class="placar-final">
-      <span class="simbolo" id="res-simbolo">📊</span>
+      <span class="simbolo" id="res-simbolo"><svg class="ic" aria-hidden="true"><use href="#i-grafico"></use></svg></span>
       <h2 id="res-titulo"></h2>
       <p class="frase" id="res-frase"></p>
       <p class="nivel-proximo" id="res-nivel" hidden></p>
@@ -3802,17 +3810,17 @@
 
       <div class="cartoes-final">
         <div class="cartao-final destaque">
-          <span class="icone">🎯</span>
+          <span class="icone"><svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg></span>
           <div class="valor" id="res-tri">…</div>
           <div class="legenda" id="res-tri-legenda">Nota TRI estimada</div>
         </div>
         <div class="cartao-final">
-          <span class="icone">📚</span>
+          <span class="icone"><svg class="ic" aria-hidden="true"><use href="#i-livro"></use></svg></span>
           <div class="valor" id="res-nota"></div>
           <div class="legenda">Aproveitamento</div>
         </div>
         <div class="cartao-final">
-          <span class="icone">⏱️</span>
+          <span class="icone"><svg class="ic" aria-hidden="true"><use href="#i-relogio"></use></svg></span>
           <div class="valor" id="res-tempo"></div>
           <div class="legenda">Tempo por questão</div>
         </div>
@@ -3935,7 +3943,7 @@
     <div class="cabecalho-secao">
       <h1>Configurações</h1>
       <p>Sua conta, os avisos e a aparência do site.</p>
-      <button class="acao discreta pequena config-no-perfil" onclick="abrirFeedback()">💬 Mandar feedback</button>
+      <button class="acao discreta pequena config-no-perfil" onclick="abrirFeedback()"><svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg> Mandar feedback</button>
     </div>
     <div class="painel config">
       <div class="form-conta" id="painel-logado">
@@ -3947,7 +3955,7 @@
         <div id="painel-avisos"></div>
         <div id="painel-mensagens"></div>
         <div id="painel-admin"></div>
-        <button class="acao secundaria" style="width:100%;padding:13px;margin-bottom:10px" onclick="abrirAparencia()">🎨 Aparência e cores</button>
+        <button class="acao secundaria" style="width:100%;padding:13px;margin-bottom:10px" onclick="abrirAparencia()"><svg class="ic" aria-hidden="true"><use href="#i-paleta"></use></svg> Aparência e cores</button>
         <button class="acao" style="width:100%;padding:14px" onclick="sair()">Sair da conta</button>
 
         <details class="zona-perigo">
@@ -4832,7 +4840,7 @@ function desenharCartaoTrilha() {
   const proxima = m.aulas.find(([id]) => aulaPronta(id) && !t.aulas[id]);
   alvo.innerHTML = `<div class="tc-topo"><span class="tc-selo">O que cai no ENEM</span>
       <b>Sua trilha de estudo</b><small>Do básico ao nível ENEM, um módulo por vez. Com figura que você mexe e exemplo do dia a dia.</small></div>
-    <div class="tc-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, tr]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${tr.icone} ${tr.nome}</button>`).join('')}</div>
+    <div class="tc-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, tr]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${icMateria(id)} ${tr.nome}</button>`).join('')}</div>
     <button class="tc-atual" onclick="irPara('trilha')">
       <span class="tc-num">${k + 1}</span>
       <span class="tc-info"><small>Módulo ${k + 1} de ${TRILHAS[trilhaMateria].modulos.length}</small><b>${escapar(m.nome)}</b>
@@ -4859,6 +4867,7 @@ function concluirAulaDaTrilha(id) {
 let moduloAbertoTrilha = null;
 function alternarModuloTrilha(k) { moduloAbertoTrilha = moduloAbertoTrilha === k ? null : k; desenharTrilha(); }
 const CADEADO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const icMateria = id => `<svg class="ic ic-materia" aria-hidden="true"><use href="#i-m-${id}"></use></svg>`;
 function desenharTrilha() {
   const alvo = document.getElementById('tela-trilha');
   if (!TRILHAS) { alvo.innerHTML = '<p class="pista">Abrindo a trilha…</p>'; indiceTrilhas().then(desenharTrilha); return; }
@@ -4870,15 +4879,15 @@ function desenharTrilha() {
   const testePendente = mAt.teste && !passouModulo(t, mAt);
   const [acao, rotulo] = proxima ? [`abrirAulaDaTrilha('${proxima[0]}')`, 'Continuar'] : testePendente ? [`comecarTesteTrilha('${mAt.id}')`, 'Fazer o teste'] : [`moduloAbertoTrilha = ${atual}; desenharTrilha()`, 'Ver aulas'];
   const passados = mods.filter(m => passouModulo(t, m)).length;
-  const aulasDe = (m, k) => `<div class="tm-aulas">${m.aulas.map(([id, nome, icone]) => {
+  const aulasDe = (m, k) => `<div class="tm-aulas">${m.aulas.map(([id, nome], n) => {
       const pronta = aulaPronta(id), feita = t.aulas[id];
       return `<button class="tm-aula${feita ? ' feita' : ''}${pronta ? '' : ' breve'}" onclick="abrirAulaDaTrilha('${id}')">
-        <span class="tm-icone">${feita ? '✓' : icone}</span><span><b>${escapar(nome)}</b>${feita ? '<small>Feita</small>' : pronta ? (window.TRILHAS_MM?.cursos?.[id] ? `<small>Curso completo · ${Object.keys(t.aulas).filter(k => k.startsWith(id + '--')).length}/${TRILHAS_MM.cursos[id]} etapas</small>` : '') : '<small>Em breve</small>'}</span>${pronta && !feita ? '<i>▶</i>' : ''}</button>`;
+        <span class="tm-icone">${feita ? '✓' : n + 1}</span><span><b>${escapar(nome)}</b>${feita ? '<small>Feita</small>' : pronta ? (window.TRILHAS_MM?.cursos?.[id] ? `<small>Curso completo · ${Object.keys(t.aulas).filter(k => k.startsWith(id + '--')).length}/${TRILHAS_MM.cursos[id]} etapas</small>` : '') : '<small>Em breve</small>'}</span>${pronta && !feita ? '<i>▶</i>' : ''}</button>`;
     }).join('')}</div>
-    ${m.teste ? `<button class="tm-teste" onclick="comecarTesteTrilha('${m.id}')">📝 <span><b>Teste do módulo ${k + 1}</b>
+    ${m.teste ? `<button class="tm-teste" onclick="comecarTesteTrilha('${m.id}')"><svg class="ic" aria-hidden="true"><use href="#i-prancheta"></use></svg> <span><b>Teste do módulo ${k + 1}</b>
       <small>${QUESTOES_POR_TESTE} questões · passa com ${NOTA_PARA_PASSAR}${(t.testes[m.id] ?? t.testes[TESTES_ANTIGOS[m.id]]) !== undefined ? ` · melhor: ${t.testes[m.id] ?? t.testes[TESTES_ANTIGOS[m.id]]}/${QUESTOES_POR_TESTE}` : ''}</small></span></button>` : ''}`;
-  alvo.innerHTML = `<div class="tr-topo"><h1>${tr.icone} ${escapar(tr.nome)}</h1><span class="tr-conta">${passados}/${mods.length} módulos</span></div>
-    <div class="tc-materias tm-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, x]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${x.icone} ${escapar(x.nome)}</button>`).join('')}</div>
+  alvo.innerHTML = `<div class="tr-topo"><h1>${icMateria(trilhaMateria)} ${escapar(tr.nome)}</h1><span class="tr-conta">${passados}/${mods.length} módulos</span></div>
+    <div class="tc-materias tm-materias" role="group" aria-label="Matéria">${Object.entries(TRILHAS).map(([id, x]) => `<button type="button" aria-pressed="${id === trilhaMateria}" class="${id === trilhaMateria ? 'ativa' : ''}" onclick="trocarMateriaTrilha('${id}')">${icMateria(id)} ${escapar(x.nome)}</button>`).join('')}</div>
     <section class="tr-heroi">
       <div class="tr-anel"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="tr-anel-fundo"/><circle cx="32" cy="32" r="27" class="tr-anel-cheio" pathLength="100" stroke-dasharray="${Math.max(pctAt, 2)} 100"/></svg><b>${atual + 1}</b></div>
       <div class="tr-heroi-info"><small>Módulo ${atual + 1} · ${feitasAt}/${mAt.aulas.length} aulas</small><b>${escapar(mAt.nome)}</b>${proxima ? `<span>Próxima: ${escapar(proxima[1])}</span>` : ''}</div>
@@ -4929,7 +4938,7 @@ function desenharTesteTrilha() {
   if (testeTrilha.i >= total) {
     const passou = testeTrilha.acertos >= NOTA_PARA_PASSAR, prox = mods[k + 1];
     alvo.innerHTML = `<div class="tm-resultado painel">
-      <span class="tm-grande">${passou ? '🎉' : '💪'}</span>
+      <span class="tm-grande">${passou ? '<svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-repetir"></use></svg>'}</span>
       <h1>${testeTrilha.acertos} de ${total}</h1>
       <p>${passou ? `Você passou no módulo ${k + 1}!${prox ? ` O <b>módulo ${k + 2}: ${escapar(prox.nome)}</b> está aberto.` : ''}`
         : `Faltaram ${NOTA_PARA_PASSAR - testeTrilha.acertos} para passar. Reveja as aulas do módulo e tente de novo: o teste não tem limite.`}</p>
@@ -5220,7 +5229,7 @@ async function talvezPerguntarTurma() {
   const fundo = document.createElement('div');
   fundo.className = 'fundo-modal';
   fundo.innerHTML = `<form class="modal turma" onsubmit="salvarTurma(event)">
-    <div class="modal-topo"><h2>Ache a sua turma 👋</h2><button type="button" class="btn-sair" onclick="pularTurma(this)" aria-label="Fechar">✕</button></div>
+    <div class="modal-topo"><h2>Ache a sua turma</h2><button type="button" class="btn-sair" onclick="pularTurma(this)" aria-label="Fechar">✕</button></div>
     <p>Duas perguntas rápidas para você estudar junto com quem é da sua escola e quer o mesmo que você.</p>
     ${perfil.perfil.escola ? '' : `<label class="campo-modal" for="turma-escola">Qual é (ou foi) a sua escola?</label>
       <input class="entrada-modal" id="turma-escola" name="escola" maxlength="80" list="lista-escolas" autocomplete="off" placeholder="Nome da escola" oninput="sugerirEscolas(this)">`}
@@ -5252,7 +5261,7 @@ async function salvarTurma(ev) {
     if (escola) await api('/api/perfil', { method: 'PUT', body: JSON.stringify({ escola }) });
     if (grupo) await postar(`/api/grupos/${grupo.value}/entrar`);
   } catch (e) { botao.disabled = false; return avisoSim(e.daApi || SEM_SERVIDOR); }
-  if (escola || grupo) mostrarXp('Pronto! Agora a sua turma aparece na Comunidade 🤝');
+  if (escola || grupo) mostrarXp('Pronto! Agora a sua turma aparece na Comunidade');
   fecharTurma(f);
 }
 
@@ -5263,7 +5272,7 @@ function talvezMostrarVisita() {
   const fundo = document.createElement('div');
   fundo.className = 'fundo-modal';
   fundo.innerHTML = `<div class="modal visita" role="dialog" aria-modal="true" aria-label="Boas-vindas">
-    <div class="modal-topo"><h2>Bem-vindo${usuarioLogado ? `, ${escapar(usuarioLogado.username.split(' ')[0])}` : ''}! 👋</h2>
+    <div class="modal-topo"><h2>Bem-vindo${usuarioLogado ? `, ${escapar(usuarioLogado.username.split(' ')[0])}` : ''}!</h2>
       <button class="btn-sair" onclick="pularVisita(this)" aria-label="Fechar">✕</button></div>
     <p>Em uns 10 minutos você descobre a sua nota no ENEM de hoje. <b>Grátis e sem cadastro.</b></p>
     <ol class="ajuda-lista">
@@ -5295,7 +5304,7 @@ function desenharFimDaVisita() {
   guardar(CHAVE_VISITA, 'feita');
   soltarConfete();
   alvo.innerHTML = `<div class="painel fim-visita">
-    <b>🎉 Você fez o seu primeiro bloco!</b>
+    <b><svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg> Você fez o seu primeiro bloco!</b>
     <p>A nota TRI acima é uma estimativa. No ENEM ela vai mais ou menos de 300 a 900, e quanto mais questões você
       faz, mais certa ela fica. Cada área tem a sua nota.</p>
     <p><b>O que fazer agora:</b></p>
@@ -5506,7 +5515,7 @@ async function abrirMateria(area) {
   irPara('questao');
 
   const painel = document.getElementById('painel-questao');
-  painel.innerHTML = `<div class="vazio"><span class="cara">⏳</span>Montando seu bloco…<br>
+  painel.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Montando seu bloco…<br>
     <small>Se o servidor estiver dormindo, pode levar até 1 minuto.</small></div>`;
   document.getElementById('cronometro').textContent = '0:00';
   document.getElementById('trilho-barra').style.width = '0%';
@@ -5519,7 +5528,7 @@ async function abrirMateria(area) {
     if (visitaNoProximoBloco) pedido.set('com_tri', '1');
     const r = await fetch(`${API_URL}/api/questoes/${area}?${pedido}`);
     if (r.status === 404) {
-      painel.innerHTML = `<div class="vazio"><span class="cara">📭</span>
+      painel.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-caixa"></use></svg></span>
         Ainda não há questões de ${escapar(nomeDaArea(area))} no banco.</div>`;
       return;
     }
@@ -5527,14 +5536,14 @@ async function abrirMateria(area) {
     if (!r.ok) throw { daApi: dados.error };
     questoes = dados.questoes || [];
   } catch (e) {
-    painel.innerHTML = `<div class="vazio"><span class="cara">🔌</span>
+    painel.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>
       ${escapar(e.daApi || SEM_SERVIDOR)}<br>
       <button class="acao" style="margin:18px auto 0" onclick="abrirMateria(materiaAtual)">Tentar de novo</button></div>`;
     return;
   }
 
   if (questoes.length === 0) {
-    painel.innerHTML = `<div class="vazio"><span class="cara">📭</span>Nenhuma questão veio da API.</div>`;
+    painel.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-caixa"></use></svg></span>Nenhuma questão veio da API.</div>`;
     return;
   }
 
@@ -5576,7 +5585,7 @@ function desenharQuestao() {
   // só na primeira questão do bloco, e nunca mais depois de fechada
   const dica = (mostrouDica || bloco.indice > 0) ? '' : `
     <div class="dica-uso" id="dica-uso">
-      <span>💡</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-lampada"></use></svg></span>
       <span><b>Dica:</b> arraste o mouse ou o dedo no texto para marcar o que é importante. Segure o clique
       (ou o dedo) numa alternativa para riscá-la e ir eliminando as que você descartou.
       ${matchMedia('(pointer: coarse)').matches ? ' No celular, toque na alternativa e depois em <b>Confirmar resposta</b>.' : ''}</span>
@@ -5588,11 +5597,11 @@ function desenharQuestao() {
       <span>${DICAS_VISITA[Math.min(bloco.indice, DICAS_VISITA.length - 1)]}</span></div>` : '';
   const desafio = q.surpresa ? `
     <div class="faixa-desafio surpresa" role="status">
-      <span>⚡</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg></span>
       <span><b>Questão surpresa!</b> Apareceu um desafio: uma das questões mais difíceis do ENEM. Capricha!</span>
     </div>` : q.nivel === 4 ? `
     <div class="faixa-desafio">
-      <span>🔥</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-fogo"></use></svg></span>
       <span>${q.nivel_fonte === 'tri'
         ? 'Questão desafio — uma das mais difíceis do ENEM, segundo o INEP. Capricha!'
         : 'Questão desafio — pouca gente acerta esta. Capricha!'}</span>
@@ -5642,7 +5651,7 @@ function desenharQuestao() {
 const grifosPorQuestao = {};
 const riscadasPorQuestao = {};
 const enunciadoComGrifos = q => grifosPorQuestao[q.id] || formatarEnunciado(q.contexto);
-const barraGrifo = id => `<div class="barra-grifo"><span class="pista">✏️ Arraste no texto para marcar</span>
+const barraGrifo = id => `<div class="barra-grifo"><span class="pista"><svg class="ic" aria-hidden="true"><use href="#i-caneta"></use></svg> Arraste no texto para marcar</span>
   <button class="btn-grifo" onclick="limparGrifos(${id})" title="Apagar as marcações desta questão">Limpar marcações</button></div>`;
 const classeRiscada = (id, i) => (riscadasPorQuestao[id] && riscadasPorQuestao[id].has(i) ? ' riscada' : '');
 
@@ -5879,11 +5888,11 @@ function responder(escolhida) {
 
   const letra = LETRAS[q.correta] || (q.correta + 1);
   const r = q.surpresa
-    ? (acertou ? { classe: 'bom', cara: '⚡', manchete: 'Acertou a surpresa!', linha: 'Era uma questão de desafio, das mais difíceis do ENEM. Você está voando!' }
-      : { classe: 'mau', cara: '⚡', manchete: 'Essa era a questão surpresa', linha: 'Uma das mais difíceis do ENEM. Errar aqui não derruba o seu nível.' })
+    ? (acertou ? { classe: 'bom', cara: '<svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg>', manchete: 'Acertou a surpresa!', linha: 'Era uma questão de desafio, das mais difíceis do ENEM. Você está voando!' }
+      : { classe: 'mau', cara: '<svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg>', manchete: 'Essa era a questão surpresa', linha: 'Uma das mais difíceis do ENEM. Errar aqui não derruba o seu nível.' })
     : acertou
-      ? { classe: 'bom', cara: '🎉', manchete: 'Acertou!', linha: 'Parabéns, mandou muito bem!' }
-      : { classe: 'mau', cara: '💪', manchete: 'Errou, que pena!', linha: 'Continue tentando, você chega lá!' };
+      ? { classe: 'bom', cara: '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>', manchete: 'Acertou!', linha: 'Parabéns, mandou muito bem!' }
+      : { classe: 'mau', cara: '<svg class="ic" aria-hidden="true"><use href="#i-repetir"></use></svg>', manchete: 'Errou, que pena!', linha: 'Continue tentando, você chega lá!' };
 
   const ultima = bloco.indice === bloco.questoes.length - 1;
 
@@ -5898,7 +5907,7 @@ function responder(escolhida) {
     </div>
     <div id="resolucao-questao"></div>
     <div class="botoes-pos-resposta">
-      ${botaoDiscussao(q.id, '💬 Ver discussão')}
+      ${botaoDiscussao(q.id, '<svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg> Ver discussão')}
       <button class="acao" onclick="proximaQuestao()">
         ${ultima ? 'Ver resultado →' : 'Próxima questão →'}
       </button>
@@ -5915,13 +5924,13 @@ async function carregarResolucao(id, marcada = null) {
   try { r = (await api(`/api/questoes/${id}/resolucao`)).resolucao; } catch (e) {  }
   if (questaoAtual && questaoAtual.id !== id) return;
   const admin = usuarioLogado && usuarioLogado.admin;
-  alvo.innerHTML = r ? `<details class="resolucao"><summary>📘 Ver resolução comentada</summary>
+  alvo.innerHTML = r ? `<details class="resolucao"><summary><svg class="ic" aria-hidden="true"><use href="#i-livro"></use></svg> Ver resolução comentada</summary>
       <div class="enunciado">${formatarEnunciado(r.texto)}</div>
-      ${admin ? `<button class="acao discreta pequena" onclick="editarResolucao(${id})">✏️ Editar resolução</button>` : ''}</details>`
-    : admin ? `<button class="acao discreta pequena" onclick="editarResolucao(${id})">✏️ Escrever resolução comentada</button>` : '';
+      ${admin ? `<button class="acao discreta pequena" onclick="editarResolucao(${id})"><svg class="ic" aria-hidden="true"><use href="#i-caneta"></use></svg> Editar resolução</button>` : ''}</details>`
+    : admin ? `<button class="acao discreta pequena" onclick="editarResolucao(${id})"><svg class="ic" aria-hidden="true"><use href="#i-caneta"></use></svg> Escrever resolução comentada</button>` : '';
   if (!r && iaExplicacaoLigada) {
     alvo.insertAdjacentHTML('afterbegin', `<div id="explicacao-ia"><button class="acao secundaria pequena" onclick="pedirExplicacao(${id}, ${marcada === null ? 'null' : marcada})">
-      ${marcada === null ? '🤖 Entender a questão' : '🤖 Por que errei?'}</button></div>`);
+      ${marcada === null ? '<svg class="ic" aria-hidden="true"><use href="#i-robo"></use></svg> Entender a questão' : '<svg class="ic" aria-hidden="true"><use href="#i-robo"></use></svg> Por que errei?'}</button></div>`);
   }
   alvo.insertAdjacentHTML('beforeend', linkVideoDaQuestao(questaoAtual));
   alvo.dataset.texto = r ? r.texto : '';
@@ -5954,12 +5963,12 @@ async function pedirExplicacao(id, marcada, tentativa = 1) {
   const admin = usuarioLogado && usuarioLogado.admin;
   caixa.dataset.texto = texto;
   caixa.innerHTML = `<div class="resolucao explicacao-ia">
-      <b>🤖 Explicação da IA</b>${marcada !== null && !sua ? ` <small class="pista">Você marcou ${LETRAS[marcada]}.</small>` : ''}
+      <b><svg class="ic" aria-hidden="true"><use href="#i-robo"></use></svg> Explicação da IA</b>${marcada !== null && !sua ? ` <small class="pista">Você marcou ${LETRAS[marcada]}.</small>` : ''}
       ${marcada !== null && sua ? `<p class="aviso-redacao" style="margin:8px 0"><b>Você marcou ${LETRAS[marcada]}.</b> ${escapar(sua)}</p>` : ''}
       <div class="enunciado">${formatarEnunciado(texto)}</div>
       <small class="pista">Gerada por IA: pode conter erros. Achou um erro? Comente na discussão da questão.</small>
-      ${admin ? `<button class="acao discreta pequena" style="margin-top:8px" onclick="editarResolucao(${id}, document.getElementById('explicacao-ia').dataset.texto)">✏️ Revisar e virar resolução</button>
-        <button class="acao discreta pequena" style="margin-top:8px" onclick="apagarExplicacaoIa(${id}, ${marcada === null ? 'null' : marcada})">🗑 Está errada: apagar e gerar outra</button>` : ''}
+      ${admin ? `<button class="acao discreta pequena" style="margin-top:8px" onclick="editarResolucao(${id}, document.getElementById('explicacao-ia').dataset.texto)"><svg class="ic" aria-hidden="true"><use href="#i-caneta"></use></svg> Revisar e virar resolução</button>
+        <button class="acao discreta pequena" style="margin-top:8px" onclick="apagarExplicacaoIa(${id}, ${marcada === null ? 'null' : marcada})"><svg class="ic" aria-hidden="true"><use href="#i-lixeira"></use></svg> Está errada: apagar e gerar outra</button>` : ''}
     </div>`;
 }
 
@@ -6031,15 +6040,15 @@ function mostrarResultado() {
 
   let simbolo, titulo, frase;
   if (percentual >= 80) {
-    simbolo = '🏆';
+    simbolo = '<svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg>';
     titulo = nome ? `Mandou bem, ${nome}!` : 'Mandou bem!';
     frase = 'Esse é o caminho — continue assim!';
   } else if (percentual >= 40) {
-    simbolo = '📈';
+    simbolo = '<svg class="ic" aria-hidden="true"><use href="#i-subir"></use></svg>';
     titulo = nome ? `Bom trabalho, ${nome}!` : 'Bom trabalho!';
     frase = 'Você está evoluindo. Mais um bloco?';
   } else {
-    simbolo = '📊';
+    simbolo = '<svg class="ic" aria-hidden="true"><use href="#i-grafico"></use></svg>';
     titulo = nome ? `Não desanime, ${nome}!` : 'Não desanime!';
     frase = 'A prática leva à perfeição!';
   }
@@ -6053,25 +6062,25 @@ function mostrarResultado() {
     const nome = NIVEIS[novo].nome, foiBem = acertosNivel >= Math.ceil(contam.length * 0.8);
     const surpresa = bloco.respostas.find(r => r.surpresa);
     const linhaSurpresa = !surpresa ? ''
-      : surpresa.acertou ? '⚡ Você acertou a <b>questão surpresa</b> de desafio! Poucos acertam essa.<br>'
-      : '⚡ Teve uma <b>questão surpresa</b> de desafio. Dessa vez não deu, e ela não contou contra o seu nível.<br>';
+      : surpresa.acertou ? '<svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg> Você acertou a <b>questão surpresa</b> de desafio! Poucos acertam essa.<br>'
+      : '<svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg> Teve uma <b>questão surpresa</b> de desafio. Dessa vez não deu, e ela não contou contra o seu nível.<br>';
     nivelEl.innerHTML = linhaSurpresa + (novo > bloco.nivel
-      ? `⬆️ Você subiu para o nível <b>${nome}</b>: o próximo bloco vem um pouco mais difícil.`
+      ? `<svg class="ic" aria-hidden="true"><use href="#i-subir"></use></svg> Você subiu para o nível <b>${nome}</b>: o próximo bloco vem um pouco mais difícil.`
       : novo < bloco.nivel
-        ? `🧱 Vamos firmar a base: o próximo bloco vem no nível <b>${nome}</b>. Quando você começar a acertar, a dificuldade volta a subir.`
+        ? `<svg class="ic" aria-hidden="true"><use href="#i-camadas"></use></svg> Vamos firmar a base: o próximo bloco vem no nível <b>${nome}</b>. Quando você começar a acertar, a dificuldade volta a subir.`
         : novo === NIVEL_MAXIMO
-          ? `🎯 Você segue no nível <b>${nome}</b>, o mais alto. ${foiBem ? 'Mandou muito bem!' : 'Continue firme!'}`
-          : `🎯 Próximo bloco: continua no nível <b>${nome}</b>. Acerte 4 de 5 para subir.`);
+          ? `<svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg> Você segue no nível <b>${nome}</b>, o mais alto. ${foiBem ? 'Mandou muito bem!' : 'Continue firme!'}`
+          : `<svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg> Próximo bloco: continua no nível <b>${nome}</b>. Acerte 4 de 5 para subir.`);
     nivelEl.hidden = false;
   } else nivelEl.hidden = true;
 
-  document.getElementById('res-simbolo').textContent = simbolo;
+  document.getElementById('res-simbolo').innerHTML = simbolo;
   document.getElementById('res-titulo').textContent = titulo;
   document.getElementById('res-frase').textContent = frase;
 
   document.getElementById('res-estrelas').innerHTML =
     Array.from({ length: bloco.questoes.length }, (_, i) =>
-      `<i class="${i < acertos ? 'acesa' : ''}">${i < acertos ? '⭐' : '☆'}</i>`).join('');
+      `<i class="${i < acertos ? 'acesa' : ''}">${i < acertos ? '<svg class="ic ic-cheia" aria-hidden="true"><use href="#i-estrela"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-estrela"></use></svg>'}</i>`).join('');
 
   document.getElementById('res-nota').innerHTML =
     `${percentual}%<small class="${percentual >= 50 ? 'subiu' : 'desceu'}">${acertos}/${total}</small>`;
@@ -6117,7 +6126,7 @@ async function mostrarNotaTriDoBloco() {
   ultimaNotaBloco = { area, nota: n.nota, margem: n.margem, acertos, total: bloco.respostas.length };
   const alvo = document.getElementById('res-compartilhar');
   if (alvo) alvo.innerHTML = `<div class="compartilhar-nota">
-    <button class="acao" onclick="compartilharNota(this)">📲 Compartilhar minha nota</button>
+    <button class="acao" onclick="compartilharNota(this)"><svg class="ic" aria-hidden="true"><use href="#i-compartilhar"></use></svg> Compartilhar minha nota</button>
     <small>Vira uma imagem para os stories, com o seu link de convite. Seu nome não aparece.</small></div>`;
 }
 
@@ -7551,16 +7560,16 @@ async function abrirFeed() {
        </div>`;
 
   const alvo = document.getElementById('lista-posts');
-  alvo.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando…</div>';
+  alvo.innerHTML = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando…</div>';
 
   try {
     // Com o token, o servidor sabe quais posts são seus e se você modera.
     const dados = await (await fetch(`${API_URL}/api/posts${grupo ? '?grupo=' + grupo.id : ''}`, { headers: cabecalhoAuth() })).json();
     const posts = dados.posts || [];
     alvo.innerHTML = (dados.moderador
-      ? '<div class="aviso-moderador">🛡️ Você é administrador: vê também os posts escondidos por denúncia.</div>' : '') +
+      ? '<div class="aviso-moderador"><svg class="ic" aria-hidden="true"><use href="#i-escudo"></use></svg> Você é administrador: vê também os posts escondidos por denúncia.</div>' : '') +
       (posts.length === 0
-      ? `<div class="vazio"><span class="cara">💬</span>${grupo ? 'Nenhum post no grupo ainda. Puxe o assunto!' : 'Nenhum post ainda. Seja o primeiro!'}</div>`
+      ? `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg></span>${grupo ? 'Nenhum post no grupo ainda. Puxe o assunto!' : 'Nenhum post ainda. Seja o primeiro!'}</div>`
       : posts.map(p => {
           const acoes = [];
           if (p.oculto) acoes.push(`<button class="acao-post" onclick="moderarPost(${p.id}, 'restaurar')">Restaurar</button>`);
@@ -7583,7 +7592,7 @@ async function abrirFeed() {
           </article>`;
         }).join(''));
   } catch (e) {
-    alvo.innerHTML = `<div class="vazio"><span class="cara">🔌</span>${escapar(SEM_SERVIDOR)}<br>
+    alvo.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>${escapar(SEM_SERVIDOR)}<br>
       <button class="acao" style="margin:18px auto 0" onclick="abrirFeed()">Tentar de novo</button></div>`;
   }
 }
@@ -7598,7 +7607,7 @@ async function carregarGrupos() {
 }
 
 function desenharAbasFeed() {
-  const abas = [['grupos', 'Grupos'], ...meusGrupos.map(g => [g.id, (g.tipo === 'turma' ? '🏫 ' : '🎯 ') + g.nome])];
+  const abas = [['grupos', 'Grupos'], ...meusGrupos.map(g => [g.id, g.nome])];
   document.getElementById('abas-feed').innerHTML = abas.map(([id, nome]) =>
     `<button aria-pressed="${id === feedAtual}" onclick="trocarFeed(${typeof id === 'number' ? id : `'${id}'`})">${escapar(nome)}</button>`).join('');
 }
@@ -7608,13 +7617,13 @@ function trocarFeed(id) { feedAtual = id; abrirFeed(); }
 function cabecalhoDoGrupo(g) {
   return `<div class="painel cabecalho-grupo">
     <div>
-      <b>${g.tipo === 'turma' ? '🏫' : '🎯'} ${escapar(g.nome)}</b>
+      <b>${g.tipo === 'turma' ? '<svg class="ic" aria-hidden="true"><use href="#i-escola"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg>'} ${escapar(g.nome)}</b>
       <small>${escapar(g.descricao || '')}${g.descricao ? ' · ' : ''}${g.membros} ${g.membros === 1 ? 'membro' : 'membros'}</small>
       ${g.codigo ? `<small class="codigo-turma">Código de convite: <b>${escapar(g.codigo)}</b> <button onclick="copiarCodigo('${escapar(g.codigo)}')">copiar</button></small>` : ''}
     </div>
     <div class="botoes-grupo">
       <button class="acao discreta pequena" onclick="verMembros(${g.id}, '${escapar(g.nome).replace(/'/g, '&#39;')}')">Membros</button>
-      <button class="acao discreta pequena" onclick="abrirDesafio('grupo:${g.id}')">🏆 Ranking</button>
+      <button class="acao discreta pequena" onclick="abrirDesafio('grupo:${g.id}')"><svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg> Ranking</button>
       <button class="acao discreta pequena" onclick="sairDoGrupo(${g.id})">Sair</button>
     </div>
   </div>`;
@@ -7651,7 +7660,7 @@ function desenharPaginaGrupos() {
 
 function cartaoGrupo(g) {
   return `<div class="cartao-grupo">
-    <div><b>${g.tipo === 'turma' ? '🏫' : '🎯'} ${escapar(g.nome)}</b><small>${escapar(g.descricao || '')}</small>
+    <div><b>${g.tipo === 'turma' ? '<svg class="ic" aria-hidden="true"><use href="#i-escola"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg>'} ${escapar(g.nome)}</b><small>${escapar(g.descricao || '')}</small>
       <small>${g.membros} ${g.membros === 1 ? 'membro' : 'membros'}</small></div>
     ${g.sou_membro ? `<button class="acao discreta pequena" onclick="trocarFeed(${g.id})">Abrir</button>`
       : `<button class="acao pequena" onclick="entrarNoGrupo(${g.id})">Entrar</button>`}
@@ -7921,7 +7930,7 @@ function paginaDoEnem(ano) {
     return `<div class="dia-sim">
       <b>${d.nome}</b>
       <span>${d.sobre}<br>${ano === 'misto' ? '90 questões' : textoQuestoesDoDia(ano, dia, info['dia' + dia])}${dia === 1 && temLingua ? ' · 5 de língua estrangeira' : ''}</span>
-      <span class="tempo">⏱ ${duracaoTexto(d.minutos)}</span>
+      <span class="tempo"><svg class="ic" aria-hidden="true"><use href="#i-relogio"></use></svg> ${duracaoTexto(d.minutos)}</span>
       ${f ? `<span class="ultimo">Último resultado: <b>${f.acertos}/${f.total}</b> · ${f.areas.map(a => `${escapar(nomeDaArea(a.area))} ${a.nota ? 'TRI ' + a.nota : a.acertos + '/' + a.total}`).join(' · ')}</span>` : ''}
       ${botao}
     </div>`;
@@ -8036,7 +8045,7 @@ function atualizarRelogioProva() {
     if (sim.retomadoEm && resta <= min * 60000 && resta > (min - 1) * 60000 && !sim.avisos.includes(min)) {
       sim.avisos.push(min);
       salvarSim();
-      avisoSim(min === 60 ? '⏰ Falta 1 hora para acabar a prova.' : `⏰ Faltam ${min} minutos para acabar a prova.`);
+      avisoSim(min === 60 ? 'Falta 1 hora para acabar a prova.' : `Faltam ${min} minutos para acabar a prova.`);
     }
   }
   if (resta <= 0) entregarSimulado(true);
@@ -8291,7 +8300,7 @@ async function entregarSimulado(acabouOTempo) {
   });
   sim.resultado = { acertos: Object.values(porArea).reduce((t, a) => t + a.acertos, 0), areas: DIAS_SIM[sim.dia].areas.map(a => porArea[a]).filter(Boolean) };
   salvarSim();
-  if (acabouOTempo) avisoSim('⏰ O tempo acabou e a prova foi entregue.');
+  if (acabouOTempo) avisoSim('O tempo acabou e a prova foi entregue.');
 
   try {
     const r = await fetch(`${API_URL}/api/tri`, {
@@ -8360,7 +8369,7 @@ function desenharResultadoSim() {
         ${red ? `<div class="area-res" style="margin-bottom:18px">
             <b>Redação · ${escapar(red.tema)}</b>
             ${red.texto.trim() ? `<small>${contarLinhas(red.texto)} linhas (aprox.). A redação é corrigida por pessoas, nas 5 competências do ENEM.</small>
-              ${red.texto.trim().length >= 300 ? `<button class="acao secundaria pequena" style="margin:10px 0 0" onclick="enviarRedacaoDoSimulado()">✍️ Mandar para a comunidade corrigir</button>` : ''}`
+              ${red.texto.trim().length >= 300 ? `<button class="acao secundaria pequena" style="margin:10px 0 0" onclick="enviarRedacaoDoSimulado()"><svg class="ic" aria-hidden="true"><use href="#i-caneta"></use></svg> Mandar para a comunidade corrigir</button>` : ''}`
               : '<small>Você entregou a redação em branco.</small>'}
           </div>` : ''}
         <div class="botoes-final" style="max-width:none;grid-template-columns:1fr 1fr">
@@ -8404,10 +8413,10 @@ document.addEventListener('keydown', e => {
 // no TikTok (player oficial de incorporação). Só o reel que está na tela carrega o player; os
 // outros mostram só a capa, para o celular não baixar vários vídeos de uma vez.
 const FILTROS_REELS = [
-  { id: 'todos', nome: 'Todos' }, { id: 'series', nome: '📺 Séries' }, { id: 'resolucao', nome: 'Resoluções', tipo: 'resolucao' }, { id: 'dica', nome: 'Dicas', tipo: 'dica' },
+  { id: 'todos', nome: 'Todos' }, { id: 'series', nome: '<svg class="ic" aria-hidden="true"><use href="#i-tv"></use></svg> Séries' }, { id: 'resolucao', nome: 'Resoluções', tipo: 'resolucao' }, { id: 'dica', nome: 'Dicas', tipo: 'dica' },
   { id: 'linguagens', nome: 'Linguagens', area: 'linguagens' }, { id: 'humanas', nome: 'Humanas', area: 'humanas' },
   { id: 'natureza', nome: 'Natureza', area: 'natureza' }, { id: 'matematica', nome: 'Matemática', area: 'matematica' },
-  { id: 'redacao', nome: 'Redação', area: 'redacao' }, { id: 'salvos', nome: '🔖 Salvos' }
+  { id: 'redacao', nome: 'Redação', area: 'redacao' }, { id: 'salvos', nome: '<svg class="ic" aria-hidden="true"><use href="#i-marcador"></use></svg> Salvos' }
 ];
 const NOME_AREA_REEL = { linguagens: 'Linguagens', humanas: 'Humanas', natureza: 'Natureza', matematica: 'Matemática', redacao: 'Redação' };
 let reels = [];
@@ -8443,12 +8452,12 @@ function abrirReels() {
 }
 
 function desenharFiltrosReels() {
-  const filtros = [...FILTROS_REELS, ...(moderadorReels && (pendentesReels || filtroReels === 'pendentes') ? [{ id: 'pendentes', nome: `⏳ Para aprovar (${pendentesReels})` }] : [])];
+  const filtros = [...FILTROS_REELS, ...(moderadorReels && (pendentesReels || filtroReels === 'pendentes') ? [{ id: 'pendentes', nome: `<svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg> Para aprovar (${pendentesReels})` }] : [])];
   const naSerie = serieAberta && filtroReels === `serie:${serieAberta.id}`;
   document.getElementById('filtros-reels').innerHTML = filtros.map(f =>
     `<button aria-pressed="${f.id === filtroReels || (naSerie && f.id === 'series')}" onclick="filtrarReels('${f.id}')">${f.nome}</button>`).join('')
-    + (naSerie ? `<button aria-pressed="true" onclick="filtrarReels('series')">📺 ${escapar(serieAberta.titulo)} ✕</button>` : '')
-    + (autorAberto && filtroReels === `autor:${autorAberto.id}` ? `<button aria-pressed="true" onclick="filtrarReels('todos')">👤 ${escapar(autorAberto.nome)} ✕</button>` : '');
+    + (naSerie ? `<button aria-pressed="true" onclick="filtrarReels('series')"><svg class="ic" aria-hidden="true"><use href="#i-tv"></use></svg> ${escapar(serieAberta.titulo)} ✕</button>` : '')
+    + (autorAberto && filtroReels === `autor:${autorAberto.id}` ? `<button aria-pressed="true" onclick="filtrarReels('todos')"><svg class="ic" aria-hidden="true"><use href="#i-usuario"></use></svg> ${escapar(autorAberto.nome)} ✕</button>` : '');
 }
 
 function filtrarReels(id) {
@@ -8465,7 +8474,7 @@ async function carregarReels(doComeco) {
   if (carregandoReels) return;
   carregandoReels = true;
   const lista = document.getElementById('reels-lista');
-  if (doComeco) { reels = []; pararReels(); lista.scrollTop = 0; lista.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando reels…</div>'; }
+  if (doComeco) { reels = []; pararReels(); lista.scrollTop = 0; lista.innerHTML = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando reels…</div>'; }
   const f = FILTROS_REELS.find(x => x.id === filtroReels) || {};
   const busca = new URLSearchParams();
   if (f.tipo) busca.set('tipo', f.tipo);
@@ -8490,9 +8499,9 @@ async function carregarReels(doComeco) {
     reels.push(...novos);
     if (doComeco) lista.innerHTML = '';
     if (!reels.length) {
-      lista.innerHTML = `<div class="vazio"><span class="cara">🎬</span>${filtroReels === 'pendentes' ? 'Nenhum reel esperando aprovação. 🎉'
+      lista.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-claquete"></use></svg></span>${filtroReels === 'pendentes' ? 'Nenhum reel esperando aprovação.'
         : filtroReels === 'salvos'
-        ? 'Você ainda não salvou nenhum reel. Toque em 🔖 para guardar os que quiser rever.'
+        ? 'Você ainda não salvou nenhum reel. Toque em <svg class="ic" aria-hidden="true"><use href="#i-marcador"></use></svg> para guardar os que quiser rever.'
         : 'Nenhum reel aqui ainda. Em breve tem resolução de questão e dica rápida!'}</div>`;
       atualizarSetasReel();
       return;
@@ -8506,7 +8515,7 @@ async function carregarReels(doComeco) {
     observarReels();
     atualizarSetasReel();
   } catch (e) {
-    if (doComeco) lista.innerHTML = `<div class="vazio"><span class="cara">🔌</span>${escapar(e.daApi || SEM_SERVIDOR)}<br>
+    if (doComeco) lista.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>${escapar(e.daApi || SEM_SERVIDOR)}<br>
       <button class="acao" style="margin:18px auto 0" onclick="carregarReels(true)">Tentar de novo</button></div>`;
   } finally {
     carregandoReels = false;
@@ -8531,13 +8540,13 @@ function htmlDoReel(r) {
     </div>
     <div class="reel-info">
       <div class="reel-legenda">
-        ${r.original ? '<span class="selo-reel original">✦ Original M&amp;M</span>' : ''}${r.serie_id ? `<button class="selo-reel serie" onclick="abrirSerie(${r.serie_id}, ${r.id})">📺 ${escapar(r.serie_titulo || 'Série')} · Ep. ${r.episodio}</button>` : ''}
+        ${r.original ? '<span class="selo-reel original">✦ Original M&amp;M</span>' : ''}${r.serie_id ? `<button class="selo-reel serie" onclick="abrirSerie(${r.serie_id}, ${r.id})"><svg class="ic" aria-hidden="true"><use href="#i-tv"></use></svg> ${escapar(r.serie_titulo || 'Série')} · Ep. ${r.episodio}</button>` : ''}
         <span class="selo-reel">${r.tipo === 'resolucao' ? 'Resolução' : 'Dica'}</span>${r.area ? `<span class="selo-reel">${escapar(NOME_AREA_REEL[r.area] || '')}</span>` : ''}
         <b>${escapar(r.titulo)}</b>
         ${r.descricao ? `<p>${escapar(r.descricao)}</p>` : ''}
         ${r.canal ? `<small class="canal-reel">▶ ${escapar(r.canal)} · ${nomeDaPlataforma(r)}</small>` : ''}
-        ${r.status === 'pendente' && r.enviado_por ? `<small class="canal-reel">⏳ Enviado por ${escapar(r.enviado_por)} · esperando aprovação</small>`
-          : r.status === 'pendente' && r.meu ? '<small class="canal-reel">⏳ Seu reel · esperando aprovação</small>' : ''}
+        ${r.status === 'pendente' && r.enviado_por ? `<small class="canal-reel"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg> Enviado por ${escapar(r.enviado_por)} · esperando aprovação</small>`
+          : r.status === 'pendente' && r.meu ? '<small class="canal-reel"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg> Seu reel · esperando aprovação</small>' : ''}
       </div>
       <div class="reel-lado">
         <button class="${r.curti ? 'ligado' : ''}" onclick="alternarReel(${r.id}, 'curtir', this)" aria-pressed="${r.curti}" aria-label="Curtir">${preenchido(r.curti, ICONES_REEL.curtir)}</button>
@@ -8549,7 +8558,7 @@ function htmlDoReel(r) {
         ${r.status === 'pendente' && moderadorReels ? `
           <button class="aprovar" onclick="decidirReel(${r.id}, 'aprovar')" aria-label="Aprovar">${icone('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}</button>
           <button class="recusar" onclick="decidirReel(${r.id}, 'recusar')" aria-label="Recusar">${icone('<path d="M6 6l12 12M18 6 6 18"/>')}</button>`
-          : `${moderadorReels ? `<button onclick="abrirSerieDoReel(${r.id})" aria-label="Pôr numa série" title="Pôr numa série">📺</button>` : ''}
+          : `${moderadorReels ? `<button onclick="abrirSerieDoReel(${r.id})" aria-label="Pôr numa série" title="Pôr numa série"><svg class="ic" aria-hidden="true"><use href="#i-tv"></use></svg></button>` : ''}
             ${r.meu || moderadorReels ? `<button onclick="apagarReel(${r.id})" aria-label="Apagar reel">${icone(ICONES_REEL.apagar)}</button>` : ''}`}
       </div>
     </div>
@@ -8596,7 +8605,7 @@ function tocarReel(id) {
   } else quadro.querySelector('iframe').style.pointerEvents = 'auto';
   reelPausado = false;
   estadoReel = null;
-  if (!somReels && r.plataforma !== 'tiktok') quadro.insertAdjacentHTML('beforeend', '<button class="reel-som" onclick="ligarSomReels()">🔇 Ativar som</button>');
+  if (!somReels && r.plataforma !== 'tiktok') quadro.insertAdjacentHTML('beforeend', '<button class="reel-som" onclick="ligarSomReels()"><svg class="ic" aria-hidden="true"><use href="#i-mudo"></use></svg> Ativar som</button>');
 }
 
 // Toque no vídeo: o primeiro liga o som; depois, pausa e continua.
@@ -8681,7 +8690,7 @@ async function alternarReel(id, acao, botao) {
     botao.classList.toggle('ligado', dados.ligado);
     botao.setAttribute('aria-pressed', dados.ligado);
     botao.querySelector('svg').setAttribute('fill', dados.ligado ? 'currentColor' : 'none');
-    if (acao === 'salvar') avisoSim(dados.ligado ? '🔖 Salvo! Veja em "Salvos".' : 'Removido dos salvos.');
+    if (acao === 'salvar') avisoSim(dados.ligado ? 'Salvo! Veja em "Salvos".' : 'Removido dos salvos.');
   } catch (e) {
     avisoSim(e.daApi || SEM_SERVIDOR);
   }
@@ -8693,7 +8702,7 @@ async function compartilharReel(id) {
   if (navigator.share) {
     try { await navigator.share({ title: r.titulo, text: `${r.titulo} · M&M Estudos`, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  try { await navigator.clipboard.writeText(link); avisoSim('🔗 Link copiado!'); }
+  try { await navigator.clipboard.writeText(link); avisoSim('Link copiado!'); }
   catch (e) { avisoSim(link); }
 }
 
@@ -8739,10 +8748,10 @@ async function decidirReel(id, acao) {
 
 async function desenharSeries() {
   const alvo = document.getElementById('lista-series');
-  alvo.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando séries…</div>';
+  alvo.innerHTML = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando séries…</div>';
   let d;
   try { d = await api('/api/reels/series'); } catch (e) {
-    alvo.innerHTML = `<div class="vazio"><span class="cara">🔌</span>${escapar(e.daApi || SEM_SERVIDOR)}</div>`; return;
+    alvo.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>${escapar(e.daApi || SEM_SERVIDOR)}</div>`; return;
   }
   seriesCarregadas = d.series;
   const capa = s => !s.capa_id ? '<div class="capa-tiktok">Em breve</div>'
@@ -8764,9 +8773,9 @@ async function desenharSeries() {
     </div></article>`;
   alvo.innerHTML = `${d.continuar.length ? `<h2 class="titulo-series">Continuar assistindo</h2>
       <div class="grade-series">${d.continuar.map(s => cartao(s, true)).join('')}</div>` : ''}
-    <h2 class="titulo-series">Séries ${moderadorReels ? '<button class="acao discreta pequena" onclick="editarSerie(null)">＋ Nova série</button> <button class="acao discreta pequena" onclick="abrirCanais()">📡 Canais automáticos</button>' : ''}</h2>
+    <h2 class="titulo-series">Séries ${moderadorReels ? '<button class="acao discreta pequena" onclick="editarSerie(null)">＋ Nova série</button> <button class="acao discreta pequena" onclick="abrirCanais()"><svg class="ic" aria-hidden="true"><use href="#i-antena"></use></svg> Canais automáticos</button>' : ''}</h2>
     ${d.series.length ? `<div class="grade-series">${d.series.map(s => cartao(s, false)).join('')}</div>`
-      : '<div class="vazio"><span class="cara">📺</span>As primeiras séries estão chegando: aulas em episódios curtos, na ordem certa.</div>'}
+      : '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tv"></use></svg></span>As primeiras séries estão chegando: aulas em episódios curtos, na ordem certa.</div>'}
     ${usuarioLogado ? '' : '<p class="pista">Entre na sua conta para o site lembrar em que episódio você parou.</p>'}`;
 }
 
@@ -8797,7 +8806,7 @@ async function editarSerie(id) {
     <label>Descrição<textarea name="descricao" maxlength="300" rows="3">${escapar(s.descricao || '')}</textarea></label>
     <label>Área<select name="area"><option value="">Várias</option>${Object.entries(NOME_AREA_REEL).map(([v, n]) => `<option value="${v}"${v === s.area ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="caixa"><input type="checkbox" name="original"${s.original ? ' checked' : ''}> Selo <b>Original M&amp;M</b> (vídeos gravados por vocês)</label>
-    <p class="pista">Para pôr vídeos na série, toque em 📺 ao lado de cada reel.</p>
+    <p class="pista">Para pôr vídeos na série, toque em <svg class="ic" aria-hidden="true"><use href="#i-tv"></use></svg> ao lado de cada reel.</p>
     <div class="botoes-visita"><button class="acao" type="submit">Salvar</button>
       ${id ? `<button class="acao discreta" type="button" onclick="apagarSerie(${id}, this)">Apagar série</button>` : ''}</div>
     <div class="recado-serie"></div></form>`;
@@ -8826,10 +8835,10 @@ async function abrirCanais() {
   const fundo = document.createElement('div');
   fundo.className = 'fundo-modal';
   fundo.innerHTML = `<div class="modal form-serie">
-    <div class="modal-topo"><h2>📡 Canais automáticos</h2><button type="button" class="btn-sair" onclick="this.closest('.fundo-modal').remove()" aria-label="Fechar">✕</button></div>
+    <div class="modal-topo"><h2><svg class="ic" aria-hidden="true"><use href="#i-antena"></use></svg> Canais automáticos</h2><button type="button" class="btn-sair" onclick="this.closest('.fundo-modal').remove()" aria-label="Fechar">✕</button></div>
     <p class="pista">De 3 em 3 horas o site confere estes canais do YouTube. Cada Short novo entra na fila de aprovação dos Reels,
       ou direto no ar se o canal for de confiança. Só YouTube: o TikTok não deixa conferir sozinho.</p>
-    <div class="lista-canais"><div class="vazio"><span class="cara">⏳</span>Carregando…</div></div>
+    <div class="lista-canais"><div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando…</div></div>
     <form onsubmit="adicionarCanal(event)">
       <label>Link do canal<input name="link" required placeholder="https://www.youtube.com/@nomedocanal"></label>
       <label>Os vídeos são<select name="tipo"><option value="resolucao">Resoluções de questões</option><option value="dica">Dicas</option></select></label>
@@ -8852,7 +8861,7 @@ async function desenharCanais() {
   }
   alvo.innerHTML = d.canais.length ? d.canais.map(c => `<div class="linha-canal">
       <div><b>${escapar(c.nome)}</b><small>${c.tipo === 'resolucao' ? 'Resoluções' : 'Dicas'}${c.area ? ` · ${escapar(NOME_AREA_REEL[c.area] || '')}` : ''}
-        · ${c.direto ? 'direto no ar' : 'pela fila'} · ${plural(c.reels, 'reel', 'reels')}${c.ultimo_erro ? ` · ⚠️ ${escapar(c.ultimo_erro)}` : ''}</small></div>
+        · ${c.direto ? 'direto no ar' : 'pela fila'} · ${plural(c.reels, 'reel', 'reels')}${c.ultimo_erro ? ` · <svg class="ic" aria-hidden="true"><use href="#i-alerta"></use></svg> ${escapar(c.ultimo_erro)}` : ''}</small></div>
       <button class="acao discreta pequena" onclick="removerCanal(${c.id})">Remover</button></div>`).join('')
     : '<p class="pista">Nenhum canal ainda. Comece por canais de professores de cursinho que postam Shorts de questões do ENEM.</p>';
 }
@@ -8888,7 +8897,7 @@ async function abrirSerieDoReel(reelId) {
   let d;
   try { d = await api('/api/reels/series'); } catch (e) { return avisoSim(e.daApi || SEM_SERVIDOR); }
   seriesCarregadas = d.series;
-  if (!d.series.length) { avisoSim('Crie uma série primeiro, no filtro 📺 Séries.'); return; }
+  if (!d.series.length) { avisoSim('Crie uma série primeiro, no filtro Séries.'); return; }
   const fundo = document.createElement('div');
   fundo.className = 'fundo-modal';
   fundo.innerHTML = `<form class="modal form-serie" onsubmit="salvarSerieDoReel(event, ${reelId})">
@@ -8979,7 +8988,7 @@ async function publicarReel() {
     if (!r.ok) throw { daApi: dados.error };
     fecharModal('modal-reel');
     if (!dados.pendente) { filtroReels = 'todos'; abrirReels(); }
-    avisoSim(dados.pendente ? '📨 ' + dados.message : '🎬 Reel publicado!');
+    avisoSim(dados.pendente ? dados.message : 'Reel publicado!');
   } catch (e) {
     document.getElementById('recado-reel').innerHTML = `<div class="recado ruim">${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
   } finally {
@@ -9030,7 +9039,7 @@ async function carregarComentarios(id) {
     r.comentarios = dados.comentarios.filter(c => !c.oculto).length;
     atualizarContagemComentarios(r);
     lista.innerHTML = dados.comentarios.length ? dados.comentarios.map(htmlDoComentario).join('')
-      : '<div class="vazio"><span class="cara">💬</span>Ninguém comentou ainda.<br>Tire uma dúvida ou conte como você resolveu!</div>';
+      : '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg></span>Ninguém comentou ainda.<br>Tire uma dúvida ou conte como você resolveu!</div>';
   } catch (e) {
     if (comentariosDe === id) lista.innerHTML = `<div class="vazio">${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
   }
@@ -9153,7 +9162,7 @@ function abrirMeuPerfil() {
   if (usuarioLogado) return abrirPerfil(usuarioLogado.id);
   irPara('perfil');
   document.getElementById('conteudo-perfil').innerHTML = `
-    <div class="painel vazio"><span class="cara">🪪</span>
+    <div class="painel vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-usuario"></use></svg></span>
       Perfis, fotos e publicações aparecem só para quem tem conta.<br>
       Crie a sua para ter um perfil e ver o dos colegas.<br>
       <button class="acao" style="margin:18px auto 0" onclick="abrirConta('criar')">Criar conta</button>
@@ -9165,7 +9174,7 @@ async function abrirPerfil(id) {
   if (!usuarioLogado) return abrirMeuPerfil();
   irPara('perfil');
   const alvo = document.getElementById('conteudo-perfil');
-  alvo.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando perfil…</div>';
+  alvo.innerHTML = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando perfil…</div>';
   try {
     const r = await fetch(`${API_URL}/api/perfil/${Number(id)}`, { headers: cabecalhoAuth() });
     const dados = await r.json();
@@ -9173,7 +9182,7 @@ async function abrirPerfil(id) {
     perfilAberto = dados;
     desenharPaginaPerfil();
   } catch (e) {
-    alvo.innerHTML = `<div class="vazio"><span class="cara">🔌</span>${escapar(e.daApi || SEM_SERVIDOR)}<br>
+    alvo.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>${escapar(e.daApi || SEM_SERVIDOR)}<br>
       <button class="acao" style="margin:18px auto 0" onclick="abrirPerfil(${Number(id)})">Tentar de novo</button></div>`;
   }
 }
@@ -9205,23 +9214,23 @@ function desenharPaginaPerfil() {
         </div>
       </div>
     </div>
-    ${u.escola || u.cidade || u.uf ? `<p class="perfil-escola">${[u.escola ? `🏫 ${escapar(u.escola)}` : '', u.cidade || u.uf ? `📍 ${escapar([u.cidade, u.uf].filter(Boolean).join(' - '))}` : ''].filter(Boolean).join(' · ')}</p>` : ''}
+    ${u.escola || u.cidade || u.uf ? `<p class="perfil-escola">${[u.escola ? `<svg class="ic" aria-hidden="true"><use href="#i-escola"></use></svg> ${escapar(u.escola)}` : '', u.cidade || u.uf ? `<svg class="ic" aria-hidden="true"><use href="#i-pino"></use></svg> ${escapar([u.cidade, u.uf].filter(Boolean).join(' - '))}` : ''].filter(Boolean).join(' · ')}</p>` : ''}
     <p class="perfil-bio">${escapar(u.bio)}</p>
     ${!u.meu ? `<div class="perfil-botoes"><button class="acao${u.sigo ? ' discreta' : ''}" onclick="seguirPerfil(${u.id})">${u.sigo ? '✓ Seguindo' : '＋ Seguir'}</button>
-        <button class="acao discreta" onclick="abrirConversa(${u.id})">💬 Mensagem</button>
-        <button class="acao discreta" onclick="convidarDupla(${u.id})">🤝 Dupla de estudo</button></div>` : ''}
+        <button class="acao discreta" onclick="abrirConversa(${u.id})"><svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg> Mensagem</button>
+        <button class="acao discreta" onclick="convidarDupla(${u.id})"><svg class="ic" aria-hidden="true"><use href="#i-aperto"></use></svg> Dupla de estudo</button></div>` : ''}
     ${u.meu ? `<div class="perfil-botoes">
         <button class="acao" onclick="abrirEditorPublicacao()">＋ Nova publicação</button>
         <button class="acao discreta" onclick="abrirEdicaoPerfil()">Editar perfil</button>
-        <button class="acao discreta config-no-perfil" onclick="abrirConta('logado')">⚙️ Configurações</button>
-        <button class="acao discreta config-no-perfil" onclick="abrirFeedback()">💬 Feedback</button>
+        <button class="acao discreta config-no-perfil" onclick="abrirConta('logado')"><svg class="ic" aria-hidden="true"><use href="#i-engrenagem"></use></svg> Configurações</button>
+        <button class="acao discreta config-no-perfil" onclick="abrirFeedback()"><svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg> Feedback</button>
       </div>` : ''}
     ${seusReels.length ? `<div class="rotulo-galeria">Reels</div>
     <div class="galeria-reels">${seusReels.map(r => `<button onclick="abrirReelsDoPerfil(${u.id}, ${r.id})" aria-label="${escapar(r.titulo)}">
       ${r.plataforma === 'tiktok' ? '<div class="capa-tiktok">TikTok</div>' : `<img src="${escapar(capaEmPe(r.youtube_id))}" alt="" loading="lazy" onerror="this.onerror = null; this.src = '${escapar(capaDoReel(r.youtube_id))}'">`}
-      ${r.status === 'pendente' ? '<em>⏳ esperando aprovação</em>' : ''}<span>${escapar(r.titulo)}</span></button>`).join('')}</div>` : ''}
+      ${r.status === 'pendente' ? '<em><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg> esperando aprovação</em>' : ''}<span>${escapar(r.titulo)}</span></button>`).join('')}</div>` : ''}
     <div class="rotulo-galeria">Publicações</div>
-    <div class="galeria">${cartoes || `<div class="vazio galeria-vazia"><span class="cara">🖼️</span>
+    <div class="galeria">${cartoes || `<div class="vazio galeria-vazia"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-imagem"></use></svg></span>
       ${u.meu ? 'Sua galeria está vazia. Publique um resumo, uma foto do caderno ou uma conquista!' : 'Nenhuma publicação ainda.'}</div>`}</div>`;
 }
 
@@ -9388,7 +9397,7 @@ async function salvarPublicacao() {
     const dados = await r.json();
     if (!r.ok) throw { daApi: dados.error };
     fecharModal('modal-pub');
-    if (editorPub.daComunidade) { mostrarXp(editorPub.id ? 'Publicação salva!' : 'Publicado na comunidade! 📸'); fotos.lista = null; abrirComunidade('agora'); }
+    if (editorPub.daComunidade) { mostrarXp(editorPub.id ? 'Publicação salva!' : 'Publicado na comunidade!'); fotos.lista = null; abrirComunidade('agora'); }
     else abrirPerfil(perfilAberto.perfil.id);
   } catch (e) {
     document.getElementById('recado-pub').innerHTML = `<div class="recado ruim">${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
@@ -9475,7 +9484,7 @@ async function buscarContagemDiscussao(ids) {
   } catch (e) {  }
 }
 
-const botaoDiscussao = (id, texto = '💬 Discussão') =>
+const botaoDiscussao = (id, texto = '<svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg> Discussão') =>
   `<button class="acao discreta botao-discussao" onclick="abrirDiscussao(${Number(id)})">${texto}${contagemDiscussao[id] ? ` (${contagemDiscussao[id]})` : ''}</button>`;
 
 function abrirDiscussao(questaoId) {
@@ -9499,7 +9508,7 @@ async function carregarDiscussao() {
     document.getElementById('titulo-discussao').textContent = `Discussão · ${dados.total}`;
     lista.innerHTML = dados.comentarios.length
       ? dados.comentarios.map(c => htmlDoComentarioQuestao(c, dados.moderador)).join('')
-      : '<div class="vazio"><span class="cara">💡</span>Ninguém explicou esta questão ainda.<br>Seja a primeira pessoa a mostrar como resolveu!</div>';
+      : '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-lampada"></use></svg></span>Ninguém explicou esta questão ainda.<br>Seja a primeira pessoa a mostrar como resolveu!</div>';
   } catch (e) {
     lista.innerHTML = `<div class="vazio">${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
   }
@@ -9509,17 +9518,17 @@ function htmlDoComentarioQuestao(c, moderador, resposta = false) {
   const nome = escapar(c.autor || '?');
   const bolha = c.foto ? `<img src="${escapar(urlImagem(c.foto))}" alt="">` : escapar((c.autor || '?').trim().charAt(0).toUpperCase());
   const acoes = [];
-  if (usuarioLogado && !c.meu) acoes.push(`<button class="${c.achei_util ? 'ligado' : ''}" onclick="acaoDiscussao(${c.id}, 'util')">👍 Útil${c.uteis ? ` · ${c.uteis}` : ''}</button>`);
-  else if (c.uteis) acoes.push(`<span>👍 ${c.uteis}</span>`);
+  if (usuarioLogado && !c.meu) acoes.push(`<button class="${c.achei_util ? 'ligado' : ''}" onclick="acaoDiscussao(${c.id}, 'util')"><svg class="ic" aria-hidden="true"><use href="#i-joinha"></use></svg> Útil${c.uteis ? ` · ${c.uteis}` : ''}</button>`);
+  else if (c.uteis) acoes.push(`<span><svg class="ic" aria-hidden="true"><use href="#i-joinha"></use></svg> ${c.uteis}</span>`);
   if (usuarioLogado && !resposta) acoes.push(`<button onclick="responderDiscussao(${c.id}, '${nome.replace(/'/g, '&#39;')}')">Responder</button>`);
-  if (moderador && !resposta) acoes.push(`<button onclick="acaoDiscussao(${c.id}, 'fixar')">${c.fixado ? 'Desafixar' : '📌 Fixar'}</button>`);
+  if (moderador && !resposta) acoes.push(`<button onclick="acaoDiscussao(${c.id}, 'fixar')">${c.fixado ? 'Desafixar' : '<svg class="ic" aria-hidden="true"><use href="#i-fixar"></use></svg> Fixar'}</button>`);
   if (moderador && c.oculto) acoes.push(`<button onclick="acaoDiscussao(${c.id}, 'restaurar')">Restaurar</button>`);
   if (c.pode_apagar) acoes.push(`<button onclick="acaoDiscussao(${c.id}, 'apagar')">Apagar</button>`);
   if (usuarioLogado && !c.meu) acoes.push(c.denunciei ? '<button disabled>Denunciado</button>' : `<button onclick="acaoDiscussao(${c.id}, 'denunciar')">Denunciar</button>`);
   return `<div class="comentario${c.oculto ? ' oculto' : ''}${c.fixado ? ' fixado' : ''}${resposta ? ' resposta' : ''}">
     <span class="bolha-autor">${bolha}</span>
     <div>
-      ${c.fixado ? '<span class="selo-fixado">📌 Explicação fixada pela equipe</span>' : ''}
+      ${c.fixado ? '<span class="selo-fixado"><svg class="ic" aria-hidden="true"><use href="#i-fixar"></use></svg> Explicação fixada pela equipe</span>' : ''}
       <div class="cabeca">${usuarioLogado ? `<button class="autor-link" onclick="fecharModal('modal-discussao'); abrirPerfil(${Number(c.autor_id)})">${nome}</button>` : `<b>${nome}</b>`}
         ${c.autor_admin ? '<span class="selo-equipe">equipe</span>' : ''}
         <small>${tempoAtras(c.created_at)}${c.oculto ? ' · escondido por denúncias' : ''}</small></div>
@@ -9587,26 +9596,26 @@ async function acaoDiscussao(id, acao) {
 let relogioSino = null;
 const TEXTO_DA_NOTIFICACAO = {
   seguidor: n => `<b>${escapar(n.ator)}</b> começou a seguir você.`,
-  boas_vindas: n => `<b>${escapar(n.ator)}</b> te deu boas-vindas 👋 Que bom ter você aqui!`,
-  dupla_convite: n => `<b>${escapar(n.ator)}</b> quer ser sua dupla de estudo 🤝 Toque para responder.`,
-  dupla_aceita: n => `<b>${escapar(n.ator)}</b> aceitou ser sua dupla de estudo 🤝 Agora vocês se acompanham.`,
-  dupla_toque: n => `<b>${escapar(n.ator)}</b> te chamou pra estudar 👊 Bora?`,
-  convite: n => `<b>${escapar(n.ator)}</b> entrou no site pelo seu convite 🤝 ${Number(n.texto) >= 5 ? 'Você já trouxe a turma: emblema 📣 liberado!' : 'Emblema de convite liberado na Arena!'}`,
+  boas_vindas: n => `<b>${escapar(n.ator)}</b> te deu boas-vindas Que bom ter você aqui!`,
+  dupla_convite: n => `<b>${escapar(n.ator)}</b> quer ser sua dupla de estudo Toque para responder.`,
+  dupla_aceita: n => `<b>${escapar(n.ator)}</b> aceitou ser sua dupla de estudo Agora vocês se acompanham.`,
+  dupla_toque: n => `<b>${escapar(n.ator)}</b> te chamou pra estudar Bora?`,
+  convite: n => `<b>${escapar(n.ator)}</b> entrou no site pelo seu convite ${Number(n.texto) >= 5 ? 'Você já trouxe a turma: emblema 📣 liberado!' : 'Emblema de convite liberado na Arena!'}`,
   resposta: n => `<b>${escapar(n.ator)}</b> respondeu seu comentário: “${escapar(n.texto || '')}”`,
-  util: n => `<b>${escapar(n.ator)}</b> achou sua explicação útil 👍`,
-  fixado: () => 'A equipe fixou a sua explicação como a melhor da questão 📌',
+  util: n => `<b>${escapar(n.ator)}</b> achou sua explicação útil`,
+  fixado: () => 'A equipe fixou a sua explicação como a melhor da questão',
   publicacao: n => `<b>${escapar(n.ator)}</b> publicou: “${escapar(n.texto || '')}”`,
   curtida_publicacao: n => `<b>${escapar(n.ator)}</b> curtiu a sua publicação “${escapar(n.texto || '')}” ♥`,
-  reel_aprovado: n => `Seu reel “${escapar(n.texto || '')}” foi aprovado e está no ar 🎬`,
+  reel_aprovado: n => `Seu reel “${escapar(n.texto || '')}” foi aprovado e está no ar`,
   reel_recusado: n => `Seu reel “${escapar(n.texto || '')}” não foi aprovado desta vez.`,
   apoio: n => `<b>${escapar(n.ator)}</b> apoiou a sua meta de hoje ${escapar(n.texto || '')}`,
   reacao: n => `<b>${escapar(n.ator)}</b> reagiu ${escapar(n.texto || '')} ao que você fez`,
-  meta_cumprida: n => `<b>${escapar(n.ator)}</b> cumpriu a meta que você apoiou: “${escapar(n.texto || '')}” 🎉`,
+  meta_cumprida: n => `<b>${escapar(n.ator)}</b> cumpriu a meta que você apoiou: “${escapar(n.texto || '')}”`,
   resposta_pergunta: n => `<b>${escapar(n.ator)}</b> respondeu a sua pergunta “${escapar(n.texto || '')}”`,
-  correcao: n => `Sua redação recebeu uma correção: <b>${escapar(n.texto || '')} pontos</b> ✍️`,
-  redacao_corrigida: n => `Sua redação foi corrigida! Nota final: <b>${escapar(n.texto || '')}</b> ✍️`,
-  correcao_util: n => `<b>${escapar(n.ator)}</b> marcou a sua correção como útil ✍️ +5 XP`,
-  melhor_resposta: n => `<b>${escapar(n.ator)}</b> escolheu a sua resposta como a melhor em “${escapar(n.texto || '')}” 🏅 +25 XP`,
+  correcao: n => `Sua redação recebeu uma correção: <b>${escapar(n.texto || '')} pontos</b>`,
+  redacao_corrigida: n => `Sua redação foi corrigida! Nota final: <b>${escapar(n.texto || '')}</b>`,
+  correcao_util: n => `<b>${escapar(n.ator)}</b> marcou a sua correção como útil +5 XP`,
+  melhor_resposta: n => `<b>${escapar(n.ator)}</b> escolheu a sua resposta como a melhor em “${escapar(n.texto || '')}” +25 XP`,
   mensagem: n => `<b>${escapar(n.ator)}</b> mandou uma mensagem: “${escapar(n.texto || '')}”`
 };
 
@@ -9651,11 +9660,11 @@ async function abrirNotificacoes() {
     if (!r.ok) throw { daApi: dados.error };
     lista.innerHTML = dados.notificacoes.length ? dados.notificacoes.map(n => `
       <button class="notificacao${n.lida ? '' : ' nova'}" onclick='abrirNotificacao(${JSON.stringify({ tipo: n.tipo, alvo_tipo: n.alvo_tipo, alvo_id: n.alvo_id, ator_id: n.ator_id })})'>
-        <span class="bolha-autor">${n.foto ? `<img src="${escapar(urlImagem(n.foto))}" alt="">` : (n.ator ? escapar(n.ator.charAt(0).toUpperCase()) : '⭐')}</span>
+        <span class="bolha-autor">${n.foto ? `<img src="${escapar(urlImagem(n.foto))}" alt="">` : (n.ator ? escapar(n.ator.charAt(0).toUpperCase()) : '<svg class="ic" aria-hidden="true"><use href="#i-estrela"></use></svg>')}</span>
         <span><span class="texto-notificacao">${(TEXTO_DA_NOTIFICACAO[n.tipo] || (() => 'Novidade para você.'))(n)}</span>
         <small>${tempoAtras(n.created_at)}</small></span>
       </button>`).join('')
-      : '<div class="vazio"><span class="cara">🔔</span>Nada por aqui ainda.<br>Comente nas questões e siga colegas para começar a conversa!</div>';
+      : '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-sino"></use></svg></span>Nada por aqui ainda.<br>Comente nas questões e siga colegas para começar a conversa!</div>';
     if (dados.nao_lidas) {
       mostrarSeloSino(0);
       fetch(`${API_URL}/api/notificacoes/lidas`, { method: 'POST', headers: cabecalhoAuth() }).catch(() => {});
@@ -9739,17 +9748,17 @@ async function abrirMensagens() {
   irPara('mensagens');
   abrirFluxoMensagens();
   const alvo = document.getElementById('conteudo-mensagens');
-  alvo.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando…</div>';
+  alvo.innerHTML = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando…</div>';
   let conversas;
   try { ({ conversas } = await api('/api/mensagens')); } catch (e) {
-    alvo.innerHTML = `<div class="vazio"><span class="cara">🔌</span>${escapar(e.daApi || SEM_SERVIDOR)}</div>`; return;
+    alvo.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>${escapar(e.daApi || SEM_SERVIDOR)}</div>`; return;
   }
-  alvo.innerHTML = `<div class="cabecalho-secao"><h1>Mensagens</h1><p>Para começar uma conversa, abra o perfil de alguém e toque em 💬 Mensagem.</p></div>
+  alvo.innerHTML = `<div class="cabecalho-secao"><h1>Mensagens</h1><p>Para começar uma conversa, abra o perfil de alguém e toque em <svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg> Mensagem.</p></div>
     <div class="lista-conversas">${conversas.length ? conversas.map(c => `
       <button class="item-conversa${c.nao_lidas ? ' nova' : ''}" onclick="abrirConversa(${c.id})">
         ${bolha(c)}<span class="meio"><b>${escapar(c.nome)}</b><small>${c.minha ? 'Você: ' : ''}${escapar(c.texto)}</small></span>
         <span class="fim"><small>${tempoAtras(c.quando)}</small>${c.nao_lidas ? `<i>${c.nao_lidas}</i>` : ''}</span>
-      </button>`).join('') : '<div class="painel vazio"><span class="cara">💬</span>Nenhuma conversa ainda.</div>'}</div>`;
+      </button>`).join('') : '<div class="painel vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg></span>Nenhuma conversa ainda.</div>'}</div>`;
   atualizarSeloMensagens();
 }
 
@@ -9765,10 +9774,10 @@ async function abrirConversa(id) {
 async function carregarConversa(primeira) {
   const id = conversaAberta;
   const alvo = document.getElementById('conteudo-mensagens');
-  if (primeira) alvo.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando…</div>';
+  if (primeira) alvo.innerHTML = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando…</div>';
   let d;
   try { d = await api(`/api/mensagens/${id}`); } catch (e) {
-    if (primeira) alvo.innerHTML = `<div class="vazio"><span class="cara">🔌</span>${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
+    if (primeira) alvo.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
     return;
   }
   if (conversaAberta !== id) return;
@@ -9777,7 +9786,7 @@ async function carregarConversa(primeira) {
   const rascunho = document.getElementById('chat-texto')?.value || '';
   const html = d.mensagens.map(m => `<div class="msg${m.minha ? ' minha' : ''}">${escapar(m.texto)}
       <small>${tempoAtras(m.created_at)}${!m.minha ? (m.denunciada ? ' · denunciada' : ` · <button onclick="denunciarMensagem(${m.id})">denunciar</button>`) : ''}</small></div>`).join('')
-    || '<p class="pista chat-vazio">Diga oi! 👋</p>';
+    || '<p class="pista chat-vazio">Diga oi!</p>';
   if (lista && !primeira) {
     if (lista.dataset.n !== String(d.mensagens.length) || lista.querySelector('.enviando')) { lista.innerHTML = html; lista.dataset.n = d.mensagens.length; }
   } else {
@@ -9787,7 +9796,7 @@ async function carregarConversa(primeira) {
         <button class="chat-pessoa" onclick="abrirPerfil(${d.pessoa.id})">${bolha(d.pessoa)}<b>${escapar(d.pessoa.nome)}</b></button>
         <button class="acao discreta pequena" onclick="bloquearConversa(${d.pessoa.id}, ${d.bloqueei})">${d.bloqueei ? 'Desbloquear' : 'Bloquear'}</button>
       </div>
-      <p class="chat-aviso">🔒 Não passe telefone, endereço ou redes sociais. Se algo te incomodar, bloqueie e denuncie.</p>
+      <p class="chat-aviso"><svg class="ic" aria-hidden="true"><use href="#i-cadeado"></use></svg> Não passe telefone, endereço ou redes sociais. Se algo te incomodar, bloqueie e denuncie.</p>
       <div class="chat-lista" id="chat-lista" data-n="${d.mensagens.length}">${html}</div>
       ${d.bloqueei ? '<p class="pista">Você bloqueou este perfil.</p>' : `<form class="chat-escrever" onsubmit="enviarMensagem(event)">
         <textarea id="chat-texto" maxlength="1000" rows="1" placeholder="Escreva uma mensagem…" onkeydown="if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); this.form.requestSubmit(); }"></textarea>
@@ -9931,7 +9940,7 @@ async function desenharCartaoDesafio() {
   const acao = !usuarioLogado ? "abrirConta('criar')" : 'abrirDesafio()';
   const detalhe = d.meu ? `Você fez ${d.meu.acertos}/${d.questoes.length}. Veja o ranking.`
     : `${d.questoes.length} questões · ${prazo} · ${d.participantes ? plural(d.participantes, 'participante', 'participantes') : 'seja o primeiro!'}`;
-  alvo.innerHTML = `<button class="atalho-inicio" onclick="${acao}"><span class="icone">🏆</span>
+  alvo.innerHTML = `<button class="atalho-inicio" onclick="${acao}"><span class="icone"><svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg></span>
     <span><b>Desafio da semana${!d.meu && usuarioLogado && carregarAndamentoDesafio() ? ' · continuar' : ''}</b><small>${escapar(detalhe)}</small></span></button>`;
 }
 
@@ -9950,7 +9959,7 @@ async function desenharAtalhoArena() {
   }
   if (!titulo && matchMedia('(max-width: 700px)').matches) { titulo = 'Arena'; detalhe = 'Partidas rápidas de questões contra amigos e a comunidade.'; }
   if (!titulo) { alvo.innerHTML = ''; return; }
-  alvo.innerHTML = `<button class="atalho-inicio" onclick="abrirArena()"><span class="icone">⚡</span>
+  alvo.innerHTML = `<button class="atalho-inicio" onclick="abrirArena()"><span class="icone"><svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg></span>
     <span><b>${escapar(titulo)}</b><small>${escapar(detalhe)}</small></span></button>`;
 }
 
@@ -9989,7 +9998,7 @@ function desenharQuestaoDesafio() {
   const respondidas = Object.keys(andamentoDesafio.respostas).length;
   document.getElementById('conteudo-desafio').innerHTML = `
     <div class="barra-prova">
-      <span class="qual">🏆 Desafio da semana</span>
+      <span class="qual"><svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg> Desafio da semana</span>
       <span class="relogio-prova" id="tempo-desafio">${formatarTempo(Date.now() - andamentoDesafio.inicio).replace(/^0:/, '')}</span>
       <span class="contagem-prova">${respondidas}/${total}</span>
       <button class="acao" onclick="entregarDesafio()">Entregar</button>
@@ -10040,7 +10049,7 @@ async function entregarDesafio() {
     const dados = await r.json();
     if (!r.ok) throw { daApi: dados.error };
     try { localStorage.removeItem(chaveDesafio(desafio.semana)); } catch (e) {}
-    avisoSim(`🏆 ${dados.acertos} de ${dados.total}! Veja sua posição no ranking.`);
+    avisoSim(`${dados.acertos} de ${dados.total}! Veja sua posição no ranking.`);
     abrirDesafio();
   } catch (e) {
     avisoSim(e.daApi || SEM_SERVIDOR);
@@ -10057,7 +10066,7 @@ async function desenharResultadoDesafio() {
     ...meusGrupos.map(g => [`grupo:${g.id}`, g.nome])];
   document.getElementById('conteudo-desafio').innerHTML = `
     <div class="cabecalho-secao">
-      <h1>🏆 Desafio da semana</h1>
+      <h1><svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg> Desafio da semana</h1>
       <p>As mesmas 10 questões para todo mundo · ${d.participantes} ${d.participantes === 1 ? 'participante' : 'participantes'} · termina ${diasAte(d.termina_em) <= 1 ? 'hoje' : `em ${diasAte(d.termina_em)} dias`}</p>
     </div>
     ${meu ? `<div class="numeros-res" style="margin-bottom:18px">
@@ -10096,7 +10105,7 @@ async function desenharRankingDesafio() {
     if (!r.ok) throw { daApi: dados.error };
     const pos = document.getElementById('minha-posicao');
     if (pos) { pos.textContent = dados.minha ? `${dados.minha.posicao}º` : '—'; document.getElementById('total-ranking').textContent = `de ${dados.total}`; }
-    const medalha = p => ({ 1: '🥇', 2: '🥈', 3: '🥉' }[p] || `${p}º`);
+    const medalha = p => ({ 1: '<svg class="ic ic-ouro" aria-hidden="true"><use href="#i-medalha"></use></svg>', 2: '<svg class="ic ic-prata" aria-hidden="true"><use href="#i-medalha"></use></svg>', 3: '<svg class="ic ic-bronze" aria-hidden="true"><use href="#i-medalha"></use></svg>' }[p] || `${p}º`);
     lista.innerHTML = dados.ranking.length ? `<div class="ranking">${dados.ranking.map(l => `
       <div class="linha-ranking${l.eu ? ' eu' : ''}">
         <span class="pos">${medalha(l.posicao)}</span>
@@ -10129,19 +10138,19 @@ async function desenharCartaoRumo() {
   const alvo = document.getElementById('cartao-rumo');
   if (!alvo) return;
   if (!usuarioLogado) {
-    alvo.innerHTML = `<button class="atalho-inicio rumo-atalho" onclick="abrirConta('criar')"><span class="icone">🎯</span>
+    alvo.innerHTML = `<button class="atalho-inicio rumo-atalho" onclick="abrirConta('criar')"><span class="icone"><svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg></span>
       <span><b>Rumo ao curso</b><small>Escolha o curso dos sonhos e veja quantos pontos faltam para passar.</small></span></button>`;
     return;
   }
   try { rumo = await api('/api/rumo'); } catch (e) { alvo.innerHTML = ''; return; }
   if (!rumo.meta) {
-    alvo.innerHTML = `<button class="atalho-inicio rumo-atalho" onclick="abrirRumo()"><span class="icone">🎯</span>
+    alvo.innerHTML = `<button class="atalho-inicio rumo-atalho" onclick="abrirRumo()"><span class="icone"><svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg></span>
       <span><b>Rumo ao curso</b><small>Qual curso você quer? Escolha e dispute com quem quer o mesmo.</small></span></button>`;
     return;
   }
-  const detalhe = rumo.valida ? `${rumo.passou ? 'Você passaria hoje! 🎓' : `Faltam ${rumo.falta} pontos`}${rumo.subida_semana > 0 ? ` · +${rumo.subida_semana} esta semana` : ''}`
+  const detalhe = rumo.valida ? `${rumo.passou ? 'Você passaria hoje!' : `Faltam ${rumo.falta} pontos`}${rumo.subida_semana > 0 ? ` · +${rumo.subida_semana} esta semana` : ''}`
     : `Faça mais ${plural(rumo.faltam_notas, 'área', 'áreas')} para liberar a sua nota`;
-  alvo.innerHTML = `<button class="atalho-inicio rumo-atalho" onclick="abrirRumo()"><span class="icone">${rumo.passou ? '🎓' : '🎯'}</span>
+  alvo.innerHTML = `<button class="atalho-inicio rumo-atalho" onclick="abrirRumo()"><span class="icone">${rumo.passou ? '<svg class="ic" aria-hidden="true"><use href="#i-capelo"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg>'}</span>
     <span style="flex:1;min-width:0"><b>${escapar(nomeMetaRumo(rumo.meta))}</b><small>${detalhe}</small>
       ${rumo.valida ? `<span class="barra-rumo pequena"><i style="width:${rumo.pct}%"></i></span>` : ''}</span></button>`;
 }
@@ -10163,7 +10172,7 @@ async function abrirRumo() {
 
 function desenharRumo() {
   const alvo = document.getElementById('tela-rumo');
-  const cabecalho = `<div class="cabecalho-secao"><h1>🎯 Rumo ao curso</h1>
+  const cabecalho = `<div class="cabecalho-secao"><h1><svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg> Rumo ao curso</h1>
     <p>Sua nota contra a nota de corte do curso que você quer. Cada treino, simulado e redação mexe na barra.</p></div>`;
   if (!rumo.meta || editandoRumo) {
     alvo.innerHTML = cabecalho + htmlEscolherRumo();
@@ -10187,11 +10196,11 @@ function desenharRumo() {
         <button class="acao discreta" onclick="editandoRumo = true; desenharRumo()">Trocar</button></div>
       ${r.valida ? `
         <div class="rumo-numeros"><div><b>${r.nota}</b><small>sua nota</small></div>
-          <div class="${r.passou ? 'passou' : ''}"><b>${r.passou ? '🎓' : r.falta}</b><small>${r.passou ? 'passaria hoje!' : 'pontos faltando'}</small></div>
+          <div class="${r.passou ? 'passou' : ''}"><b>${r.passou ? '<svg class="ic" aria-hidden="true"><use href="#i-capelo"></use></svg>' : r.falta}</b><small>${r.passou ? 'passaria hoje!' : 'pontos faltando'}</small></div>
           <div><b>${r.subida_semana > 0 ? '+' : ''}${r.subida_semana}</b><small>esta semana</small></div></div>
         <div class="barra-rumo"><i style="width:${r.pct}%"></i></div>
         <p class="pista" style="margin:6px 0 0">${textoFaltaRumo(r)} · ${r.pct}% do caminho</p>
-        <button class="acao" style="margin-top:12px" onclick="compartilharRumo(this)">📲 Postar nos stories</button>`
+        <button class="acao" style="margin-top:12px" onclick="compartilharRumo(this)"><svg class="ic" aria-hidden="true"><use href="#i-compartilhar"></use></svg> Postar nos stories</button>`
       : `<p style="margin:12px 0 0"><b>Falta pouco para liberar a sua nota.</b> Ela é a média das suas melhores notas
           nas 4 áreas e na redação, e precisa de pelo menos ${rumoCursos.minimo_de_notas} delas.
           Faça ${plural(r.faltam_notas, 'bloco de uma área nova', 'blocos de áreas novas')} (ou uma redação) para entrar na disputa.</p>`}
@@ -10203,8 +10212,8 @@ function desenharRumo() {
       <p class="pista" style="margin:6px 0 0">Cada marco vira um emblema para usar ao lado do seu nome.</p>
     </section>
     <section class="painel">
-      <div class="titulo-bloco"><b>🏆 Disputa</b></div>
-      <p class="pista" style="margin:4px 0 10px">Quem mais subir até domingo ganha o 🏆; 2º e 3º ganham o 🏅.
+      <div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg> Disputa</b></div>
+      <p class="pista" style="margin:4px 0 10px">Quem mais subir até domingo ganha o <svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg>; 2º e 3º ganham o <svg class="ic" aria-hidden="true"><use href="#i-medalha"></use></svg>.
         ${r.semana.campeao ? 'Você já foi campeão da semana! ' : ''}</p>
       <div class="abas-feed" role="group" aria-label="Rankings">${ABAS_RANKING_RUMO.map(([id, n]) =>
         `<button data-filtro="${id}" aria-pressed="${rankingRumo === id}" onclick="rankingRumo = '${id}'; desenharRankingRumo()">${n}</button>`).join('')}</div>
@@ -10332,16 +10341,16 @@ async function desenharRankingRumo() {
     const d = await api(`/api/rumo/ranking?tipo=${rankingRumo}`);
     if (d.sem_escola) { pos.textContent = ''; lista.innerHTML = '<div class="vazio">Coloque a sua escola no perfil para disputar com os colegas.</div>'; return; }
     pos.textContent = d.minha ? `Você está em ${d.minha.posicao}º de ${d.total}.` : (rumo.valida ? '' : 'Libere a sua nota para entrar no ranking.');
-    const medalha = p => ({ 1: '🥇', 2: '🥈', 3: '🥉' }[p] || `${p}º`);
+    const medalha = p => ({ 1: '<svg class="ic ic-ouro" aria-hidden="true"><use href="#i-medalha"></use></svg>', 2: '<svg class="ic ic-prata" aria-hidden="true"><use href="#i-medalha"></use></svg>', 3: '<svg class="ic ic-bronze" aria-hidden="true"><use href="#i-medalha"></use></svg>' }[p] || `${p}º`);
     const valor = l => rankingRumo === 'semana' ? `<b>+${l.subida}</b>`
-      : rankingRumo === 'curso' ? (l.passou ? '<b>🎓</b>' : `<b>${l.falta}</b><small> faltam</small>`) : `<b>${l.pct}%</b>`;
+      : rankingRumo === 'curso' ? (l.passou ? '<b><svg class="ic" aria-hidden="true"><use href="#i-capelo"></use></svg></b>' : `<b>${l.falta}</b><small> faltam</small>`) : `<b>${l.pct}%</b>`;
     const sub = l => rankingRumo === 'curso' ? (l.faculdade ? escapar(l.faculdade) : '') : escapar(l.curso);
     lista.innerHTML = d.ranking.length ? `<div class="ranking">${d.ranking.map(l => `
       <div class="linha-ranking rumo${l.eu ? ' eu' : ''}">
         <span class="pos">${medalha(l.posicao)}</span>
         <span class="bolha-autor">${l.foto ? `<img src="${escapar(urlImagem(l.foto))}" alt="">` : escapar((l.nome || '?').charAt(0).toUpperCase())}</span>
         <span class="nome">${l.id ? `<button class="autor-link" onclick="abrirPerfil(${Number(l.id)})">${escapar(l.nome)}${l.emblema ? ` ${escapar(l.emblema)}` : ''}${l.eu ? ' (você)' : ''}</button>`
-          : `<b title="Esta pessoa preferiu não mostrar as notas">${escapar(l.nome)}</b>`}${l.campeao ? ` <span title="Pódio da semana passada">${l.campeao === 1 ? '🏆' : '🏅'}</span>` : ''}
+          : `<b title="Esta pessoa preferiu não mostrar as notas">${escapar(l.nome)}</b>`}${l.campeao ? ` <span title="Pódio da semana passada">${l.campeao === 1 ? '<svg class="ic" aria-hidden="true"><use href="#i-trofeu"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-medalha"></use></svg>'}</span>` : ''}
           <small style="display:block">${sub(l)}</small></span>
         <span class="pontos">${valor(l)}</span>
       </div>`).join('')}</div>`
@@ -10496,7 +10505,7 @@ async function atualizarMeuProgresso() {
   ind.classList.toggle('escondido', !s.dias);
   ind.classList.toggle('em-risco', !s.hoje);
   document.getElementById('ind-dias').textContent = s.dias;
-  ind.title = s.hoje ? `${plural(s.dias, 'dia seguido', 'dias seguidos')} estudando 🔥` : `${plural(s.dias, 'dia seguido', 'dias seguidos')}. Estude hoje para não perder a sequência!`;
+  ind.title = s.hoje ? `${plural(s.dias, 'dia seguido', 'dias seguidos')} estudando` : `${plural(s.dias, 'dia seguido', 'dias seguidos')}. Estude hoje para não perder a sequência!`;
 }
 
 const MINIMO_NO_CONTADOR = 10;
@@ -10547,7 +10556,7 @@ const capaDeitada = id => `https://i.ytimg.com/vi/${id}/hq720.jpg`;
 async function desenharFaixaReels() {
   const faixa = document.getElementById('faixa-reels');
   if (matchMedia('(max-width: 700px)').matches) { faixa.innerHTML = ''; return; }
-  if (!faixa.innerHTML) faixa.innerHTML = '<section class="painel faixa-reels"><div class="titulo-bloco"><b>🎬 Reels</b></div><p class="pista">Carregando…</p></section>';
+  if (!faixa.innerHTML) faixa.innerHTML = '<section class="painel faixa-reels"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-claquete"></use></svg> Reels</b></div><p class="pista">Carregando…</p></section>';
   let lista = [];
   try {
     const r = await fetch(`${API_URL}/api/reels`, { headers: cabecalhoAuth() });
@@ -10557,7 +10566,7 @@ async function desenharFaixaReels() {
   if (!lista.length) { faixa.innerHTML = ''; return; }
   Object.assign(slider, { lista: lista.slice(0, 10), i: 0, tocando: false, parado: false });
   faixa.innerHTML = `<section class="painel faixa-reels">
-    <div class="titulo-bloco"><b>🎬 Reels</b><button class="link-bloco" onclick="abrirReelNaLista(null)">Ver todos</button></div>
+    <div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-claquete"></use></svg> Reels</b><button class="link-bloco" onclick="abrirReelNaLista(null)">Ver todos</button></div>
     <div class="slider-reels" id="slider-reels" onmouseenter="slider.parado = true" onmouseleave="slider.parado = false">
       <div class="slides-reels" id="slides-reels">${slider.lista.map((r, i) => `<div class="slide-reel" data-i="${i}" aria-label="${escapar(r.titulo)}">
         ${r.plataforma === 'tiktok' ? '<span class="capa-tiktok" aria-hidden="true">TikTok</span>'
@@ -10610,7 +10619,7 @@ function tocarSlide(i, depoisDeOutro) {
   slide.insertAdjacentHTML('beforeend', `<iframe src="${escapar(url)}" title="${escapar(r.titulo)}"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);
   if (r.plataforma !== 'tiktok' && depoisDeOutro && !somReels) {
-    slide.insertAdjacentHTML('beforeend', `<button class="reel-som" onclick="somNoSlide()">🔇 Ativar som</button>`);
+    slide.insertAdjacentHTML('beforeend', `<button class="reel-som" onclick="somNoSlide()"><svg class="ic" aria-hidden="true"><use href="#i-mudo"></use></svg> Ativar som</button>`);
   }
   const quadro = slide.querySelector('iframe');
   quadro.addEventListener('load', () => {
@@ -10698,8 +10707,8 @@ async function desenharRumoFio() {
   let r; try { r = await api('/api/rumo'); } catch (e) { return pinta(''); }
   if (!r.meta) return pinta('');
   rumoVisto = r;
-  const texto = !r.valida ? `faça mais ${plural(r.faltam_notas, 'área', 'áreas')} para liberar a sua nota` : r.passou ? 'você passaria hoje! 🎓' : `faltam ${r.falta} pontos`;
-  pinta(`<button class="rumo-fio" onclick="abrirRumo()"><span class="rf-alvo" aria-hidden="true">🎯</span>
+  const texto = !r.valida ? `faça mais ${plural(r.faltam_notas, 'área', 'áreas')} para liberar a sua nota` : r.passou ? 'você passaria hoje!' : `faltam ${r.falta} pontos`;
+  pinta(`<button class="rumo-fio" onclick="abrirRumo()"><span class="rf-alvo" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg></span>
     <span class="rf-info"><b>${escapar(r.meta.curso_nome)}</b><small>${escapar(texto)}</small>
       <span class="rf-barra"><i style="width:${r.valida ? r.pct : 4}%"></i></span></span><span class="rf-ir" aria-hidden="true">›</span></button>`);
 }
@@ -10713,10 +10722,10 @@ async function mostrarRumoNoResultado(idAlvo = 'res-rumo') {
   const antes = rumoVisto && rumoVisto.valida && rumoVisto.meta && rumoVisto.meta.curso_nome === r.meta.curso_nome ? rumoVisto.falta : null;
   const chegou = antes !== null ? antes - r.falta : 0;
   rumoVisto = r;
-  const frase = r.passou ? `Com essa nota você passaria em <b>${escapar(r.meta.curso_nome)}</b>! 🎓`
+  const frase = r.passou ? `Com essa nota você passaria em <b>${escapar(r.meta.curso_nome)}</b>!`
     : chegou > 0 ? `<b>${chegou} ${chegou === 1 ? 'ponto' : 'pontos'} mais perto</b> de ${escapar(r.meta.curso_nome)}. Faltam ${r.falta}.`
     : `Faltam <b>${r.falta} pontos</b> para ${escapar(r.meta.curso_nome)}. Cada treino conta.`;
-  alvo.innerHTML = `<button class="rumo-resultado${chegou > 0 || r.passou ? ' subiu' : ''}" onclick="abrirRumo()"><span aria-hidden="true">🎯</span><span>${frase}
+  alvo.innerHTML = `<button class="rumo-resultado${chegou > 0 || r.passou ? ' subiu' : ''}" onclick="abrirRumo()"><span aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg></span><span>${frase}
     <span class="rf-barra"><i style="width:${r.pct}%"></i></span></span></button>`;
 }
 
@@ -10811,7 +10820,7 @@ async function desenharExplorar() {
   const grade = document.getElementById('grade-explorar');
   if (!explorar.itens && !explorar.carregando) {
     explorar.carregando = true;
-    grade.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando…</div>';
+    grade.innerHTML = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando…</div>';
     const [r, f] = await Promise.all([api('/api/reels').catch(() => null), api('/api/comunidade/fotos?filtro=todos').catch(() => null)]);
     const reels = ((r && r.reels) || []).map(x => ({ tipo: 'reel', id: x.id, titulo: x.titulo || '', canal: x.canal || '',
       capa: x.plataforma === 'tiktok' ? null : capaDoReel(x.youtube_id) }));
@@ -10900,16 +10909,16 @@ function quadroMouse(btn, e) { if (e.pointerType !== 'mouse' || btn === quadroFe
 function quadroSaiu(e) { if (e.pointerType !== 'mouse') return; clearTimeout(quadroRelogio); if (e.currentTarget === quadroFechadoAgora) quadroFechadoAgora = null; }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharQuadro(); });
 
-const htmlConvite = texto => `<div class="painel vazio"><span class="cara">👋</span>${texto || 'Crie sua conta grátis para ver quem está estudando, contar sua meta do dia, entrar nas salas de estudo e tirar dúvidas com a comunidade.'}<br>
+const htmlConvite = texto => `<div class="painel vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-mao"></use></svg></span>${texto || 'Crie sua conta grátis para ver quem está estudando, contar sua meta do dia, entrar nas salas de estudo e tirar dúvidas com a comunidade.'}<br>
   <button class="acao" style="margin:16px auto 0" onclick="abrirConta('criar')">Criar conta grátis</button></div>`;
 
 async function desenharAgora() {
   const alvo = document.getElementById('conteudo-comunidade');
-  if (!agora) alvo.innerHTML = '<div class="vazio"><span class="cara">⏳</span>Carregando…</div>';
+  if (!agora) alvo.innerHTML = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando…</div>';
   try {
     [agora] = await Promise.all([api('/api/comunidade/agora'), atualizarMeuProgresso()]);
   } catch (e) {
-    alvo.innerHTML = `<div class="vazio"><span class="cara">🔌</span>${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
+    alvo.innerHTML = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
     return;
   }
   if (abaComunidade !== 'agora' || !comunidadeNaTela()) return;
@@ -10937,17 +10946,17 @@ async function carregarAcolhimento() {
   if (alvoD && dupla) alvoD.innerHTML = htmlDupla(dupla);
   const alvoC = document.getElementById('bloco-chegaram'), alvoE = document.getElementById('bloco-colegas');
   if (alvoC && chegaram && chegaram.chegaram.length) {
-    alvoC.innerHTML = `<section class="painel"><div class="titulo-bloco"><b>👋 Chegou agora</b></div>
+    alvoC.innerHTML = `<section class="painel"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-mao"></use></svg> Chegou agora</b></div>
       <p class="pista" style="margin:4px 0 0">Gente nova por aqui. Uma boa-vinda faz a diferença no primeiro dia.</p>
       <div class="sugestoes rolagem">${chegaram.chegaram.map(p => `<div class="sugestao">
         ${bolha(p)}<button class="autor-link" onclick="abrirPerfil(${p.id})"><b>${escapar(p.nome)}</b><small>${escapar(p.motivo)}</small></button>
-        <button class="acao pequena${p.dei ? ' discreta' : ''}" ${p.dei ? 'disabled' : ''} onclick="darBoasVindas(${p.id}, this)">${p.dei ? 'Enviado ✓' : '👋 Boas-vindas'}</button></div>`).join('')}</div></section>`;
+        <button class="acao pequena${p.dei ? ' discreta' : ''}" ${p.dei ? 'disabled' : ''} onclick="darBoasVindas(${p.id}, this)">${p.dei ? 'Enviado ✓' : '<svg class="ic" aria-hidden="true"><use href="#i-mao"></use></svg> Boas-vindas'}</button></div>`).join('')}</div></section>`;
   }
   if (alvoE && colegas) alvoE.innerHTML = htmlColegas(colegas);
   const jaNaTela = new Set([...idsDosColegas, ...((chegaram && chegaram.chegaram) || []).map(p => p.id)]);
   const paraSeguir = ((sugeridos && sugeridos.pessoas) || []).filter(p => !jaNaTela.has(p.id));
   if (alvoE && paraSeguir.length && !(colegas && colegas.colegas && colegas.colegas.length)) {
-    alvoE.insertAdjacentHTML('beforeend', `<section class="painel"><div class="titulo-bloco"><b>✨ Gente para seguir</b></div>
+    alvoE.insertAdjacentHTML('beforeend', `<section class="painel"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-brilho"></use></svg> Gente para seguir</b></div>
       <p class="pista" style="margin:4px 0 0">Quem está estudando para o ENEM com você. Seguindo, você vê o que a pessoa publica.</p>
       <div class="sugestoes rolagem">${paraSeguir.map(p => `<div class="sugestao">
         ${bolha(p)}<button class="autor-link" onclick="abrirPerfil(${p.id})"><b>${escapar(p.nome)}</b><small>${escapar(p.motivo)}</small></button>
@@ -10957,17 +10966,17 @@ async function carregarAcolhimento() {
 let semDupla = false;
 
 function htmlColegas(d) {
-  if (!d.escola) return `<section class="painel convite-escola"><div class="titulo-bloco"><b>🏫 De qual escola você é?</b></div>
+  if (!d.escola) return `<section class="painel convite-escola"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-escola"></use></svg> De qual escola você é?</b></div>
     <p class="pista" style="margin:4px 0 10px">Diga a sua escola e encontre seus colegas por aqui. Aparece só para quem tem conta.</p>
     <form class="linha-escola" onsubmit="salvarEscola(event)">
       <input class="entrada-modal" name="escola" maxlength="80" list="lista-escolas" autocomplete="off" required placeholder="Nome da escola" oninput="sugerirEscolas(this)">
       <button class="acao" type="submit">Salvar</button></form></section>`;
   const situacao = c => c.online ? '<i class="ponto-vivo"></i> online' : c.estudou_hoje ? 'estudou hoje' : '';
-  return `<section class="painel"><div class="titulo-bloco"><b>🏫 ${escapar(d.escola)}</b><span class="pista">${plural(d.total, 'colega', 'colegas')}</span></div>
+  return `<section class="painel"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-escola"></use></svg> ${escapar(d.escola)}</b><span class="pista">${plural(d.total, 'colega', 'colegas')}</span></div>
     ${d.colegas.length ? `<div class="sugestoes rolagem">${d.colegas.slice(0, 12).map(c => `<div class="sugestao">
         ${bolha(c)}<button class="autor-link" onclick="abrirPerfil(${c.id})"><b>${escapar(c.nome)}</b><small>${situacao(c) || 'colega de escola'}</small></button>
         <span class="botoes-colega"><button class="acao pequena${c.sigo ? ' discreta' : ''}" onclick="seguirSugestao(${c.id}, this)">${c.sigo ? 'Seguindo ✓' : 'Seguir'}</button>
-        ${semDupla ? `<button class="acao discreta pequena" onclick="convidarDupla(${c.id}, this)" aria-label="Convidar ${escapar(c.nome)} para dupla de estudo" title="Convidar para dupla de estudo">🤝</button>` : ''}</span></div>`).join('')}</div>`
+        ${semDupla ? `<button class="acao discreta pequena" onclick="convidarDupla(${c.id}, this)" aria-label="Convidar ${escapar(c.nome)} para dupla de estudo" title="Convidar para dupla de estudo"><svg class="ic" aria-hidden="true"><use href="#i-aperto"></use></svg></button>` : ''}</span></div>`).join('')}</div>`
       : `<p class="pista" style="margin:6px 0 0">Ninguém da sua escola por aqui ainda. Chame a turma:
         <button class="link-bloco" onclick="convidarColegas()">mandar o site no WhatsApp</button></p>`}</section>`;
 }
@@ -10975,14 +10984,14 @@ function htmlColegas(d) {
 function htmlDupla(d) {
   if (d.dupla) {
     const lado = (p, eu) => `<div class="lado-dupla">${bolha(p)}<b>${eu ? 'Você' : escapar(p.nome.split(' ')[0])}${p.online && !eu ? ' <i class="ponto-vivo"></i>' : ''}</b>
-      <small>🔥 ${plural(p.sequencia, 'dia', 'dias')} · ${p.questoes_hoje ? `${p.questoes_hoje} questões hoje` : 'ainda não estudou hoje'}</small>
-      <small class="meta-dupla">${p.meta ? `${p.meta.feito ? '✅' : '🎯'} ${escapar(p.meta.texto)}` : 'sem meta hoje'}</small></div>`;
+      <small><svg class="ic" aria-hidden="true"><use href="#i-fogo"></use></svg> ${plural(p.sequencia, 'dia', 'dias')} · ${p.questoes_hoje ? `${p.questoes_hoje} questões hoje` : 'ainda não estudou hoje'}</small>
+      <small class="meta-dupla">${p.meta ? `${p.meta.feito ? '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-alvo"></use></svg>'} ${escapar(p.meta.texto)}` : 'sem meta hoje'}</small></div>`;
     const p = d.dupla.parceiro;
-    return `<section class="painel painel-dupla"><div class="titulo-bloco"><b>🤝 Sua dupla de estudo</b>
+    return `<section class="painel painel-dupla"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-aperto"></use></svg> Sua dupla de estudo</b>
         <button class="link-bloco" onclick="desfazerDupla()">Desfazer</button></div>
       <div class="dupla">${lado(d.dupla.eu, true)}<span class="e-dupla">+</span>${lado(p, false)}</div>
-      <div class="botoes-visita"><button class="acao pequena" onclick="chamarDupla(this)">👊 Chamar pra estudar</button>
-        <button class="acao discreta pequena" onclick="abrirConversa(${p.id})">💬 Mensagem</button></div></section>`;
+      <div class="botoes-visita"><button class="acao pequena" onclick="chamarDupla(this)"><svg class="ic" aria-hidden="true"><use href="#i-chamar"></use></svg> Chamar pra estudar</button>
+        <button class="acao discreta pequena" onclick="abrirConversa(${p.id})"><svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg> Mensagem</button></div></section>`;
   }
   const recebidos = d.recebidos.map(c => `<div class="convite-dupla">${bolha(c.de)}<span><b>${escapar(c.de.nome)}</b> quer ser sua dupla de estudo</span>
       <button class="acao pequena" onclick="responderDupla(${c.id}, 'aceitar')">Aceitar</button>
@@ -10990,13 +10999,13 @@ function htmlDupla(d) {
   const enviados = new Set(d.enviados.map(c => c.para.id));
   const sugestoes = d.sugestoes.filter(s => !enviados.has(s.id) && !idsDosColegas.has(s.id)).slice(0, 4);
   if (!recebidos && !sugestoes.length && !d.enviados.length) return '';
-  return `<section class="painel"><div class="titulo-bloco"><b>🤝 Dupla de estudo</b></div>
+  return `<section class="painel"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-aperto"></use></svg> Dupla de estudo</b></div>
     ${recebidos}
     <p class="pista" style="margin:6px 0 0">Estude com alguém que quer o mesmo que você: um acompanha a meta e a sequência do outro, e dá para chamar pra estudar.</p>
     ${d.enviados.length ? `<p class="pista" style="margin:6px 0 0">Convite enviado para ${d.enviados.map(c => `<b>${escapar(c.para.nome)}</b>`).join(', ')}. Esperando resposta.</p>` : ''}
     ${sugestoes.length ? `<div class="sugestoes rolagem">${sugestoes.map(s => `<div class="sugestao">
         ${bolha(s)}<button class="autor-link" onclick="abrirPerfil(${s.id})"><b>${escapar(s.nome)}</b><small>${escapar(s.motivo)}</small></button>
-        <button class="acao pequena" onclick="convidarDupla(${s.id}, this)">🤝 Convidar</button></div>`).join('')}</div>` : ''}</section>`;
+        <button class="acao pequena" onclick="convidarDupla(${s.id}, this)"><svg class="ic" aria-hidden="true"><use href="#i-aperto"></use></svg> Convidar</button></div>`).join('')}</div>` : ''}</section>`;
 }
 
 async function convidarDupla(id, botao) {
@@ -11035,7 +11044,7 @@ async function carregarComemorar() {
   let d;
   try { d = await api('/api/comunidade/comemorar'); } catch (e) { alvo.innerHTML = ''; return; }
   if (!d.conquistas.length) { alvo.innerHTML = ''; return; }
-  alvo.innerHTML = `<section class="painel"><div class="titulo-bloco"><b>🎉 Para comemorar</b></div>
+  alvo.innerHTML = `<section class="painel"><div class="titulo-bloco"><b><svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg> Para comemorar</b></div>
     ${d.conquistas.map(a => `<div class="conquista">${bolha(a.autor)}
       <span><button class="autor-link" onclick="abrirPerfil(${a.autor.id})"><b>${escapar(a.autor.nome)}</b></button> ${(TEXTO_ATIVIDADE[a.tipo] || (() => 'mandou bem'))(a)}</span>
       <span class="botoes-conquista">${REACOES.slice(0, 2).map((e, i) => `<button onclick="comemorar(${a.id}, ${i}, this)" aria-label="${NOMES_REACOES[i]}">${e}</button>`).join('')}</span></div>`).join('')}</section>`;
@@ -11046,7 +11055,7 @@ async function comemorar(id, emoji, botao) {
   linha.querySelectorAll('.botoes-conquista button').forEach(b => { b.disabled = true; });
   try {
     await postar(`/api/atividades/${id}/reagir`, { emoji });
-    linha.querySelector('.botoes-conquista').innerHTML = '<span class="pista">Comemorado 🎉</span>';
+    linha.querySelector('.botoes-conquista').innerHTML = '<span class="pista">Comemorado</span>';
   } catch (e) { avisoSim(e.daApi || SEM_SERVIDOR); linha.querySelectorAll('.botoes-conquista button').forEach(b => { b.disabled = false; }); }
 }
 
@@ -11140,7 +11149,7 @@ function htmlJunto(d, onde) {
   const online = t.pessoas.filter(p => p.online).map(p => escapar(p.nome.split(' ')[0]));
   const quem = t === d.escola ? 'da sua escola' : `do grupo ${escapar(t.nome)}`;
   const frase = onde === 'resultado'
-    ? `Você e mais ${plural(t.estudaram_hoje, 'pessoa', 'pessoas')} ${quem} treinaram hoje 💪`
+    ? `Você e mais ${plural(t.estudaram_hoje, 'pessoa', 'pessoas')} ${quem} treinaram hoje`
     : `${plural(t.estudaram_hoje, 'pessoa', 'pessoas')} ${quem} ${t.estudaram_hoje === 1 ? 'estudou' : 'estudaram'} hoje${online.length ? ` · ${online.join(', ')} ${online.length === 1 ? 'está' : 'estão'} online agora` : nomes.length ? `: ${nomes.join(', ')}` : ''}`;
   return `<button class="faixa-junto" onclick="abrirComunidade('agora')"><span class="bolhas-junto">${t.pessoas.map(p => bolha(p)).join('')}</span><span>${frase}</span></button>`;
 }
@@ -11148,7 +11157,7 @@ function htmlJunto(d, onde) {
 function htmlGuardarSemConta() {
   const feitas = respostasLocais().length;
   const jaFez = feitas > 1 ? `Você já respondeu ${feitas} questões neste aparelho.` : 'Você já começou a treinar neste aparelho.';
-  return `<div class="turma-fim guardar-conta"><span class="cara" aria-hidden="true">💾</span><div><b>Guarde a sua nota TRI</b>
+  return `<div class="turma-fim guardar-conta"><span class="cara" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-disquete"></use></svg></span><div><b>Guarde a sua nota TRI</b>
     <p>${jaFez} Sem conta, isso fica só aqui e some se o navegador for limpo. Crie sua conta grátis: o que você fez vai junto,
       e você continua no celular ou no computador, com a turma da sua escola.</p>
     <div class="botoes"><button class="acao pequena" onclick="abrirConta('criar')">Criar conta grátis</button>
@@ -11167,12 +11176,12 @@ function htmlTurmaNoFim(d) {
   if (ativa) {
     const quem = ativa === d.escola ? 'da sua escola' : `do grupo ${escapar(ativa.nome)}`;
     return cartao(`<span class="bolhas-junto">${ativa.pessoas.map(p => bolha(p)).join('')}</span>`,
-      `Você e mais ${plural(ativa.estudaram_hoje, 'pessoa', 'pessoas')} ${quem} treinaram hoje 💪`,
+      `Você e mais ${plural(ativa.estudaram_hoje, 'pessoa', 'pessoas')} ${quem} treinaram hoje`,
       'Passe na Comunidade para ver como a turma foi e dar um oi.',
       `<button class="acao pequena" onclick="abrirComunidade('agora')">Ver a turma</button>`);
   }
   if (turmas.length) {
-    return cartao('', 'Você puxou a fila hoje 🏁', 'Ninguém da sua turma treinou ainda. Chame a galera para estudar junto.',
+    return cartao('', 'Você puxou a fila hoje', 'Ninguém da sua turma treinou ainda. Chame a galera para estudar junto.',
       `<button class="acao pequena" onclick="convidarColegas()">Chamar no WhatsApp</button>
        <button class="acao discreta pequena" onclick="abrirComunidade('agora')">Ir para a Comunidade</button>`);
   }
@@ -11186,7 +11195,7 @@ function htmlPulsoGrande() {
   vivo.hidden = agora.online < MINIMO_NO_CONTADOR;
   const h = horaDeBrasilia();
   if (h < 20 || h >= 22) return '';
-  return `<section class="painel pulso"><div class="ritual"><span>🌙 <b>Sessão das 20h</b> acontecendo agora: a comunidade estuda junto até as 22h.</span>
+  return `<section class="painel pulso"><div class="ritual"><span><svg class="ic" aria-hidden="true"><use href="#i-lua"></use></svg> <b>Sessão das 20h</b> acontecendo agora: a comunidade estuda junto até as 22h.</span>
     <button class="acao pequena" onclick="entrarNaSala('geral')">Entrar na Sala geral</button></div></section>`;
 }
 
@@ -11226,7 +11235,7 @@ function htmlStories() {
         ${bolha(eu, 'meta-bolha')}<small>Postar meta</small></button>`}
       ${lista.map(cartaoMeta).join('')}
       <button class="meta-cartao convite" onclick="convidarColegas()" aria-label="Chamar amigos para a comunidade">
-        <span class="meta-papel"><span class="meta-mais">📲</span><span class="meta-texto">${sozinho ? 'Chame a turma para postar também' : 'Chamar amigos'}</span></span>
+        <span class="meta-papel"><span class="meta-mais"><svg class="ic" aria-hidden="true"><use href="#i-compartilhar"></use></svg></span><span class="meta-texto">${sozinho ? 'Chame a turma para postar também' : 'Chamar amigos'}</span></span>
         <small>Convidar</small></button>
     </div></section>`;
 }
@@ -11345,9 +11354,9 @@ function htmlFotos() {
   const abas = [['todos', 'Todos'], ['seguindo', 'Quem eu sigo']].map(([id, n]) =>
     `<button aria-pressed="${fotos.filtro === id}" onclick="trocarFiltroFotos('${id}')">${n}</button>`).join('');
   let corpo;
-  if (fotos.erro) corpo = `<div class="vazio"><span class="cara">🔌</span>${escapar(fotos.erro)}</div>`;
-  else if (!fotos.lista) corpo = '<div class="vazio"><span class="cara">⏳</span>Carregando…</div>';
-  else if (!fotos.lista.length) corpo = `<div class="vazio fotos-vazio"><span class="cara">📸</span>${fotos.filtro === 'seguindo'
+  if (fotos.erro) corpo = `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-tomada"></use></svg></span>${escapar(fotos.erro)}</div>`;
+  else if (!fotos.lista) corpo = '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg></span>Carregando…</div>';
+  else if (!fotos.lista.length) corpo = `<div class="vazio fotos-vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-camera"></use></svg></span>${fotos.filtro === 'seguindo'
     ? 'Quem você segue ainda não postou nada. Siga mais gente ou veja "Todos".'
     : 'Ninguém postou ainda. Seja a primeira pessoa: uma foto do caderno, um resumo ou uma conquista.'}</div>`;
   else corpo = fotos.lista.map(htmlFoto).join('')
@@ -11475,7 +11484,7 @@ async function salvarMeta(evento) {
   try {
     await postar('/api/comunidade/meta', { texto: document.getElementById('texto-meta').value });
     fecharModal('modal-meta');
-    mostrarXp('Meta publicada! Bora cumprir 🎯');
+    mostrarXp('Meta publicada! Bora cumprir!');
     if (comunidadeNaTela()) await desenharAgora(); else await atualizarMeuProgresso();
     oferecerAvisos('Quando alguém apoiar sua meta, você fica sabendo.');
   } catch (e) { avisoSim(e.daApi || SEM_SERVIDOR); }
@@ -11486,7 +11495,7 @@ async function cumprirMeta() {
     await postar('/api/comunidade/meta/feito');
     fecharModal('modal-meta');
     soltarConfete();
-    mostrarXp('Meta cumprida! Quem apoiou vai ficar sabendo 🎉');
+    mostrarXp('Meta cumprida! Quem apoiou vai ficar sabendo.');
     desenharAgora();
   } catch (e) { avisoSim(e.daApi || SEM_SERVIDOR); }
 }
@@ -11530,7 +11539,7 @@ function htmlBoasVindas() {
     meta: 'escreverMeta()'
   };
   return `<section class="painel boas-vindas">
-    <div class="topo-bv"><b>👋 Seus primeiros passos na comunidade · ${feitos}/${passos.length}</b><button class="link-bloco" onclick="fecharBoasVindas()">Esconder</button></div>
+    <div class="topo-bv"><b><svg class="ic" aria-hidden="true"><use href="#i-mao"></use></svg> Seus primeiros passos na comunidade · ${feitos}/${passos.length}</b><button class="link-bloco" onclick="fecharBoasVindas()">Esconder</button></div>
     <div class="barra-xp"><i style="width:${Math.round(100 * feitos / passos.length)}%"></i></div>
     <div class="passos-bv">${passos.map((p, i) => `<button class="passo-bv${p.feito ? ' feito' : ''}" ${p.feito ? 'disabled' : `onclick="${acao[p.id]}"`}>
       <span class="marca-passo">${p.feito ? '✓' : i + 1}</span><span><b>${escapar(p.titulo)}</b><small>${escapar(p.detalhe)}</small></span></button>`).join('')}</div>
@@ -11550,23 +11559,23 @@ async function seguirSugestao(id, botao) {
 
 const TEXTO_ATIVIDADE = {
   tri: a => { const [area, antes] = String(a.texto || '').split('|');
-    return antes ? `subiu a nota TRI de ${escapar(area)} de ${escapar(antes)} para <b>${a.alvo_id}</b> 📈` : `tirou a primeira nota TRI de ${escapar(area)}: <b>${a.alvo_id}</b> 🎯`; },
-  dupla: a => `virou dupla de estudo com <b>${escapar(a.texto || 'alguém')}</b> 🤝`,
-  desafio: a => `fez o desafio da semana e acertou <b>${escapar(a.texto)}</b> 🏆`,
-  grupo: a => `entrou no grupo <b>${escapar(a.texto)}</b> 🎯`,
+    return antes ? `subiu a nota TRI de ${escapar(area)} de ${escapar(antes)} para <b>${a.alvo_id}</b>` : `tirou a primeira nota TRI de ${escapar(area)}: <b>${a.alvo_id}</b>`; },
+  dupla: a => `virou dupla de estudo com <b>${escapar(a.texto || 'alguém')}</b>`,
+  desafio: a => `fez o desafio da semana e acertou <b>${escapar(a.texto)}</b>`,
+  grupo: a => `entrou no grupo <b>${escapar(a.texto)}</b>`,
   pergunta: a => `perguntou: <button class="alvo" onclick="abrirPergunta(${Number(a.alvo_id)})">“${escapar(a.texto)}”</button>`,
-  melhor_resposta: a => `teve a melhor resposta em <button class="alvo" onclick="abrirPergunta(${Number(a.alvo_id)})">“${escapar(a.texto)}”</button> 🏅`,
-  sequencia: a => `chegou a <b>${a.alvo_id} dias seguidos</b> estudando 🔥`,
-  arena: a => `venceu ${a.texto ? `<b>${escapar(a.texto)}</b>` : 'uma partida na <b>Arena</b>'} contra ${plural(Math.max(1, Number(a.alvo_id) - 1), 'pessoa', 'pessoas')} ⚡`,
-  correcoes: a => `já corrigiu <b>${plural(a.alvo_id, 'redação', 'redações')}</b> da comunidade ✍️`,
+  melhor_resposta: a => `teve a melhor resposta em <button class="alvo" onclick="abrirPergunta(${Number(a.alvo_id)})">“${escapar(a.texto)}”</button>`,
+  sequencia: a => `chegou a <b>${a.alvo_id} dias seguidos</b> estudando`,
+  arena: a => `venceu ${a.texto ? `<b>${escapar(a.texto)}</b>` : 'uma partida na <b>Arena</b>'} contra ${plural(Math.max(1, Number(a.alvo_id) - 1), 'pessoa', 'pessoas')}`,
+  correcoes: a => `já corrigiu <b>${plural(a.alvo_id, 'redação', 'redações')}</b> da comunidade`,
   rumo: a => { const [marco, resto] = String(a.texto || '').split('|');
-    if (marco === 'campeao') return `foi o <b>campeão da semana</b> no Rumo ao curso: +${escapar(resto)} pontos 🏆`;
-    if (marco === 'podio') return `ficou no <b>pódio da semana</b> no Rumo ao curso: +${escapar(resto)} pontos 🏅`;
+    if (marco === 'campeao') return `foi o <b>campeão da semana</b> no Rumo ao curso: +${escapar(resto)} pontos`;
+    if (marco === 'podio') return `ficou no <b>pódio da semana</b> no Rumo ao curso: +${escapar(resto)} pontos`;
     const textos = { rumo_inicio: 'entrou na disputa do <b>Rumo ao curso</b> rumo a', rumo_200: 'está a menos de 200 pontos de',
       rumo_100: 'está a menos de 100 pontos de', rumo_50: 'está na reta final para', rumo_20: 'está a menos de 20 pontos de',
       rumo_passou: 'chegou na nota de corte de' };
-    return `${textos[marco] || 'avançou rumo a'} <b>${escapar(resto || 'o curso')}</b> ${marco === 'rumo_passou' ? '🎓' : '🎯'}`; },
-  pomodoros: a => `completou <b>${a.alvo_id} pomodoros</b> hoje${a.texto ? ` na sala ${escapar(a.texto)}` : ''} ⏱️`
+    return `${textos[marco] || 'avançou rumo a'} <b>${escapar(resto || 'o curso')}</b>`; },
+  pomodoros: a => `completou <b>${a.alvo_id} pomodoros</b> hoje${a.texto ? ` na sala ${escapar(a.texto)}` : ''}`
 };
 
 function htmlMeuProgresso() {
@@ -11575,7 +11584,7 @@ function htmlMeuProgresso() {
   const s = p.sequencia;
   const pct = Math.max(2, Math.round(100 * (p.xp - p.xp_do_nivel) / (p.xp_do_proximo - p.xp_do_nivel)));
   return `<section class="painel meu-progresso">
-    <div class="linha-seq"><span class="fogo${s.hoje ? '' : ' apagado'}">🔥</span><div><b>${plural(s.dias, 'dia seguido', 'dias seguidos')}</b>
+    <div class="linha-seq"><span class="fogo${s.hoje ? '' : ' apagado'}"><svg class="ic" aria-hidden="true"><use href="#i-fogo"></use></svg></span><div><b>${plural(s.dias, 'dia seguido', 'dias seguidos')}</b>
       <small>${s.hoje ? 'Hoje já conta! Volte amanhã para continuar.' : s.dias ? 'Estude hoje para não perder a sequência!' : 'Responda uma questão para começar a sua.'}</small></div></div>
     <div class="nivel"><b>Nível ${p.nivel} · ${escapar(p.titulo)}</b><span>${p.xp} / ${p.xp_do_proximo} XP</span></div>
     <div class="barra-xp"><i style="width:${pct}%"></i></div>
@@ -11592,7 +11601,7 @@ async function desenharSalas() {
   const salas = (agora && agora.salas) || [];
   alvo.innerHTML = `<section class="painel faixa-pomodoro">
       <div class="fase"><b>Pomodoro coletivo: todo mundo no mesmo ritmo</b>
-        <small>25 min de foco + 5 de pausa, começando na hora cheia e na meia hora. O chat só abre na pausa. Fique o foco inteiro e ganhe um 🍅 (+10 XP).</small></div>
+        <small>25 min de foco + 5 de pausa, começando na hora cheia e na meia hora. O chat só abre na pausa. Fique o foco inteiro e ganhe um pomodoro (+10 XP).</small></div>
       <span class="tempo" id="tempo-salas">…</span></section>
     <div class="grade-salas">${salas.map(s => `<button class="cartao-sala" onclick="entrarNaSala('${s.id}')">
       <span class="emoji">${s.emoji}</span><b>${escapar(s.nome)}</b>
@@ -11660,7 +11669,7 @@ async function buscarSala() {
   document.getElementById('presentes-sala').innerHTML = d.presentes.map(p =>
     `<button class="presente" onclick="abrirPerfil(${p.id})">${bolha(p)}<small>${escapar(p.id === usuarioLogado.id ? 'Você' : p.nome)}</small></button>`).join('');
   document.getElementById('tomates-sala').textContent = d.pomodoros_hoje
-    ? `🍅 ${plural(d.pomodoros_hoje, 'pomodoro', 'pomodoros')} hoje` : 'Fique o foco inteiro para ganhar seu primeiro 🍅 de hoje';
+    ? `<svg class="ic" aria-hidden="true"><use href="#i-tomate"></use></svg> ${plural(d.pomodoros_hoje, 'pomodoro', 'pomodoros')} hoje` : 'Fique o foco inteiro para ganhar seu primeiro pomodoro de hoje';
   const lista = document.getElementById('mensagens-sala');
   const novas = d.mensagens.filter(m => !lista.querySelector(`.mensagem[data-id="${m.id}"]`));
   if (novas.length) {
@@ -11699,8 +11708,8 @@ function atualizarChat(f = faseLocal()) {
   input.placeholder = !sala ? '' : !sala.chat ? 'Sala silenciosa: sem chat' : f.foco ? `Chat abre em ${mmss(f.resta)}` : 'Pausa! Conte como foi…';
   document.getElementById('info-chat').textContent = sala && sala.chat ? (f.foco ? 'fechado durante o foco' : 'aberto na pausa') : '';
   const lista = document.getElementById('mensagens-sala');
-  const recado = !sala ? '' : !sala.chat ? '<b>🤫 Silêncio total</b>Aqui não tem chat: só você, o caderno e o relógio.'
-    : f.foco ? '<b>🎧 Foco agora</b>O bate-papo abre na pausa. Até lá, estude!' : '<b>☕ Pausa!</b>Conte o que estudou, tire uma dúvida rápida, dê um oi.';
+  const recado = !sala ? '' : !sala.chat ? '<b><svg class="ic" aria-hidden="true"><use href="#i-mudo"></use></svg> Silêncio total</b>Aqui não tem chat: só você, o caderno e o relógio.'
+    : f.foco ? '<b><svg class="ic" aria-hidden="true"><use href="#i-fones"></use></svg> Foco agora</b>O bate-papo abre na pausa. Até lá, estude!' : '<b><svg class="ic" aria-hidden="true"><use href="#i-cafe"></use></svg> Pausa!</b>Conte o que estudou, tire uma dúvida rápida, dê um oi.';
   if (!lista.querySelector('.mensagem')) lista.innerHTML = `<div class="chat-fechado">${recado}</div>`;
 }
 
@@ -11748,8 +11757,8 @@ function atualizarRelogioSala(f) {
   document.getElementById('relogio-sala').classList.toggle('pausa', !f.foco);
   document.getElementById('anel-sala').style.strokeDashoffset = (326.7 * (1 - f.resta / f.total)).toFixed(1);
   document.getElementById('recado-sala').textContent = !f.foco ? 'Pausa de 5 minutos: alongue, beba água e converse no chat.'
-    : entradaSala <= f.inicio + 3 * 60000 ? 'Celular longe e foco total. Este pomodoro está valendo 🍅'
-    : 'Você chegou no meio deste foco: ele serve de aquecimento. O próximo vale 🍅';
+    : entradaSala <= f.inicio + 3 * 60000 ? 'Celular longe e foco total. Este pomodoro está valendo!'
+    : 'Você chegou no meio deste foco: ele serve de aquecimento. O próximo vale.';
 }
 
 function terminouFoco(f) {
@@ -11759,7 +11768,7 @@ function terminouFoco(f) {
     if (salaAtual !== sala) return;
     try {
       const d = await postar(`/api/salas/${sala}/pomodoro`);
-      mostrarXp(`🍅 Pomodoro completo! +${d.xp} XP`);
+      mostrarXp(`Pomodoro completo! +${d.xp} XP`);
       buscarSala();
       atualizarMeuProgresso();
     } catch (e) {  }
@@ -11793,7 +11802,7 @@ async function desenharPerguntas(antes) {
   if (!antes) {
     alvo.innerHTML = `<div class="topo-perguntas">
         <span class="dica">Tire dúvidas e ajude quem está travado. Responder vale <b>+5 XP</b>; se for escolhida a melhor, <b>+25</b>.</span>
-        <button class="acao" onclick="abrirPerguntar()">🙋 Fazer uma pergunta</button></div>
+        <button class="acao" onclick="abrirPerguntar()"><svg class="ic" aria-hidden="true"><use href="#i-mao"></use></svg> Fazer uma pergunta</button></div>
       <div class="abas-feed">${[[null, 'Todas as matérias'], ...AREAS_PERGUNTA].map(([id, n]) =>
         `<button aria-pressed="${f.area === id}" onclick="filtroPerguntas.area = ${id ? `'${id}'` : 'null'}; desenharPerguntas()">${n}</button>`).join('')}</div>
       <div class="abas-feed">${[['recentes', 'Recentes'], ['sem_resposta', 'Sem resposta'], ['resolvidas', 'Resolvidas'], ['minhas', 'Minhas']].map(([id, n]) =>
@@ -11807,7 +11816,7 @@ async function desenharPerguntas(antes) {
     const html = d.perguntas.map(htmlCartaoPergunta).join('') + (d.mais
       ? `<button class="acao discreta" id="mais-perguntas" style="margin:6px auto 0;display:block" onclick="desenharPerguntas(${d.perguntas[d.perguntas.length - 1].id})">Carregar mais</button>` : '');
     if (antes) lista.insertAdjacentHTML('beforeend', html);
-    else lista.innerHTML = html || `<div class="vazio"><span class="cara">🙋</span>${f.filtro === 'minhas' ? 'Você ainda não perguntou nada.' : f.filtro === 'sem_resposta' ? 'Todas as perguntas já têm resposta 👏' : 'Nenhuma pergunta por aqui ainda. Faça a primeira!'}</div>`;
+    else lista.innerHTML = html || `<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-mao"></use></svg></span>${f.filtro === 'minhas' ? 'Você ainda não perguntou nada.' : f.filtro === 'sem_resposta' ? 'Todas as perguntas já têm resposta.' : 'Nenhuma pergunta por aqui ainda. Faça a primeira!'}</div>`;
   } catch (e) {
     lista.innerHTML = `<div class="vazio">${escapar(e.daApi || SEM_SERVIDOR)}</div>`;
   }
@@ -11865,14 +11874,14 @@ async function abrirPergunta(id) {
 
 function htmlRespostaPergunta(r, p, moderador) {
   return `<div class="resposta-pergunta${r.melhor ? ' melhor' : ''}${r.oculto ? ' oculta' : ''}">${bolha(r.autor)}<div>
-    ${r.melhor ? '<span class="selo-melhor">🏅 Melhor resposta, escolhida por quem perguntou</span>' : ''}
+    ${r.melhor ? '<span class="selo-melhor"><svg class="ic" aria-hidden="true"><use href="#i-medalha"></use></svg> Melhor resposta, escolhida por quem perguntou</span>' : ''}
     <div><button class="autor-link" style="font-weight:700" onclick="abrirPerfil(${r.autor.id})">${escapar(r.autor.nome)}</button>
       ${r.autor_admin ? '<span class="selo-equipe">equipe</span>' : ''} <small>${tempoAtras(r.created_at)}${r.oculto ? ' · escondida por denúncias' : ''}</small></div>
     <div class="texto">${escapar(r.texto)}</div>
     <div class="acoes-resposta">
-      ${r.minha ? (r.uteis ? `<span class="pista" style="margin:0">👍 ${plural(r.uteis, 'pessoa achou útil', 'pessoas acharam útil')}</span>` : '')
-        : `<button class="${r.achei_util ? 'ligado' : ''}" onclick="utilResposta(${r.id}, ${p.id})">👍 Útil${r.uteis ? ` · ${r.uteis}` : ''}</button>`}
-      ${p.minha && !r.minha ? `<button class="marcar" onclick="marcarMelhor(${p.id}, ${r.id}, ${r.melhor})">${r.melhor ? 'Desmarcar melhor' : '🏅 Marcar como melhor'}</button>` : ''}
+      ${r.minha ? (r.uteis ? `<span class="pista" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-joinha"></use></svg> ${plural(r.uteis, 'pessoa achou útil', 'pessoas acharam útil')}</span>` : '')
+        : `<button class="${r.achei_util ? 'ligado' : ''}" onclick="utilResposta(${r.id}, ${p.id})"><svg class="ic" aria-hidden="true"><use href="#i-joinha"></use></svg> Útil${r.uteis ? ` · ${r.uteis}` : ''}</button>`}
+      ${p.minha && !r.minha ? `<button class="marcar" onclick="marcarMelhor(${p.id}, ${r.id}, ${r.melhor})">${r.melhor ? 'Desmarcar melhor' : '<svg class="ic" aria-hidden="true"><use href="#i-medalha"></use></svg> Marcar como melhor'}</button>` : ''}
       ${r.pode_apagar ? `<button class="leve" onclick="acaoPergunta('apagar-resposta', ${r.id}, ${p.id})">Apagar</button>` : ''}
       ${!r.minha && !r.denunciei ? `<button class="leve" onclick="acaoPergunta('denunciar-resposta', ${r.id}, ${p.id})">Denunciar</button>` : ''}
       ${r.oculto && moderador ? `<button class="leve" onclick="acaoPergunta('restaurar-resposta', ${r.id}, ${p.id})">Restaurar</button>` : ''}
@@ -11906,7 +11915,7 @@ async function utilResposta(id, perguntaId) {
 
 async function marcarMelhor(perguntaId, respostaId, eraMelhor) {
   try { await postar(`/api/perguntas/${perguntaId}/melhor`, { resposta_id: respostaId }); } catch (e) { return avisoSim(e.daApi || SEM_SERVIDOR); }
-  if (!eraMelhor) mostrarXp('Valeu! Quem ajudou ganhou +25 XP 🏅');
+  if (!eraMelhor) mostrarXp('Valeu! Quem ajudou ganhou +25 XP.');
   abrirPergunta(perguntaId);
 }
 
@@ -11916,7 +11925,7 @@ async function enviarRespostaPergunta(evento, perguntaId) {
   botao.disabled = true;
   try {
     await postar(`/api/perguntas/${perguntaId}/respostas`, { texto: document.getElementById('texto-resposta-pergunta').value });
-    mostrarXp('Resposta publicada! Obrigado por ajudar 🤝');
+    mostrarXp('Resposta publicada! Obrigado por ajudar.');
     abrirPergunta(perguntaId);
   } catch (e) {
     avisoSim(e.daApi || SEM_SERVIDOR);
@@ -11951,7 +11960,7 @@ async function enviarPergunta(evento) {
       texto: document.getElementById('texto-pergunta').value
     });
     fecharModal('modal-perguntar');
-    mostrarXp('Pergunta publicada! Você recebe um aviso quando responderem 🔔');
+    mostrarXp('Pergunta publicada! Você recebe um aviso quando responderem.');
     await abrirPergunta(d.id);
     oferecerAvisos('Assim que alguém responder sua pergunta, você fica sabendo.');
   } catch (e) { avisoSim(e.daApi || SEM_SERVIDOR); }
@@ -11976,10 +11985,10 @@ const MOTIVOS_ANULAR = {
   copia: 'Cópia dos textos motivadores ou de outro texto', improprios: 'Ofensas, desenhos ou partes sem relação com o texto'
 };
 const SITUACAO_REDACAO = {
-  aguardando: ['⏳ Na fila', 'Esperando 2 correções da comunidade.'],
-  parcial: ['🕐 1 de 2 correções', 'Esta é uma prévia: a nota final sai com a segunda correção.'],
-  discrepante: ['⚖️ Indo para a 3ª correção', 'As duas correções ficaram muito diferentes. Como no ENEM, uma terceira pessoa corrige e a nota final é a média dela com a mais próxima.'],
-  corrigida: ['✅ Corrigida', 'Nota final: média das correções, como no ENEM.']
+  aguardando: ['<svg class="ic" aria-hidden="true"><use href="#i-ampulheta"></use></svg> Na fila', 'Esperando 2 correções da comunidade.'],
+  parcial: ['<svg class="ic" aria-hidden="true"><use href="#i-relogio"></use></svg> 1 de 2 correções', 'Esta é uma prévia: a nota final sai com a segunda correção.'],
+  discrepante: ['<svg class="ic" aria-hidden="true"><use href="#i-balanca"></use></svg> Indo para a 3ª correção', 'As duas correções ficaram muito diferentes. Como no ENEM, uma terceira pessoa corrige e a nota final é a média dela com a mais próxima.'],
+  corrigida: ['<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> Corrigida', 'Nota final: média das correções, como no ENEM.']
 };
 let telaRedacoes = { modo: 'menu' };
 let correcaoAtual = null;
@@ -12119,13 +12128,13 @@ async function desenharEstatisticasRedacao() {
       ${numero(notas.length ? Math.round(notas.reduce((t, n) => t + n, 0) / notas.length) : '—', 'nota média')}
       ${numero(d.correcoes || 0, d.correcoes === 1 ? 'correção feita' : 'correções feitas')}
     </div>
-    ${d.uteis ? `<p class="pista" style="margin:0 0 14px">${plural(d.uteis, 'correção sua foi marcada', 'correções suas foram marcadas')} como útil 👍</p>` : ''}
+    ${d.uteis ? `<p class="pista" style="margin:0 0 14px">${plural(d.uteis, 'correção sua foi marcada', 'correções suas foram marcadas')} como útil.</p>` : ''}
     <div class="rotulo-galeria">Histórico</div>
     ${d.minhas.length ? `<div class="lista-redacoes">${d.minhas.map(r => `<button class="cartao-redacao" onclick="abrirRedacao(${r.id})">
         <span class="nota-redacao${r.situacao === 'corrigida' ? '' : ' previa'}">${r.nota === null ? '—' : r.nota}<small>${r.situacao === 'corrigida' ? 'nota' : r.nota === null ? '' : 'prévia'}</small></span>
         <span><b>${escapar(r.tema)}</b><small>${SITUACAO_REDACAO[r.situacao][0]} · ${new Date(r.created_at).toLocaleDateString('pt-BR')}${r.oculto ? ' · escondida por denúncias' : ''}</small></span>
       </button>`).join('')}</div>`
-      : '<div class="vazio"><span class="cara">📝</span>Você ainda não mandou nenhuma redação. Dica: a do simulado também pode ir para correção.</div>'}`;
+      : '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-caneta"></use></svg></span>Você ainda não mandou nenhuma redação. Dica: a do simulado também pode ir para correção.</div>'}`;
 }
 
 function escreverTemaDoAno(ano) {
@@ -12164,7 +12173,7 @@ async function enviarRedacao(evento, dados) {
   if (botao) botao.disabled = true;
   try {
     const d = await postar('/api/redacoes', dados);
-    mostrarXp(d.ia === 'corrigindo' ? 'Redação enviada! A IA já está corrigindo ✍️' : 'Redação na fila! Você recebe um aviso a cada correção ✍️');
+    mostrarXp(d.ia === 'corrigindo' ? 'Redação enviada! A IA já está corrigindo.' : 'Redação na fila! Você recebe um aviso a cada correção.');
     if (d.ia === 'limite') avisoSim('Você já usou as correções por IA de hoje. A comunidade corrige esta, e amanhã tem mais IA!');
     abrirRedacao(d.id);
     oferecerAvisos('Quando sua redação for corrigida, você fica sabendo.');
@@ -12189,7 +12198,7 @@ async function desenharRedacaoCorrigida(id, silencioso) {
   if (!redacaoNaTela() || telaRedacoes.modo !== 'ver' || telaRedacoes.id !== id) return;
   if (d.ia && d.ia.status === 'corrigindo') relogioIa = setTimeout(() => desenharRedacaoCorrigida(id, true), 5000);
   const { redacao: r, resultado: res } = d;
-  const [rotulo, explicacao] = res.professor ? ['✅ Corrigida por professor', 'Nota final: a correção de um professor da sua escola.'] : SITUACAO_REDACAO[res.situacao];
+  const [rotulo, explicacao] = res.professor ? ['<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> Corrigida por professor', 'Nota final: a correção de um professor da sua escola.'] : SITUACAO_REDACAO[res.situacao];
   alvo.innerHTML = `${voltarRedacoes()}
     ${htmlCorrecaoIa(d, r)}
     <div class="redacao-aberta">
@@ -12257,13 +12266,13 @@ function htmlCorrecao(c, n, minha, foraDaMedia) {
         ${c.comentarios[i] ? `<p>${escapar(c.comentarios[i])}</p>` : ''}</div>`).join('')}</div>`}
     ${c.geral ? `<div class="geral-correcao"><b>Comentário geral</b><p>${escapar(c.geral)}</p></div>` : ''}
     ${minha ? `<div class="acoes-resposta">
-      <button class="${c.util ? 'ligado' : ''}" onclick="correcaoUtil(${c.id})">👍 ${c.util ? 'Me ajudou' : 'Esta correção me ajudou'}</button>
+      <button class="${c.util ? 'ligado' : ''}" onclick="correcaoUtil(${c.id})"><svg class="ic" aria-hidden="true"><use href="#i-joinha"></use></svg> ${c.util ? 'Me ajudou' : 'Esta correção me ajudou'}</button>
       ${c.oculto ? '' : `<button class="leve" onclick="denunciarCorrecao(${c.id})">Denunciar correção</button>`}</div>` : ''}
   </article>`;
 }
 
 async function correcaoUtil(id) {
-  try { const d = await postar(`/api/redacoes/correcoes/${id}/util`); if (d.util) mostrarXp('Valeu! Quem corrigiu ganhou +5 XP 👍'); }
+  try { const d = await postar(`/api/redacoes/correcoes/${id}/util`); if (d.util) mostrarXp('Valeu! Quem corrigiu ganhou +5 XP.'); }
   catch (e) { return avisoSim(e.daApi || SEM_SERVIDOR); }
   desenharRedacaoCorrigida(telaRedacoes.id);
 }
@@ -12297,7 +12306,7 @@ function desenharCorrecao() {
   const alvo = alvoRedacao();
   const c = correcaoAtual;
   if (!c) {
-    alvo.innerHTML = `${voltarRedacoes()}<div class="vazio"><span class="cara">🎉</span>Não tem mais redação esperando correção agora. Obrigado por ajudar!</div>`;
+    alvo.innerHTML = `${voltarRedacoes()}<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg></span>Não tem mais redação esperando correção agora. Obrigado por ajudar!</div>`;
     return;
   }
   alvo.innerHTML = `${voltarRedacoes()}
@@ -12371,7 +12380,7 @@ async function enviarCorrecao(evento) {
       notas: c.anulada ? [0, 0, 0, 0, 0] : c.notas, comentarios: c.comentarios, anulada: c.anulada,
       geral: document.getElementById('geral-correcao').value
     });
-    mostrarXp(`Correção enviada! +${d.xp} XP ✍️`);
+    mostrarXp(`Correção enviada! +${d.xp} XP`);
     atualizarMeuProgresso();
     comecarCorrecao(c.pulados);
   } catch (e) {
@@ -12403,7 +12412,7 @@ async function desenharFilaDoProfessor() {
   try { d = await api('/api/professor/fila'); } catch (e) { alvo.innerHTML = `${voltarRedacoes()}<div class="vazio">${escapar(e.daApi || SEM_SERVIDOR)}</div>`; return; }
   if (!redacaoNaTela() || telaRedacoes.modo !== 'professor') return;
   if (!d.escola) {
-    alvo.innerHTML = `${voltarRedacoes()}<div class="vazio"><span class="cara">🏫</span>Coloque a sua escola no perfil para ver as redações dos seus alunos.</div>`;
+    alvo.innerHTML = `${voltarRedacoes()}<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-escola"></use></svg></span>Coloque a sua escola no perfil para ver as redações dos seus alunos.</div>`;
     return;
   }
   alvo.innerHTML = `${voltarRedacoes()}
@@ -12414,7 +12423,7 @@ async function desenharFilaDoProfessor() {
         <span><b>${escapar(r.tema)}${r.urgente ? '<span class="selo-urgente">urgente</span>' : ''}</b>
           <small>${escapar(r.aluno)} · ${new Date(r.created_at).toLocaleDateString('pt-BR')} · ${r.correcoes ? plural(r.correcoes, 'correção da comunidade', 'correções da comunidade') : 'ninguém corrigiu ainda'}</small></span>
       </button>`).join('')}</div>`
-      : '<div class="vazio"><span class="cara">🎉</span>Nenhuma redação da sua escola esperando correção.</div>'}`;
+      : '<div class="vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg></span>Nenhuma redação da sua escola esperando correção.</div>'}`;
 }
 
 async function revisarComoProfessor(id) {
@@ -12440,7 +12449,7 @@ async function enviarCorrecaoDoProfessor(c) {
       geral: document.getElementById('geral-correcao').value
     });
   } catch (e) { avisoSim(e.daApi || SEM_SERVIDOR); botao.disabled = false; return; }
-  mostrarXp('Correção enviada! O aluno já foi avisado ✍️');
+  mostrarXp('Correção enviada! O aluno já foi avisado.');
   let fila = null;
   try { fila = await api('/api/professor/fila'); } catch (e) {  }
   if (fila && fila.redacoes.length) return revisarComoProfessor(fila.redacoes[0].id);
@@ -12454,8 +12463,8 @@ async function desenharIaAdmin() {
   try { d = (await api('/api/admin/ia')).explicacao; } catch (e) { alvo.innerHTML = ''; return; }
   const texto = !d.ligada ? 'desligada (falta a GEMINI_API_KEY no Render).'
     : d.ok === null ? `ligada, ainda sem pedidos desde que o servidor reiniciou. ${plural(d.guardadas || 0, 'explicação guardada', 'explicações guardadas')}.`
-    : d.ok ? `✅ funcionando com ${escapar(d.modelo)}${(d.antes || []).map(a => ` (antes falhou ${escapar(a.modelo)}: ${escapar(a.erro)})`).join('')}. ${plural(d.guardadas || 0, 'explicação guardada', 'explicações guardadas')}.`
-    : `⚠️ o último pedido falhou (${escapar(d.modelo || '')}): ${escapar(d.erro || 'erro desconhecido')}`;
+    : d.ok ? `<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> funcionando com ${escapar(d.modelo)}${(d.antes || []).map(a => ` (antes falhou ${escapar(a.modelo)}: ${escapar(a.erro)})`).join('')}. ${plural(d.guardadas || 0, 'explicação guardada', 'explicações guardadas')}.`
+    : `<svg class="ic" aria-hidden="true"><use href="#i-alerta"></use></svg> o último pedido falhou (${escapar(d.modelo || '')}): ${escapar(d.erro || 'erro desconhecido')}`;
   const barradas = (d.recusadas || []).length ? `<br>A trava de qualidade barrou explicações destas questões (vale conferir o enunciado e o gabarito): ${d.recusadas.map(r => `<b>${escapar(r.questao)}</b> (${escapar(r.motivo)})`).join('; ')}` : '';
   alvo.innerHTML = `<p class="pista" style="margin:10px 0"><b>"Por que errei?" (IA):</b> ${texto}${barradas}</p>`;
 }
@@ -12493,7 +12502,7 @@ async function enviarProva(c) {
   const total = d.minhas.reduce((t, n) => t + n, 0);
   alvoRedacao().innerHTML = `${voltarRedacoes()}
     <section class="painel resultado-prova" style="margin-top:12px">
-      <b class="titulo-prova">${d.aprovado ? '🎉 Você agora é corretor!' : d.ok ? '✅ Perto da nota!' : '📏 Ficou longe da nota'}</b>
+      <b class="titulo-prova">${d.aprovado ? '<svg class="ic" aria-hidden="true"><use href="#i-festa"></use></svg> Você agora é corretor!' : d.ok ? '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> Perto da nota!' : '<svg class="ic" aria-hidden="true"><use href="#i-regua"></use></svg> Ficou longe da nota'}</b>
       <p class="pista">${d.aprovado ? 'Agora você pode corrigir as redações dos colegas. Cada correção vale +15 XP e libera mais um envio seu.'
         : d.ok ? 'Mais uma assim e você vira corretor.' : 'Compare com a nota da comunidade abaixo, veja onde mais diferiu e tente de novo.'}</p>
       <div class="tabela-prova">
@@ -12545,7 +12554,7 @@ async function desenharPainelAdmin() {
     <div class="rotulo-modal">Moderação</div>
     ${moderar.length ? moderar.map(([q, texto, acao]) => `<div class="linha-aviso"><span><b>${q}</b> ${texto}</span>
       ${acao ? `<button class="acao discreta pequena" onclick="${acao}">Ver</button>` : ''}</div>`).join('')
-      : '<p class="pista">Nada esperando moderação 👍</p>'}
+      : '<p class="pista">Nada esperando moderação.</p>'}
     <div id="admin-mensagens"></div>
     <div id="admin-professores"></div>
     <div class="rotulo-modal">Provas no banco (de ${total} por dia)</div>
@@ -12580,12 +12589,12 @@ async function desenharMaisErradas() {
   alvo.innerHTML = `<div class="rotulo-modal">Mais erradas (${d.com_resolucao} questões já têm resolução)</div>
     ${maisErradas.length ? `<p class="pista">Comece por estas. Abra, confira a questão e escreva a resolução comentada.</p>
     ${maisErradas.map(q => `<details class="item-revisao"><summary><b>${q.ano} · Questão ${q.numero}</b>
-        <span>${q.acerto}% de acerto · ${q.respostas} respostas</span> ${q.resolucao ? '✅' : ''}</summary>
+        <span>${q.acerto}% de acerto · ${q.respostas} respostas</span> ${q.resolucao ? '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>' : ''}</summary>
       <div class="enunciado">${formatarEnunciado(q.contexto || '')}</div>
       <ol class="alts-revisao">${(typeof q.alternativas === 'string' ? JSON.parse(q.alternativas) : q.alternativas).map((a, i) =>
         `<li class="${i === q.correta ? 'certa' : ''}"><b>${LETRAS[i]}</b> ${formatarEnunciado(a)}</li>`).join('')}</ol>
       <button class="acao pequena" onclick="editarResolucao(${q.id}, maisErradas.find(x => x.id === ${q.id}).resolucao || '')">
-        ${q.resolucao ? '✏️ Editar resolução' : '✏️ Escrever resolução'}</button></details>`).join('')}`
+        ${q.resolucao ? '<svg class="ic" aria-hidden="true"><use href="#i-caneta"></use></svg> Editar resolução' : '<svg class="ic" aria-hidden="true"><use href="#i-caneta"></use></svg> Escrever resolução'}</button></details>`).join('')}`
     : '<p class="pista">Ainda não há questões com 10 ou mais respostas.</p>'}`;
 }
 
@@ -12621,10 +12630,10 @@ async function desenharFeedbackAdmin() {
   if (!alvo) return;
   let d;
   try { d = await api('/api/admin/feedback'); } catch (e) { alvo.innerHTML = ''; return; }
-  const icone = { ideia: '💡', problema: '🐞', elogio: '💛', outro: '💬' };
+  const icone = { ideia: '<svg class="ic" aria-hidden="true"><use href="#i-lampada"></use></svg>', problema: '<svg class="ic" aria-hidden="true"><use href="#i-inseto"></use></svg>', elogio: '<svg class="ic" aria-hidden="true"><use href="#i-coracao"></use></svg>', outro: '<svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg>' };
   alvo.innerHTML = `<div class="rotulo-modal">Feedback ${d.feedback.length ? `(${d.feedback.length} para ler)` : ''}</div>
     ${d.feedback.length ? d.feedback.map(f => `<div class="linha-aviso" id="fb-${f.id}"><span>
-        <b>${icone[f.tipo] || '💬'} ${escapar(f.texto)}</b>
+        <b>${icone[f.tipo] || '<svg class="ic" aria-hidden="true"><use href="#i-balao"></use></svg>'} ${escapar(f.texto)}</b>
         <small>${f.username ? '@' + escapar(f.username) : 'sem conta'}${f.tela ? ` · em ${escapar(f.tela)}` : ''} · ${tempoAtras(f.created_at)}</small></span>
         <button class="acao discreta pequena" onclick="marcarFeedbackLido(${f.id})">Lido</button></div>`).join('')
       : '<p class="pista">Nenhum feedback novo.</p>'}`;
@@ -12642,11 +12651,11 @@ async function desenharErrosAdmin() {
   const recentes = d.erros.filter(e => Date.now() - new Date(e.ultima_vez) < 7 * 86400000);
   alvo.innerHTML = `<div class="rotulo-modal">Erros do site ${recentes.length ? `(${recentes.length} na semana)` : ''}</div>
     ${d.erros.length ? `${d.erros.map(e => `<div class="linha-aviso erro-admin"><span>
-        <b>${e.origem === 'site' ? '🖥️' : '⚙️'} ${escapar(e.mensagem)}</b>
+        <b>${e.origem === 'site' ? '<svg class="ic" aria-hidden="true"><use href="#i-tela"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-engrenagem"></use></svg>'} ${escapar(e.mensagem)}</b>
         <small>${e.onde ? `${escapar(e.onde)} · ` : ''}${plural(e.vezes, 'vez', 'vezes')} · última ${tempoAtras(e.ultima_vez)}</small></span></div>`).join('')}
-      <p class="pista">⚙️ = servidor, 🖥️ = navegador de quem usa. Depois de corrigir, limpe a lista: se o erro voltar, vocês são avisados de novo.</p>
+      <p class="pista"><svg class="ic" aria-hidden="true"><use href="#i-engrenagem"></use></svg> = servidor, <svg class="ic" aria-hidden="true"><use href="#i-tela"></use></svg> = navegador de quem usa. Depois de corrigir, limpe a lista: se o erro voltar, vocês são avisados de novo.</p>
       <button class="acao discreta pequena" onclick="limparErrosAdmin()">Marcar todos como resolvidos</button>`
-      : '<p class="pista">Nenhum erro registrado 👍 Se aparecer um novo, vocês recebem e-mail e aviso no celular.</p>'}`;
+      : '<p class="pista">Nenhum erro registrado. Se aparecer um novo, vocês recebem e-mail e aviso no celular.</p>'}`;
 }
 
 async function limparErrosAdmin() {
@@ -12774,12 +12783,12 @@ function blocoMetas(m, dataCurta) {
   const linha = (s, corrente) => `<div class="barra-admin"><span>${corrente ? 'Esta semana' : `Semana de ${dataCurta(s.semana)}`}</span>
       <div class="trilho"><i style="width:${Math.min(100, Math.round(s.cadastros / s.meta * 100))}%"></i></div>
       <b>${s.cadastros}</b><small>meta ${s.meta} · ${s.ativos} ativas</small></div>`;
-  const ok = v => (v ? '✅' : '⬜');
+  const ok = v => (v ? '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>' : '—');
   const p = m.pro;
   return `<div class="rotulo-modal">Metas: 5.000 contas até 31/08/2027</div>
     <div class="barra-admin"><span>Contas hoje</span>
       <div class="trilho"><i style="width:${Math.min(100, Math.round(m.contas / m.meta_final * 100))}%"></i></div>
-      <b>${nf(m.contas)}</b><small>${emDia ? '✅ em dia' : '⚠️ atrás'}: o plano previa ${nf(m.previstas_hoje)} hoje</small></div>
+      <b>${nf(m.contas)}</b><small>${emDia ? '<svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> em dia' : '<svg class="ic" aria-hidden="true"><use href="#i-alerta"></use></svg> atrás'}: o plano previa ${nf(m.previstas_hoje)} hoje</small></div>
     ${fechadas.map(s => linha(s, false)).join('')}${linha(atual, true)}
     <p class="pista">Barra = contas novas da semana contra a meta do período (60 em dezembro, 180 de janeiro a março,
       100 de abril a julho, 140 em agosto). "Ativas" = contas que responderam ao menos uma questão na semana.
@@ -12816,7 +12825,7 @@ async function desenharFaltando() {
   if (!alvo) return;
   let faltam;
   try { ({ faltam } = await api('/api/admin/faltando')); } catch (e) { alvo.innerHTML = `<p class="pista">${escapar(e.daApi || SEM_SERVIDOR)}</p>`; return; }
-  if (!faltam.length) { alvo.innerHTML = '<p class="pista">Nenhuma! Todas as provas estão completas 🎉</p>'; return; }
+  if (!faltam.length) { alvo.innerHTML = '<p class="pista">Nenhuma! Todas as provas estão completas.</p>'; return; }
   faltam.sort((a, b) => (a.lingua === 'espanhol') - (b.lingua === 'espanhol') || b.ano - a.ano || a.numero - b.numero);
   alvo.innerHTML = `<p class="pista" style="margin-top:0">${faltam.length} no total.
       Pegue o caderno e o gabarito no <a href="${PROVAS_DO_INEP}" target="_blank" rel="noopener">site do INEP</a>
@@ -12841,13 +12850,13 @@ function desenharNovaQuestao() {
     <div class="rotulo-modal">Texto da questão</div>
     <textarea class="caixa-texto" id="contexto-nova" style="min-height:180px" placeholder="Texto de apoio, enunciado e o comando da questão…"
       oninput="questaoNova.contexto = this.value; previaNovaQuestao()">${escapar(q.contexto)}</textarea>
-    <label class="acao discreta pequena botao-imagem">🖼️ Pôr imagem no texto<input type="file" accept="image/*" hidden onchange="imagemNaQuestao(this, 'contexto')"></label>
+    <label class="acao discreta pequena botao-imagem"><svg class="ic" aria-hidden="true"><use href="#i-imagem"></use></svg> Pôr imagem no texto<input type="file" accept="image/*" hidden onchange="imagemNaQuestao(this, 'contexto')"></label>
     <div class="rotulo-modal">Alternativas <span class="pista" style="text-transform:none;letter-spacing:0;margin:0 0 0 6px">marque a correta (gabarito oficial)</span></div>
     ${q.alternativas.map((a, i) => `<div class="alternativa-nova">
       <input type="radio" name="correta-nova" aria-label="Alternativa ${LETRAS[i]} é a correta" ${q.correta === i ? 'checked' : ''} onchange="questaoNova.correta = ${i}; previaNovaQuestao()">
       <b>${LETRAS[i]}</b>
       <input class="entrada-modal" value="${escapar(a)}" placeholder="Texto da alternativa ${LETRAS[i]}" oninput="questaoNova.alternativas[${i}] = this.value; previaNovaQuestao()">
-      <label class="acao discreta pequena botao-imagem" title="A alternativa é uma imagem">🖼️<input type="file" accept="image/*" hidden onchange="imagemNaQuestao(this, ${i})"></label>
+      <label class="acao discreta pequena botao-imagem" title="A alternativa é uma imagem"><svg class="ic" aria-hidden="true"><use href="#i-imagem"></use></svg><input type="file" accept="image/*" hidden onchange="imagemNaQuestao(this, ${i})"></label>
     </div>`).join('')}
     <div class="rotulo-modal">Como vai aparecer</div>
     <div class="painel previa-questao" id="previa-nova"></div>
@@ -12946,7 +12955,7 @@ window.addEventListener('beforeinstallprompt', evento => {
 window.addEventListener('appinstalled', () => {
   pedidoInstalar = null;
   desenharConviteApp();
-  mostrarXp('App instalado! Procure o M&M na tela inicial 🎉');
+  mostrarXp('App instalado! Procure o M&M na tela inicial.');
 });
 
 function desenharConviteApp() {
@@ -13015,7 +13024,7 @@ async function ativarAvisos() {
     }
     await postar('/api/avisos/inscrever', { inscricao: inscricao.toJSON() });
     await postar('/api/avisos/teste');
-    mostrarXp('Avisos ligados! 🔔');
+    mostrarXp('Avisos ligados!');
     return true;
   } catch (e) {
     avisoSim(e.daApi || 'Não consegui ligar os avisos neste aparelho. Tente de novo.');
@@ -13036,7 +13045,7 @@ async function oferecerAvisos(motivo) {
   if (Number(ler(CHAVE_PEDIU_AVISOS) || 0) > Date.now() - 7 * 86400000) return;
   guardar(CHAVE_PEDIU_AVISOS, String(Date.now()));
   if (await confirmar(`${motivo} Quer receber um aviso no ${matchMedia('(pointer: coarse)').matches ? 'celular' : 'computador'}? Dá para desligar quando quiser, em Conta.`,
-    { sim: '🔔 Ligar avisos', nao: 'Agora não' })) ativarAvisos();
+    { sim: 'Ligar avisos', nao: 'Agora não' })) ativarAvisos();
 }
 
 async function desenharPainelAvisos() {
@@ -13052,7 +13061,7 @@ async function desenharPainelAvisos() {
     <span><b>${texto}</b><small>${detalhe}</small></span></label>`;
   alvo.innerHTML = `<div class="rotulo-modal">Avisos e app</div>
     <div class="linha-aviso">
-      <span>🔔 <b>Avisos neste aparelho</b><small>${ligado ? 'Ligados.' : bloqueado ? 'Bloqueados no navegador: libere no cadeado ao lado do endereço.'
+      <span><svg class="ic" aria-hidden="true"><use href="#i-sino"></use></svg> <b>Avisos neste aparelho</b><small>${ligado ? 'Ligados.' : bloqueado ? 'Bloqueados no navegador: libere no cadeado ao lado do endereço.'
         : !avisosSuportados() ? (ehIphone() && !noApp() ? 'No iPhone, instale o app primeiro (Adicionar à Tela de Início).' : 'Este navegador não aceita avisos.') : 'Respostas, apoios, melhor resposta e lembretes.'}</small></span>
       ${ligado ? '<button class="acao discreta pequena" onclick="desligarAvisos().then(desenharPainelAvisos)">Desligar</button>'
         : bloqueado ? '' : `<button class="acao pequena" onclick="ativarAvisos().then(desenharPainelAvisos)">Ligar</button>`}
@@ -13061,7 +13070,7 @@ async function desenharPainelAvisos() {
     ${caixa('aviso_arena', 'Arena da noite', 'Um aviso às 19h25, 5 minutos antes da Arena das 19h30.', !ligado)}
     ${caixa('aviso_sessao', 'Sessão das 20h', 'Um aviso às 19h55 quando a comunidade vai estudar junto.', !ligado)}
     ${caixa('email_semanal', 'Resumo semanal por e-mail', pref.email_verificado ? 'Toda segunda de manhã: sua semana, o desafio novo e quem precisa de ajuda.' : 'Confirme seu e-mail para receber.', !pref.email_verificado)}
-    ${noApp() ? '' : `<div class="linha-aviso"><span>📲 <b>Instalar o app</b><small>Abre direto da tela inicial, sem a barra do navegador.</small></span>
+    ${noApp() ? '' : `<div class="linha-aviso"><span><svg class="ic" aria-hidden="true"><use href="#i-celular"></use></svg> <b>Instalar o app</b><small>Abre direto da tela inicial, sem a barra do navegador.</small></span>
       <button class="acao discreta pequena" onclick="instalarApp()">${pedidoInstalar ? 'Instalar' : 'Como instalar'}</button></div>`}`;
 }
 
@@ -13108,7 +13117,7 @@ async function desenharInicioArena() {
   const cabecalho = `<div class="cabecalho-secao"><h1>Arena <button class="botao-ajuda" onclick="abrirAjuda('arena')" aria-label="Como funciona a Arena">?</button></h1>
     <p>Questões do ENEM ao vivo, com os amigos ou com a turma. Todo mundo responde junto e o placar muda a cada rodada.</p></div>`;
   if (!usuarioLogado) {
-    alvo.innerHTML = `${cabecalho}<section class="painel vazio"><span class="cara">⚡</span>
+    alvo.innerHTML = `${cabecalho}<section class="painel vazio"><span class="cara"><svg class="ic" aria-hidden="true"><use href="#i-raio"></use></svg></span>
       Entre na sua conta para jogar: o resultado conta no seu progresso.<br><br>
       <button class="acao" onclick="abrirConta('entrar')">Entrar</button></section>`;
     return;
@@ -13158,7 +13167,7 @@ async function desenharArenaDaNoite() {
   } else {
     texto = `Todo dia às ${hora}, aberta a todos. <span id="falta-noite"></span>`;
   }
-  alvo.innerHTML = `<section class="painel arena-noite"><span class="lua">🌙</span>
+  alvo.innerHTML = `<section class="painel arena-noite"><span class="lua"><svg class="ic" aria-hidden="true"><use href="#i-lua"></use></svg></span>
     <div class="info"><b>Arena da noite</b><small>${texto} 10 questões contra a comunidade.</small></div>${botao}</section>`;
   const atualizar = () => {
     const el = document.getElementById('falta-noite');
@@ -13175,7 +13184,7 @@ async function desenharArenaDaNoite() {
 function desenharMinhaArena() {
   const e = arena.eu;
   const revanche = document.getElementById('arena-revanche');
-  if (revanche) revanche.innerHTML = e.revanche ? `<section class="painel arena-noite"><span class="lua">🔁</span>
+  if (revanche) revanche.innerHTML = e.revanche ? `<section class="painel arena-noite"><span class="lua"><svg class="ic" aria-hidden="true"><use href="#i-repetir"></use></svg></span>
     <div class="info"><b>Revanche contra a questão</b><small>${plural(e.revanche, 'questão que você errou voltou', 'questões que você errou voltaram')}. Agora você sabe?</small></div>
     <button class="acao" onclick="abrirRevanche()">Tentar de novo</button></section>` : '';
   const alvo = document.getElementById('arena-eu');
@@ -13388,7 +13397,7 @@ function desenharEsperaArena(alvo) {
   const e = arena.estado;
   const daNoite = e.publica;
   const podeComecar = e.criador && !daNoite;
-  alvo.innerHTML = `<div class="cabecalho-secao"><h1>${daNoite ? '🌙 Arena da noite' : 'Sala da Arena'}</h1>
+  alvo.innerHTML = `<div class="cabecalho-secao"><h1>${daNoite ? '<svg class="ic" aria-hidden="true"><use href="#i-lua"></use></svg> Arena da noite' : 'Sala da Arena'}</h1>
       <p>${daNoite ? 'Aberta para toda a comunidade.' : `Criada por ${escapar(e.criador_nome)} · ${nomeArenaConfig(e.config)}`}</p></div>
     ${daNoite ? `<section class="painel" style="text-align:center"><b id="espera-noite" style="font-size:1.3rem"></b>
         <p class="pista" style="margin:6px 0 0">10 questões · começa sozinha no horário</p></section>`
@@ -13479,7 +13488,7 @@ function desenharQuestaoArena(alvo) {
   let aviso = '';
   if (resultado && e.jogando) {
     aviso = !e.minha ? `<div class="aviso-arena ruim">O tempo acabou! A certa era a ${LETRAS[q.correta]}.</div>`
-      : e.minha.acertou ? `<div class="aviso-arena bom">Acertou! +${e.minha.ganhou} pontos${(e.jogadores.find(j => j.eu) || {}).seguidas >= 2 ? ` · 🔥 ${(e.jogadores.find(j => j.eu) || {}).seguidas} seguidas` : ''}</div>`
+      : e.minha.acertou ? `<div class="aviso-arena bom">Acertou! +${e.minha.ganhou} pontos${(e.jogadores.find(j => j.eu) || {}).seguidas >= 2 ? ` · <svg class="ic" aria-hidden="true"><use href="#i-fogo"></use></svg> ${(e.jogadores.find(j => j.eu) || {}).seguidas} seguidas` : ''}</div>`
       : `<div class="aviso-arena ruim">Não foi dessa vez. A certa era a ${LETRAS[q.correta]}. Ela volta para a sua revanche.</div>`;
     if (e.minha && e.minha.acertou) soltarConfete();
   } else if (resultado) {
@@ -13536,7 +13545,7 @@ function desenharPlacarArena(alvo) {
   alvo.innerHTML = `<div class="cabecalho-secao"><h1>Placar</h1><p>${ultima ? 'Última rodada! Já já sai o pódio…' : `Depois da questão ${e.rodada + 1} de ${e.total}`}</p></div>
     <div class="placar-arena">${e.jogadores.slice(0, 15).map((j, i) => `<div class="linha-placar${j.eu ? ' eu' : ''}" style="animation-delay:${i * 40}ms">
       <span class="pos">${j.posicao}º</span>
-      <span class="nome">${nomeComEmblema(j)}${j.seguidas >= 2 ? ` <span class="sobe">🔥${j.seguidas}</span>` : ''}</span>
+      <span class="nome">${nomeComEmblema(j)}${j.seguidas >= 2 ? ` <span class="sobe"><svg class="ic" aria-hidden="true"><use href="#i-fogo"></use></svg>${j.seguidas}</span>` : ''}</span>
       <span class="mudou ${j.subiu > 0 ? 'sobe' : j.subiu < 0 ? 'desce' : ''}">${j.subiu > 0 ? `▲${j.subiu}` : j.subiu < 0 ? `▼${-j.subiu}` : ''}${j.ganhou ? ` +${j.ganhou}` : ''}</span>
       <span class="pts">${j.pontos}</span></div>`).join('')}</div>
     ${e.jogadores.length > 15 && !e.jogadores.slice(0, 15).some(j => j.eu) ? (() => { const eu = e.jogadores.find(j => j.eu); return eu ? `<p class="pista">Você está em ${eu.posicao}º com ${eu.pontos} pontos.</p>` : ''; })() : ''}
@@ -13550,7 +13559,7 @@ function desenharFimArena(alvo) {
   const m = f.meu;
   if (m && m.posicao === 1 && e.jogadores.length >= 2 && !arena.festejou) { arena.festejou = true; soltarConfete(); }
   alvo.innerHTML = `<div class="cabecalho-secao" style="text-align:center"><h1 style="justify-content:center">Fim de jogo!</h1></div>
-    <div class="podio-arena">${lugar(1, 'p2', '🥈')}${lugar(0, 'p1', '🥇')}${lugar(2, 'p3', '🥉')}</div>
+    <div class="podio-arena">${lugar(1, 'p2', '<svg class="ic ic-prata" aria-hidden="true"><use href="#i-medalha"></use></svg>')}${lugar(0, 'p1', '<svg class="ic ic-ouro" aria-hidden="true"><use href="#i-medalha"></use></svg>')}${lugar(2, 'p3', '<svg class="ic ic-bronze" aria-hidden="true"><use href="#i-medalha"></use></svg>')}</div>
     ${m ? `<section class="painel">
       <b>${m.posicao}º lugar · ${m.acertos} de ${m.total} acertos · ${m.pontos} pontos</b>
       <ul class="vitorias-arena">${m.vitorias.map(v => `<li>${escapar(v)}</li>`).join('')}
@@ -13558,7 +13567,7 @@ function desenharFimArena(alvo) {
     </section>
     ${m.bau ? `<section class="painel bau" id="bau-arena">${m.bau.fechado ? `<p class="pista">${escapar(m.bau.motivo)}</p>`
       : arena.bauAberto ? htmlItemDoBau(m.bau)
-      : `<button class="fechado" onclick="abrirBauArena()" aria-label="Abrir o baú">🎁</button><p class="pista">Toque para abrir seu baú</p>`}</section>` : ''}
+      : `<button class="fechado" onclick="abrirBauArena()" aria-label="Abrir o baú"><svg class="ic" aria-hidden="true"><use href="#i-presente"></use></svg></button><p class="pista">Toque para abrir seu baú</p>`}</section>` : ''}
     ${m.erradas.length ? `<section class="painel"><b>Para revisar</b>
       <p class="pista" style="margin:4px 0 8px">Essas voltam em 2 dias para a sua revanche. Veja a explicação da comunidade:</p>
       <ul class="destaques-arena">${m.erradas.map(q => `<li>${escapar(q.area || '')} · ENEM ${q.ano}: a certa era a <b>${LETRAS[q.correta]}</b> ·
@@ -13598,7 +13607,7 @@ function desenharRevanche() {
   const alvo = document.getElementById('conteudo-arena');
   const q = revanche.questoes[revanche.i];
   if (!q) {
-    alvo.innerHTML = `<div class="cabecalho-secao"><h1>Revanche</h1></div><section class="painel vazio"><span class="cara">${revanche.acertos ? '💪' : '📚'}</span>
+    alvo.innerHTML = `<div class="cabecalho-secao"><h1>Revanche</h1></div><section class="painel vazio"><span class="cara">${revanche.acertos ? '<svg class="ic" aria-hidden="true"><use href="#i-subir"></use></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-livro"></use></svg>'}</span>
       ${revanche.acertos ? `Você venceu ${plural(revanche.acertos, 'questão', 'questões')} que tinha errado!` : 'Essas ainda vão voltar. Errar e tentar de novo é como a matéria fixa.'}<br><br>
       <button class="acao" onclick="revanche = null; desenharInicioArena()">Voltar para a Arena</button></section>`;
     return;
@@ -13611,7 +13620,7 @@ function desenharRevanche() {
       if (r) { if (i === r.correta) c.push('certa'); else if (i === r.minha) c.push('errada'); else c.push('bloqueada'); }
       return `<button class="${c.join(' ')}" ${r ? 'disabled' : ''} onclick="responderRevanche(${i})"><span class="letra" style="background:${CORES_LETRAS[i]}">${LETRAS[i]}</span><span>${formatarEnunciado(t)}</span></button>`;
     }).join('')}</div>
-    ${r ? `<div class="aviso-arena ${r.acertou ? 'bom' : 'ruim'}">${r.acertou ? 'Agora foi! Essa você venceu. 💪' : `Ainda não. A certa é a ${LETRAS[r.correta]}; ela volta em 3 dias.`}</div>
+    ${r ? `<div class="aviso-arena ${r.acertou ? 'bom' : 'ruim'}">${r.acertou ? 'Agora foi! Essa você venceu!' : `Ainda não. A certa é a ${LETRAS[r.correta]}; ela volta em 3 dias.`}</div>
       <div class="acoes-arena"><button class="acao" onclick="revanche.i++; revanche.respondida = null; desenharRevanche()">Continuar</button>
       <button class="acao discreta" onclick="abrirDiscussao(${Number(q.id)})">Ver explicações</button></div>` : ''}`;
 }
@@ -13630,7 +13639,7 @@ const AJUDA = {
   arena: ['Arena', [
     '<b>Crie uma sala</b> e mande o código de 6 números para os amigos, ou <b>entre</b> com o código de alguém.',
     'Primeiro aparece o texto da questão para ler com calma. Depois abrem as alternativas e o relógio começa.',
-    '<b>Acertar vale 600 pontos</b>, e responder rápido dá até mais 400. Acertos seguidos dão bônus 🔥. Errar não tira pontos.',
+    '<b>Acertar vale 600 pontos</b>, e responder rápido dá até mais 400. Acertos seguidos dão bônus. Errar não tira pontos.',
     '<b>Empate em pontos?</b> Ganha quem acertou mais questões; se ainda empatar, quem foi mais rápido somando o tempo das que acertou.',
     'No fim todo mundo ganha XP e abre um baú com um emblema. As questões que você errou voltam em 2 dias para a revanche.',
     'Todo dia às 19h30 tem a <b>Arena da noite</b>, aberta para toda a comunidade.'
