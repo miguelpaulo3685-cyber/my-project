@@ -3008,3 +3008,6 @@ html[data-estilo="serra"] :is(input, textarea):not([type=checkbox]):not([type=ra
 .aviso-estilo { display: none; font-size: .78rem; color: var(--texto-fraco); margin-top: 8px; line-height: 1.5; }
 html[data-estilo="serra"] .aviso-estilo { display: block; }
 .estilo-op span { display: block; padding: 7px 10px; }
+
+/* Mensagens: conteúdo estreito, centralizado na tela larga. */
+#tela-mensagens { max-width: 760px; margin-left: auto; margin-right: auto; }

@@ -20,19 +20,19 @@
   "author": "Miguel Paulo",
   "license": "MIT",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.8.0",
-    "axios": "^1.6.0",
+    "@anthropic-ai/sdk": "^1.22.0",
+    "axios": "^1.22.0",
     "cors": "^2.8.5",
-    "dotenv": "^16.3.1",
+    "dotenv": "^18.0.10",
     "express": "^4.18.2",
     "morgan": "^1.10.0",
     "node-cron": "^4.6.0",
-    "nodemailer": "^10.0.16",
-    "pg": "^8.10.0",
-    "web-push": "^3.6.7"
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "web-push": "^4.0.0"
   },
   "engines": {
-    "node": "22.x"
+    "node": "^22.12.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

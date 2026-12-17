@@ -5,7 +5,12 @@ const ARENA_RITMOS = [['tranquilo', 'Tranquilo: mais tempo'], ['normal', 'Normal
 const ARENA_AREAS = [['', 'Todas as áreas'], ['linguagens', 'Linguagens'], ['ciencias-humanas', 'Humanas'], ['ciencias-natureza', 'Natureza'], ['matematica', 'Matemática']];
 let arena = { codigo: null, estado: null, conexao: null, offset: 0, tique: null, chave: null, eu: null, agenda: null, bauAberto: false, tentativas: 0, criando: false };
 
-function modoFoco(ligado) { document.body.classList.toggle('modo-foco', ligado); }
+// Modo foco (sem menu nem barras) só com uma questão, um simulado ou a Arena na tela: uma atualização
+// atrasada da Arena não pode esconder a navegação de outra tela.
+function modoFoco(ligado) {
+  const tela = [...document.querySelectorAll('main.pagina')].find(m => !m.classList.contains('escondido'));
+  document.body.classList.toggle('modo-foco', !!ligado && !!tela && ['tela-questao', 'tela-prova', 'tela-arena'].includes(tela.id));
+}
 
 function abrirArena(codigo) {
   irPara('arena');

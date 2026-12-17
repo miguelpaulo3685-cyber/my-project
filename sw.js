@@ -1,6 +1,6 @@
 
-const CACHE = 'mm-estudos-v3';
-const CASCA = ['./', './index.html', './estilo.css?v=2', './js/base.js?v=2', './js/aparencia.js?v=2', './js/aulas.js?v=2', './js/treinar.js?v=2', './js/conta.js?v=2', './js/grupos.js?v=2', './js/simulado.js?v=2', './js/reels.js?v=2', './js/perfil.js?v=2', './js/desafio.js?v=2', './js/comunidade.js?v=2', './js/redacao.js?v=2', './js/admin.js?v=2', './js/avisos.js?v=2', './js/arena.js?v=2', './js/inicio.js?v=2', './manifest.webmanifest', './img/icone-192.png', './img/icone-512.png', './img/favicon-32.png'];
+const CACHE = 'mm-estudos-v4';
+const CASCA = ['./', './index.html', './estilo.css?v=3', './js/base.js?v=3', './js/aparencia.js?v=3', './js/aulas.js?v=3', './js/treinar.js?v=3', './js/conta.js?v=3', './js/grupos.js?v=3', './js/simulado.js?v=3', './js/reels.js?v=3', './js/perfil.js?v=3', './js/desafio.js?v=3', './js/comunidade.js?v=3', './js/redacao.js?v=3', './js/admin.js?v=3', './js/avisos.js?v=3', './js/arena.js?v=3', './js/inicio.js?v=3', './manifest.webmanifest', './img/icone-192.png', './img/icone-512.png', './img/favicon-32.png'];
 
 self.addEventListener('install', evento => {
   evento.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCA)).then(() => self.skipWaiting()));
