@@ -1,8 +1,9 @@
 function irPara(tela) {
-  ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'simulado', 'prova', 'desafio', 'reels', 'explorar', 'comunidade', 'feed', 'perfil', 'config', 'mensagens', 'arena', 'redacao', 'rumo'].forEach(t => {
+  ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'simulado', 'prova', 'desafio', 'reels', 'explorar', 'comunidade', 'feed', 'perfil', 'config', 'mensagens', 'arena', 'redacao', 'rumo', 'plano'].forEach(t => {
     document.getElementById('tela-' + t).classList.toggle('escondido', t !== tela);
   });
-  const treinando = ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'desafio', 'rumo'].includes(tela);
+  const treinando = ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'desafio', 'rumo', 'plano'].includes(tela);
+  if (tela === 'treinar') desenharPlanoHoje();
   registrarUso(PARTE_DA_TELA[tela]);
   if (tela !== 'aula') fecharAula();
   document.getElementById('aba-treinar').classList.toggle('ativa', treinando && !['trilha', 'aula'].includes(tela));
