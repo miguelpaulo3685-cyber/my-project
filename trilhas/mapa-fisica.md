@@ -1,0 +1,48 @@
+# Mapa da trilha de Física (nível cursinho)
+
+Acompanhamento da skill `aula-completa`. Cada linha é um curso completo: capítulos com simulação, exemplos resolvidos,
+exercícios em 3 níveis, questões reais do ENEM e revisão. A aula curta que já existe continua como porta de entrada.
+
+**Versão 1 (22/12):** montada pela Matriz de Referência do ENEM e pelas questões do banco. Ainda **sem** os sumários
+dos livros de referência (R1, R2...). Quando eles chegarem, cada curso ganha a lista de conferência e o mapa é revisto.
+
+**Prioridade:** quanto o tema cai (estimativa por palavras-chave nas 762 questões de Natureza do banco, que ainda não
+têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
+
+| # | Curso | Capítulos previstos | Aulas curtas de hoje | Cai no ENEM | Situação |
+|---|---|---|---|---|---|
+| 1 | **Circuitos elétricos** | corrente, tensão e leis de Ohm · associação de resistores · potência, efeito Joule e segurança · geradores e medidores | circuitos | muito (~53) | **feito (22/12), a conferir** |
+| 2 | Calorimetria e trocas de calor | temperatura e escalas · calor sensível e latente · trocas de calor e equilíbrio · propagação (condução, convecção, irradiação) · dilatação | calor-temperatura, calorimetria | muito (~94, junto com termodinâmica) | a fazer |
+| 3 | Potência elétrica e consumo | potência dos aparelhos · kWh e conta de luz · eficiência e selo Procel · geração e transmissão | consumo-energia | muito | a fazer |
+| 4 | Ondas e som | tipos de onda · v = λf · som (altura, intensidade, timbre) · reflexão, refração, difração, interferência · ressonância e Doppler | ondas-som, ondas-eletromagneticas | ~39 | a fazer |
+| 5 | Hidrostática | densidade e pressão · Stevin e vasos comunicantes · Pascal e prensa hidráulica · empuxo e flutuação | pressao, empuxo | ~47 | a fazer |
+| 6 | Energia mecânica | trabalho · energia cinética e potencial · conservação e dissipação · potência e rendimento · usinas | trabalho-energia, conservacao-energia, potencia-rendimento | médio | a fazer |
+| 7 | Termodinâmica | gases ideais · 1ª lei · máquinas térmicas e refrigeradores · 2ª lei e rendimento (Carnot) | termodinamica | médio | a fazer |
+| 8 | Cinemática | velocidade média e unidades · MRU · MRUV e gráficos · queda livre e lançamentos · movimento circular e engrenagens | velocidade-media, cinematica, queda-livre, movimento-circular | médio (~20) | a fazer |
+| 9 | Leis de Newton | inércia · F = m·a · ação e reação · peso, normal, tração, atrito · plano inclinado · elevador | leis-newton, atrito | médio (~27, com estática) | a fazer |
+| 10 | Óptica | propagação e sombra · reflexão e espelhos · refração e lentes · olho humano e defeitos da visão · cores | luz-espelhos, lentes-visao | ~19 | a fazer |
+| 11 | Magnetismo e indução | ímãs e campo · corrente gera campo · indução (Faraday) · geradores e transformadores | magnetismo | ~28 | a fazer |
+| 12 | Impulso e colisões | quantidade de movimento · impulso · conservação · colisões | impulso | pouco | a fazer |
+| 13 | Estática e torque | equilíbrio · torque · alavancas · centro de massa | alavancas-torque | pouco | a fazer |
+| 14 | Gravitação | Kepler · lei da gravitação · satélites e órbitas | gravitacao | pouco | a fazer |
+| 15 | Eletrostática | eletrização · Coulomb · campo e potencial · para-raios e gaiola de Faraday | eletrostatica | pouco | a fazer |
+
+## O que falta para a versão 2 do mapa
+
+- Os **sumários** de 5 ou mais coleções (Poliedro, Farias Brito, Ari de Sá...), só os índices, para conferir se
+  algum subtópico ficou de fora. Os livros servem só como régua: nada é copiado.
+- **Marcar o assunto** de cada questão do banco, para trocar as estimativas por contagens de verdade e para cada curso
+  puxar as questões reais certas.
+
+## Conferência por curso
+
+### 1. Circuitos elétricos (22/12)
+- Cobre: corrente (i = Q/Δt e o modelo do campo), tensão, 1ª e 2ª leis de Ohm (com o cuidado diâmetro × área),
+  série, paralelo, mista, curto-circuito, P = U·i = U²/R = R·i², kWh, fusível e disjuntor, força eletromotriz,
+  resistência interna, lei de Pouillet, rendimento, pilhas em série e invertidas, amperímetro e voltímetro, máxima
+  transferência de potência.
+- Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 5 questões reais (ENEM 2013 Q75 e Q79, 2017 Q129,
+  2021 Q128, 2022 Q119), teste final com 10.
+- Ainda não cobre: leis de Kirchhoff (malhas), ponte de Wheatstone e capacitores. Conferir com os sumários se o
+  nível de cursinho pede essas partes para o ENEM.
+- Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
