@@ -20,7 +20,7 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 | 7 | Termodinâmica | gases ideais · 1ª lei · máquinas térmicas e refrigeradores · 2ª lei e rendimento (Carnot) | termodinamica | médio | **feito (22/12), a conferir** |
 | 8 | Cinemática | velocidade média e unidades · MRU · MRUV e gráficos · queda livre e lançamentos · movimento circular e engrenagens | velocidade-media, cinematica, queda-livre, movimento-circular | médio (~20) | **feito (22/12), a conferir** |
 | 9 | Leis de Newton | inércia · F = m·a · ação e reação · peso, normal, tração, atrito · plano inclinado · elevador | leis-newton, atrito | médio (~27, com estática) | **feito (22/12), a conferir** |
-| 10 | Óptica | propagação e sombra · reflexão e espelhos · refração e lentes · olho humano e defeitos da visão · cores | luz-espelhos, lentes-visao | ~19 | a fazer |
+| 10 | Óptica | propagação e sombra · reflexão e espelhos · refração e lentes · olho humano e defeitos da visão · cores | luz-espelhos, lentes-visao | ~19 | **feito (22/12), a conferir** |
 | 11 | Magnetismo e indução | ímãs e campo · corrente gera campo · indução (Faraday) · geradores e transformadores | magnetismo | ~28 | a fazer |
 | 12 | Impulso e colisões | quantidade de movimento · impulso · conservação · colisões | impulso | pouco | a fazer |
 | 13 | Estática e torque | equilíbrio · torque · alavancas · centro de massa | alavancas-torque | pouco | a fazer |
@@ -127,4 +127,15 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 - Só 2 questões reais: as outras de dinâmica no banco dependem de figura (polias, tirinha, gráficos). A 2022 Q112
   também aparece em Energia mecânica.
 - O curso abre pela aula "As três leis de Newton"; a aula "Atrito e plano inclinado" continua como aula curta.
+- Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
+
+### 10. Óptica (22/12)
+- Cobre: velocidade da luz e ano-luz, propagação retilínea, sombra, penumbra, eclipses, câmara escura, cor-luz
+  (adição RGB), cor dos objetos, filtros, cones e bastonetes, céu azul, leis da reflexão, espelho plano (altura
+  mínima, associação de espelhos), espelhos côncavo e convexo (Gauss, aumento), índice de refração, Snell, ângulo
+  limite e reflexão total (fibra óptica), dispersão e arco-íris, profundidade aparente, lentes, vergência, lupa e
+  projetor, olho humano, miopia, hipermetropia, presbiopia, astigmatismo.
+- Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 5 questões reais (ENEM 2009 Q37, 2014 Q50, 2014 Q68,
+  2017 Q128, 2025 Q101), teste final com 10.
+- O curso abre pela aula "Luz, reflexão e espelhos"; a aula de lentes e visão continua como aula curta.
 - Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
