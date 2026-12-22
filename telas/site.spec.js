@@ -106,6 +106,31 @@ test('aulas: todas as aulas das trilhas abrem sem erro', async ({ page }) => {
   expect(falhas).toEqual([]);
 });
 
+test('cursos: todas as etapas de todos os cursos completos abrem sem erro', async ({ page }) => {
+  test.setTimeout(600000);
+  const erros = await preparar(page);
+  await entrarSemConta(page);
+  await fecharBoasVindas(page);
+  await page.evaluate(() => indiceTrilhas());
+  const ids = await page.evaluate(() => Object.keys(window.TRILHAS_MM.cursos));
+  expect(ids.length).toBeGreaterThan(30);
+  const falhas = [];
+  for (const id of ids) {
+    erros.length = 0;
+    await page.evaluate(id => abrirAula(id), id);
+    const abriu = await page.waitForFunction(id => window.cursoMM && cursoMM.cursos[id], id, { timeout: 10000 }).then(() => true, () => false);
+    if (!abriu) { falhas.push(`${id}: não abriu`); continue; }
+    const etapas = await page.evaluate(id => cursoMM.cursos[id].etapas.filter(e => e.tipo !== 'aula').map(e => e.id), id);
+    for (const e of etapas) {
+      await page.evaluate(([id, e]) => { document.getElementById('tela-aula').innerHTML = ''; cursoMM.etapa(id, e); }, [id, e]);
+      const ok = await page.waitForFunction(() => { const t = document.getElementById('tela-aula'); return t && t.querySelector('.cr-barra') && !/Abrindo…|Não consegui abrir/.test(t.textContent); }, null, { timeout: 8000 }).then(() => true, () => false);
+      await page.evaluate(() => document.querySelectorAll('#tela-aula .cr-sim input[type=range]').forEach(r => { r.value = r.max; r.dispatchEvent(new Event('input')); r.value = r.min; r.dispatchEvent(new Event('input')); }));
+      if (!ok || erros.length) { falhas.push(`${id}/${e}: ${ok ? erros.join(' | ') : 'não abriu'}`); erros.length = 0; }
+    }
+  }
+  expect(falhas).toEqual([]);
+});
+
 test('reels: toca, pausa com a capa por cima e a lixeira só aparece no reel da pessoa', async ({ page }) => {
   const erros = await preparar(page);
   await entrarSemConta(page);
