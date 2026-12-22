@@ -17,7 +17,7 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 | 4 | Ondas e som | tipos de onda · v = λf · som (altura, intensidade, timbre) · reflexão, refração, difração, interferência · ressonância e Doppler | ondas-som, ondas-eletromagneticas | ~39 | **feito (22/12), a conferir** |
 | 5 | Hidrostática | densidade e pressão · Stevin e vasos comunicantes · Pascal e prensa hidráulica · empuxo e flutuação | pressao, empuxo | ~47 | **feito (22/12), a conferir** |
 | 6 | Energia mecânica | trabalho · energia cinética e potencial · conservação e dissipação · potência e rendimento · usinas | trabalho-energia, conservacao-energia, potencia-rendimento | médio | **feito (22/12), a conferir** |
-| 7 | Termodinâmica | gases ideais · 1ª lei · máquinas térmicas e refrigeradores · 2ª lei e rendimento (Carnot) | termodinamica | médio | a fazer |
+| 7 | Termodinâmica | gases ideais · 1ª lei · máquinas térmicas e refrigeradores · 2ª lei e rendimento (Carnot) | termodinamica | médio | **feito (22/12), a conferir** |
 | 8 | Cinemática | velocidade média e unidades · MRU · MRUV e gráficos · queda livre e lançamentos · movimento circular e engrenagens | velocidade-media, cinematica, queda-livre, movimento-circular | médio (~20) | a fazer |
 | 9 | Leis de Newton | inércia · F = m·a · ação e reação · peso, normal, tração, atrito · plano inclinado · elevador | leis-newton, atrito | médio (~27, com estática) | a fazer |
 | 10 | Óptica | propagação e sombra · reflexão e espelhos · refração e lentes · olho humano e defeitos da visão · cores | luz-espelhos, lentes-visao | ~19 | a fazer |
@@ -94,4 +94,14 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
   2022 Q112), teste final com 10.
 - O curso abre pela aula "Trabalho, energia cinética e potencial"; as aulas de conservação e de potência continuam
   como aulas curtas.
+- Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
+
+### 7. Termodinâmica (22/12)
+- Cobre: gases ideais (pV = nRT, p₁V₁/T₁ = p₂V₂/T₂, kelvin), isotérmica, isobárica, isocórica, 1ª lei (ΔU = Q − τ),
+  trabalho do gás (p·ΔV, área no gráfico p × V, ciclo), adiabática (bomba de pneu, spray), máquinas térmicas
+  (Q₁ = τ + Q₂, rendimento), 2ª lei, Carnot, poluição térmica, refrigeradores e ar-condicionado (Q₁ = Q₂ + τ,
+  eficiência), porta da geladeira aberta.
+- Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 3 questões reais (ENEM 2015 Q57, 2015 Q63, 2020 Q105),
+  teste final com 10.
+- Ainda não cobre: entropia em fórmula (ΔS = Q/T) e o ciclo de Carnot desenhado no gráfico p × V.
 - Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
