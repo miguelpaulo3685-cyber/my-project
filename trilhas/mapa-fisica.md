@@ -14,7 +14,7 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 | 1 | **Circuitos elétricos** | corrente, tensão e leis de Ohm · associação de resistores · potência, efeito Joule e segurança · geradores e medidores | circuitos | muito (~53) | **feito (22/12), a conferir** |
 | 2 | Calorimetria e trocas de calor | temperatura e escalas · calor sensível e latente · trocas de calor e equilíbrio · propagação (condução, convecção, irradiação) · dilatação | calor-temperatura, calorimetria | muito (~94, junto com termodinâmica) | **feito (22/12), a conferir** |
 | 3 | Potência elétrica e consumo | potência dos aparelhos · kWh e conta de luz · eficiência e selo Procel · geração e transmissão | consumo-energia | muito | **feito (22/12), a conferir** |
-| 4 | Ondas e som | tipos de onda · v = λf · som (altura, intensidade, timbre) · reflexão, refração, difração, interferência · ressonância e Doppler | ondas-som, ondas-eletromagneticas | ~39 | a fazer |
+| 4 | Ondas e som | tipos de onda · v = λf · som (altura, intensidade, timbre) · reflexão, refração, difração, interferência · ressonância e Doppler | ondas-som, ondas-eletromagneticas | ~39 | **feito (22/12), a conferir** |
 | 5 | Hidrostática | densidade e pressão · Stevin e vasos comunicantes · Pascal e prensa hidráulica · empuxo e flutuação | pressao, empuxo | ~47 | a fazer |
 | 6 | Energia mecânica | trabalho · energia cinética e potencial · conservação e dissipação · potência e rendimento · usinas | trabalho-energia, conservacao-energia, potencia-rendimento | médio | a fazer |
 | 7 | Termodinâmica | gases ideais · 1ª lei · máquinas térmicas e refrigeradores · 2ª lei e rendimento (Carnot) | termodinamica | médio | a fazer |
@@ -65,4 +65,14 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 - Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 4 questões reais (ENEM 2009 Q30, 2012 Q61, 2021 Q128,
   2022 Q93), teste final com 10.
 - Tarifas e bandeiras nos exemplos são valores de exemplo (marcados como EXEMPLO na simulação).
+- Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
+
+### 4. Ondas e som (22/12)
+- Cobre: onda mecânica × eletromagnética, transversal × longitudinal, amplitude, λ, f, T, v = λf, f da fonte e v do
+  meio, altura, intensidade (dB, escala logarítmica), timbre, faixa audível, infra e ultrassom, velocidade do som nos
+  meios, eco e sonar, reflexão, refração, difração, interferência (cancelamento de ruído, dois alto-falantes),
+  ressonância, ondas estacionárias em cordas, tubos abertos e fechados, efeito Doppler (fonte em movimento).
+- Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 5 questões reais (ENEM 2012 Q54, 2014 Q87, 2016 Q57,
+  2018 Q103, 2020 Q114), teste final com 10.
+- Ainda não cobre: Doppler com observador em movimento (fórmula geral) e batimentos.
 - Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
