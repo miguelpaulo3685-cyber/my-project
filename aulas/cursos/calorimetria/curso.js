@@ -140,16 +140,16 @@
     },
     c3(raiz) {
       const q = $(raiz, 't3-q');
-      const FASES = [[1000, -20, 0, 'gelo esquentando', 'sólido'], [8000, 0, 0, 'fusão (calor latente)', 'sólido + líquido'], [10000, 0, 100, 'água esquentando', 'líquido'], [54000, 100, 100, 'vaporização (calor latente)', 'líquido + vapor']];
-      const TOTAL = 73000, X = qq => 30 + qq / TOTAL * 280, Y = t => 140 - (t + 20) / 120 * 120;
+      const FASES = [[1000, -20, 0, 'aquece o gelo', 'sólido'], [8000, 0, 0, 'fusão', 'gelo e água'], [10000, 0, 100, 'aquece a água', 'líquido'], [54000, 100, 100, 'vaporização', 'água e vapor']];
+      const TOTAL = 73000, X = qq => 50 + qq / TOTAL * 260, Y = t => 140 - (t + 20) / 120 * 120;
       const des = () => {
         const Q = Math.min(TOTAL, +q.value * 1000); $(raiz, 't3-q-o').textContent = br(Q / 1000, 0) + ' mil cal';
         let soma = 0, T = -20, fase = FASES[0];
         const pts = [`${X(0)},${Y(-20)}`];
         for (const f of FASES) { pts.push(`${X(soma + f[0])},${Y(f[2])}`); if (Q >= soma) { fase = f; T = f[1] + (f[2] - f[1]) * Math.min(1, (Q - soma) / f[0]); } soma += f[0]; }
-        if (Q >= TOTAL) fase = [0, 100, 100, 'tudo virou vapor', 'vapor'];
-        $(raiz, 't3-svg').innerHTML = `<line x1="30" y1="140" x2="310" y2="140" stroke="currentColor" opacity=".5"/><line x1="30" y1="10" x2="30" y2="140" stroke="currentColor" opacity=".5"/>`
-          + [[0, '0 °C'], [100, '100 °C']].map(([t, r]) => `<text x="26" y="${Y(t) + 4}" font-size="10" text-anchor="end" fill="currentColor">${r}</text>`).join('')
+        if (Q >= TOTAL) fase = [0, 100, 100, 'fim', 'vapor'];
+        $(raiz, 't3-svg').innerHTML = `<line x1="50" y1="140" x2="310" y2="140" stroke="currentColor" opacity=".5"/><line x1="50" y1="10" x2="50" y2="140" stroke="currentColor" opacity=".5"/>`
+          + [[0, '0 °C'], [100, '100 °C']].map(([t, r]) => `<text x="46" y="${Y(t) + 4}" font-size="10" text-anchor="end" fill="currentColor">${r}</text>`).join('')
           + `<polyline points="${pts.join(' ')}" fill="none" stroke="${COR.cinza}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(Q)}" cy="${Y(T)}" r="6" fill="${COR.vermelho}"/><text x="170" y="160" font-size="10" text-anchor="middle" fill="currentColor">energia fornecida →</text>`;
         $(raiz, 't3-t').textContent = graus(T); $(raiz, 't3-f').textContent = fase[4]; $(raiz, 't3-e').textContent = fase[3];
         $(raiz, 't3-recado').textContent = fase[1] === fase[2] && Q < TOTAL ? `Patamar: a energia entra e a temperatura fica em ${graus(T)}. Ela está mudando o estado (Q = m·L).` : Q >= TOTAL ? 'Fim: 73 mil cal, e 54 mil só para vaporizar. Vaporizar custa muito mais que esquentar.' : `A temperatura sobe: calor sensível (Q = m·c·Δθ).`;
