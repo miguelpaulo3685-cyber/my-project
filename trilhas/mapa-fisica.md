@@ -15,7 +15,7 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 | 2 | Calorimetria e trocas de calor | temperatura e escalas · calor sensível e latente · trocas de calor e equilíbrio · propagação (condução, convecção, irradiação) · dilatação | calor-temperatura, calorimetria | muito (~94, junto com termodinâmica) | **feito (22/12), a conferir** |
 | 3 | Potência elétrica e consumo | potência dos aparelhos · kWh e conta de luz · eficiência e selo Procel · geração e transmissão | consumo-energia | muito | **feito (22/12), a conferir** |
 | 4 | Ondas e som | tipos de onda · v = λf · som (altura, intensidade, timbre) · reflexão, refração, difração, interferência · ressonância e Doppler | ondas-som, ondas-eletromagneticas | ~39 | **feito (22/12), a conferir** |
-| 5 | Hidrostática | densidade e pressão · Stevin e vasos comunicantes · Pascal e prensa hidráulica · empuxo e flutuação | pressao, empuxo | ~47 | a fazer |
+| 5 | Hidrostática | densidade e pressão · Stevin e vasos comunicantes · Pascal e prensa hidráulica · empuxo e flutuação | pressao, empuxo | ~47 | **feito (22/12), a conferir** |
 | 6 | Energia mecânica | trabalho · energia cinética e potencial · conservação e dissipação · potência e rendimento · usinas | trabalho-energia, conservacao-energia, potencia-rendimento | médio | a fazer |
 | 7 | Termodinâmica | gases ideais · 1ª lei · máquinas térmicas e refrigeradores · 2ª lei e rendimento (Carnot) | termodinamica | médio | a fazer |
 | 8 | Cinemática | velocidade média e unidades · MRU · MRUV e gráficos · queda livre e lançamentos · movimento circular e engrenagens | velocidade-media, cinematica, queda-livre, movimento-circular | médio (~20) | a fazer |
@@ -75,4 +75,13 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 - Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 5 questões reais (ENEM 2012 Q54, 2014 Q87, 2016 Q57,
   2018 Q103, 2020 Q114), teste final com 10.
 - Ainda não cobre: Doppler com observador em movimento (fórmula geral) e batimentos.
+- Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
+
+### 5. Hidrostática (22/12)
+- Cobre: densidade, pressão (p = F/A), Stevin, vasos comunicantes, tubo em U com dois líquidos, pressão atmosférica,
+  Torricelli e altitude, canudo e ventosa, Pascal, prensa e freio hidráulico (conservação do volume e do trabalho),
+  empuxo, flutuação, fração submersa, peso aparente, navios, submarinos, balões, gelo derretendo no copo cheio.
+- Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 4 questões reais (ENEM 2012 Q77, 2013 Q61, 2018 Q134,
+  2025 Q118), teste final com 10.
+- O curso abre pela aula "Pressão e prensa hidráulica"; a aula "Empuxo" continua como aula curta.
 - Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
