@@ -16,7 +16,7 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 | 3 | Potência elétrica e consumo | potência dos aparelhos · kWh e conta de luz · eficiência e selo Procel · geração e transmissão | consumo-energia | muito | **feito (22/12), a conferir** |
 | 4 | Ondas e som | tipos de onda · v = λf · som (altura, intensidade, timbre) · reflexão, refração, difração, interferência · ressonância e Doppler | ondas-som, ondas-eletromagneticas | ~39 | **feito (22/12), a conferir** |
 | 5 | Hidrostática | densidade e pressão · Stevin e vasos comunicantes · Pascal e prensa hidráulica · empuxo e flutuação | pressao, empuxo | ~47 | **feito (22/12), a conferir** |
-| 6 | Energia mecânica | trabalho · energia cinética e potencial · conservação e dissipação · potência e rendimento · usinas | trabalho-energia, conservacao-energia, potencia-rendimento | médio | a fazer |
+| 6 | Energia mecânica | trabalho · energia cinética e potencial · conservação e dissipação · potência e rendimento · usinas | trabalho-energia, conservacao-energia, potencia-rendimento | médio | **feito (22/12), a conferir** |
 | 7 | Termodinâmica | gases ideais · 1ª lei · máquinas térmicas e refrigeradores · 2ª lei e rendimento (Carnot) | termodinamica | médio | a fazer |
 | 8 | Cinemática | velocidade média e unidades · MRU · MRUV e gráficos · queda livre e lançamentos · movimento circular e engrenagens | velocidade-media, cinematica, queda-livre, movimento-circular | médio (~20) | a fazer |
 | 9 | Leis de Newton | inércia · F = m·a · ação e reação · peso, normal, tração, atrito · plano inclinado · elevador | leis-newton, atrito | médio (~27, com estática) | a fazer |
@@ -84,4 +84,14 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 - Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 4 questões reais (ENEM 2012 Q77, 2013 Q61, 2018 Q134,
   2025 Q118), teste final com 10.
 - O curso abre pela aula "Pressão e prensa hidráulica"; a aula "Empuxo" continua como aula curta.
+- Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
+
+### 6. Energia mecânica (22/12)
+- Cobre: trabalho (com ângulo, do peso, área do gráfico), energia cinética e teorema da energia cinética, distância
+  de frenagem ∝ v², energia potencial gravitacional, lei de Hooke e energia elástica, conservação e dissipação,
+  looping, frenagem regenerativa, potência (τ/t e F·v), rendimento, potência de hidrelétrica.
+- Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 4 questões reais (ENEM 2012 Q50, 2015 Q70, 2016 Q47,
+  2022 Q112), teste final com 10.
+- O curso abre pela aula "Trabalho, energia cinética e potencial"; as aulas de conservação e de potência continuam
+  como aulas curtas.
 - Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
