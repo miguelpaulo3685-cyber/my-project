@@ -136,8 +136,8 @@
         $(raiz, 'c2-svg').innerHTML = serie
           ? fio(40, 30, 280, 30) + fio(280, 30, 280, 120) + fio(170, 120, 280, 120) + fio(40, 120, 150, 120) + fio(40, 30, 40, 120) + pilha(160, 120, '12 V')
             + resistor(120, 30, `R₁ · ${br(u1, 1)} V`, COR.azul) + resistor(210, 30, `R₂ · ${br(u2, 1)} V`, COR.roxo)
-          : fio(40, 20, 270, 20) + fio(40, 130, 90, 130) + fio(110, 130, 270, 130) + fio(40, 20, 40, 130) + pilha(100, 130, '12 V')
-            + fio(170, 20, 170, 130) + fio(270, 20, 270, 130) + resistor(170, 75, `R₁ · ${amps(i1)}`, COR.azul, true) + resistor(270, 75, `R₂ · ${amps(i2)}`, COR.roxo, true);
+          : fio(40, 20, 230, 20) + fio(40, 130, 90, 130) + fio(110, 130, 230, 130) + fio(40, 20, 40, 130) + pilha(100, 130, '12 V')
+            + fio(140, 20, 140, 130) + fio(230, 20, 230, 130) + resistor(140, 75, `R₁ · ${amps(i1)}`, COR.azul, true) + resistor(230, 75, `R₂ · ${amps(i2)}`, COR.roxo, true);
         $(raiz, 'c2-req').textContent = ohms(Req); $(raiz, 'c2-it').textContent = amps(it); $(raiz, 'c2-p').textContent = watts(U * it);
         $(raiz, 'c2-recado').textContent = serie
           ? `Série: a mesma corrente (${amps(it)}) passa pelos dois. A tensão se divide: ${br(u1, 2)} V + ${br(u2, 2)} V = 12 V. O resistor maior fica com mais tensão.`
@@ -168,7 +168,7 @@
       const des = () => {
         const R = +r.value; $(raiz, 'c4-r-o').textContent = R + ' Ω';
         const i = E / (R + ri), U = E - ri * i, n = U / E;
-        $(raiz, 'c4-svg').innerHTML = `<rect x="10" y="20" width="300" height="20" rx="10" fill="var(--superficie-2)"/><rect x="10" y="20" width="${300 * n}" height="20" rx="10" fill="${COR.verde}"/><rect x="${10 + 300 * n}" y="20" width="${300 * (1 - n)}" height="20" fill="${COR.vermelho}" opacity=".75"/><text x="14" y="55" font-size="11" fill="currentColor">verde: chega ao circuito · vermelho: perdido dentro da bateria</text>`;
+        $(raiz, 'c4-svg').innerHTML = `<rect x="10" y="20" width="300" height="20" rx="10" fill="var(--superficie-2)"/><rect x="10" y="20" width="${300 * n}" height="20" rx="10" fill="${COR.verde}"/><rect x="${10 + 300 * n}" y="20" width="${300 * (1 - n)}" height="20" fill="${COR.vermelho}" opacity=".75"/><text x="14" y="55" font-size="11" fill="currentColor">verde: vai ao circuito · vermelho: perdido na bateria</text>`;
         $(raiz, 'c4-i').textContent = amps(i); $(raiz, 'c4-u').textContent = br(U, 1) + ' V'; $(raiz, 'c4-n').textContent = br(n * 100, 0) + '%';
         $(raiz, 'c4-recado').textContent = R === 0
           ? `Curto-circuito: i = ε/r = 12 A e a tensão nos terminais cai a zero. Toda a energia vira calor dentro da bateria.`
