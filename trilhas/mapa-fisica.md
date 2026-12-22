@@ -18,7 +18,7 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 | 5 | Hidrostática | densidade e pressão · Stevin e vasos comunicantes · Pascal e prensa hidráulica · empuxo e flutuação | pressao, empuxo | ~47 | **feito (22/12), a conferir** |
 | 6 | Energia mecânica | trabalho · energia cinética e potencial · conservação e dissipação · potência e rendimento · usinas | trabalho-energia, conservacao-energia, potencia-rendimento | médio | **feito (22/12), a conferir** |
 | 7 | Termodinâmica | gases ideais · 1ª lei · máquinas térmicas e refrigeradores · 2ª lei e rendimento (Carnot) | termodinamica | médio | **feito (22/12), a conferir** |
-| 8 | Cinemática | velocidade média e unidades · MRU · MRUV e gráficos · queda livre e lançamentos · movimento circular e engrenagens | velocidade-media, cinematica, queda-livre, movimento-circular | médio (~20) | a fazer |
+| 8 | Cinemática | velocidade média e unidades · MRU · MRUV e gráficos · queda livre e lançamentos · movimento circular e engrenagens | velocidade-media, cinematica, queda-livre, movimento-circular | médio (~20) | **feito (22/12), a conferir** |
 | 9 | Leis de Newton | inércia · F = m·a · ação e reação · peso, normal, tração, atrito · plano inclinado · elevador | leis-newton, atrito | médio (~27, com estática) | a fazer |
 | 10 | Óptica | propagação e sombra · reflexão e espelhos · refração e lentes · olho humano e defeitos da visão · cores | luz-espelhos, lentes-visao | ~19 | a fazer |
 | 11 | Magnetismo e indução | ímãs e campo · corrente gera campo · indução (Faraday) · geradores e transformadores | magnetismo | ~28 | a fazer |
@@ -104,4 +104,14 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 - Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 3 questões reais (ENEM 2015 Q57, 2015 Q63, 2020 Q105),
   teste final com 10.
 - Ainda não cobre: entropia em fórmula (ΔS = Q/T) e o ciclo de Carnot desenhado no gráfico p × V.
+- Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
+
+### 8. Cinemática (22/12)
+- Cobre: velocidade média (e a pegadinha da média das velocidades), km/h ↔ m/s, MRU, gráfico s × t, encontros e
+  velocidade relativa, ultrapassagem, MRUV, Torricelli, gráfico v × t (inclinação e área), tempo de reação e
+  distância de frenagem (∝ v²), queda livre, lançamento vertical, horizontal e oblíquo (45°), período, frequência,
+  velocidade angular e linear, aceleração centrípeta, engrenagens e marchas da bicicleta, centrífuga.
+- Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 5 questões reais (ENEM 2009 Q17, 2012 Q72, 2017 Q115,
+  2017 Q131, 2023 Q124), teste final com 10.
+- O curso abre pela aula "Velocidade média e unidades"; as outras três aulas do módulo continuam como aulas curtas.
 - Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
