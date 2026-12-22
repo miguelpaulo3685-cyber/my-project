@@ -12,7 +12,7 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
 | # | Curso | Capítulos previstos | Aulas curtas de hoje | Cai no ENEM | Situação |
 |---|---|---|---|---|---|
 | 1 | **Circuitos elétricos** | corrente, tensão e leis de Ohm · associação de resistores · potência, efeito Joule e segurança · geradores e medidores | circuitos | muito (~53) | **feito (22/12), a conferir** |
-| 2 | Calorimetria e trocas de calor | temperatura e escalas · calor sensível e latente · trocas de calor e equilíbrio · propagação (condução, convecção, irradiação) · dilatação | calor-temperatura, calorimetria | muito (~94, junto com termodinâmica) | a fazer |
+| 2 | Calorimetria e trocas de calor | temperatura e escalas · calor sensível e latente · trocas de calor e equilíbrio · propagação (condução, convecção, irradiação) · dilatação | calor-temperatura, calorimetria | muito (~94, junto com termodinâmica) | **feito (22/12), a conferir** |
 | 3 | Potência elétrica e consumo | potência dos aparelhos · kWh e conta de luz · eficiência e selo Procel · geração e transmissão | consumo-energia | muito | a fazer |
 | 4 | Ondas e som | tipos de onda · v = λf · som (altura, intensidade, timbre) · reflexão, refração, difração, interferência · ressonância e Doppler | ondas-som, ondas-eletromagneticas | ~39 | a fazer |
 | 5 | Hidrostática | densidade e pressão · Stevin e vasos comunicantes · Pascal e prensa hidráulica · empuxo e flutuação | pressao, empuxo | ~47 | a fazer |
@@ -45,4 +45,15 @@ têm o assunto marcado) e quanto o aluno precisa de conta para resolver.
   2021 Q128, 2022 Q119), teste final com 10.
 - Ainda não cobre: leis de Kirchhoff (malhas), ponte de Wheatstone e capacitores. Conferir com os sumários se o
   nível de cursinho pede essas partes para o ENEM.
+- Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
+
+### 2. Calorimetria e trocas de calor (22/12)
+- Cobre: temperatura × calor, equilíbrio térmico, escalas Celsius, Fahrenheit, Kelvin e escalas arbitrárias, calor
+  sensível, calor específico e capacidade térmica, brisas, curva de aquecimento, calor latente, pressão e ponto de
+  ebulição, trocas de calor (ΣQ = 0) com e sem gelo, aquecedores (potência × tempo), condução (lei de Fourier),
+  convecção, irradiação, garrafa térmica, efeito estufa, dilatação linear, superficial e volumétrica, furo que dilata,
+  comportamento anômalo da água.
+- Exercícios: 12 básicos, 12 no nível do ENEM, 8 difíceis, 6 questões reais (ENEM 2009 Q38, 2010 Q58, 2013 Q89,
+  2016 Q84, 2019 Q102, 2023 Q122), teste final com 10.
+- Ainda não cobre: dilatação aparente de líquidos com recipiente e diagramas de fase completos (ponto triplo).
 - Falta: conferência do Miguel ou do Matheus e o roteiro do vídeo curto.
