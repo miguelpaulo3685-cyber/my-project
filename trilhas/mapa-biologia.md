@@ -21,7 +21,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 3 | **Populações e sucessão (novo)** | crescimento e limites · curvas J e S · sobrevivência · sucessão primária e secundária | nenhuma | 60 (mais 4 do ENEM) | feito, a conferir |
 | 4 | **Ciclos da matéria** | água · carbono · nitrogênio · ação humana nos ciclos | ciclos-biogeoquimicos | 65 (mais 8 do ENEM) | feito, a conferir |
 | 5 | **Impactos ambientais** | ar e chuva ácida · efeito estufa e ozônio · eutrofização e DBO · lixo e petróleo · espécies exóticas e desmatamento | impactos-ambientais | 80 (mais 14 do ENEM) | feito, a conferir |
-| 6 | **Biomas (novo)** | clima e vegetação · biomas do Brasil · biomas do mundo · rios, lagos e mar · ameaças e conservação | nenhuma | 55 | a fazer |
+| 6 | **Biomas (novo)** | clima e vegetação · biomas do Brasil · biomas do mundo · rios, lagos e mar · ameaças e conservação | nenhuma | 55 (mais 8 do ENEM) | feito, a conferir |
 
 ## Células
 

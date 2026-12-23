@@ -1,7 +1,7 @@
 window.TRILHAS_MM = {
   prontas: ['soma', 'subtracao', 'multiplicacao', 'divisao', 'fracoes', 'contas-fracoes', 'decimais', 'potencia',
     'razao', 'proporcao', 'regra-de-tres', 'porcentagem', 'juros', 'graficos', 'medias', 'fotossintese',
-    'cadeias-alimentares', 'relacoes-ecologicas', 'populacoes-sucessao', 'ciclos-biogeoquimicos', 'impactos-ambientais',
+    'cadeias-alimentares', 'relacoes-ecologicas', 'populacoes-sucessao', 'ciclos-biogeoquimicos', 'impactos-ambientais', 'biomas',
     'radiciacao', 'divisores', 'unidades', 'combinatoria', 'probabilidade',
     'atomo', 'tabela-periodica', 'ligacoes', 'forcas-intermoleculares',
     'quimica-ambiental', 'tratamento-agua', 'combustiveis', 'radioatividade',
@@ -46,7 +46,7 @@ window.TRILHAS_MM = {
     'pontuacao-redacao',
     'tecnologias-informacao'],
   fundo: [],
-  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 9, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8, circuitos: 10, calorimetria: 11, 'consumo-energia': 10, 'ondas-som': 11, pressao: 11, 'trabalho-energia': 11, termodinamica: 10, 'velocidade-media': 11, 'leis-newton': 11, 'cadeias-alimentares': 15, 'relacoes-ecologicas': 14, 'populacoes-sucessao': 14, 'ciclos-biogeoquimicos': 14, 'impactos-ambientais': 15 },
+  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 9, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8, circuitos: 10, calorimetria: 11, 'consumo-energia': 10, 'ondas-som': 11, pressao: 11, 'trabalho-energia': 11, termodinamica: 10, 'velocidade-media': 11, 'leis-newton': 11, 'cadeias-alimentares': 15, 'relacoes-ecologicas': 14, 'populacoes-sucessao': 14, 'ciclos-biogeoquimicos': 14, 'impactos-ambientais': 15, 'biomas': 15 },
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -74,7 +74,7 @@ window.TRILHAS_MM = {
     biologia: { nome: 'Biologia', icone: '🌱', modulos: [
       { id: 'bio1', nome: 'Ecologia e impactos ambientais', sobre: 'O tópico mais cobrado: cerca de 30% das questões de Biologia.', teste: true, aulas: [
         ['cadeias-alimentares', 'Cadeias, teias e pirâmides', '🦗'], ['relacoes-ecologicas', 'Relações ecológicas', '🤝'], ['populacoes-sucessao', 'Populações e sucessão', '📈'],
-        ['ciclos-biogeoquimicos', 'Ciclos da água, carbono e nitrogênio', '♻️'], ['impactos-ambientais', 'Impactos ambientais', '🌡️']] },
+        ['ciclos-biogeoquimicos', 'Ciclos da água, carbono e nitrogênio', '♻️'], ['impactos-ambientais', 'Impactos ambientais', '🌡️'], ['biomas', 'Biomas', '🏞️']] },
       { id: 'bio2', nome: 'Citologia e bioquímica celular', sobre: 'A base estrutural e energética dos seres vivos.', teste: true, aulas: [
         ['bioquimica', 'Água, sais e moléculas da vida', '🧪'], ['membrana', 'Membrana e transportes', '🫧'], ['organelas', 'Organelas', '🏭'],
         ['metabolismo-energetico', 'Respiração e fermentação', '⚡'], ['fotossintese', 'Fotossíntese', '🌿'], ['divisao-celular', 'Mitose e meiose', '🧫']] },
