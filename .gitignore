@@ -36,3 +36,7 @@ playwright-report/
 # PDFs de cursinho usados só como referência (nunca no repositório, que é público)
 referencias-cursinho/
 *.pdf
+
+# Cache do Python
+__pycache__/
+*.pyc
