@@ -32,7 +32,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 9 | **Membrana e transporte** | estrutura · difusão · osmose em célula animal e vegetal · transporte ativo e em massa | membrana | 60 (mais 6 do ENEM) | feito, a conferir |
 | 10 | **Organelas** | tipos de célula · organelas e funções · caminho da secreção · núcleo | organelas | 45 (mais 6 do ENEM) | feito, a conferir |
 | 11 | **Respiração celular e fermentação** | ATP · glicólise e Krebs · cadeia respiratória · fermentações | metabolismo-energetico | 65 (mais 6 do ENEM) | feito, a conferir |
-| 12 | **Fotossíntese** | etapa fotoquímica e química · pigmentos · fatores limitantes · compensação · quimiossíntese | fotossintese | 65 | a fazer |
+| 12 | **Fotossíntese** | etapa fotoquímica e química · pigmentos · fatores limitantes · compensação · quimiossíntese | fotossintese | 65 (mais 4 do ENEM) | feito, a conferir |
 | 13 | **Divisão celular** | cromossomos e ciclo · mitose · meiose · gráficos de DNA · formação de gametas | divisao-celular | 70 | a fazer |
 
 ## Genética
