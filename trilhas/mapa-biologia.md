@@ -42,7 +42,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 14 | **DNA e síntese de proteínas** | estrutura e replicação · transcrição · código genético · tradução | sintese-proteica | 70 (mais 5 do ENEM) | feito, a conferir |
 | 15 | **Primeira lei de Mendel** | conceitos · cruzamentos e probabilidade · heredogramas · variações (letal, codominância, pleiotropia) | mendel | 75 (mais 2 do ENEM) | feito, a conferir |
 | 16 | **Segunda lei e interações (novo)** | dois pares de genes · epistasia · herança quantitativa · genes ligados | mendel (parte) | 45 (mais 1 do ENEM) | feito, a conferir |
-| 17 | **Grupos sanguíneos** | ABO · Rh e doença hemolítica · transfusões · alelos múltiplos | sangue-heranca | 55 | a fazer |
+| 17 | **Grupos sanguíneos** | ABO · Rh e doença hemolítica · transfusões · alelos múltiplos | sangue-heranca | 55 (mais 3 do ENEM) | feito, a conferir |
 | 18 | **Herança ligada ao sexo (novo)** | cromossomos sexuais · genes no X (daltonismo e hemofilia) · heredogramas · herança influenciada pelo sexo | sangue-heranca (parte) | 55 | a fazer |
 | 19 | **Mutações e cromossomos (novo)** | mutação gênica · alterações de estrutura · alterações de número | nenhuma | 40 | a fazer |
 | 20 | **Biotecnologia** | ferramentas (enzimas, PCR) · transgênicos · teste de DNA · clonagem, células-tronco e edição | biotecnologia | 60 | a fazer |
