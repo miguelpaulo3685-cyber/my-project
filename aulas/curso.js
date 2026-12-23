@@ -348,6 +348,7 @@ window.cursoMM = {
   pecas() {
     const { COR, br } = this.kit();
     const botoes = (nome, lista) => `<div class="au-atalhos" role="group" aria-label="${nome}">${lista.map(([v, t]) => `<button type="button" data-${nome}="${v}">${t}</button>`).join('')}</div>`;
+    const T = (x, y, t, { s = 13, p = 600, cor = 'var(--texto)', a = 'start' } = {}) => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:${s}px;font-weight:${p};fill:${cor}">${t}</text>`;
     const bloco = titulo => h => `<section class="au-bloco"><h2>${titulo}</h2>${h}</section>`;
     return {
       COR, botoes, bloco,
@@ -369,7 +370,31 @@ window.cursoMM = {
       fig: (id, l, a, rot) => `<svg id="${id}" class="cr-fig" viewBox="0 0 ${l} ${a}" role="img" aria-label="${rot}"></svg>`,
       escolher: (raiz, nome, valor) => raiz.querySelectorAll(`[data-${nome}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[nome] === String(valor)))),
       // Texto de figura com estilo próprio, porque o CSS das aulas muda o tamanho do texto em SVG.
-      tx: (x, y, t, { s = 13, p = 600, cor = 'var(--texto)', a = 'start' } = {}) => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:${s}px;font-weight:${p};fill:${cor}">${t}</text>`,
+      tx: T,
+      // Gráfico simples de 340 por 185: x e y vão de 0 a 1 dentro dos eixos.
+      eixos: (x, y) => `<path d="M34 14V155H332" fill="none" stroke="var(--texto-fraco)" stroke-width="1.5"/>${T(332, 171, x, { s: 11, a: 'end', cor: 'var(--texto-fraco)' })}${T(38, 12, y, { s: 11, cor: 'var(--texto-fraco)' })}`,
+      linha: (f, cor, extra = '', ate = 1) => {
+        const p = [];
+        for (let k = 0; k <= 80; k++) { const v = f(ate * k / 80); if (v > 1.05) break; p.push(`${(34 + 296 * ate * k / 80).toFixed(1)},${(155 - 135 * Math.max(0, v)).toFixed(1)}`); }
+        return `<polyline fill="none" stroke="${cor}" stroke-width="2.6" ${extra} points="${p.join(' ')}"/>`;
+      },
+      ponto: (x, y, cor) => `<circle cx="${(34 + 296 * x).toFixed(1)}" cy="${(155 - 135 * Math.min(1.03, y)).toFixed(1)}" r="6" fill="${cor}" stroke="var(--superficie)" stroke-width="2"/>`,
+      nivel: (y, cor, rot) => `<path d="M34 ${155 - 135 * y}H332" stroke="${cor}" stroke-dasharray="6 4"/>${T(330, 150 - 135 * y, rot, { s: 11, a: 'end', cor })}`,
+      marca: (x, cor) => `<path d="M${34 + 296 * x} 16V155" stroke="${cor}" stroke-width="2"/>`,
+      legendas: itens => itens.map(([t, cor], i) => T(170 + (i - (itens.length - 1) / 2) * 290 / itens.length, 184, '● ' + t, { s: 12, a: 'middle', cor })).join(''),
+      // Barras verticais: itens = [rótulo, valor de 0 a 1, texto do valor, cor].
+      barras: itens => itens.map(([rot, v, t, cor], i) => { const c = 340 * (i + 0.5) / itens.length, l = Math.min(62, 240 / itens.length); return `<rect x="${c - l / 2}" y="${(150 - 125 * v).toFixed(1)}" width="${l}" height="${(125 * v).toFixed(1)}" rx="5" fill="${cor}"/>${T(c, 144 - 125 * v, t, { a: 'middle' })}${T(c, 167, rot, { s: 12, a: 'middle', p: 500 })}`; }).join(''),
+      // Junta os controles de uma simulação: lê os valores, mostra ao lado e redesenha.
+      ligar: (raiz, ids, desenhar, ponto, botoes) => {
+        const c = ids.map(k => raiz.querySelector('#' + k));
+        if (Array.isArray(ponto)) c.forEach((x, i) => { if (ponto[i] !== undefined) x.value = ponto[i]; });
+        const f = () => desenhar(...c.map(x => { raiz.querySelector(`#${x.id}-o`).textContent = (+x.value).toLocaleString('pt-BR'); return +x.value; }));
+        const g = e => { for (const nome of Object.keys(botoes || {})) { const b = e.target.closest(`[data-${nome}]`); if (b) { botoes[nome](b.dataset[nome]); f(); } } };
+        raiz.addEventListener('input', f);
+        raiz.addEventListener('click', g);
+        f();
+        return () => { raiz.removeEventListener('input', f); raiz.removeEventListener('click', g); };
+      },
       ouvir: (raiz, tipo, f) => { raiz.addEventListener(tipo, f); return () => raiz.removeEventListener(tipo, f); },
       // Questão própria: a certa vem primeiro (a lista embaralha); os erros seguem a ordem das outras quatro.
       Q: (cap, sim, t, a, r, d, erros, armadilha) => ({ cap, sim, t, a, c: 0, r, d, e: Object.fromEntries(erros.map((x, k) => [k + 1, x])), armadilha }),

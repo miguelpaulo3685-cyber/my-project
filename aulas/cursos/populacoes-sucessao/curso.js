@@ -91,7 +91,7 @@
     for (let k = 0; k <= 100 && f(x0 + (x1 - x0) * k / 100) <= 1.05 * max; k++) p.push(`${(34 + 2.96 * k).toFixed(1)},${(155 - 135 * Math.max(0, Math.min(1.03, f(x0 + (x1 - x0) * k / 100) / max))).toFixed(1)}`);
     return `<polyline fill="none" stroke="${cor}" stroke-width="2.6" ${traco} points="${p.join(' ')}"/>`;
   };
-  const ponto = (x, y, cor) => `<circle cx="${(34 + 296 * x).toFixed(1)}" cy="${(155 - 135 * Math.min(1.03, y)).toFixed(1)}" r="6" fill="${cor}" stroke="var(--papel)" stroke-width="2"/>`;
+  const ponto = (x, y, cor) => `<circle cx="${(34 + 296 * x).toFixed(1)}" cy="${(155 - 135 * Math.min(1.03, y)).toFixed(1)}" r="6" fill="${cor}" stroke="var(--superficie)" stroke-width="2"/>`;
 
   const VIDA = {
     1: [t => t < 0.6 ? 1000 - 150 * t / 0.6 : 850 * (1 - ((t - 0.6) / 0.4) ** 1.6), '1', 'Curva <b>tipo I</b>: poucos filhotes, muito cuidado. A maior parte das mortes fica para a velhice.'],
