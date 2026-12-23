@@ -388,7 +388,16 @@ window.cursoMM = {
       ligar: (raiz, ids, desenhar, ponto, botoes) => {
         const c = ids.map(k => raiz.querySelector('#' + k));
         if (Array.isArray(ponto)) c.forEach((x, i) => { if (ponto[i] !== undefined) x.value = ponto[i]; });
-        const f = () => desenhar(...c.map(x => { raiz.querySelector(`#${x.id}-o`).textContent = (+x.value).toLocaleString('pt-BR'); return +x.value; }));
+        // Três palavras longas não cabem lado a lado no celular: a letra do trio diminui junto.
+        const maior = t => Math.max(...t.split(/\s/).map(w => w.length));
+        const caber = () => raiz.querySelectorAll('.cr-trio').forEach(t => {
+          const soma = [...t.children].reduce((n, d) => n + Math.max(4, maior(d.children[1].textContent), 0.75 * maior(d.children[0].textContent)), 0);
+          t.querySelectorAll('.cr-num').forEach(x => { x.style.fontSize = Math.max(12, Math.min(20, Math.floor(20 * 22 / soma))) + 'px'; });
+        });
+        const f = () => {
+          desenhar(...c.map(x => { raiz.querySelector(`#${x.id}-o`).textContent = (+x.value).toLocaleString('pt-BR'); return +x.value; }));
+          caber();
+        };
         const g = e => { for (const nome of Object.keys(botoes || {})) { const b = e.target.closest(`[data-${nome}]`); if (b) { botoes[nome](b.dataset[nome]); f(); } } };
         raiz.addEventListener('input', f);
         raiz.addEventListener('click', g);
