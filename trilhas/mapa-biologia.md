@@ -16,7 +16,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 
 | # | Curso | Capítulos previstos | Aula curta de hoje | Exercícios | Situação |
 |---|---|---|---|---|---|
-| 1 | **Cadeias alimentares** | quem é quem (hábitat, nicho, decompositores) · cadeias e teias · energia e produtividade · pirâmides · matéria e bioacumulação | cadeias-alimentares | 80 | plano pronto, a aprovar |
+| 1 | **Cadeias alimentares** | quem é quem (hábitat, nicho, decompositores) · cadeias e teias · energia e produtividade · pirâmides · matéria e bioacumulação | cadeias-alimentares | 80 (mais 13 do ENEM) | feito, a conferir |
 | 2 | **Relações ecológicas** | harmônicas e desarmônicas · competição e nicho · predador e presa · controle biológico | relacoes-ecologicas | 60 | a fazer |
 | 3 | **Populações e sucessão (novo)** | crescimento e limites · curvas J e S · sobrevivência · sucessão primária e secundária | nenhuma | 60 | a fazer |
 | 4 | **Ciclos da matéria** | água · carbono · nitrogênio · ação humana nos ciclos | ciclos-biogeoquimicos | 65 | a fazer |

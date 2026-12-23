@@ -834,3 +834,26 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .cr-resolucao .au-passos li:nth-child(5) { animation-delay: 2.8s; }
 @keyframes cr-passo { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cr-resolucao .au-passos li { animation: none; opacity: 1; transform: none; } }
+.cr-revisar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--marca-suave); border: 1px solid var(--marca); border-radius: 18px; padding: 14px 16px; }
+.cr-revisar > div { flex: 1; min-width: 200px; }
+.cr-revisar b, .cr-revisar small { display: block; }
+.cr-revisar small { font-size: 13px; color: var(--texto-fraco); }
+.cr-revisar .acao { margin: 0; }
+.cr-voltou { margin: 0; }
+.cr-voltou button { font: inherit; font-weight: 700; background: none; border: 0; padding: 8px 4px; color: var(--marca-texto, var(--marca)); text-decoration: underline; cursor: pointer; }
+.cr-dicas { display: flex; flex-direction: column; gap: 8px; }
+.cr-dicas ol { margin: 0; padding: 10px 12px; list-style: none; display: flex; flex-direction: column; gap: 6px; background: var(--superficie-2); border-radius: 12px; font-size: 14px; }
+.cr-dicas ol[hidden] { display: none; }
+.cr-dicas .acao { align-self: flex-start; margin: 0; }
+.cr-ajudas { display: flex; flex-wrap: wrap; gap: 8px; }
+.cr-resultado .cr-ajudas { justify-content: center; }
+.cr-ajudas .acao, .cr-resolucao .cr-ajudas .acao { margin: 0; }
+.cr-porque { border-left: 3px solid var(--marca); padding: 2px 0 2px 12px; }
+.cr-porque summary { cursor: pointer; font-weight: 700; color: var(--marca-texto, var(--marca)); padding: 6px 0; }
+.cr-seres { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.cr-seres button { font: 600 13px/1.25 var(--fonte); color: var(--texto); background: var(--superficie-2); border: 2px solid transparent; border-radius: 12px; padding: 8px 4px; min-height: 66px; cursor: pointer; }
+.cr-seres button b { display: block; font-size: 24px; line-height: 1.2; }
+.cr-seres button[aria-pressed="true"] { border-color: var(--marca); }
+.cr-seres button.feito { border-color: var(--certo); }
+.cr-fig { width: 100%; max-width: 460px; display: block; margin: 0 auto; }
+.au-bloco > :is(ul, ol, .au-rolar, .cr-porque) + p, .au-bloco > p + .cr-porque { margin-top: 12px; }
