@@ -51,6 +51,7 @@
 .au-alt { text-align: left; border-radius: 12px; font-weight: 500; padding: 10px 14px; }
 .au-alt.au-certa { border-color: var(--certo); background: color-mix(in srgb, var(--certo) 14%, transparent); }
 .au-alt.au-errada { border-color: var(--errado); background: color-mix(in srgb, var(--errado) 12%, transparent); }
+#tela-aula :is(p, .au-alt) img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; vertical-align: middle; }
 .au-retorno { font-size: 14px; color: var(--texto-fraco); min-height: 1.4em; }
 .au-seguir { font: 700 15px var(--fonte); background: var(--marca); color: var(--sobre-marca); border: none; border-radius: 999px; padding: 12px 20px; cursor: pointer; }
 .au-nota { font-size: 12px; color: var(--texto-fraco); }

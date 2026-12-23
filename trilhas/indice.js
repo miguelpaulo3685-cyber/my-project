@@ -7,7 +7,7 @@ window.TRILHAS_MM = {
     'quimica-ambiental', 'tratamento-agua', 'combustiveis', 'radioatividade',
     'bioquimica', 'proteinas-enzimas', 'membrana', 'organelas', 'metabolismo-energetico',
     'equacoes', 'sistemas', 'funcoes', 'funcao-afim', 'funcao-quadratica', 'exponencial-log',
-    'sintese-proteica', 'mendel', 'segunda-lei', 'sangue-heranca', 'biotecnologia',
+    'sintese-proteica', 'mendel', 'segunda-lei', 'sangue-heranca', 'heranca-sexo', 'biotecnologia',
     'angulos-tales', 'triangulos', 'poligonos', 'areas',
     'velocidade-media', 'cinematica', 'queda-livre', 'movimento-circular',
     'leis-newton', 'atrito', 'gravitacao',
@@ -46,7 +46,7 @@ window.TRILHAS_MM = {
     'pontuacao-redacao',
     'tecnologias-informacao'],
   fundo: [],
-  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 9, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8, circuitos: 10, calorimetria: 11, 'consumo-energia': 10, 'ondas-som': 11, pressao: 11, 'trabalho-energia': 11, termodinamica: 10, 'velocidade-media': 11, 'leis-newton': 11, 'cadeias-alimentares': 15, 'relacoes-ecologicas': 14, 'populacoes-sucessao': 14, 'ciclos-biogeoquimicos': 14, 'impactos-ambientais': 15, 'biomas': 15, bioquimica: 14, 'proteinas-enzimas': 14, membrana: 14, organelas: 14, 'metabolismo-energetico': 14, fotossintese: 14, 'divisao-celular': 15, 'sintese-proteica': 14, mendel: 14, 'segunda-lei': 14, 'sangue-heranca': 14 },
+  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 9, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8, circuitos: 10, calorimetria: 11, 'consumo-energia': 10, 'ondas-som': 11, pressao: 11, 'trabalho-energia': 11, termodinamica: 10, 'velocidade-media': 11, 'leis-newton': 11, 'cadeias-alimentares': 15, 'relacoes-ecologicas': 14, 'populacoes-sucessao': 14, 'ciclos-biogeoquimicos': 14, 'impactos-ambientais': 15, 'biomas': 15, bioquimica: 14, 'proteinas-enzimas': 14, membrana: 14, organelas: 14, 'metabolismo-energetico': 14, fotossintese: 14, 'divisao-celular': 15, 'sintese-proteica': 14, mendel: 14, 'segunda-lei': 14, 'sangue-heranca': 14, 'heranca-sexo': 14 },
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -80,7 +80,7 @@ window.TRILHAS_MM = {
         ['metabolismo-energetico', 'Respiração e fermentação', '⚡'], ['fotossintese', 'Fotossíntese', '🌿'], ['divisao-celular', 'Mitose e meiose', '🧫']] },
       { id: 'bio3', nome: 'Genética e biologia molecular', sobre: 'Raciocínio lógico, heredogramas e código genético.', teste: true, aulas: [
         ['sintese-proteica', 'DNA, RNA e síntese de proteínas', '🧬'], ['mendel', 'Leis de Mendel', '🫛'], ['segunda-lei', 'Segunda lei e interações', '🎛️'],
-        ['sangue-heranca', 'Sangue (ABO e Rh) e herança ligada ao sexo', '🩸'], ['biotecnologia', 'Biotecnologia', '🔬']] },
+        ['sangue-heranca', 'Sangue (ABO e Rh) e herança ligada ao sexo', '🩸'], ['heranca-sexo', 'Herança ligada ao sexo', '🚻'], ['biotecnologia', 'Biotecnologia', '🔬']] },
       { id: 'bio4', nome: 'Evolução e filogenia', sobre: 'Como as espécies mudam e como ler árvores evolutivas.', teste: true, aulas: [
         ['teorias-evolutivas', 'Lamarck e Darwin', '🦒'], ['neodarwinismo', 'Teoria sintética da evolução', '🧩'],
         ['especiacao', 'Especiação e órgãos homólogos', '🐦'], ['filogenia', 'Cladogramas', '🌳']] },
