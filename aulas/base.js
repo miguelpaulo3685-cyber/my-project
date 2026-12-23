@@ -153,5 +153,33 @@ window.aulasMM = {
     if (s !== undefined) el.style.setProperty('--au-s', s);
     if (html !== undefined) el.innerHTML = html;
     return el;
+  },
+  // Jogo de classificar: um caso por vez, com as mesmas opções. casos: [emoji, situação, certa, porque]
+  casos(raiz, opcoes, casos) {
+    const area = raiz.querySelector('#au-jogo');
+    area.innerHTML = '<div class="au-caso" aria-live="polite"></div><div class="au-opcoes" role="group" aria-label="Opções"></div><div class="au-recado" aria-live="polite"></div><div class="au-atalhos"><button type="button" class="au-outro">Próximo caso →</button><span class="au-placar"></span></div>';
+    const [caso, botoes, recado] = area.children, outro = area.querySelector('.au-outro'), placar = area.querySelector('.au-placar');
+    let ordem = [], certos = 0, feitos = 0, respondeu = false;
+    const novo = () => {
+      if (!ordem.length) ordem = casos.map((_, k) => k).sort(() => Math.random() - 0.5);
+      respondeu = false;
+      caso.innerHTML = `<div class="au-dupla"><span><b>${casos[ordem[0]][0]}</b></span></div><p>${casos[ordem[0]][1]}</p>`;
+      botoes.innerHTML = opcoes.map((o, k) => `<button type="button" class="au-alt" data-k="${k}">${o}</button>`).join('');
+      recado.textContent = 'Escolha antes de ver a explicação.';
+      outro.disabled = true;
+    };
+    botoes.addEventListener('click', e => {
+      const b = e.target.closest('[data-k]');
+      if (!b || respondeu) return;
+      const [, , certa, porque] = casos[ordem.shift()], ok = +b.dataset.k === certa;
+      respondeu = true; feitos++; certos += ok ? 1 : 0;
+      botoes.children[certa].classList.add('au-certa');
+      if (!ok) b.classList.add('au-errada');
+      recado.innerHTML = `${ok ? 'Isso!' : `Quase: é <b>${opcoes[certa]}</b>.`} ${porque}`;
+      placar.textContent = `${certos} de ${feitos} certos`;
+      outro.disabled = false;
+    });
+    outro.addEventListener('click', novo);
+    novo();
   }
 };
