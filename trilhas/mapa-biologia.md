@@ -28,7 +28,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | # | Curso | Capítulos previstos | Aula curta de hoje | Exercícios | Situação |
 |---|---|---|---|---|---|
 | 7 | **Água, sais, carboidratos e lipídeos** | água · sais minerais · carboidratos · lipídeos | bioquimica | 45 (mais 7 do ENEM) | feito, a conferir |
-| 8 | **Proteínas, enzimas e vitaminas (novo)** | estrutura e função · desnaturação · enzimas e gráficos · vitaminas e nutrição | bioquimica (parte) | 65 | a fazer |
+| 8 | **Proteínas, enzimas e vitaminas (novo)** | estrutura e função · desnaturação · enzimas e gráficos · vitaminas e nutrição | bioquimica (parte) | 65 (mais 6 do ENEM) | feito, a conferir |
 | 9 | **Membrana e transporte** | estrutura · difusão · osmose em célula animal e vegetal · transporte ativo e em massa | membrana | 60 | a fazer |
 | 10 | **Organelas** | tipos de célula · organelas e funções · caminho da secreção · núcleo | organelas | 45 | a fazer |
 | 11 | **Respiração celular e fermentação** | ATP · glicólise e Krebs · cadeia respiratória · fermentações | metabolismo-energetico | 65 | a fazer |
