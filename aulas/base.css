@@ -857,3 +857,4 @@ button.au-gen-base:hover { outline: 2px solid var(--texto); outline-offset: 1px;
 .cr-seres button.feito { border-color: var(--certo); }
 .cr-fig { width: 100%; max-width: 460px; display: block; margin: 0 auto; }
 .au-bloco > :is(ul, ol, .au-rolar, .cr-porque) + p, .au-bloco > p + .cr-porque { margin-top: 12px; }
+.cr-enunciado img { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; border-radius: 10px; background: #fff; }
