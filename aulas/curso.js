@@ -139,11 +139,12 @@ window.cursoMM = {
   // Mostra dentro da resolução a simulação do capítulo, já no ponto da questão, sem tirar o aluno da lista.
   simNaResolucao(caixa, id, q) {
     const c = this.cursos[id], [nome, ponto] = q.sim || [], molde = document.createElement('template');
-    molde.innerHTML = c.paginas?.[q.cap] || '';
+    const cap = nome ? [q.cap, ...Object.keys(c.paginas)].find(k => c.paginas[k]?.includes(`data-sim="${nome}"`)) : q.cap;
+    molde.innerHTML = c.paginas?.[cap] || '';
     const sim = molde.content.querySelector(nome ? `[data-sim="${nome}"]` : '.cr-sim');
-    if (!sim || !c.capitulos[q.cap]) return false;
+    if (!sim || !c.capitulos[cap]) return false;
     caixa.replaceChildren(sim);
-    const parar = c.capitulos[q.cap](caixa, ponto);
+    const parar = c.capitulos[cap](caixa, ponto);
     this.pararCap = typeof parar === 'function' ? parar : null;
     return true;
   },
@@ -341,6 +342,39 @@ window.cursoMM = {
     const some = el => por(el, { o: 0 });
     const br = (n, c = 2) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: c });
     return { ator, por, N, COR, barra, largura, grade, pinta, texto, some, br };
+  },
+
+  // Peças de texto, botões e questões que os cursos completos dividem.
+  pecas() {
+    const { COR, br } = this.kit();
+    const botoes = (nome, lista) => `<div class="au-atalhos" role="group" aria-label="${nome}">${lista.map(([v, t]) => `<button type="button" data-${nome}="${v}">${t}</button>`).join('')}</div>`;
+    const bloco = titulo => h => `<section class="au-bloco"><h2>${titulo}</h2>${h}</section>`;
+    return {
+      COR, botoes, bloco,
+      br: (n, c) => br(n, c).replace(/\./g, '\u00a0'),
+      $: (raiz, id) => raiz.querySelector('#' + id),
+      perg: (txt, alts, certa, porque) => `<div class="au-pergunta" data-certa="${certa}" data-porque="${porque.replace(/"/g, '&quot;')}"><p>${txt}</p>${alts.map(a => `<button type="button" class="au-alt">${a}</button>`).join('')}<div class="au-retorno" aria-live="polite"></div></div>`,
+      lembra: bloco('Antes de começar, sem olhar'),
+      confira: bloco('Confira se entendeu'),
+      porque: (p, r) => `<details class="cr-porque"><summary>${p}</summary><p>${r}</p></details>`,
+      lista: itens => `<ul class="au-pegadinhas">${itens.map(x => `<li>${x}</li>`).join('')}</ul>`,
+      passos: itens => `<ol class="au-passos">${itens.map(x => `<li>${x}</li>`).join('')}</ol>`,
+      tabela: linhas => `<div class="au-rolar"><table class="au-tabela">${linhas.map((l, i) => `<tr>${l.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`,
+      ctl: (id, rot, min, max, v, passo = 1) => `<div class="au-controle"><label for="${id}">${rot}</label><input id="${id}" type="range" min="${min}" max="${max}" step="${passo}" value="${v}"><output id="${id}-o">${v}</output></div>`,
+      trio: ids => `<div class="cr-trio">${ids.map(([id, rot]) => `<div><small>${rot}</small><span class="cr-num" id="${id}" style="font-size:20px"></span></div>`).join('')}</div>`,
+      recado: id => `<div class="au-recado" id="${id}" aria-live="polite"></div>`,
+      ideia: h => `<p class="cr-ideia"><b>Ideia-chave:</b> ${h}</p>`,
+      sim: (nome, titulo, pista, h) => `<section class="cr-sim" data-sim="${nome}" aria-label="${titulo}"><h3>${titulo}</h3><p class="pista">${pista}</p>${h}</section>`,
+      topo: (n, titulo, abre) => `<header><div class="au-trilha">Aprender · Capítulo ${n}</div><h1>${titulo}</h1><p class="au-abre">${abre}</p></header>`,
+      fig: (id, l, a, rot) => `<svg id="${id}" class="cr-fig" viewBox="0 0 ${l} ${a}" role="img" aria-label="${rot}"></svg>`,
+      escolher: (raiz, nome, valor) => raiz.querySelectorAll(`[data-${nome}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[nome] === String(valor)))),
+      // Texto de figura com estilo próprio, porque o CSS das aulas muda o tamanho do texto em SVG.
+      tx: (x, y, t, { s = 13, p = 600, cor = 'var(--texto)', a = 'start' } = {}) => `<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:${s}px;font-weight:${p};fill:${cor}">${t}</text>`,
+      ouvir: (raiz, tipo, f) => { raiz.addEventListener(tipo, f); return () => raiz.removeEventListener(tipo, f); },
+      // Questão própria: a certa vem primeiro (a lista embaralha); os erros seguem a ordem das outras quatro.
+      Q: (cap, sim, t, a, r, d, erros, armadilha) => ({ cap, sim, t, a, c: 0, r, d, e: Object.fromEntries(erros.map((x, k) => [k + 1, x])), armadilha }),
+      R: (cap, sim, d, q) => ({ ...q, cap, sim, d })
+    };
   },
 
   parar() {
