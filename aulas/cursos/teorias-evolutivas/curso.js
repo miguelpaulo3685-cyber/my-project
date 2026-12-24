@@ -97,7 +97,7 @@
       let t = p?.[1] || 'l';
       return ligar(raiz, ['g2-g'], g => {
         const H = [0, 1, 2, 3, 4, 5].map(k => t === 'l' ? 36 + g * 9 : 30 + g * 7 + k * 6), vivos = H.map((_, k) => t === 'l' || !g || k > 1), y = 130 - H[t === 'd' && g ? 2 : 0];
-        let s = `<path d="M4,176H336" stroke="var(--borda)" stroke-width="3"/><rect x="0" y="${y}" width="340" height="14" fill="${COR.verde}" fill-opacity=".35"/>` + tx(336, y - 4, 'folhas', { s: 11, a: 'end', cor: COR.verde });
+        let s = `<path d="M4,176H336" stroke="var(--borda)" stroke-width="3"/><rect x="0" y="${y}" width="340" height="14" fill="${COR.verde}" fill-opacity=".35"/>` + tx(4, y - 4, 'folhas', { s: 11, a: 'start', cor: COR.verde });
         s += H.map((h, k) => { const x = 26 + k * 52, c = vivos[k] ? '#c9971d' : COR.cinza; return `<g opacity="${vivos[k] ? 1 : .45}"><rect x="${x - 10}" y="140" width="26" height="14" rx="6" fill="${c}"/><path d="M${x - 6},152V175M${x + 11},152V175M${x + 12},144L${x + 18},${144 - h}l9,3" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>`; }).join('');
         $(raiz, 'g2-svg').innerHTML = s; escolher(raiz, 'teo', t);
         const V = H.filter((_, k) => vivos[k]), m = V.reduce((a, b) => a + b, 0) / V.length;

@@ -91,7 +91,7 @@ window.TRILHAS_MM = {
         ['microbiologia', 'Vírus, bactérias, protozoários e fungos', '🦠'], ['fungos', 'Fungos e algas', '🍄'], ['virus', 'Vírus', '🧬'], ['imunologia', 'Sistema imune', '🛡️'],
         ['vacinas-soros', 'Vacina ou soro?', '💉'], ['ists', 'ISTs', '🩺']] },
       { id: 'bio7', nome: 'Botânica, zoologia e biodiversidade', sobre: 'Os grandes grupos de seres vivos e suas adaptações.', teste: true, aulas: [
-        ['plantas-sem-flor', 'Plantas sem flor', '🌿'], ['botanica', 'Botânica', '🌳'], ['fisiologia-vegetal', 'Fisiologia das plantas', '🌱'], ['invertebrados', 'Invertebrados', '🦋'], ['zoologia', 'Zoologia', '🐸'], ['parasitologia', 'Verminoses e parasitas', '🪱'], ['protozooses', 'Doenças de protozoários', '🦟']] }
+        ['plantas-sem-flor', 'Plantas sem flor', '🌿'], ['botanica', 'Plantas com flor', '🌳'], ['fisiologia-vegetal', 'Fisiologia das plantas', '🌱'], ['invertebrados', 'Invertebrados', '🦋'], ['zoologia', 'Vertebrados', '🐸'], ['parasitologia', 'Verminoses', '🪱'], ['protozooses', 'Doenças de protozoários', '🦟']] }
     ] },
     quimica: { nome: 'Química', icone: '⚗️', modulos: [
       { id: 'qui1', nome: 'Química geral e estrutura da matéria', sobre: 'A base para entender propriedades e interações das substâncias.', teste: true, aulas: [

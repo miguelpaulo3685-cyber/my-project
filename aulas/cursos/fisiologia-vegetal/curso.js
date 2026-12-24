@@ -152,7 +152,7 @@
     c4(raiz, p) {
       return ligar(raiz, ['g4-d'], d => {
         const Rz = x => .5 + .34 * Math.exp(-Math.pow((x - .1) / .09, 2)) - .48 * (1 / (1 + Math.exp(-(x - .3) / .06))) - .28 * Math.exp(-Math.pow(x / .045, 2)) * .8, C = x => .5 + .42 * Math.exp(-Math.pow((x - .68) / .16, 2)) - .3 / (1 + Math.exp(-(x - .93) / .03)), x = d / 100, r = Rz(x) - .5, c = C(x) - .5, rot = v => v > .05 ? 'estimula' : v < -.05 ? 'freia' : 'igual';
-        $(raiz, 'g4-svg').innerHTML = eixos('dose', 'crescimento') + nivel(.5, COR.cinza, '') + tx(150, 88, 'sem hormônio', { s: 11, a: 'start', cor: 'var(--texto-fraco)' }) + linha(Rz, COR.amarelo) + linha(C, COR.verde) + ponto(x, Rz(x), COR.amarelo) + ponto(x, C(x), COR.verde) + legendas([['raiz', COR.amarelo], ['caule', COR.verde]]);
+        $(raiz, 'g4-svg').innerHTML = eixos('dose', 'crescimento') + nivel(.5, COR.cinza, '') + tx(222, 106, 'sem hormônio', { s: 11, a: 'start', cor: 'var(--texto-fraco)' }) + linha(Rz, COR.amarelo) + linha(C, COR.verde) + ponto(x, Rz(x), COR.amarelo) + ponto(x, C(x), COR.verde) + legendas([['raiz', COR.amarelo], ['caule', COR.verde]]);
         $(raiz, 'g4-r').textContent = rot(r); $(raiz, 'g4-c').textContent = rot(c); $(raiz, 'g4-u').textContent = r > .05 ? 'enraizar' : c > .05 ? 'alongar' : c < -.05 ? 'herbicida' : '-';
         $(raiz, 'g4-rec').innerHTML = r > .05 ? 'Dose <b>baixa</b>: ótima para a raiz; o caule mal percebe.' : c < -.05 ? 'Dose <b>muito alta</b>: freia os dois. É assim que age um tipo de herbicida.' : c > .05 && r < -.05 ? 'A mesma dose <b>estica o caule</b> e <b>freia a raiz</b>.' : 'Efeito pequeno nos dois.';
       }, p);

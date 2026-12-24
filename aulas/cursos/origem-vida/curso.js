@@ -125,7 +125,7 @@
         const x = v => 320 - v * 66, y = v => 120 - v * 4.2, i = EV.reduce((a, e, k) => t <= e[0] + 1e-9 ? k : a, 0);
         const cur = Array.from({ length: 46 }, (_, k) => 4.5 - k * 0.1).map(v => `${x(v)},${y(O(v))}`).join('L');
         let s = `<path d="M23,120H322" stroke="var(--texto-fraco)" stroke-width="1.5"/><path d="M${cur}" fill="none" stroke="${COR.azul}" stroke-width="3"/>` + tx(200, 40, 'oxigênio (%)', { s: 11, cor: COR.azul });
-        s += EV.map((e, k) => `<path d="M${x(e[0])},120v8" stroke="var(--texto-fraco)" stroke-width="1.5"/><text x="${x(e[0]) + (k === 5 ? 1 : k === 4 ? -4 : 0)}" y="${k === 4 ? 164 : 146}" font-size="16" text-anchor="middle" opacity="${k <= i ? 1 : .22}">${e[2]}</text>`).join('');
+        s += EV.map((e, k) => `<path d="M${x(e[0])},120v8" stroke="var(--texto-fraco)" stroke-width="1.5"/><text x="${x(e[0]) + (k === 5 ? 1 : k === 4 ? -4 : 0)}" y="${k === 4 ? 164 : 146}" style="font-size:16px" text-anchor="middle" opacity="${k <= i ? 1 : .22}">${e[2]}</text>`).join('');
         s += [4, 3, 2, 1].map(v => tx(x(v), 180, v, { s: 11, a: 'middle', cor: 'var(--texto-fraco)' })).join('') + `<path d="M${x(t)},16V128" stroke="${COR.amarelo}" stroke-width="2.5"/><circle cx="${x(t)}" cy="${y(O(t))}" r="5.5" fill="${COR.amarelo}"/>`;
         $(raiz, 'g3-svg').innerHTML = s;
         $(raiz, 'g3-o').textContent = O(t) === 0 ? 'quase 0' : br(O(t), O(t) < 10 ? 1 : 0) + '%'; $(raiz, 'g3-q').textContent = EV[i][1]; $(raiz, 'g3-p').textContent = Math.round((4.5 - t) / 4.5 * 100) + '%'; $(raiz, 'g3-rec').innerHTML = EV[i][3];
