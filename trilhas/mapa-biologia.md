@@ -77,7 +77,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 34 | **Bactérias** | estrutura e nutrição · reprodução · resistência a antibióticos · usos · doenças | microbiologia | 65 (mais 3 do ENEM) | feito, a conferir |
 | 35 | **Fungos e algas (novo)** | fungos e decomposição · fermentação e usos · doenças · algas e maré vermelha | microbiologia (parte) | 45 (mais 2 do ENEM) | feito, a conferir |
 | 36 | **Vírus (novo)** | estrutura · ciclos · HIV por etapas · gripe, dengue e outras viroses | microbiologia (parte) | 60 (mais 4 do ENEM) | feito, a conferir |
-| 37 | **Imunologia** | defesa inata · linfócitos e anticorpos · memória · alergia e autoimunidade | imunologia | 60 | a fazer |
+| 37 | **Imunologia** | defesa inata · linfócitos e anticorpos · memória · alergia e autoimunidade | imunologia | 60 (mais 3 do ENEM) | feito, a conferir |
 | 38 | **Vacinas e soros** | ativa e passiva · gráfico de anticorpos · cobertura vacinal | vacinas-soros | 50 | a fazer |
 | 39 | **ISTs** | causadas por vírus · causadas por bactérias e outros · prevenção | ists | 50 | a fazer |
 
