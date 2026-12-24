@@ -61,7 +61,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 
 | # | Curso | Capítulos previstos | Aula curta de hoje | Exercícios | Situação |
 |---|---|---|---|---|---|
-| 26 | **Digestão** | tubo e glândulas · enzimas e pH · absorção · hormônios e dietas | digestorio | 60 | a fazer |
+| 26 | **Digestão** | tubo e glândulas · enzimas e pH · absorção · hormônios e dietas | digestorio | 60 (mais 3 do ENEM) | feito, a conferir |
 | 27 | **Respiração** | vias aéreas · trocas nos alvéolos · transporte de gases · controle e doenças · respiração nos animais | respiratorio-circulatorio | 55 | a fazer |
 | 28 | **Circulação e sangue (novo)** | coração · vasos e pressão · sangue e coagulação · infarto e prevenção · circulação nos animais | respiratorio-circulatorio (parte) | 70 | a fazer |
 | 29 | **Rins e excreção** | excretas nos animais · néfron e urina · controle da água · doenças e diálise | excretor-endocrino | 55 | a fazer |
