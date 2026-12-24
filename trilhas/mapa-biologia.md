@@ -51,7 +51,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 
 | # | Curso | Capítulos previstos | Aula curta de hoje | Exercícios | Situação |
 |---|---|---|---|---|---|
-| 21 | **Origem da vida (novo)** | Redi e Pasteur · Oparin e Miller · primeiros seres e oxigênio · endossimbiose | nenhuma | 40 | a fazer |
+| 21 | **Origem da vida (novo)** | Redi e Pasteur · Oparin e Miller · primeiros seres e oxigênio · endossimbiose | nenhuma | 40 (mais 2 do ENEM) | feito, a conferir |
 | 22 | **Teorias evolutivas** | evidências · Lamarck · Darwin · homologia e analogia | teorias-evolutivas | 60 | a fazer |
 | 23 | **Neodarwinismo e populações** | mutação e recombinação · tipos de seleção · deriva · Hardy-Weinberg | neodarwinismo | 60 | a fazer |
 | 24 | **Especiação** | isolamento · tipos de especiação · irradiação e convergência | especiacao | 40 | a fazer |
