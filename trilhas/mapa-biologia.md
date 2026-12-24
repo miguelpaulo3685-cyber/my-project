@@ -86,7 +86,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | # | Curso | Capítulos previstos | Aula curta de hoje | Exercícios | Situação |
 |---|---|---|---|---|---|
 | 40 | **Plantas sem flor (novo)** | conquista da terra · musgos · samambaias · pinheiros · comparar os ciclos | botanica (parte) | 55 (mais 1 do ENEM) | feito, a conferir |
-| 41 | **Flor, fruto e órgãos** | flor e polinização · fruto e semente · dispersão · raiz, caule e folha | botanica | 70 | a fazer |
+| 41 | **Flor, fruto e órgãos** | flor e polinização · fruto e semente · dispersão · raiz, caule e folha | botanica | 70 (mais 3 do ENEM) | feito, a conferir |
 | 42 | **Fisiologia das plantas (novo)** | tecidos · subida e descida da seiva · estômatos · hormônios · movimentos e floração | botanica (parte) | 65 | a fazer |
 | 43 | **Invertebrados** | poríferos e cnidários · vermes · moluscos e equinodermos · artrópodes | zoologia | 55 | a fazer |
 | 44 | **Vertebrados (novo)** | cordados · peixes e anfíbios · répteis e aves · mamíferos · adaptações à terra | zoologia (parte) | 50 | a fazer |
