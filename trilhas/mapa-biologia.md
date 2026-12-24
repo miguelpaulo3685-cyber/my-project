@@ -55,7 +55,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 22 | **Teorias evolutivas** | evidências · Lamarck · Darwin · homologia e analogia | teorias-evolutivas | 60 (mais 6 do ENEM) | feito, a conferir |
 | 23 | **Neodarwinismo e populações** | mutação e recombinação · tipos de seleção · deriva · Hardy-Weinberg | neodarwinismo | 60 (mais 4 do ENEM) | feito, a conferir |
 | 24 | **Especiação** | isolamento · tipos de especiação · irradiação e convergência | especiacao | 40 (mais 3 do ENEM) | feito, a conferir |
-| 25 | **Classificação e filogenia** | nomenclatura · reinos e domínios · ler cladogramas | filogenia | 45 | a fazer |
+| 25 | **Classificação e filogenia** | nomenclatura · reinos e domínios · ler cladogramas | filogenia | 45 (mais 1 do ENEM) | feito, a conferir |
 
 ## Corpo humano
 
