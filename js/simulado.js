@@ -6,7 +6,7 @@ const DIAS_SIM = {
 };
 const AREA_DA_DISCIPLINA = { 'linguagens': 'linguagens', 'ciencias-humanas': 'humanas', 'ciencias-natureza': 'natureza', 'matematica': 'matematica' };
 const AVISOS_SIM = [60, 30, 15, 5];
-const ANULADAS_SIM = { 2009: { 1: [101] }, 2024: { 2: [129] }, 2025: { 2: [123, 132, 174] } };
+const ANULADAS_SIM = { 2009: { 1: [101] }, 2018: { 2: [163] }, 2020: { 2: [135, 157] }, 2021: { 2: [138] }, 2022: { 2: [157] }, 2023: { 2: [164] }, 2024: { 2: [129] }, 2025: { 2: [123, 132, 174] } };
 const anuladasDoDia = (ano, dia) => ((ANULADAS_SIM[ano] || {})[dia]) || [];
 const anuladasDoAno = ano => [...anuladasDoDia(ano, 1), ...anuladasDoDia(ano, 2)];
 function textoQuestoesDoDia(ano, dia, n) {
@@ -20,7 +20,7 @@ function avisoAnuladas(ano) {
   if (!lista.length) return '';
   const nums = lista.map(n => `${n}`).join(', ').replace(/, (\d+)$/, ' e $1');
   return `<div class="aviso-anuladas" role="note"><b>ℹ️ ${lista.length === 1 ? 'Falta 1 questão' : `Faltam ${lista.length} questões`}, e está certo assim.</b>
-    O INEP anulou ${lista.length === 1 ? 'a questão' : 'as questões'} ${nums} do ENEM ${ano} (depois da prova, viu que não ${lista.length === 1 ? 'tinha' : 'tinham'} uma resposta certa).
+    O INEP anulou ${lista.length === 1 ? 'a questão' : 'as questões'} ${nums} do ENEM ${ano} (depois da prova, achou um problema ${lista.length === 1 ? 'nela' : 'nelas'}).
     Questão anulada não vale ponto para ninguém, então ela fica fora do simulado. A prova não está incompleta.</div>`;
 }
 
