@@ -89,7 +89,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 41 | **Flor, fruto e órgãos** | flor e polinização · fruto e semente · dispersão · raiz, caule e folha | botanica | 70 (mais 3 do ENEM) | feito, a conferir |
 | 42 | **Fisiologia das plantas (novo)** | tecidos · subida e descida da seiva · estômatos · hormônios · movimentos e floração | botanica (parte) | 65 (mais 5 do ENEM) | feito, a conferir |
 | 43 | **Invertebrados (novo)** | poríferos e cnidários · vermes · moluscos e equinodermos · artrópodes | nenhuma | 55 (mais 3 do ENEM) | feito, a conferir |
-| 44 | **Vertebrados** | cordados · peixes e anfíbios · répteis e aves · mamíferos · adaptações à terra | zoologia | 50 | a fazer |
+| 44 | **Vertebrados** | cordados · peixes e anfíbios · répteis e aves · mamíferos · adaptações à terra | zoologia | 50 (mais 6 do ENEM) | feito, a conferir |
 | 45 | **Verminoses** | teníase e cisticercose · esquistossomose · lombriga e amarelão · outras verminoses · saneamento | parasitologia | 65 | a fazer |
 | 46 | **Protozooses (novo)** | Chagas · malária · leishmanioses · amebíase, giardíase e toxoplasmose | parasitologia (parte) | 65 | a fazer |
 
