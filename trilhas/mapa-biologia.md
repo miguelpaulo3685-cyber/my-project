@@ -79,7 +79,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 36 | **Vírus (novo)** | estrutura · ciclos · HIV por etapas · gripe, dengue e outras viroses | microbiologia (parte) | 60 (mais 4 do ENEM) | feito, a conferir |
 | 37 | **Imunologia** | defesa inata · linfócitos e anticorpos · memória · alergia e autoimunidade | imunologia | 60 (mais 3 do ENEM) | feito, a conferir |
 | 38 | **Vacinas e soros** | ativa e passiva · gráfico de anticorpos · cobertura vacinal | vacinas-soros | 50 (mais 7 do ENEM) | feito, a conferir |
-| 39 | **ISTs** | causadas por vírus · causadas por bactérias e outros · prevenção | ists | 50 | a fazer |
+| 39 | **ISTs** | causadas por vírus · causadas por bactérias e outros · prevenção | ists | 50 (mais 2 do ENEM) | feito, a conferir |
 
 ## Plantas e animais
 
