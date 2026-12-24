@@ -40,7 +40,7 @@ module.exports = [
   {
     // O curso usa funções do index.html, que já estão na página quando ele é carregado.
     files: ['aulas/curso.js'],
-    languageOptions: { globals: { lerTrilha: 'readonly', salvarTrilha: 'readonly', usuarioLogado: 'readonly', cursoNaBase: 'writable', abrirAula: 'readonly', mostrarXp: 'readonly' } }
+    languageOptions: { globals: { lerTrilha: 'readonly', salvarTrilha: 'readonly', usuarioLogado: 'readonly', cursoNaBase: 'writable', abrirAula: 'readonly', mostrarXp: 'readonly', ler: 'readonly', guardar: 'readonly', abrirConta: 'readonly', abrirPerguntar: 'readonly', desenharAreasPerguntar: 'readonly', areaNovaPergunta: 'writable' } }
   },
   // Os arquivos de js/ dividem o mesmo escopo global na página: cada um enxerga o que os outros declaram.
   ...arquivosDoSite.map(arquivo => ({

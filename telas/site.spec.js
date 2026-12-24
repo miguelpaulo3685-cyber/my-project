@@ -131,6 +131,48 @@ test('cursos: todas as etapas de todos os cursos completos abrem sem erro', asyn
   expect(falhas).toEqual([]);
 });
 
+test('cursos: dicas em degraus, simulação no erro e revisão em 1, 3 e 7 dias', async ({ page }) => {
+  const erros = await preparar(page);
+  await entrarSemConta(page);
+  await fecharBoasVindas(page);
+  await page.evaluate(() => indiceTrilhas());
+  await page.evaluate(() => abrirAula('cadeias-alimentares'));
+  await page.locator('.cr-etapa', { hasText: 'Nível 1' }).first().tap();
+  for (let i = 0; i < 4; i++) await page.locator('[data-dica]').tap();
+  await expect(page.locator('.cr-dicas li')).toHaveCount(4);
+  await expect(page.locator('[data-dica]')).toHaveCount(0);
+  // Acertar com a resposta à vista não conta como acerto: a questão volta na revisão.
+  const letra = (await page.locator('.cr-dicas li').last().textContent()).match(/letra ([A-E])/)[1];
+  await page.locator('.cr-alt').nth('ABCDE'.indexOf(letra)).tap();
+  await expect(page.locator('.cr-quiz-topo')).toContainText('0 acertos');
+  await page.locator('[data-ver-sim]').tap();
+  await expect(page.locator('.cr-sim-aqui .cr-sim')).toBeVisible();
+  const revisao = await page.evaluate(() => {
+    const id = 'cadeias-alimentares', hoje = cursoMM.diaDaqui(0), dias = [];
+    const ref = Object.keys(cursoMM.lerGuardado('erros')[id])[0];
+    const em = () => cursoMM.lerGuardado('erros')[id][ref];
+    dias.push(Math.round((em().em - hoje) / 864e5));
+    for (let k = 0; k < 3; k++) { cursoMM.anotar(id, ref, true, true); if (em()) dias.push(Math.round((em().em - hoje) / 864e5)); }
+    const saiu = !em();
+    cursoMM.guardarNo('erros', { [id]: { [ref]: { p: 0, em: hoje } } });
+    cursoMM.abrir(id);
+    return { dias, saiu };
+  });
+  expect(revisao).toEqual({ dias: [1, 3, 7], saiu: true });
+  await page.getByRole('button', { name: 'Revisar agora' }).tap();
+  await page.locator('.cr-alt').first().tap();
+  await page.locator('.cr-proxima').tap();
+  await expect(page.locator('.cr-resultado')).toBeVisible();
+  // Sem terminar a lista, ela volta do ponto em que a pessoa parou.
+  await page.evaluate(() => cursoMM.etapa('cadeias-alimentares', 'n1'));
+  await expect(page.locator('.cr-quiz-topo')).toContainText('Questão 2 de 12');
+  // A dúvida vai para a Comunidade já com o enunciado, e só é publicada se a pessoa enviar.
+  await page.evaluate(() => { usuarioLogado = { id: 1, username: 'teste' }; cursoMM.perguntarNaComunidade('cadeias-alimentares', cursoMM.cursos['cadeias-alimentares'].banco['n1.0']); });
+  await expect(page.locator('#titulo-pergunta')).toHaveValue(/Dúvida em Cadeias alimentares/);
+  await expect(page.locator('#texto-pergunta')).toHaveValue(/couves/);
+  expect(erros).toEqual([]);
+});
+
 test('reels: toca, pausa com a capa por cima e a lixeira só aparece no reel da pessoa', async ({ page }) => {
   const erros = await preparar(page);
   await entrarSemConta(page);

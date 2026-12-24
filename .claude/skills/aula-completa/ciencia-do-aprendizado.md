@@ -15,8 +15,8 @@ classificou a prática com testes como uma das duas técnicas de "alta utilidade
 Revisar em dias diferentes fixa muito mais do que estudar tudo de uma vez. Cepeda e colegas (2006, revisão de
 centenas de experimentos); Dunlosky e colegas (2013), a outra técnica de "alta utilidade".
 **No curso:** perguntas de capítulos anteriores reaparecem nos seguintes e na revisão final. O texto do fim do curso
-sugere refazer o teste final depois de alguns dias. (Revisão espaçada automática dos erros é uma função do site
-que ainda não existe: anotar a ideia, não prometer ao aluno.)
+sugere refazer o teste final depois de alguns dias. A revisão espaçada já é automática: a questão errada volta em 1, 3 e
+7 dias, na tela do próprio curso.
 
 ### 3. Misturar tipos de problema (intercalação)
 Fazer exercícios misturados obriga o aluno a reconhecer qual método usar, que é o que a prova cobra.

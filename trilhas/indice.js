@@ -1,13 +1,13 @@
 window.TRILHAS_MM = {
   prontas: ['soma', 'subtracao', 'multiplicacao', 'divisao', 'fracoes', 'contas-fracoes', 'decimais', 'potencia',
     'razao', 'proporcao', 'regra-de-tres', 'porcentagem', 'juros', 'graficos', 'medias', 'fotossintese',
-    'cadeias-alimentares', 'relacoes-ecologicas', 'ciclos-biogeoquimicos', 'impactos-ambientais',
+    'cadeias-alimentares', 'relacoes-ecologicas', 'populacoes-sucessao', 'ciclos-biogeoquimicos', 'impactos-ambientais', 'biomas',
     'radiciacao', 'divisores', 'unidades', 'combinatoria', 'probabilidade',
     'atomo', 'tabela-periodica', 'ligacoes', 'forcas-intermoleculares',
     'quimica-ambiental', 'tratamento-agua', 'combustiveis', 'radioatividade',
-    'bioquimica', 'membrana', 'organelas', 'metabolismo-energetico',
+    'bioquimica', 'proteinas-enzimas', 'membrana', 'organelas', 'metabolismo-energetico',
     'equacoes', 'sistemas', 'funcoes', 'funcao-afim', 'funcao-quadratica', 'exponencial-log',
-    'sintese-proteica', 'mendel', 'sangue-heranca', 'biotecnologia',
+    'sintese-proteica', 'mendel', 'segunda-lei', 'sangue-heranca', 'heranca-sexo', 'mutacoes', 'biotecnologia',
     'angulos-tales', 'triangulos', 'poligonos', 'areas',
     'velocidade-media', 'cinematica', 'queda-livre', 'movimento-circular',
     'leis-newton', 'atrito', 'gravitacao',
@@ -18,10 +18,10 @@ window.TRILHAS_MM = {
     'circuitos', 'consumo-energia', 'magnetismo',
     'projecoes', 'solidos', 'solidos-3d', 'capacidade',
     'pa-pg', 'trigonometria', 'ciclo-trigonometrico',
-    'teorias-evolutivas', 'neodarwinismo', 'especiacao', 'filogenia',
-    'digestorio', 'respiratorio-circulatorio', 'excretor-endocrino', 'nervoso',
-    'microbiologia', 'imunologia', 'vacinas-soros', 'ists',
-    'botanica', 'zoologia', 'parasitologia',
+    'origem-vida', 'teorias-evolutivas', 'neodarwinismo', 'especiacao', 'filogenia',
+    'digestorio', 'respiratorio-circulatorio', 'circulacao', 'excretor-endocrino', 'hormonios', 'nervoso',
+    'microbiologia', 'fungos', 'virus', 'imunologia', 'vacinas-soros', 'ists',
+    'plantas-sem-flor', 'botanica', 'fisiologia-vegetal', 'invertebrados', 'zoologia', 'parasitologia', 'protozooses',
     'mol', 'estequiometria', 'concentracao', 'diluicao',
     'termoquimica', 'cinetica', 'equilibrio', 'ph',
     'oxirreducao', 'pilhas', 'eletrolise', 'corrosao',
@@ -32,7 +32,7 @@ window.TRILHAS_MM = {
     'republica-velha', 'era-vargas', 'republica-1945-1964', 'golpe-64', 'ditadura-repressao', 'redemocratizacao',
     'grecia', 'roma', 'feudalismo', 'igreja-medieval', 'renascimento-reforma', 'absolutismo-iluminismo',
     'revolucao-francesa', 'revolucao-industrial', 'primeira-guerra', 'totalitarismos', 'segunda-guerra', 'guerra-fria',
-    'separacao-misturas', 'funcoes-inorganicas', 'propriedades-coligativas', 'divisao-celular', 'reproducao-embriologia', 'alavancas-torque', 'eletrostatica', 'ondas-eletromagneticas',
+    'separacao-misturas', 'funcoes-inorganicas', 'propriedades-coligativas', 'divisao-celular', 'reproducao-embriologia', 'tecidos', 'alavancas-torque', 'eletrostatica', 'ondas-eletromagneticas',
     'grandes-navegacoes', 'imperialismo', 'america-pre-colombiana', 'colonizacao-america', 'independencias-america', 'africa-reinos', 'descolonizacao',
     'escala-mapas', 'coordenadas-fusos', 'projecoes-cartograficas', 'sensoriamento', 'estrutura-terra', 'relevo-brasileiro', 'solos-erosao', 'recursos-minerais',
     'clima-fatores', 'climas-brasil', 'fenomenos-climaticos', 'hidrografia', 'biomas-brasil', 'desmatamento', 'aquecimento-global', 'sustentabilidade', 'populacao-brasil', 'migracoes', 'urbanizacao', 'problemas-urbanos', 'espaco-agrario', 'industria-brasil', 'energia', 'transportes', 'globalizacao', 'blocos-economicos', 'geopolitica', 'desigualdade-mundial',
@@ -46,7 +46,7 @@ window.TRILHAS_MM = {
     'pontuacao-redacao',
     'tecnologias-informacao'],
   fundo: [],
-  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 8, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8, circuitos: 10, calorimetria: 11, 'consumo-energia': 10, 'ondas-som': 11, pressao: 11, 'trabalho-energia': 11, termodinamica: 10, 'velocidade-media': 11, 'leis-newton': 11 },
+  cursos: { porcentagem: 12, razao: 10, proporcao: 10, 'regra-de-tres': 10, juros: 10, soma: 8, subtracao: 8, multiplicacao: 8, divisao: 8, fracoes: 8, 'contas-fracoes': 9, decimais: 8, potencia: 9, radiciacao: 8, divisores: 10, unidades: 10, equacoes: 10, sistemas: 8, funcoes: 9, 'funcao-afim': 9, 'funcao-quadratica': 9, 'exponencial-log': 9, graficos: 8, medias: 9, combinatoria: 10, probabilidade: 9, 'angulos-tales': 8, triangulos: 9, poligonos: 9, areas: 9, projecoes: 8, solidos: 9, 'solidos-3d': 8, capacidade: 9, 'pa-pg': 9, trigonometria: 8, 'ciclo-trigonometrico': 8, circuitos: 10, calorimetria: 11, 'consumo-energia': 10, 'ondas-som': 11, pressao: 11, 'trabalho-energia': 11, termodinamica: 10, 'velocidade-media': 11, 'leis-newton': 11, 'cadeias-alimentares': 15, 'relacoes-ecologicas': 14, 'populacoes-sucessao': 14, 'ciclos-biogeoquimicos': 14, 'impactos-ambientais': 15, 'biomas': 15, bioquimica: 14, 'proteinas-enzimas': 14, membrana: 14, organelas: 14, 'metabolismo-energetico': 14, fotossintese: 14, 'divisao-celular': 15, 'sintese-proteica': 14, mendel: 14, 'segunda-lei': 14, 'sangue-heranca': 14, 'heranca-sexo': 14, mutacoes: 13, biotecnologia: 14, 'origem-vida': 14, 'teorias-evolutivas': 14, neodarwinismo: 14, especiacao: 13, filogenia: 13, digestorio: 14, 'respiratorio-circulatorio': 15, circulacao: 15, 'excretor-endocrino': 14, hormonios: 14, nervoso: 14, 'reproducao-embriologia': 15, tecidos: 14, microbiologia: 15, fungos: 14, virus: 14, imunologia: 14, 'vacinas-soros': 13, ists: 13, 'plantas-sem-flor': 15, botanica: 14, 'fisiologia-vegetal': 15, invertebrados: 14, zoologia: 15, parasitologia: 15, protozooses: 14 },
   materias: {
     matematica: { nome: 'Matemática', icone: '🧮', modulos: [
       { id: 'mat1', nome: 'Matemática básica e aritmética', sobre: 'A base de tudo: destrava o resto da matéria e garante as questões fáceis, que mais pesam na TRI.', teste: true, aulas: [
@@ -73,25 +73,25 @@ window.TRILHAS_MM = {
     ] },
     biologia: { nome: 'Biologia', icone: '🌱', modulos: [
       { id: 'bio1', nome: 'Ecologia e impactos ambientais', sobre: 'O tópico mais cobrado: cerca de 30% das questões de Biologia.', teste: true, aulas: [
-        ['cadeias-alimentares', 'Cadeias, teias e pirâmides', '🦗'], ['relacoes-ecologicas', 'Relações ecológicas', '🤝'],
-        ['ciclos-biogeoquimicos', 'Ciclos da água, carbono e nitrogênio', '♻️'], ['impactos-ambientais', 'Impactos ambientais', '🌡️']] },
+        ['cadeias-alimentares', 'Cadeias, teias e pirâmides', '🦗'], ['relacoes-ecologicas', 'Relações ecológicas', '🤝'], ['populacoes-sucessao', 'Populações e sucessão', '📈'],
+        ['ciclos-biogeoquimicos', 'Ciclos da água, carbono e nitrogênio', '♻️'], ['impactos-ambientais', 'Impactos ambientais', '🌡️'], ['biomas', 'Biomas', '🏞️']] },
       { id: 'bio2', nome: 'Citologia e bioquímica celular', sobre: 'A base estrutural e energética dos seres vivos.', teste: true, aulas: [
-        ['bioquimica', 'Água, sais e moléculas da vida', '🧪'], ['membrana', 'Membrana e transportes', '🫧'], ['organelas', 'Organelas', '🏭'],
+        ['bioquimica', 'Água, sais e moléculas da vida', '🧪'], ['proteinas-enzimas', 'Proteínas e enzimas', '🥚'], ['membrana', 'Membrana e transportes', '🫧'], ['organelas', 'Organelas', '🏭'],
         ['metabolismo-energetico', 'Respiração e fermentação', '⚡'], ['fotossintese', 'Fotossíntese', '🌿'], ['divisao-celular', 'Mitose e meiose', '🧫']] },
       { id: 'bio3', nome: 'Genética e biologia molecular', sobre: 'Raciocínio lógico, heredogramas e código genético.', teste: true, aulas: [
-        ['sintese-proteica', 'DNA, RNA e síntese de proteínas', '🧬'], ['mendel', 'Leis de Mendel', '🫛'],
-        ['sangue-heranca', 'Sangue (ABO e Rh) e herança ligada ao sexo', '🩸'], ['biotecnologia', 'Biotecnologia', '🔬']] },
+        ['sintese-proteica', 'DNA, RNA e síntese de proteínas', '🧬'], ['mendel', 'Leis de Mendel', '🫛'], ['segunda-lei', 'Segunda lei e interações', '🎛️'],
+        ['sangue-heranca', 'Sangue (ABO e Rh) e herança ligada ao sexo', '🩸'], ['heranca-sexo', 'Herança ligada ao sexo', '🚻'], ['mutacoes', 'Mutações e cromossomos', '⚠️'], ['biotecnologia', 'Biotecnologia', '🔬']] },
       { id: 'bio4', nome: 'Evolução e filogenia', sobre: 'Como as espécies mudam e como ler árvores evolutivas.', teste: true, aulas: [
-        ['teorias-evolutivas', 'Lamarck e Darwin', '🦒'], ['neodarwinismo', 'Teoria sintética da evolução', '🧩'],
+        ['origem-vida', 'Origem da vida', '🌋'], ['teorias-evolutivas', 'Lamarck e Darwin', '🦒'], ['neodarwinismo', 'Teoria sintética da evolução', '🧩'],
         ['especiacao', 'Especiação e órgãos homólogos', '🐦'], ['filogenia', 'Cladogramas', '🌳']] },
       { id: 'bio5', nome: 'Fisiologia humana', sobre: 'Como o corpo mantém o equilíbrio interno.', teste: true, aulas: [
-        ['digestorio', 'Digestão e nutrição', '🍎'], ['respiratorio-circulatorio', 'Respiração e circulação', '🫀'],
-        ['excretor-endocrino', 'Rins e hormônios', '🧫'], ['nervoso', 'Sistema nervoso e sentidos', '🧠'], ['reproducao-embriologia', 'Reprodução e embriologia', '👶']] },
+        ['digestorio', 'Digestão e nutrição', '🍎'], ['respiratorio-circulatorio', 'Respiração e circulação', '🫀'], ['circulacao', 'Coração, vasos e sangue', '🩸'],
+        ['excretor-endocrino', 'Rins e hormônios', '🧫'], ['hormonios', 'Hormônios e glândulas', '🧪'], ['nervoso', 'Sistema nervoso e sentidos', '🧠'], ['reproducao-embriologia', 'Reprodução e embriologia', '👶'], ['tecidos', 'Tecidos, pele e músculos', '💪']] },
       { id: 'bio6', nome: 'Saúde, imunologia e microbiologia', sobre: 'Doenças, prevenção e defesa do organismo.', teste: true, aulas: [
-        ['microbiologia', 'Vírus, bactérias, protozoários e fungos', '🦠'], ['imunologia', 'Sistema imune', '🛡️'],
+        ['microbiologia', 'Vírus, bactérias, protozoários e fungos', '🦠'], ['fungos', 'Fungos e algas', '🍄'], ['virus', 'Vírus', '🧬'], ['imunologia', 'Sistema imune', '🛡️'],
         ['vacinas-soros', 'Vacina ou soro?', '💉'], ['ists', 'ISTs', '🩺']] },
       { id: 'bio7', nome: 'Botânica, zoologia e biodiversidade', sobre: 'Os grandes grupos de seres vivos e suas adaptações.', teste: true, aulas: [
-        ['botanica', 'Botânica', '🌳'], ['zoologia', 'Zoologia', '🐸'], ['parasitologia', 'Verminoses e parasitas', '🪱']] }
+        ['plantas-sem-flor', 'Plantas sem flor', '🌿'], ['botanica', 'Plantas com flor', '🌳'], ['fisiologia-vegetal', 'Fisiologia das plantas', '🌱'], ['invertebrados', 'Invertebrados', '🦋'], ['zoologia', 'Vertebrados', '🐸'], ['parasitologia', 'Verminoses', '🪱'], ['protozooses', 'Doenças de protozoários', '🦟']] }
     ] },
     quimica: { nome: 'Química', icone: '⚗️', modulos: [
       { id: 'qui1', nome: 'Química geral e estrutura da matéria', sobre: 'A base para entender propriedades e interações das substâncias.', teste: true, aulas: [
