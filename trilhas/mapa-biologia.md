@@ -63,7 +63,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 |---|---|---|---|---|---|
 | 26 | **Digestão** | tubo e glândulas · enzimas e pH · absorção · hormônios e dietas | digestorio | 60 (mais 3 do ENEM) | feito, a conferir |
 | 27 | **Respiração** | vias aéreas · trocas nos alvéolos · transporte de gases · controle e doenças · respiração nos animais | respiratorio-circulatorio | 55 (mais 1 do ENEM) | feito, a conferir |
-| 28 | **Circulação e sangue (novo)** | coração · vasos e pressão · sangue e coagulação · infarto e prevenção · circulação nos animais | respiratorio-circulatorio (parte) | 70 | a fazer |
+| 28 | **Circulação e sangue (novo)** | coração · vasos e pressão · sangue e coagulação · infarto e prevenção · circulação nos animais | respiratorio-circulatorio (parte) | 70 (mais 4 do ENEM) | feito, a conferir |
 | 29 | **Rins e excreção** | excretas nos animais · néfron e urina · controle da água · doenças e diálise | excretor-endocrino | 55 | a fazer |
 | 30 | **Hormônios (novo)** | glândulas e feedback · hipófise e tireoide · glicemia e diabetes · suprarrenais e cálcio | excretor-endocrino (parte) | 60 | a fazer |
 | 31 | **Sistema nervoso e sentidos** | neurônio e impulso · sinapse · organização e reflexo · sentidos | nervoso | 65 | a fazer |
