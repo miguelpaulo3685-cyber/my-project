@@ -75,7 +75,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | # | Curso | Capítulos previstos | Aula curta de hoje | Exercícios | Situação |
 |---|---|---|---|---|---|
 | 34 | **Bactérias** | estrutura e nutrição · reprodução · resistência a antibióticos · usos · doenças | microbiologia | 65 (mais 3 do ENEM) | feito, a conferir |
-| 35 | **Fungos e algas (novo)** | fungos e decomposição · fermentação e usos · doenças · algas e maré vermelha | microbiologia (parte) | 45 | a fazer |
+| 35 | **Fungos e algas (novo)** | fungos e decomposição · fermentação e usos · doenças · algas e maré vermelha | microbiologia (parte) | 45 (mais 2 do ENEM) | feito, a conferir |
 | 36 | **Vírus (novo)** | estrutura · ciclos · HIV por etapas · gripe, dengue e outras viroses | microbiologia (parte) | 60 | a fazer |
 | 37 | **Imunologia** | defesa inata · linfócitos e anticorpos · memória · alergia e autoimunidade | imunologia | 60 | a fazer |
 | 38 | **Vacinas e soros** | ativa e passiva · gráfico de anticorpos · cobertura vacinal | vacinas-soros | 50 | a fazer |
