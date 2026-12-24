@@ -12,7 +12,7 @@ const correio = require('./email');
 const tri = require('./tri');
 const imagens = require('./imagens');
 const crescimento = require('./crescimento');
-const { numeroDaQuestao, ehDeLingua, foiAnulada, completarLinguas, pastasQueFaltam, semRepetir, questaoCompletaSql, PROVAS_DO_INEP } = require('./provas');
+const { numeroDaQuestao, ehDeLingua, foiAnulada, CORRECOES, corrigirPeloInep, completarLinguas, pastasQueFaltam, semRepetir, questaoCompletaSql, PROVAS_DO_INEP } = require('./provas');
 
 const ENEM_API = (process.env.ENEM_API_BASE || 'https://api.enem.dev').replace(/\/$/, '');
 
@@ -793,10 +793,12 @@ function areaPeloNumero(ano, numero) {
 const NOME_DA_LINGUA = { ingles: 'Inglês', espanhol: 'Espanhol' };
 
 function prepararQuestao(q) {
-  const alternativas = q.alternatives || [];
-  const correta = alternativas.findIndex(a => a.isCorrect);
-  if (correta === -1 || !q.title) return null;
+  const daFonte = q.alternatives || [];
+  const certaNaFonte = daFonte.findIndex(a => a.isCorrect);
+  if (certaNaFonte === -1 || !q.title) return null;
   const numero = numeroDaQuestao(q);
+  const { alternativas, correta } = corrigirPeloInep(q.year, numero,
+    daFonte.map(a => [a.text, a.file ? `![](${a.file})` : null].filter(Boolean).join('\n')), certaNaFonte);
   const lingua = q.language || null;
   return {
     disciplina: areaPeloNumero(q.year, numero) || q.discipline,
@@ -804,7 +806,7 @@ function prepararQuestao(q) {
     titulo_original: q.title,
     titulo: lingua ? `${q.title} (${NOME_DA_LINGUA[lingua] || lingua})` : q.title,
     contexto: [q.context, q.alternativesIntroduction].filter(Boolean).join('\n\n'),
-    alternativas: JSON.stringify(alternativas.map(a => [a.text, a.file ? `![](${a.file})` : null].filter(Boolean).join('\n'))),
+    alternativas: JSON.stringify(alternativas),
     correta,
     ano: q.year,
     imagem_url: q.files?.[0] || null,
@@ -995,9 +997,25 @@ async function aplicarTri() {
   return { casadas: casadas.length, numeradas: rows.length, reclassificadas: trocar.length, relatorio };
 }
 
+async function corrigirGabaritos() {
+  for (const chave of Object.keys(CORRECOES)) {
+    const [ano, numero] = chave.split(':').map(Number);
+    const { rows } = await pool.query('SELECT id, alternativas, correta FROM questoes WHERE ano = $1 AND numero = $2', [ano, numero]);
+    for (const q of rows) {
+      const antes = typeof q.alternativas === 'string' ? JSON.parse(q.alternativas) : q.alternativas;
+      const { alternativas, correta } = corrigirPeloInep(ano, numero, antes, q.correta);
+      if (correta === q.correta && JSON.stringify(alternativas) === JSON.stringify(antes)) continue;
+      await pool.query('UPDATE questoes SET alternativas = $1, correta = $2, updated_at = NOW() WHERE id = $3',
+        [JSON.stringify(alternativas), correta, q.id]);
+      console.log(`✅ ENEM ${ano}, questão ${numero}: resposta igual à do gabarito do INEP`);
+    }
+  }
+}
+
 async function prepararTri() {
   try {
     await preencherNumeros();
+    await corrigirGabaritos();
     diagnosticoTri.etapa = 'casando com o INEP';
     await aplicarTri();
     await corrigirAreas();

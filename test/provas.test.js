@@ -87,3 +87,21 @@ test('provas: o servidor e o simulado têm a mesma lista de anuladas pelo INEP',
   assert.deepStrictEqual(pares, doServidor);
   assert.ok(foiAnulada(2018, 163) && foiAnulada(2020, 135) && foiAnulada(2023, 164));
 });
+
+test('provas: as respostas corrigidas são as do gabarito oficial do INEP', () => {
+  const { CORRECOES } = require('../provas');
+  const itens = require('../tri').carregar();
+  for (const [chave, c] of Object.entries(CORRECOES)) {
+    const [ano, numero] = chave.split(':').map(Number);
+    const letras = new Set(itens.get(ano).filter(i => i.pos === numero && /azul/i.test(i.cor)).map(i => i.gab));
+    assert.ok(letras.has(c.correta), `ENEM ${ano}, questão ${numero}: ${[...letras]} no INEP`);
+  }
+});
+
+test('provas: a correção troca só o que está na lista', () => {
+  const { corrigirPeloInep } = require('../provas');
+  const alts = ['10 e 80.', '10 e 90.', '20 e 60.', '20 e 80.', '25 e 5'];
+  assert.deepStrictEqual(corrigirPeloInep(2021, 145, alts, 0), { alternativas: ['10 e 80.', '10 e 90.', '20 e 60.', '20 e 80.', '25 e 50.'], correta: 2 });
+  // Nesta, as figuras da fonte estão em outra ordem: a letra difere do INEP, mas o desenho é o certo.
+  assert.deepStrictEqual(corrigirPeloInep(2012, 165, alts, 4), { alternativas: alts, correta: 4 });
+});
