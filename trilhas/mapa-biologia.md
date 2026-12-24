@@ -66,7 +66,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 28 | **Circulação e sangue (novo)** | coração · vasos e pressão · sangue e coagulação · infarto e prevenção · circulação nos animais | respiratorio-circulatorio (parte) | 70 (mais 4 do ENEM) | feito, a conferir |
 | 29 | **Rins e excreção** | excretas nos animais · néfron e urina · controle da água · doenças e diálise | excretor-endocrino | 55 (mais 3 do ENEM) | feito, a conferir |
 | 30 | **Hormônios (novo)** | glândulas e feedback · hipófise e tireoide · glicemia e diabetes · suprarrenais e cálcio | excretor-endocrino (parte) | 60 (mais 2 do ENEM) | feito, a conferir |
-| 31 | **Sistema nervoso e sentidos** | neurônio e impulso · sinapse · organização e reflexo · sentidos | nervoso | 65 | a fazer |
+| 31 | **Sistema nervoso e sentidos** | neurônio e impulso · sinapse · organização e reflexo · sentidos | nervoso | 65 (mais 6 do ENEM) | feito, a conferir |
 | 32 | **Reprodução e embriologia** | sistemas genitais · ciclo menstrual · contracepção · fases do embrião · anexos | reproducao-embriologia | 75 | a fazer |
 | 33 | **Tecidos, pele e músculos (novo)** | epitelial e pele · conjuntivos · ossos · contração muscular | nenhuma | 45 | a fazer |
 
