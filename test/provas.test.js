@@ -77,3 +77,13 @@ test('2024 e 2025: anuladas, em revisão fora do sorteio e todas com 5 alternati
     assert.ok(!/\{fig/.test(q.contexto), `figura sem trocar em ${q.ano}-${q.numero}`);
   }
 });
+
+test('provas: o servidor e o simulado têm a mesma lista de anuladas pelo INEP', () => {
+  const texto = require('fs').readFileSync(require('path').join(__dirname, '../js/simulado.js'), 'utf8');
+  const lista = new Function(`return ${texto.match(/ANULADAS_SIM = (\{.*\});/)[1]}`)();
+  const pares = Object.entries(lista).flatMap(([ano, dias]) => Object.values(dias).flat().map(n => [Number(ano), n]));
+  const doServidor = [];
+  for (let ano = 2009; ano <= 2025; ano++) for (let n = 1; n <= 180; n++) if (foiAnulada(ano, n)) doServidor.push([ano, n]);
+  assert.deepStrictEqual(pares, doServidor);
+  assert.ok(foiAnulada(2018, 163) && foiAnulada(2020, 135) && foiAnulada(2023, 164));
+});

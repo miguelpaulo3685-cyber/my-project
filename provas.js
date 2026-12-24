@@ -7,7 +7,7 @@ function numeroDaQuestao(q) {
 
 const ehDeLingua = (ano, n) => (ano >= 2017 ? n <= 5 : ano >= 2010 && n >= 91 && n <= 95);
 
-const ANULADAS = new Set(['2009:101', '2024:129', '2025:123', '2025:132', '2025:174']);
+const ANULADAS = new Set(['2009:101', '2018:163', '2020:135', '2020:157', '2021:138', '2022:157', '2023:164', '2024:129', '2025:123', '2025:132', '2025:174']);
 const foiAnulada = (ano, n) => ANULADAS.has(`${ano}:${n}`);
 
 const PALAVRAS_DA_LINGUA = {

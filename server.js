@@ -1303,7 +1303,7 @@ app.get('/api/admin/revisao', exigirModerador, async (req, res) => {
     const { rows } = await pool.query(
       `SELECT id, ano, numero, lingua, contexto, alternativas, correta FROM questoes WHERE em_revisao ORDER BY ano, numero, lingua NULLS FIRST`);
     const pagina = new Map(PROVAS_DO_INEP.map(q => [`${q.ano}:${q.numero}:${q.lingua || ''}`, q]));
-    res.json({ questoes: rows.map(q => {
+    res.json({ questoes: rows.filter(q => !foiAnulada(q.ano, q.numero)).map(q => {
       const p = pagina.get(`${q.ano}:${q.numero}:${q.lingua || ''}`) || {};
       const chave = `${q.ano}-${q.numero}${q.lingua ? '-' + q.lingua : ''}`;
       return { ...q, caderno: p.dia ? `${CADERNOS_DO_INEP[q.ano][p.dia]}#page=${p.pagina}` : null, pagina: p.pagina,
