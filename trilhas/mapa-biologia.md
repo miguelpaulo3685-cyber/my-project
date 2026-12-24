@@ -68,7 +68,7 @@ protozoários), e a meta de exercícios subiu nos assuntos que mais importam par
 | 30 | **Hormônios (novo)** | glândulas e feedback · hipófise e tireoide · glicemia e diabetes · suprarrenais e cálcio | excretor-endocrino (parte) | 60 (mais 2 do ENEM) | feito, a conferir |
 | 31 | **Sistema nervoso e sentidos** | neurônio e impulso · sinapse · organização e reflexo · sentidos | nervoso | 65 (mais 6 do ENEM) | feito, a conferir |
 | 32 | **Reprodução e embriologia** | sistemas genitais · ciclo menstrual · contracepção · fases do embrião · anexos | reproducao-embriologia | 75 (mais 4 do ENEM) | feito, a conferir |
-| 33 | **Tecidos, pele e músculos (novo)** | epitelial e pele · conjuntivos · ossos · contração muscular | nenhuma | 45 | a fazer |
+| 33 | **Tecidos, pele e músculos (novo)** | epitelial e pele · conjuntivos · ossos · contração muscular | nenhuma | 45 (mais 4 do ENEM) | feito, a conferir |
 
 ## Saúde
 
