@@ -10,6 +10,31 @@ const ehDeLingua = (ano, n) => (ano >= 2017 ? n <= 5 : ano >= 2010 && n >= 91 &&
 const ANULADAS = new Set(['2009:101', '2018:163', '2020:135', '2020:157', '2021:138', '2022:157', '2023:164', '2024:129', '2025:123', '2025:132', '2025:174']);
 const foiAnulada = (ano, n) => ANULADAS.has(`${ano}:${n}`);
 
+// A fonte das questões traz estas respostas diferentes do gabarito oficial do INEP.
+const CORRECOES = {
+  '2009:120': { correta: 'C' },
+  '2010:112': { correta: 'C' },
+  '2010:139': { correta: 'B' },
+  '2011:81': { correta: 'D' },
+  '2018:15': { correta: 'D' },
+  '2021:15': { correta: 'D' },
+  '2021:25': { correta: 'B' },
+  '2021:38': { correta: 'C' },
+  '2021:53': { correta: 'B', textos: { A: 'Alianças afetivas conectadas a ritual matrimonial.', B: 'Práticas místicas associadas a patrimônio cultural.' } },
+  '2021:139': { correta: 'E' },
+  '2021:145': { correta: 'C', textos: { E: '25 e 50.' } },
+  '2021:152': { correta: 'E' },
+  '2022:143': { correta: 'D' }
+};
+function corrigirPeloInep(ano, numero, alternativas, correta) {
+  const c = CORRECOES[`${ano}:${numero}`];
+  if (!c) return { alternativas, correta };
+  return {
+    alternativas: alternativas.map((texto, i) => c.textos?.['ABCDE'[i]] ?? texto),
+    correta: 'ABCDE'.indexOf(c.correta)
+  };
+}
+
 const PALAVRAS_DA_LINGUA = {
   espanhol: /\b(el|los|las|del|una|muy|pero|hay|y|es)\b/gi,
   ingles: /\b(the|and|of|to|is|that|with|you|it|for)\b/gi
@@ -88,6 +113,6 @@ const questaoCompletaSql = (coluna = 'contexto') => {
 const semRepetir = questoes => [...new Map(questoes.map(q => [`${numeroDaQuestao(q)}|${q.language || ''}`, q])).values()];
 
 module.exports = {
-  numeroDaQuestao, ehDeLingua, foiAnulada, linguaPeloTexto, completarLinguas, pastasQueFaltam, semRepetir,
+  numeroDaQuestao, ehDeLingua, foiAnulada, CORRECOES, corrigirPeloInep, linguaPeloTexto, completarLinguas, pastasQueFaltam, semRepetir,
   questaoIncompleta, questaoCompletaSql, PROVAS_DO_INEP
 };
