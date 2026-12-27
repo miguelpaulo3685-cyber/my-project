@@ -220,7 +220,7 @@ const provaM = () => `${mentoria.r.ano}-11-07`;
 const segundaM = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 function semanaM(d = new Date()) {
   const numero = Math.max(0, Math.round((segundaM(d) - segundaM(new Date(`${mentoria.criado}T12:00:00`))) / 6048e5));
-  return PLANO.semana(mentoria.r, notasM(), numero, PLANO.semanasAte(provaM(), d));
+  return PLANO.semana(mentoria.r, notasM(), numero, PLANO.semanasAte(provaM(), d), new Date(`${mentoria.criado}T12:00:00`).getDay());
 }
 function blocosDe(d) {
   const dia = semanaM(d).dias.find(x => x.d === d.getDay()), iso = isoM(d);

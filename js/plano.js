@@ -104,15 +104,19 @@ const PLANO = (() => {
     return Math.min(0.8, Math.max(0.1, a));
   }
 
-  function semana(r, notas, numero = 0, semanas = null) {
+  function semana(r, notas, numero = 0, semanas = null, comecou = 1) {
     const pr = prioridades(r, notas), partes = blocosDoDia(r), dias = DIAS.filter(([d]) => r.dias.includes(d));
     const total = partes.length * dias.length, fila = rodizio(pr, numero * total, total);
     const aula = parteDeAula(r, semanas), vezes = {};
     const saida = dias.map(([d, nome]) => ({ d, nome, blocos: [] }));
-    for (const dia of saida) {
+    // Na primeira semana, a fila começa no dia em que a pessoa chegou: o mais importante vem logo.
+    const posicao = d => (d + 6) % 7, depois = saida.filter(x => posicao(x.d) >= posicao(comecou));
+    for (const dia of numero ? saida : [...depois, ...saida.filter(x => !depois.includes(x))]) {
       for (const min of partes) {
-        // Evita a mesma matéria duas vezes no dia, trocando com a próxima da fila.
-        const k = Math.max(0, fila.findIndex(id => !dia.blocos.some(b => b.materia === id)));
+        // Varia o dia: troca com a próxima da fila que seja de outra área ou, se não houver, de outra matéria.
+        const area = id => MATERIAS.find(m => m.id === id).area;
+        const outraArea = fila.findIndex(id => !dia.blocos.some(b => area(b.materia) === area(id)));
+        const k = outraArea >= 0 ? outraArea : Math.max(0, fila.findIndex(id => !dia.blocos.some(b => b.materia === id)));
         const materia = fila.splice(k, 1)[0], n = vezes[materia] = (vezes[materia] || 0) + 1;
         const vez = n + numero;
         let tipo = Math.floor(vez * aula + 1e-9) > Math.floor((vez - 1) * aula + 1e-9) || (n === 1 && numero === 0 && aula >= 0.4) ? 'aula' : 'questoes';

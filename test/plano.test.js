@@ -28,6 +28,13 @@ test('mentoria: o que a pessoa mais erra aparece mais, e nenhuma matéria some',
   assert.strictEqual(vistas.size, P.MATERIAS.length);
 });
 
+test('mentoria: quem chega no domingo já começa pelo mais importante, com áreas diferentes no dia', () => {
+  const s = P.semana({ ...base, dias: [0, 1, 2, 3, 4, 5, 6], dificeis: ['matematica'] }, {}, 0, 40, 0);
+  const hoje = s.dias.find(d => d.d === 0).blocos.map(b => b.materia);
+  assert.strictEqual(hoje[0], 'matematica');
+  for (const d of s.dias) assert.strictEqual(new Set(d.blocos.map(b => P.MATERIAS.find(m => m.id === b.materia).area)).size, d.blocos.length);
+});
+
 test('mentoria: nota longe da meta e peso do curso sobem a prioridade', () => {
   const p = (r, n, id) => P.prioridades(r, n).find(m => m.id === id).p;
   assert.ok(p(base, { natureza: 500 }, 'biologia') > p(base, { natureza: 780 }, 'biologia'));
