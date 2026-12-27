@@ -1,5 +1,5 @@
 function irPara(tela) {
-  ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'simulado', 'prova', 'desafio', 'reels', 'explorar', 'comunidade', 'feed', 'perfil', 'config', 'mensagens', 'arena', 'redacao', 'rumo'].forEach(t => {
+  ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'simulado', 'prova', 'desafio', 'reels', 'explorar', 'comunidade', 'feed', 'perfil', 'config', 'mensagens', 'arena', 'redacao', 'rumo', 'mentoria'].forEach(t => {
     document.getElementById('tela-' + t).classList.toggle('escondido', t !== tela);
   });
   const treinando = ['treinar', 'aula', 'trilha', 'questao', 'resultado', 'desafio', 'rumo'].includes(tela);
@@ -28,6 +28,7 @@ function irPara(tela) {
   document.getElementById('aba-conversa').classList.toggle('ativa', tela === 'mensagens');
   document.getElementById('aba-explorar').classList.toggle('ativa', ['explorar', 'reels'].includes(tela));
   if (tela === 'explorar') desenharExplorar();
+  document.getElementById('aba-mentoria').classList.toggle('ativa', tela === 'mentoria');
   marcarMenuFixo();
   document.getElementById('btn-menu').classList.toggle('no-menu', treinando && !['trilha', 'aula'].includes(tela) || ['simulado', 'prova', 'arena', 'redacao', 'config'].includes(tela));
   if (tela !== 'prova') pararRelogioProva();
@@ -35,7 +36,8 @@ function irPara(tela) {
   if (tela !== 'questao') pararCronometro();
   window.scrollTo(0, 0);
   if (tela === 'trilha') desenharTrilha();
-  if (tela === 'treinar') { desenharQuadrosTreinar(); desenharRumoFio(); desenharAreas(); desenharGuia(); desenharPulso(); }
+  if (tela === 'mentoria') abrirTelaMentoria();
+  if (tela === 'treinar') { desenharQuadrosTreinar(); desenharMentoriaNoTreinar(); desenharRumoFio(); desenharAreas(); desenharGuia(); desenharPulso(); }
   if (tela !== 'desafio') pararRelogioDesafio();
   if (tela === 'feed') { abaComunidade = 'feed'; desenharSubabas(); abrirFeed(); }
   if (tela === 'comunidade') mostrarComunidade();
@@ -289,7 +291,7 @@ function fecharAula() {
 }
 
 const PARTE_DA_TELA = { questao: 'treinar', comunidade: 'comunidade', feed: 'comunidade', simulado: 'simulado', prova: 'simulado',
-  arena: 'arena', redacao: 'redacao', reels: 'reels', mensagens: 'mensagens', desafio: 'desafio', rumo: 'rumo' };
+  arena: 'arena', redacao: 'redacao', reels: 'reels', mensagens: 'mensagens', desafio: 'desafio', rumo: 'rumo', mentoria: 'mentoria' };
 function codigoVisitante() {
   let visitante = ler('mm-visitante');
   if (!visitante) {

@@ -31,7 +31,7 @@
   <link rel="dns-prefetch" href="https://www.tiktok.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap"></noscript>
-  <link rel="stylesheet" href="estilo.css?v=3">
+  <link rel="stylesheet" href="estilo.css?v=4">
   <script>
     // Decide antes de desenhar a página se a tela de entrada aparece. Depois
     // seria tarde: quem já tem conta veria a tela piscar ao abrir o site.
@@ -314,7 +314,7 @@
       </div>
 
       <div class="entrada-pe">
-        <button class="sem-conta" onclick="continuarSemConta()">Começar 5 questões sem cadastro →</button>
+        <button class="sem-conta" onclick="continuarSemConta()">Montar meu plano sem cadastro →</button>
         <small><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a></small>
       </div>
       <div class="pc-rodape"><span>M&amp;M Estudos · © 2026</span><a href="privacidade.html">Este site respeita sua privacidade. Quer saber mais?</a></div>
@@ -656,6 +656,11 @@
             <circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.8"/>
           </svg><span class="nome-aba">Trilhas</span>
         </button>
+        <button class="aba" id="aba-mentoria" onclick="irPara('mentoria')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3.5 2.5 7.5 2.5 11 0v-4.5M21.5 9.5v5"/>
+          </svg><span class="nome-aba">Mentoria</span>
+        </button>
         <button class="aba aba-menu" id="aba-reels" onclick="irPara('reels')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M3.5 8.5h17M8.5 3.5l2.5 5M14 3.5l2.5 5"/><path d="M10.2 12v5l4.3-2.5z" fill="currentColor"/>
@@ -751,6 +756,7 @@
     <div id="aviso-topo"></div>
 
 
+    <div id="mentoria-treinar"></div>
     <div class="lugar-rumo" id="rumo-fio"></div>
     <section class="guia" id="guia" aria-label="Começar a treinar">
       <b>Bora treinar?</b>
@@ -914,6 +920,10 @@
     <div id="conteudo-desafio"></div>
   </main>
 
+  <main class="pagina escondido" id="tela-mentoria">
+    <div class="cabecalho-secao"><h1>Minha mentoria</h1><p>Um plano montado para você.</p></div>
+    <div id="conteudo-mentoria"></div>
+  </main>
   <main class="pagina escondido" id="tela-rumo"></main>
   <main class="pagina escondido" id="tela-arena">
     <div id="conteudo-arena"></div>
@@ -972,21 +982,23 @@
     Site independente, sem vínculo com o INEP ou o MEC.</p>
   </footer>
 
-<script src="js/base.js?v=3"></script>
-<script src="js/aparencia.js?v=3"></script>
-<script src="js/aulas.js?v=3"></script>
-<script src="js/treinar.js?v=3"></script>
-<script src="js/conta.js?v=3"></script>
-<script src="js/grupos.js?v=3"></script>
-<script src="js/simulado.js?v=3"></script>
-<script src="js/reels.js?v=3"></script>
-<script src="js/perfil.js?v=3"></script>
-<script src="js/desafio.js?v=3"></script>
-<script src="js/comunidade.js?v=3"></script>
-<script src="js/redacao.js?v=3"></script>
-<script src="js/admin.js?v=3"></script>
-<script src="js/avisos.js?v=3"></script>
-<script src="js/arena.js?v=3"></script>
-<script src="js/inicio.js?v=3"></script>
+<script src="js/base.js?v=4"></script>
+<script src="js/aparencia.js?v=4"></script>
+<script src="js/aulas.js?v=4"></script>
+<script src="js/treinar.js?v=4"></script>
+<script src="js/conta.js?v=4"></script>
+<script src="js/grupos.js?v=4"></script>
+<script src="js/simulado.js?v=4"></script>
+<script src="js/reels.js?v=4"></script>
+<script src="js/perfil.js?v=4"></script>
+<script src="js/desafio.js?v=4"></script>
+<script src="js/plano.js?v=4"></script>
+<script src="js/mentoria.js?v=4"></script>
+<script src="js/comunidade.js?v=4"></script>
+<script src="js/redacao.js?v=4"></script>
+<script src="js/admin.js?v=4"></script>
+<script src="js/avisos.js?v=4"></script>
+<script src="js/arena.js?v=4"></script>
+<script src="js/inicio.js?v=4"></script>
 </body>
 </html>

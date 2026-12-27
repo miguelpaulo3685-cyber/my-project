@@ -990,7 +990,7 @@ const livroEmPontos = (() => {
 function continuarSemConta() {
   try { sessionStorage.setItem('mm_sem_conta', '1'); } catch (e) {}
   fecharEntrada();
-  setTimeout(talvezMostrarVisita, 400);
+  setTimeout(talvezAbrirMentoria, 100);
 }
 
 document.addEventListener('keydown', e => {
@@ -1096,7 +1096,7 @@ async function concluirEntrada(dados, mensagem) {
   try { sala = sessionStorage.getItem('mm_arena_pendente'); sessionStorage.removeItem('mm_arena_pendente'); } catch (e) {}
   setTimeout(() => {
     fecharEntrada();
-    if (sala) abrirArena(sala); else { irPara('treinar'); abrirNaPaginaCerta(false); setTimeout(async () => { if (!await talvezPerguntarTurma()) talvezMostrarVisita(); }, 600); }
+    if (sala) abrirArena(sala); else { irPara('treinar'); abrirNaPaginaCerta(false); setTimeout(() => { if (!talvezAbrirMentoria()) talvezPerguntarTurma(); }, 300); }
     avisoTopo(mensagem + ' Seu progresso agora fica salvo na conta.', 'bom');
   }, 700);
 }
@@ -1267,6 +1267,7 @@ function esquecerConta() {
   usuarioLogado = null;
   trilhaConta = null; trilhaDeQuem = null;
   guardar(CHAVE_INICIO, null);
+  esquecerMentoria();
   desenharPerfil();
   carregarProgresso();
   notasTri = {};
