@@ -48,6 +48,7 @@ async function buscarNotasTri() {
 function desenharTudo() {
   desenharCartaoTrilha();
   desenharCartaoRumo();
+  desenharMentoriaNoTreinar();
   desenharIndicadores();
   desenharAreas();
   desenharOndeSalva();
@@ -108,7 +109,7 @@ async function talvezPerguntarTurma() {
 function fecharTurma(el) {
   guardar(CHAVE_TURMA, '1');
   el.closest('.fundo-modal').remove();
-  setTimeout(talvezMostrarVisita, 300);
+  setTimeout(talvezAbrirMentoria, 300);
   if (!document.getElementById('tela-comunidade').classList.contains('escondido')) mostrarComunidade();
   carregarJunto();
 }
@@ -128,39 +129,6 @@ async function salvarTurma(ev) {
   fecharTurma(f);
 }
 
-function talvezMostrarVisita() {
-  if (ler(CHAVE_VISITA) || totais().feitas > 0) return;
-  if (document.documentElement.classList.contains('com-entrada')) return;
-  if (document.getElementById('tela-treinar').classList.contains('escondido') || document.querySelector('.fundo-modal:not(.escondido)')) return;
-  const fundo = document.createElement('div');
-  fundo.className = 'fundo-modal';
-  fundo.innerHTML = `<div class="modal visita" role="dialog" aria-modal="true" aria-label="Boas-vindas">
-    <div class="modal-topo"><h2>Bem-vindo${usuarioLogado ? `, ${escapar(usuarioLogado.username.split(' ')[0])}` : ''}!</h2>
-      <button class="btn-sair" onclick="pularVisita(this)" aria-label="Fechar">✕</button></div>
-    <p>Em uns 10 minutos você descobre a sua nota no ENEM de hoje. <b>Grátis e sem cadastro.</b></p>
-    <ol class="ajuda-lista">
-      <li><b>5 questões reais</b> do ENEM, de uma área só.</li>
-      <li>Depois de cada uma, você vê <b>a resposta certa</b> na hora.</li>
-      <li>No fim sai a sua <b>nota TRI</b>, calculada como no ENEM.</li>
-    </ol>
-    <p class="pista" style="margin:14px 0 8px">Por onde você quer começar?</p>
-    <div class="areas-visita">${AREAS.map(a => `<button class="acao secundaria" onclick="comecarVisita('${a.id}', this)">${escapar(a.nome)}</button>`).join('')}</div>
-    <button class="link-visita" onclick="pularVisita(this)">Agora não, quero explorar sozinho</button></div>`;
-  document.body.appendChild(fundo);
-}
-
-function comecarVisita(area, botao) {
-  guardar(CHAVE_VISITA, 'comecou');
-  botao.closest('.fundo-modal').remove();
-  visitaNoProximoBloco = true;
-  abrirMateria(area);
-}
-
-function pularVisita(botao) {
-  guardar(CHAVE_VISITA, 'pulou');
-  botao.closest('.fundo-modal').remove();
-}
-
 function desenharFimDaVisita() {
   const alvo = document.getElementById('res-visita');
   if (!bloco.visita) { alvo.innerHTML = ''; return; }
@@ -172,6 +140,7 @@ function desenharFimDaVisita() {
       faz, mais certa ela fica. Cada área tem a sua nota.</p>
     <p><b>O que fazer agora:</b></p>
     <div class="botoes-visita">
+      <button class="acao" onclick="irPara('mentoria')">Voltar para a minha Mentoria</button>
       <button class="acao secundaria" onclick="irPara('treinar')">Treinar outra área</button>
       <button class="acao secundaria" onclick="abrirDesafio()">Desafio da semana</button>
       <button class="acao secundaria" onclick="abrirArena()">Jogar com amigos na Arena</button>

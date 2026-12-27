@@ -39,18 +39,38 @@ async function preparar(page) {
 async function entrarSemConta(page) {
   await page.goto('/index.html');
   await page.getByText('Pular para entrar').click();
-  await page.getByText('Começar 5 questões sem cadastro').click();
+  await page.getByText('Montar meu plano sem cadastro').click();
 }
 
 async function fecharBoasVindas(page) {
   await page.getByText('Agora não, quero explorar sozinho').click();
 }
 
-test('entrada: quem chega sem conta consegue começar as 5 questões', async ({ page }) => {
+test('mentoria: quem chega sem conta responde, recebe o plano e começa', async ({ page }) => {
   const erros = await preparar(page);
   await entrarSemConta(page);
-  await page.locator('.modal.visita button:visible', { hasText: 'Matemática' }).first().click();
-  await expect(page.locator('#lista-alts .alt').first()).toBeVisible();
+  const seguir = page.locator('#mt-seguir');
+  const marcar = nome => page.locator('.mt-pergunta label', { hasText: nome }).first().click();
+  await expect(seguir).toBeDisabled();
+  await marcar('Ainda não sei'); await seguir.click();
+  await marcar('ENEM 20'); await marcar('No ensino médio'); await seguir.click();
+  await marcar('Não fiz ou não lembro'); await seguir.click();
+  for (const dia of ['Sáb', 'Dom']) await marcar(dia);
+  await seguir.click();
+  await marcar('1 hora'); await seguir.click();
+  await marcar('À noite'); await seguir.click();
+  await marcar('Matemática'); await seguir.click();
+  await marcar('Dois assuntos por dia'); await seguir.click();
+  await marcar('Questões'); await seguir.click();
+  await expect(page.locator('.mt-bloco')).toHaveCount(2);
+  await page.evaluate(() => irPara('treinar'));
+  await expect(page.locator('#mentoria-treinar')).toContainText('Hoje');
+  await page.locator('#aba-mentoria').click();
+  const questoes = page.locator('.mt-bloco', { hasText: 'questões' }).getByRole('button', { name: 'Começar' });
+  if (await questoes.count()) {
+    await questoes.first().click();
+    await expect(page.locator('#lista-alts .alt').first()).toBeVisible();
+  }
   expect(erros).toEqual([]);
 });
 
@@ -194,7 +214,7 @@ test('telas sem conta abrem sem erro', async ({ page }) => {
   const erros = await preparar(page);
   await entrarSemConta(page);
   await fecharBoasVindas(page);
-  for (const tela of ['treinar', 'explorar', 'comunidade', 'redacao', 'simulado']) {
+  for (const tela of ['treinar', 'mentoria', 'explorar', 'comunidade', 'redacao', 'simulado']) {
     await page.evaluate(t => irPara(t), tela);
     await expect(page.locator(`#tela-${tela}`)).toBeVisible();
   }

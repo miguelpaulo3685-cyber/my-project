@@ -18,7 +18,7 @@ const EMBLEMAS_CONVITE = [
   { item: 'turma', amigos: 5 }
 ];
 
-const PARTES = ['chegada', 'treinar', 'aulas', 'comunidade', 'simulado', 'arena', 'redacao', 'reels', 'mensagens', 'desafio', 'rumo', 'questoes', 'sisu', 'jogo'];
+const PARTES = ['chegada', 'treinar', 'aulas', 'comunidade', 'simulado', 'arena', 'redacao', 'reels', 'mensagens', 'desafio', 'rumo', 'mentoria', 'questoes', 'sisu', 'jogo'];
 const ENTRADAS = ['chegada', 'questoes', 'sisu', 'jogo'];
 const NOMES_PARTE = {
   chegada: 'Abriu o site', treinar: 'Treinar (fez questões)', aulas: 'O que cai no ENEM (aulas)', comunidade: 'Comunidade', simulado: 'Simulado',

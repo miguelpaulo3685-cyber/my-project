@@ -112,19 +112,20 @@ function abrirNaPaginaCerta(linkEspecial) {
   if (linkEspecial || !usuarioLogado || totais().feitas < 5) return;
   if (document.getElementById('tela-treinar').classList.contains('escondido')) return;
   if (document.documentElement.classList.contains('com-entrada') || document.querySelector('.fundo-modal:not(.escondido):not([id])')) return;
+  if (lerMentoria()) return irPara('mentoria');
   abrirComunidade('agora');
 }
 
 const linkEspecial = [...new URLSearchParams(location.search).keys()].some(k => !['origem', 'convite'].includes(k) && !k.startsWith('utm_')) || Boolean(location.hash);
 if (!linkEspecial && ler(CHAVE_TOKEN) && ler(CHAVE_INICIO) === 'comunidade' && !document.documentElement.classList.contains('com-entrada')) {
   try { usuarioLogado = usuarioLogado || JSON.parse(ler(CHAVE_USUARIO)); } catch (e) {}
-  if (usuarioLogado) abrirComunidade('agora');
+  if (usuarioLogado) lerMentoria() ? irPara('mentoria') : abrirComunidade('agora');
 }
 const sessao = restaurarSessao();
 sessao.then(() => abrirNaPaginaCerta(linkEspecial)).catch(() => {});
 tratarLinkDoEmail(sessao);
 tratarLinkDeAviso(sessao);
-sessao.then(() => setTimeout(async () => { if (!await talvezPerguntarTurma()) talvezMostrarVisita(); }, 800)).catch(() => {});
+sessao.then(() => setTimeout(() => { if (!linkEspecial && !talvezAbrirMentoria()) talvezPerguntarTurma(); }, 800)).catch(() => {});
 {
   const aulaDoLink = new URLSearchParams(location.search).get('aula');
   if (aulaDoLink && /^[a-z0-9-]{2,40}$/.test(aulaDoLink)) setTimeout(() => abrirAula(aulaDoLink), 300);

@@ -557,13 +557,13 @@ app.post('/api/responder', freioRespostas, async (req, res) => {
   }
 });
 
-const CHAVES_PREFERENCIA = ['mm_tema', 'mm_cores', 'mm_estilo', 'mm_nivel_bloco', 'mm_embalo_bloco'];
+const CHAVES_PREFERENCIA = ['mm_tema', 'mm_cores', 'mm_estilo', 'mm_nivel_bloco', 'mm_embalo_bloco', 'mm_mentoria'];
 function limparPreferencias(corpo) {
   if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo)) return null;
   const limpas = {};
   for (const chave of CHAVES_PREFERENCIA) {
     const valor = corpo[chave];
-    if (typeof valor === 'string' && valor.length <= 600) limpas[chave] = valor;
+    if (typeof valor === 'string' && valor.length <= (chave === 'mm_mentoria' ? 12000 : 600)) limpas[chave] = valor;
   }
   return limpas;
 }

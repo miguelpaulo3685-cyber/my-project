@@ -84,11 +84,11 @@ function guardar(chave, valor) {
   try { valor === null ? localStorage.removeItem(chave) : localStorage.setItem(chave, valor); } catch (e) {}
   if (CHAVE_DA_CONTA.test(chave)) avisarPreferencia();
 }
-var CHAVE_DA_CONTA = /^mm_(tema|cores|estilo|nivel_bloco|embalo_bloco)$/;
+var CHAVE_DA_CONTA = /^mm_(tema|cores|estilo|nivel_bloco|embalo_bloco|mentoria)$/;
 var trazendoPreferencias = false, esperaPreferencias = null;
 function preferenciasDoAparelho() {
   const p = {};
-  ['mm_tema', 'mm_cores', 'mm_estilo', 'mm_nivel_bloco', 'mm_embalo_bloco'].forEach(c => { const v = ler(c); if (v != null) p[c] = v; });
+  ['mm_tema', 'mm_cores', 'mm_estilo', 'mm_nivel_bloco', 'mm_embalo_bloco', 'mm_mentoria'].forEach(c => { const v = ler(c); if (v != null) p[c] = v; });
   return p;
 }
 function avisarPreferencia() {
@@ -110,12 +110,16 @@ async function trazerPreferencias() {
     p = (await r.json()).preferencias;
   } catch (e) { return; }
   if (!p || !Object.keys(p).length) { avisarPreferencia(); return; }
+  const planoDaConta = mentoriaDaConta(p.mm_mentoria);
+  delete p.mm_mentoria;
   let mudou = false;
   trazendoPreferencias = true;
   for (const [c, v] of Object.entries(p)) {
     if (CHAVE_DA_CONTA.test(c) && typeof v === 'string' && ler(c) !== v) { guardar(c, v); mudou = true; }
   }
+  if (planoDaConta) guardar('mm_mentoria', planoDaConta);
   trazendoPreferencias = false;
+  if (planoDaConta) mentoriaChegou(); else if (ler('mm_mentoria')) avisarPreferencia();
   if (!mudou) return;
   try {
     const salvas = JSON.parse(ler(CHAVE_CORES));
